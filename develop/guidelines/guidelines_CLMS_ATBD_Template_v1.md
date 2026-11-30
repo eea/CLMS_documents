@@ -1,4 +1,4 @@
-# Product Name – Algorithm Theoretical Basis Document
+# Template – Algorithm Theoretical Basis Document
 
 2026-11-05
 
@@ -146,15 +146,11 @@ photos, follow these guidelines:
 
 - Assign each inset a numbered caption with a clear and descriptive
   title (follow the design and style instructions given in the “CLMS
-  Word template CLMS_February”). Use automatic numbering for insets, to
-  ensure that insets are numbered sequentially in **bold** (e.g.,
-  **Figure 1**, **Table 1**).
+  Word template CLMS_February”).
 
 - In the body text, refer to the inset's caption number in **bold**,
   explaining the visual's content (e.g., “As shown in **Inset 1**, the
-  data highlights the following trend…”). Always use Word’s
-  cross-reference tool for referencing insets, ensuring that references
-  update automatically if numbers change.
+  data highlights the following trend…”).
 
 - Label all units clearly (e.g., x and y axes, legends, column headers,
   parts of graphs and diagrams).
@@ -302,7 +298,7 @@ Provide an overview table of methodology. Follow the example below:
 
 <div class="tbl-caption">
 
-Table 3.1 Example of an overview table of methodology (insert your
+Table 1: Example of an overview table of methodology (insert your
 caption here, delete feature and insert your feature)
 
 </div>

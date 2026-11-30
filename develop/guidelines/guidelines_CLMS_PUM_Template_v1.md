@@ -1,4 +1,4 @@
-# Product Name – Product User Manual
+# Template – Product User Manual
 
 2026-11-05
 
@@ -118,15 +118,11 @@ photos, follow these guidelines:
 
 - Assign each inset a numbered caption with a clear and descriptive
   title (follow the design and style instructions given in the “CLMS
-  Word template CLMS_February”). Use automatic numbering for insets, to
-  ensure that insets are numbered sequentially in **bold** (e.g.,
-  **Figure 1**, **Table 1**).
+  Word template CLMS_February”).
 
 - In the body text, refer to the inset's caption number in **bold**,
   explaining the visual's content (e.g., “As shown in **Inset 1**, the
-  data highlights the following trend…”). Always use Word’s
-  cross-reference tool for referencing insets, ensuring that references
-  update automatically if numbers change.
+  data highlights the following trend…”).
 
 Take a look at [a guide on best practices and principles for data
 visualisation](https://data.europa.eu/apps/data-visualisation-guide/).
@@ -451,15 +447,15 @@ specifications. Use separate tables for separate layers (if applicable).
 
 Please note that:
 
-- If a field from Table 7.1 and Table 7.2 is not applicable, please
-  insert the code 'NA' in the content description. Tables should ideally
-  be formatted to fit on one page.
+- If a field from Table 1 and Table 2 is not applicable, please insert
+  the code 'NA' in the content description. Tables should ideally be
+  formatted to fit on one page.
 
-- Both Table 7.1 and Table 7.2 must fit on a single page. If any content
+- Both Table 1 and Table 2 must fit on a single page. If any content
   descriptions are too lengthy and cause these tables to extend beyond
   one page (e.g., vector attributes), such content should be relocated
   to the annex section. References to this content must then be included
-  in Table 7.1 and Table 7.2 accordingly.
+  in Table 1 and Table 2 accordingly.
 
 </div>
 
@@ -469,7 +465,7 @@ Please note that:
 
 <div class="tbl-caption">
 
-Table 7.1 Vector product/layer sheet (replace with field ‘Layer name’)
+Table 1 Vector product/layer sheet (replace with field ‘Layer name’)
 
 </div>
 
@@ -631,7 +627,7 @@ and user's target.)</td>
 
 <div class="tbl-caption">
 
-Table 7.2 Raster product/layer sheet (replace with field ‘Layer name’)
+Table 2 Raster product/layer sheet (replace with field ‘Layer name’)
 
 </div>
 
@@ -873,10 +869,10 @@ shall explicitly mention:
 > “European Union's Copernicus Land Monitoring Service information;
 > \<insert all relevant DOI links here, if applicable\>”
 
-</div>
-
 <a href="https://land.copernicus.eu/en/data-policy"
 target="_blank">Copernicus Land Monitoring Service - Data policy</a>
+
+</div>
 
 ## Product Technical support <span class="yellow-box" custom-style="yellow-box-line">(mandatory subchapter)</span>
 
