@@ -48,6 +48,13 @@ format:
     filters:
       - .github/scripts/filters/safe_internal_links.lua
 
+  # Word on demand, for editors (RStudio "Render" dropdown → MS Word, or
+  # `quarto render <doc> --to docx`). Listed last so html stays the default.
+  # Publishing Word is decided by `docx: true` in the build, not here.
+  docx:
+    filters:
+      - .github/scripts/filters/inject_contact_info.lua
+
 format-links:
   - html
   - format: typst

@@ -23,7 +23,7 @@ sys.path.insert(0, str(SCRIPT_DIR.parent))  # .github/scripts
 from helpers.doc_types import element_off  # noqa: E402
 from helpers.qmd_utils import read_qmd_frontmatter, find_qmd_files  # noqa: E402
 
-SKIP_DIRS = {"_site", ".quarto", "_meta", "templates", "theme", "includes"}
+SKIP_DIRS = {"_site", ".quarto", "_meta", "theme", "includes"}
 
 
 def main() -> int:

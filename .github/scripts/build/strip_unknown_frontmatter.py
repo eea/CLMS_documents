@@ -46,9 +46,23 @@ ALLOWLIST = {
     # _meta/includes/default*.yml; the PR-time validator requires the pair.
     "license",
     "license-url",
+    # `docx: true` opts a document into an extra Word output. Consumed (popped)
+    # by apply_doc_type below, so it never reaches Quarto.
+    "docx",
 }
 
-EXCLUDED_DIRS = {"templates", "theme", "includes", "_meta", "_site", ".quarto"}
+# Word options live here, not in _meta/includes: a `docx:` key there would make
+# every doc render Word. Paths are relative to the doc (DOCS/<category>/x.qmd).
+# ponytail: no reference-doc yet, so pandoc's default Word styles; add
+# "reference-doc" here once a CLMS .docx template exists.
+DOCX_OPTS = {
+    "filters": [
+        "../../.github/scripts/filters/inject_contact_info.lua",
+        "../../.github/scripts/build/inject_changelog.py",
+    ],
+}
+
+EXCLUDED_DIRS = {"theme", "includes", "_meta", "_site", ".quarto"}
 
 
 def is_excluded(qmd_path: Path, source_root: Path) -> bool:
@@ -91,11 +105,15 @@ def apply_doc_type(fm: dict) -> None:
     # one non-merging key), so only write it when we're restricting formats or
     # setting html options — never for the default.
     formats = cfg["formats"]
+    if fm.pop("docx", False) is True and "docx" not in formats:
+        formats = [*formats, "docx"]
     if formats != DEFAULT_FORMATS or html_opts:
         fm["format"] = {
             f: (dict(html_opts) if f == "html" and html_opts else "default")
             for f in formats
         }
+        if "docx" in formats:
+            fm["format"]["docx"] = dict(DOCX_OPTS)
 
 
 def strip_one(qmd_path: Path) -> tuple[bool, list[str]]:
