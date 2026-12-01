@@ -1,12 +1,8 @@
 # CLMS Product Filenaming - Filename Tree
 
-Copernicus Land Monitoring Service - Technical Library
+Copernicus Land Monitoring Service
 
 This document presents the “Filename Tree” for Copernicus Land Monitoring Service (CLMS) products, offering a structured, visual guide to all valid filename variants. It serves as a practical reference for understanding and constructing CLMS product filenames, detailing the hierarchical options for each field. The tree systematically illustrates choices for product codes, including new EU Hydro products, temporal coverage using ISO 8601 period formats, spatial resolution, geographic extent, and product variables, supported by concrete examples. Designed to complement the CLMS Filenaming Design Principles, this guide facilitates accurate data identification and ensures consistency across the CLMS data catalogue.
-
-Author
-
-European Environment Agency (EEA)
 
 Published
 
@@ -210,7 +206,7 @@ Denmark
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-11-27 | 1.2.0 | • Restructured the 'By Temporal Situation' section to align with the revised temporal format rules, consolidating previous formats into a single 'Period' type. • Updated all filename examples across the document to reflect the new temporal naming convention. • Added EU Hydro variables to the 'By Variable' section and clarified EGMS variable descriptions. |
+| 2026-12-01 | 1.2.0 | • Updated the filename tree to adopt the new unified \`Period\` temporal naming convention (\`{YYYYMMDD}P{duration}\`). • Removed \`Aggregated\`, \`Status\`, and \`Timeseries\` as distinct temporal categories in the filename structure. • All filename examples were updated to align with the revised temporal naming convention. • Added new variable types for EUHYDRO. |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Filename Tree' document, offering a visual and structured navigation of CLMS filename variants by product code, temporal situation, resolution, spatial extent, and variable. |
 
 Back to top

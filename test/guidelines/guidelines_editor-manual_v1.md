@@ -1,5 +1,5 @@
-# Editor Guide
-European Environment Agency (EEA)
+# Technical Library - Editor Guideline
+
 2026-05-26
 
 - [<span class="toc-section-number">1</span> How This
@@ -12,60 +12,77 @@ European Environment Agency (EEA)
     lifecycle](#the-document-lifecycle)
 - [<span class="toc-section-number">2</span> Starting a New
   Document](#starting-a-new-document)
-  - [<span class="toc-section-number">2.1</span> From a template
-    (recommended)](#from-a-template-recommended)
+  - [<span class="toc-section-number">2.1</span> From a
+    template](#from-a-template)
   - [<span class="toc-section-number">2.2</span> From
     scratch](#from-scratch)
+  - [<span class="toc-section-number">2.3</span> Migrating an existing
+    document](#migrating-an-existing-document)
 - [<span class="toc-section-number">3</span> The YAML
   Header](#the-yaml-header)
   - [<span class="toc-section-number">3.1</span> Required
     fields](#required-fields)
-  - [<span class="toc-section-number">3.2</span> Optional
-    fields](#optional-fields)
+  - [<span class="toc-section-number">3.2</span> Other
+    fields](#other-fields)
   - [<span class="toc-section-number">3.3</span> System-managed
     fields](#system-managed-fields)
-- [<span class="toc-section-number">4</span> Writing
+- [<span class="toc-section-number">4</span> Licence](#licence)
+- [<span class="toc-section-number">5</span> Writing
   Content](#writing-content)
-  - [<span class="toc-section-number">4.1</span> Image folder
+  - [<span class="toc-section-number">5.1</span> Image folder
     convention](#image-folder-convention)
-  - [<span class="toc-section-number">4.2</span> Page
+  - [<span class="toc-section-number">5.2</span> Page
     breaks](#page-breaks)
-  - [<span class="toc-section-number">4.3</span> Complex table
+  - [<span class="toc-section-number">5.3</span> Complex table
     layouts](#complex-table-layouts)
-- [<span class="toc-section-number">5</span> Editing and Previewing
+  - [<span class="toc-section-number">5.4</span> Manual heading
+    numbering](#manual-heading-numbering)
+- [<span class="toc-section-number">6</span> References](#references)
+  - [<span class="toc-section-number">6.1</span> Using a BibTeX file
+    (optional)](#using-a-bibtex-file-optional)
+  - [<span class="toc-section-number">6.2</span> Other
+    methods](#other-methods)
+- [<span class="toc-section-number">7</span> Editing and Previewing
   Locally](#editing-and-previewing-locally)
-  - [<span class="toc-section-number">5.1</span> Open the project in
+  - [<span class="toc-section-number">7.1</span> Open the project in
     RStudio](#open-the-project-in-rstudio)
-  - [<span class="toc-section-number">5.2</span> Preview your
+  - [<span class="toc-section-number">7.2</span> Preview your
     document](#preview-your-document)
-  - [<span class="toc-section-number">5.3</span> Render the full
+  - [<span class="toc-section-number">7.3</span> Render the full
     project](#render-the-full-project)
-- [<span class="toc-section-number">6</span> Publishing to
+- [<span class="toc-section-number">8</span> Publishing to
   Develop](#publishing-to-develop)
-- [<span class="toc-section-number">7</span> Folder and File
+- [<span class="toc-section-number">9</span> Folder and File
   Structure](#folder-and-file-structure)
-- [<span class="toc-section-number">8</span> File Naming and
-  Versioning](#file-naming-and-versioning)
-  - [<span class="toc-section-number">8.1</span> The version
+- [<span class="toc-section-number">10</span> File Naming, Versioning,
+  and Changelog](#file-naming-versioning-and-changelog)
+  - [<span class="toc-section-number">10.1</span> The version
     suffix](#the-version-suffix)
-  - [<span class="toc-section-number">8.2</span> When to create a new
+  - [<span class="toc-section-number">10.2</span> When to create a new
     major version](#when-to-create-a-new-major-version)
-  - [<span class="toc-section-number">8.3</span> Don’t rename after
+  - [<span class="toc-section-number">10.3</span> Don’t rename after
     publishing](#dont-rename-after-publishing)
-- [<span class="toc-section-number">9</span> Restoring Previous
+  - [<span class="toc-section-number">10.4</span> The change
+    log](#the-change-log)
+- [<span class="toc-section-number">11</span> Restoring Previous
   Versions](#restoring-previous-versions)
-  - [<span class="toc-section-number">9.1</span> Commands](#commands)
-  - [<span class="toc-section-number">9.2</span> When to use
+  - [<span class="toc-section-number">11.1</span> Commands](#commands)
+  - [<span class="toc-section-number">11.2</span> When to use
     it](#when-to-use-it)
-- [<span class="toc-section-number">10</span> Release
+- [<span class="toc-section-number">12</span> Release
   Path](#release-path)
+
+This guide is for editors writing and publishing documents in the CLMS
+Technical Library. It covers the day-to-day workflow: starting a
+document from a template, previewing it locally, publishing it to the
+library, and keeping it in step with the central repository.
 
 > [!NOTE]
 >
 > This guide assumes your project is already integrated with the
 > Technical Library - the `DOCS/` subtree is in place and the Git
 > aliases are configured. If that setup isn’t done yet, see the [Setup
-> Guide](guidelines_setup-guide_v1.html) first.
+> Guideline](guidelines_setup-guide_v1.html) first.
 
 # How This Works
 
@@ -101,7 +118,7 @@ release time based on the scope of changes.
 
 # Starting a New Document
 
-## From a template (recommended)
+## From a template
 
 Pick the template that matches your document type:
 
@@ -146,40 +163,70 @@ Header](#the-yaml-header)).
 > YAML header and section structure are the main things you’d otherwise
 > need to set up manually.
 
-Migrating an existing `.docx`? See the Migration Guide \[TBD link\].
+## Migrating an existing document
+
+Migrate when you already have substantial content in an existing `.qmd`
+file; start from a template when you don’t. An existing `.qmd` can be
+dropped into the library as-is, but it needs to be adapted first.
+
+1.  **Copy.** Place the existing `.qmd` in `DOCS/<product>/` and rename
+    it with the pattern above, e.g. `CLMS_HRL-Forest_PUM_v1.qmd`.
+
+2.  **Trim the YAML header** down to `title`, `subtitle`, `category`,
+    and `date` if needed.
+
+3.  **Move the images** into the sibling `<document-name>-media/` folder
+    and make every reference relative. Check that the file extension
+    case matches what is on disk: a `.PNG` referenced as `.png` renders
+    locally but breaks the published build.
+
+4.  **Verify** with a local render and the frontmatter check before
+    publishing:
+
+    ``` bash
+    quarto render DOCS/<product>/<document>_v1.qmd
+    python3 .github/scripts/validate_qmd_files.py
+    ```
 
 # The YAML Header
 
 If you copied a template, the header is pre-filled - just update
-`title`, `subtitle`, `date`, and `product-name`.
+`title`, `category`, and `date`.
 
 ## Required fields
 
 ``` yaml
 ---
-title: "HRL Forest"
-subtitle: "High Resolution Layer - Forest Type"
+title: HRL Forest - Product User Manual
+subtitle: Copernicus Land Monitoring Service
 category: products
-date: "2026-01-27"
+date: '2026-01-27'
 ---
 ```
 
 - `title` - short product name, appears as the document title
-- `subtitle` - full product name or document type description
-- `category` - one of `products`, `guidelines`, `reports`,
-  `uncategorized`, `non-browsable`
+- `subtitle` - default is ‘Copernicus Land Monitoring Service’
+- `category`:
+  - `products` - product documentation (such as PUM, ATBD, Nomenclature
+    Guideline)
+  - `guidelines` - guidance that applies across products (such as Editor
+    Guideline)
 - `date` - publication or last-updated date in ISO format
+  e.g. ‘2026-05-26’
 
-## Optional fields
+## Other fields
 
+- `bibliography: bibliography.bib` - points to the BibTeX file holding
+  the document’s references. With it declared, you cite an entry in the
+  body as `@key` and the reference list is generated automatically at
+  render time. The file sits in the product folder, next to the
+  document; see [Using a BibTeX file
+  (optional)](#using-a-bibtex-file-optional) under
+  [References](#references) below.
 - `type` - how the document is built. Leave it out for ordinary
   documents. Set `type: dashboard` for an interactive page: it renders
-  to HTML only - no PDF, no table of contents, no version or changelog.
+  to HTML only - no PDF, no table of contents, no version or change log.
   New types are added by a Technical Library owner.
-- `product-name` - used internally for metadata and indexing
-- `template-version` - records which template version was used as the
-  starting point. Set automatically when copying a template; don’t edit
-  it manually.
 
 ## System-managed fields
 
@@ -190,6 +237,29 @@ handles them:
   Anything you add gets overwritten.
 - `version` - carried by the filename suffix, not the YAML. No version
   field belongs in the header.
+
+# Licence
+
+**All documents published in the Technical Library are released under
+the [Creative Commons Attribution 4.0 International licence (CC BY
+4.0)](https://creativecommons.org/licenses/by/4.0/).** That covers every
+document type - ATBDs, PUMs, guidelines and reports - and every major
+version of each.
+
+Copyright belongs to the European Union, which owns the Copernicus
+programme. The EEA publishes these documents on the Union’s behalf, so
+the documents carry the usual line: © European Union, Copernicus Land
+Monitoring Service \<year\>, European Environment Agency (EEA).
+
+You don’t add the licence yourself. The library build applies CC BY 4.0
+to every page, both as the visible licence line and in the
+machine-readable metadata. Leave any `license` field out of your YAML
+header.
+
+If your document contains material that cannot be redistributed under CC
+BY 4.0 - third-party data, or a figure or table taken from a source with
+more restrictive terms - remove it, or clear it with a Technical Library
+owner before the document is published to `develop`.
 
 # Writing Content
 
@@ -248,6 +318,85 @@ text alignment, borders - using inline CSS:
 </table>
 ```
 ````
+
+## Manual heading numbering
+
+Headings are numbered automatically and continuously through the
+document. If you need different numbering, e.g. when it should
+correspond to the hierarchical LC/LU classes, add `{.unnumbered}` to the
+heading and write the number into the heading text yourself:
+
+``` markdown
+# Description of mapping features
+
+## 1. Urban{.unnumbered}
+
+### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}
+
+#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}
+```
+
+The heading is rendered exactly as written and no longer takes part in
+the automatic numbering, so the next numbered heading carries on from
+where the previous one left off. Because the number is now part of the
+heading text, Quarto cannot track it: if you later insert or reorder
+headings, update the manual numbers yourself.
+
+# References
+
+The method used to manage references is up to the editor. However, every
+reference must contain at least the following elements: **author or
+organisation**, **year**, **title**, **URL**. Further elements, such as
+journal, publisher, volume, pages, DOI, may be added where they apply.
+
+## Using a BibTeX file (optional)
+
+Add a BibTeX file to the product’s document folder as
+`bibliography.bib`. One BibTeX file holds the references used by all
+documents related to the product. You can write the BibTeX by hand or
+export it from a reference manager such as Zotero (File \> Export
+Library).
+
+Cite with the `@key` syntax in the body, where `key` is the entry key in
+the `.bib` file:
+
+``` markdown
+...as described by Rivas-Martínez [@rivas1990].
+```
+
+See [Citation
+Syntax](https://quarto.org/docs/authoring/citations.html#sec-citations)
+for different examples of usage.
+
+To pick an entry from the file instead of typing its key from memory,
+switch the editor to visual mode with the **Source / Visual** toggle at
+the top-left of the editor pane and type `@` - a popup lists the entries
+in `bibliography.bib` and narrows down as you type. The popup exists
+only in visual mode; in source mode `@` is plain text and the key has to
+be typed out.
+
+Only entries that are actually cited in the text appear in the rendered
+reference list, which is generated automatically. No need to add a
+`# References` chapter.
+
+## Other methods
+
+Without a BibTeX file, references are written as plain text in the
+document.
+
+**Reference list.** Write the entries under a `# References` chapter at
+the end of the document and point to them in the text by name or number,
+e.g. “(Rivas-Martínez 1990)”. The entries are ordinary text: the page
+shows exactly what you wrote, with no formatting or numbering applied
+and no links between the text and the list. Adding, removing or
+reordering a reference therefore means updating both the entry and every
+place in the text that points to it.
+
+**Footnotes.** Insert the full reference as a footnote where it is
+cited. Quarto generates the markers and the note text, so there is no
+separate list to maintain; in the HTML output the notes are collected in
+a footnotes section at the bottom of the document, in the PDF they
+appear at the foot of the page where they are cited.
 
 # Editing and Previewing Locally
 
@@ -397,7 +546,7 @@ a matching `-media/` folder for images and diagrams. The four managed
 subdirectories (`_meta/`, `includes/`, `templates/`, `theme/`) are
 updated centrally - don’t edit them.
 
-# File Naming and Versioning
+# File Naming, Versioning, and Changelog
 
 ## The version suffix
 
@@ -409,28 +558,77 @@ revised sections get a minor bump (`2.3.0 → 2.4.0`). A new file
 `CLMS_HRL-Forest_PUM_v3.qmd` starts at `3.0.0` at its first release. You
 never set a version number in YAML.
 
+Version numbers are assigned only when your changes reach `main`,
+i.e. at the public release. Publishing to `develop`, or promoting to
+`test`, assigns nothing - the document keeps its previous version until
+the release build runs.
+
 ## When to create a new major version
 
-Edit the existing file for most changes. Create a new major version only
-when you need to:
+Most changes are an edit to the existing file - the system bumps the
+minor or patch version for you. Create a new `_v<N>` file only when the
+**old version has to stay available exactly as it is**, for example when
+you:
 
-- rewrite most of the content
-- make breaking structural changes
-- keep the previous version available as a stable reference
+- work on a new product release
+- need the earlier release to keep being citable as a stable reference
+
+Creating one is a fork, not an update. Copy the file and its media
+folder, and from that point the two documents are independent: separate
+version numbers, separate change logs, and no link between them.
 
 ``` bash
 cp DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd
 cp -r DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media
 ```
 
-Both versions stay in the library and evolve independently from that
-point on.
+The copied filename must carry the new major version (`_v3` above); the
+new document then starts at `N.0.0` at its first release, while the old
+one keeps its own history.
 
 ## Don’t rename after publishing
 
 The filename becomes part of the document’s URL. Renaming breaks links
 and cross-references. If a significant revision is needed, create a new
 major version rather than renaming.
+
+## The change log
+
+You don’t write the change log. The system generates it at release time
+and appends a **Change Log** section to the end of your document - a
+table of date, version, and summary entries:
+
+| Date | Version | Summary |
+|----|----|----|
+| 2026-11-06 | 2.1.0 | Reworded the coverage section and corrected the tile table |
+| 2026-07-24 | 2.0.0 | First published version |
+
+At each release - that is, when a change reaches `main`, in the same
+step that assigns the version number - the pipeline compares the
+document against its last release and writes a short summary of what
+changed, storing the entry under the new version. A document with no
+previous release gets an initial entry instead.
+
+The stored history is what the library build renders, newest entry
+first, as the **Change Log** section appended after your content.
+Because it comes from stored history rather than the current diff, it
+shows up in every built version of the page (`develop`, `test` and
+`main` alike) - you just won’t see your own change there until it has
+been released. At most the last 20 entries are kept.
+
+What this means in practice:
+
+- **Nothing to add to the source.** There is no `changelog` field and no
+  section to maintain.
+- **Write descriptive commits.** The summary is derived from the diff,
+  so focused changes produce a clearer entry.
+- **It’s absent from your local preview.** `quarto render` doesn’t run
+  the library build, so the section only appears on a built page. This
+  document has one too - see its [Change Log](#change-log) at the end of
+  the published page.
+- **Some documents have none.** Interactive pages (`type: dashboard`)
+  opt out of the change log. Leave `type` unset unless the document
+  really is one.
 
 # Restoring Previous Versions
 

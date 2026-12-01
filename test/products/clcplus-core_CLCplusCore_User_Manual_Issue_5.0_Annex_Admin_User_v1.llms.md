@@ -271,7 +271,7 @@ In the wizard for adding Ingestions or Extractions, the resolution option will n
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-11-27 | 1.3.0 | • Updated product name from 'CLC+ Core' to 'CLCplus Core' in title and subtitle. • Major restructuring of frontmatter and removal of the extensive Document Control, Approver(s) and Reviewer(s), Document History, and Applicable Documents tables from the QMD source. • Added a new 'List of Abbreviations' section with over 70 entries. |
+| 2026-12-01 | 1.3.0 | • Removed outdated document control information, approver/reviewer lists, and document history. • Replaced the previous abbreviations list with a new, updated table format. • Restructured and reformatted the Applicable Documents section, moving it to the end of the document. |
 | 2026-10-29 | 1.2.0 | Initial publication of the CLC+ Core User Manual Annex for Admin Users, covering organisation and user management, EAGLE Ontology uploads, approval processes, and 10m processing toggle functionality. |
 
 Back to top

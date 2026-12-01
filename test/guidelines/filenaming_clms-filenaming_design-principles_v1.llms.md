@@ -1,12 +1,8 @@
 # CLMS Product Filenaming - Design Principles
 
-Copernicus Land Monitoring Service - Technical Library
+Copernicus Land Monitoring Service
 
 This document outlines the design principles and mandatory conventions for filenaming all new Copernicus Land Monitoring Service (CLMS) products, including reprocessings and new versions. It establishes a consistent, machine-parseable structure, detailing rules for character sets, delimiters, field order, and simplified temporal encoding, alongside spatial definitions and product versioning. The guidelines ensure uniformity across the entire CLMS portfolio, facilitating data discovery, integration, and management for scientists, regulators, and data engineers. Adherence to these principles is crucial for maintaining data consistency within the Copernicus Land Data Store.
-
-Author
-
-European Environment Agency (EEA)
 
 Published
 
@@ -355,7 +351,7 @@ Some aspects genuinely differ between product families and should not be forced 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-11-27 | 1.2.0 | Revised Principle 8 on 'Temporal Coverage', consolidating aggregated, status, and timeseries product temporal formats into a single 'Period' format (\`YYYYMMDDPHHMMSS\`) without a prefix. This change necessitated updating numerous filename examples and relevant rule descriptions across the document for consistency. |
+| 2026-12-01 | 1.2.0 | • Updated the temporal coverage naming convention to consolidate \`Aggregated\`, \`Status\`, and \`Timeseries\` into a new \`Period\` format (\`{YYYYMMDD}P{duration}\`). • Removed \`Forecast\` as a temporal category. • All examples throughout the document were updated to align with the revised temporal naming convention. • Clarified the rule for \`LCU\` variable and reworded \`Production date inclusion\` exception. |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Design Principles' document, detailing rules for filename structure, allowed characters, delimiters, field order, and product-specific tokens. |
 
 Back to top

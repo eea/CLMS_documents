@@ -1969,142 +1969,275 @@
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html",
     "href": "guidelines/guidelines_editor-manual_v1.html",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "",
-    "text": "Contact:"
+    "text": "Contact:\nThis guide is for editors writing and publishing documents in the CLMS Technical Library. It covers the day-to-day workflow: starting a document from a template, previewing it locally, publishing it to the library, and keeping it in step with the central repository."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#your-project-and-the-central-library",
     "href": "guidelines/guidelines_editor-manual_v1.html#your-project-and-the-central-library",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "1.1 Your project and the central library",
     "text": "1.1 Your project and the central library\nYour project repository contains a DOCS/ folder that is both part of your project and part of the central CLMS Technical Library. The connection works as a git subtree: your documents live in your repo, but git docs-publish merges them into the library’s develop branch.\nThat means you own the source. You edit locally, commit to your project, and publish when ready. The library pulls in documents from all projects."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#the-publish-flow",
     "href": "guidelines/guidelines_editor-manual_v1.html#the-publish-flow",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "1.2 The publish flow",
     "text": "1.2 The publish flow\nPublishing to develop is not a public release. The public-facing library only changes when a Technical Library owner promotes changes from develop to test to main. As an editor, your work stops at develop."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#the-document-lifecycle",
     "href": "guidelines/guidelines_editor-manual_v1.html#the-document-lifecycle",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "1.3 The document lifecycle",
     "text": "1.3 The document lifecycle\n\n\n\n\n\nMajor version bumps are your decision - you create a new file with a bumped _v&lt;N&gt; suffix. Minor and patch versions are AI-assigned at release time based on the scope of changes."
   },
   {
-    "objectID": "guidelines/guidelines_editor-manual_v1.html#from-a-template-recommended",
-    "href": "guidelines/guidelines_editor-manual_v1.html#from-a-template-recommended",
-    "title": "Editor Guide",
-    "section": "2.1 From a template (recommended)",
-    "text": "2.1 From a template (recommended)\nPick the template that matches your document type:\n\nCLMS_Template_ATBD.qmd - Algorithm Theoretical Basis Document, for the scientific and technical foundations of a data product\nCLMS_Template_PUM.qmd - Product User Manual, for how users access and interpret a product\n\nOnce you’ve chosen:\n\nCopy the template into DOCS/ (not sure what that looks like? See Folder and File Structure)\nRename it using this pattern: CLMS_&lt;Product-Name&gt;_&lt;Document-Type&gt;_v&lt;Major-Version&gt;.qmd\nFor example: CLMS_HRL-Forest_PUM_v1.qmd\nUse hyphens within the product name, not underscores. Start every new document at _v1. The document type is either ATBD or PUM.\nCreate a matching -media/ folder for images: CLMS_HRL-Forest_PUM_v1-media/\nEdit in place, following the structure the template provides\n\nThe templates include a pre-filled YAML header, required sections, and commented guidance throughout. Try to keep the structure intact - it makes a real difference to how consistently documents behave across the library."
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#from-a-template",
+    "href": "guidelines/guidelines_editor-manual_v1.html#from-a-template",
+    "title": "Technical Library - Editor Guideline",
+    "section": "2.1 From a template",
+    "text": "2.1 From a template\nPick the template that matches your document type:\n\nCLMS_Template_ATBD.qmd - Algorithm Theoretical Basis Document, for the scientific and technical foundations of a data product\nCLMS_Template_PUM.qmd - Product User Manual, for how users access and interpret a product\n\nOnce you’ve chosen:\n\nCopy the template into DOCS/ (not sure what that looks like? See Folder and File Structure)\nRename it using this pattern: CLMS_&lt;Product-Name&gt;_&lt;Document-Type&gt;_v&lt;Major-Version&gt;.qmd\nFor example: CLMS_HRL-Forest_PUM_v1.qmd\nUse hyphens within the product name, not underscores. Start every new document at _v1. The document type is either ATBD or PUM.\nCreate a matching -media/ folder for images: CLMS_HRL-Forest_PUM_v1-media/\nEdit in place, following the structure the template provides\n\nThe templates include a pre-filled YAML header, required sections, and commented guidance throughout. Try to keep the structure intact - it makes a real difference to how consistently documents behave across the library."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#from-scratch",
     "href": "guidelines/guidelines_editor-manual_v1.html#from-scratch",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "2.2 From scratch",
-    "text": "2.2 From scratch\nIf neither template fits, create a new .qmd file directly in DOCS/, following the same naming pattern, create a matching -media/ folder, and add the required YAML header manually (see The YAML Header).\n\n\n\n\n\n\nTip\n\n\n\nTemplates save time even when they don’t feel like an exact fit - the YAML header and section structure are the main things you’d otherwise need to set up manually.\n\n\nMigrating an existing .docx? See the Migration Guide [TBD link]."
+    "text": "2.2 From scratch\nIf neither template fits, create a new .qmd file directly in DOCS/, following the same naming pattern, create a matching -media/ folder, and add the required YAML header manually (see The YAML Header).\n\n\n\n\n\n\nTip\n\n\n\nTemplates save time even when they don’t feel like an exact fit - the YAML header and section structure are the main things you’d otherwise need to set up manually."
+  },
+  {
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#migrating-an-existing-document",
+    "href": "guidelines/guidelines_editor-manual_v1.html#migrating-an-existing-document",
+    "title": "Technical Library - Editor Guideline",
+    "section": "2.3 Migrating an existing document",
+    "text": "2.3 Migrating an existing document\nMigrate when you already have substantial content in an existing .qmd file; start from a template when you don’t. An existing .qmd can be dropped into the library as-is, but it needs to be adapted first.\n\nCopy. Place the existing .qmd in DOCS/&lt;product&gt;/ and rename it with the pattern above, e.g. CLMS_HRL-Forest_PUM_v1.qmd.\nTrim the YAML header down to title, subtitle, category, and date if needed.\nMove the images into the sibling &lt;document-name&gt;-media/ folder and make every reference relative. Check that the file extension case matches what is on disk: a .PNG referenced as .png renders locally but breaks the published build.\nVerify with a local render and the frontmatter check before publishing:\nquarto render DOCS/&lt;product&gt;/&lt;document&gt;_v1.qmd\npython3 .github/scripts/validate_qmd_files.py"
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#required-fields",
     "href": "guidelines/guidelines_editor-manual_v1.html#required-fields",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "3.1 Required fields",
-    "text": "3.1 Required fields\n---\ntitle: \"HRL Forest\"\nsubtitle: \"High Resolution Layer - Forest Type\"\ncategory: products\ndate: \"2026-01-27\"\n---\n\ntitle - short product name, appears as the document title\nsubtitle - full product name or document type description\ncategory - one of products, guidelines, reports, uncategorized, non-browsable\ndate - publication or last-updated date in ISO format"
+    "text": "3.1 Required fields\n---\ntitle: HRL Forest - Product User Manual\nsubtitle: Copernicus Land Monitoring Service\ncategory: products\ndate: '2026-01-27'\n---\n\ntitle - short product name, appears as the document title\nsubtitle - default is ‘Copernicus Land Monitoring Service’\ncategory:\n\nproducts - product documentation (such as PUM, ATBD, Nomenclature Guideline)\nguidelines - guidance that applies across products (such as Editor Guideline)\n\ndate - publication or last-updated date in ISO format e.g. ‘2026-05-26’"
   },
   {
-    "objectID": "guidelines/guidelines_editor-manual_v1.html#optional-fields",
-    "href": "guidelines/guidelines_editor-manual_v1.html#optional-fields",
-    "title": "Editor Guide",
-    "section": "3.2 Optional fields",
-    "text": "3.2 Optional fields\n\ntype - how the document is built. Leave it out for ordinary documents. Set type: dashboard for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or changelog. New types are added by a Technical Library owner.\nproduct-name - used internally for metadata and indexing\ntemplate-version - records which template version was used as the starting point. Set automatically when copying a template; don’t edit it manually."
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#other-fields",
+    "href": "guidelines/guidelines_editor-manual_v1.html#other-fields",
+    "title": "Technical Library - Editor Guideline",
+    "section": "3.2 Other fields",
+    "text": "3.2 Other fields\n\nbibliography: bibliography.bib - points to the BibTeX file holding the document’s references. With it declared, you cite an entry in the body as @key and the reference list is generated automatically at render time. The file sits in the product folder, next to the document; see Using a BibTeX file (optional) under References below.\ntype - how the document is built. Leave it out for ordinary documents. Set type: dashboard for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or change log. New types are added by a Technical Library owner."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#system-managed-fields",
     "href": "guidelines/guidelines_editor-manual_v1.html#system-managed-fields",
-    "title": "Editor Guide",
+    "title": "Technical Library - Editor Guideline",
     "section": "3.3 System-managed fields",
     "text": "3.3 System-managed fields\nLeave these out of your YAML header entirely - the publishing system handles them:\n\nkeywords - AI-generated at publish time based on document content. Anything you add gets overwritten.\nversion - carried by the filename suffix, not the YAML. No version field belongs in the header."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#image-folder-convention",
     "href": "guidelines/guidelines_editor-manual_v1.html#image-folder-convention",
-    "title": "Editor Guide",
-    "section": "4.1 Image folder convention",
-    "text": "4.1 Image folder convention\nImages go in &lt;your-document-name&gt;-media/, referenced with relative paths:\n![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png)"
+    "title": "Technical Library - Editor Guideline",
+    "section": "5.1 Image folder convention",
+    "text": "5.1 Image folder convention\nImages go in &lt;your-document-name&gt;-media/, referenced with relative paths:\n![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png)"
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#page-breaks",
     "href": "guidelines/guidelines_editor-manual_v1.html#page-breaks",
-    "title": "Editor Guide",
-    "section": "4.2 Page breaks",
-    "text": "4.2 Page breaks\nUse the Quarto shortcode to insert a page break in PDF output:\n{{&lt; pagebreak &gt;}}\nNote that --- renders as a horizontal rule, not a page break."
+    "title": "Technical Library - Editor Guideline",
+    "section": "5.2 Page breaks",
+    "text": "5.2 Page breaks\nUse the Quarto shortcode to insert a page break in PDF output:\n{{&lt; pagebreak &gt;}}\nNote that --- renders as a horizontal rule, not a page break."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#complex-table-layouts",
     "href": "guidelines/guidelines_editor-manual_v1.html#complex-table-layouts",
-    "title": "Editor Guide",
-    "section": "4.3 Complex table layouts",
-    "text": "4.3 Complex table layouts\nFor tables with merged cells, nested content, or custom styling, use HTML tables directly in your .qmd file. Both the HTML output and Typst-rendered PDF handle them well.\nStandard Markdown tables have limited formatting options. HTML tables let you control exactly how things look - column widths, cell colours, text alignment, borders - using inline CSS:\n```{=html}\n&lt;table style=\"width: 100%; border-collapse: collapse;\"&gt;\n  &lt;thead&gt;\n    &lt;tr style=\"background-color: #2c3e50; color: white;\"&gt;\n      &lt;th colspan=\"2\" style=\"padding: 10px; text-align: center;\"&gt;Product Overview&lt;/th&gt;\n    &lt;/tr&gt;\n  &lt;/thead&gt;\n  &lt;tbody&gt;\n    &lt;tr&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc; font-weight: bold;\"&gt;HRL Forest&lt;/td&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc;\"&gt;Active&lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr style=\"background-color: #f2f2f2;\"&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc; font-weight: bold;\"&gt;Water Bodies&lt;/td&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc;\"&gt;Active&lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/tbody&gt;\n&lt;/table&gt;\n```"
+    "title": "Technical Library - Editor Guideline",
+    "section": "5.3 Complex table layouts",
+    "text": "5.3 Complex table layouts\nFor tables with merged cells, nested content, or custom styling, use HTML tables directly in your .qmd file. Both the HTML output and Typst-rendered PDF handle them well.\nStandard Markdown tables have limited formatting options. HTML tables let you control exactly how things look - column widths, cell colours, text alignment, borders - using inline CSS:\n```{=html}\n&lt;table style=\"width: 100%; border-collapse: collapse;\"&gt;\n  &lt;thead&gt;\n    &lt;tr style=\"background-color: #2c3e50; color: white;\"&gt;\n      &lt;th colspan=\"2\" style=\"padding: 10px; text-align: center;\"&gt;Product Overview&lt;/th&gt;\n    &lt;/tr&gt;\n  &lt;/thead&gt;\n  &lt;tbody&gt;\n    &lt;tr&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc; font-weight: bold;\"&gt;HRL Forest&lt;/td&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc;\"&gt;Active&lt;/td&gt;\n    &lt;/tr&gt;\n    &lt;tr style=\"background-color: #f2f2f2;\"&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc; font-weight: bold;\"&gt;Water Bodies&lt;/td&gt;\n      &lt;td style=\"padding: 8px; border: 1px solid #ccc;\"&gt;Active&lt;/td&gt;\n    &lt;/tr&gt;\n  &lt;/tbody&gt;\n&lt;/table&gt;\n```"
+  },
+  {
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#manual-heading-numbering",
+    "href": "guidelines/guidelines_editor-manual_v1.html#manual-heading-numbering",
+    "title": "Technical Library - Editor Guideline",
+    "section": "5.4 Manual heading numbering",
+    "text": "5.4 Manual heading numbering\nHeadings are numbered automatically and continuously through the document. If you need different numbering, e.g. when it should correspond to the hierarchical LC/LU classes, add {.unnumbered} to the heading and write the number into the heading text yourself:\n# Description of mapping features\n\n## 1. Urban{.unnumbered}\n\n### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}\n\n#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}\nThe heading is rendered exactly as written and no longer takes part in the automatic numbering, so the next numbered heading carries on from where the previous one left off. Because the number is now part of the heading text, Quarto cannot track it: if you later insert or reorder headings, update the manual numbers yourself."
+  },
+  {
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#using-a-bibtex-file-optional",
+    "href": "guidelines/guidelines_editor-manual_v1.html#using-a-bibtex-file-optional",
+    "title": "Technical Library - Editor Guideline",
+    "section": "6.1 Using a BibTeX file (optional)",
+    "text": "6.1 Using a BibTeX file (optional)\nAdd a BibTeX file to the product’s document folder as bibliography.bib. One BibTeX file holds the references used by all documents related to the product. You can write the BibTeX by hand or export it from a reference manager such as Zotero (File &gt; Export Library).\nCite with the @key syntax in the body, where key is the entry key in the .bib file:\n...as described by Rivas-Martínez [@rivas1990].\nSee Citation Syntax for different examples of usage.\nTo pick an entry from the file instead of typing its key from memory, switch the editor to visual mode with the Source / Visual toggle at the top-left of the editor pane and type @ - a popup lists the entries in bibliography.bib and narrows down as you type. The popup exists only in visual mode; in source mode @ is plain text and the key has to be typed out.\nOnly entries that are actually cited in the text appear in the rendered reference list, which is generated automatically. No need to add a # References chapter."
+  },
+  {
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#other-methods",
+    "href": "guidelines/guidelines_editor-manual_v1.html#other-methods",
+    "title": "Technical Library - Editor Guideline",
+    "section": "6.2 Other methods",
+    "text": "6.2 Other methods\nWithout a BibTeX file, references are written as plain text in the document.\nReference list. Write the entries under a # References chapter at the end of the document and point to them in the text by name or number, e.g. “(Rivas-Martínez 1990)”. The entries are ordinary text: the page shows exactly what you wrote, with no formatting or numbering applied and no links between the text and the list. Adding, removing or reordering a reference therefore means updating both the entry and every place in the text that points to it.\nFootnotes. Insert the full reference as a footnote where it is cited. Quarto generates the markers and the note text, so there is no separate list to maintain; in the HTML output the notes are collected in a footnotes section at the bottom of the document, in the PDF they appear at the foot of the page where they are cited."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#open-the-project-in-rstudio",
     "href": "guidelines/guidelines_editor-manual_v1.html#open-the-project-in-rstudio",
-    "title": "Editor Guide",
-    "section": "5.1 Open the project in RStudio",
-    "text": "5.1 Open the project in RStudio\n\nOpen RStudio\nFile &gt; Open Project… and select the root folder of your project\nNavigate to DOCS/ and open the .qmd file you want to edit"
+    "title": "Technical Library - Editor Guideline",
+    "section": "7.1 Open the project in RStudio",
+    "text": "7.1 Open the project in RStudio\n\nOpen RStudio\nFile &gt; Open Project… and select the root folder of your project\nNavigate to DOCS/ and open the .qmd file you want to edit"
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#preview-your-document",
     "href": "guidelines/guidelines_editor-manual_v1.html#preview-your-document",
-    "title": "Editor Guide",
-    "section": "5.2 Preview your document",
-    "text": "5.2 Preview your document\nClick the Render button at the top of the editor pane to render HTML or PDF:\n\n\n\n\n\nOr enable Preview on Save in the toolbar to re-render on every save:\n\n\n\n\n\nThe rendered output appears in the Viewer tab in the lower-right pane:\n\n\n\n\n\nIf the Viewer tab isn’t showing rendered output, go to Tools &gt; Global Options &gt; R Markdown and set Show output preview in to Viewer Pane:"
+    "title": "Technical Library - Editor Guideline",
+    "section": "7.2 Preview your document",
+    "text": "7.2 Preview your document\nClick the Render button at the top of the editor pane to render HTML or PDF:\n\n\n\n\n\nOr enable Preview on Save in the toolbar to re-render on every save:\n\n\n\n\n\nThe rendered output appears in the Viewer tab in the lower-right pane:\n\n\n\n\n\nIf the Viewer tab isn’t showing rendered output, go to Tools &gt; Global Options &gt; R Markdown and set Show output preview in to Viewer Pane:"
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#render-the-full-project",
     "href": "guidelines/guidelines_editor-manual_v1.html#render-the-full-project",
-    "title": "Editor Guide",
-    "section": "5.3 Render the full project",
-    "text": "5.3 Render the full project\nTo render all documents and preview the complete library locally:\ngit docs-preview\n\n\n\n\n\n\nTip\n\n\n\nThe repository ships with the project config renamed to _quarto-not-used.yaml so RStudio operates in single-file mode by default - faster for day-to-day editing. When you need to render the full project, rename it to _quarto.yaml, run quarto render, then rename it back."
+    "title": "Technical Library - Editor Guideline",
+    "section": "7.3 Render the full project",
+    "text": "7.3 Render the full project\nTo render all documents and preview the complete library locally:\ngit docs-preview\n\n\n\n\n\n\nTip\n\n\n\nThe repository ships with the project config renamed to _quarto-not-used.yaml so RStudio operates in single-file mode by default - faster for day-to-day editing. When you need to render the full project, rename it to _quarto.yaml, run quarto render, then rename it back."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#the-version-suffix",
     "href": "guidelines/guidelines_editor-manual_v1.html#the-version-suffix",
-    "title": "Editor Guide",
-    "section": "8.1 The version suffix",
-    "text": "8.1 The version suffix\nThe _v&lt;N&gt; suffix in the filename is the major version - the only version number you control. Minor and patch versions are assigned automatically by AI at library release time based on the scope of changes: small corrections get a patch bump (2.3.5 → 2.3.6), new or revised sections get a minor bump (2.3.0 → 2.4.0). A new file CLMS_HRL-Forest_PUM_v3.qmd starts at 3.0.0 at its first release. You never set a version number in YAML."
+    "title": "Technical Library - Editor Guideline",
+    "section": "10.1 The version suffix",
+    "text": "10.1 The version suffix\nThe _v&lt;N&gt; suffix in the filename is the major version - the only version number you control. Minor and patch versions are assigned automatically by AI at library release time based on the scope of changes: small corrections get a patch bump (2.3.5 → 2.3.6), new or revised sections get a minor bump (2.3.0 → 2.4.0). A new file CLMS_HRL-Forest_PUM_v3.qmd starts at 3.0.0 at its first release. You never set a version number in YAML.\nVersion numbers are assigned only when your changes reach main, i.e. at the public release. Publishing to develop, or promoting to test, assigns nothing - the document keeps its previous version until the release build runs."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#when-to-create-a-new-major-version",
     "href": "guidelines/guidelines_editor-manual_v1.html#when-to-create-a-new-major-version",
-    "title": "Editor Guide",
-    "section": "8.2 When to create a new major version",
-    "text": "8.2 When to create a new major version\nEdit the existing file for most changes. Create a new major version only when you need to:\n\nrewrite most of the content\nmake breaking structural changes\nkeep the previous version available as a stable reference\n\ncp DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd\ncp -r DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media\nBoth versions stay in the library and evolve independently from that point on."
+    "title": "Technical Library - Editor Guideline",
+    "section": "10.2 When to create a new major version",
+    "text": "10.2 When to create a new major version\nMost changes are an edit to the existing file - the system bumps the minor or patch version for you. Create a new _v&lt;N&gt; file only when the old version has to stay available exactly as it is, for example when you:\n\nwork on a new product release\nneed the earlier release to keep being citable as a stable reference\n\nCreating one is a fork, not an update. Copy the file and its media folder, and from that point the two documents are independent: separate version numbers, separate change logs, and no link between them.\ncp DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd\ncp -r DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media\nThe copied filename must carry the new major version (_v3 above); the new document then starts at N.0.0 at its first release, while the old one keeps its own history."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#dont-rename-after-publishing",
     "href": "guidelines/guidelines_editor-manual_v1.html#dont-rename-after-publishing",
-    "title": "Editor Guide",
-    "section": "8.3 Don’t rename after publishing",
-    "text": "8.3 Don’t rename after publishing\nThe filename becomes part of the document’s URL. Renaming breaks links and cross-references. If a significant revision is needed, create a new major version rather than renaming."
+    "title": "Technical Library - Editor Guideline",
+    "section": "10.3 Don’t rename after publishing",
+    "text": "10.3 Don’t rename after publishing\nThe filename becomes part of the document’s URL. Renaming breaks links and cross-references. If a significant revision is needed, create a new major version rather than renaming."
+  },
+  {
+    "objectID": "guidelines/guidelines_editor-manual_v1.html#the-change-log",
+    "href": "guidelines/guidelines_editor-manual_v1.html#the-change-log",
+    "title": "Technical Library - Editor Guideline",
+    "section": "10.4 The change log",
+    "text": "10.4 The change log\nYou don’t write the change log. The system generates it at release time and appends a Change Log section to the end of your document - a table of date, version, and summary entries:\n\n\n\n\n\n\n\n\nDate\nVersion\nSummary\n\n\n\n\n2026-11-06\n2.1.0\nReworded the coverage section and corrected the tile table\n\n\n2026-07-24\n2.0.0\nFirst published version\n\n\n\nAt each release - that is, when a change reaches main, in the same step that assigns the version number - the pipeline compares the document against its last release and writes a short summary of what changed, storing the entry under the new version. A document with no previous release gets an initial entry instead.\nThe stored history is what the library build renders, newest entry first, as the Change Log section appended after your content. Because it comes from stored history rather than the current diff, it shows up in every built version of the page (develop, test and main alike) - you just won’t see your own change there until it has been released. At most the last 20 entries are kept.\nWhat this means in practice:\n\nNothing to add to the source. There is no changelog field and no section to maintain.\nWrite descriptive commits. The summary is derived from the diff, so focused changes produce a clearer entry.\nIt’s absent from your local preview. quarto render doesn’t run the library build, so the section only appears on a built page. This document has one too - see its Change Log at the end of the published page.\nSome documents have none. Interactive pages (type: dashboard) opt out of the change log. Leave type unset unless the document really is one."
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#commands",
     "href": "guidelines/guidelines_editor-manual_v1.html#commands",
-    "title": "Editor Guide",
-    "section": "9.1 Commands",
-    "text": "9.1 Commands\ngit docs-restore --list-all                                 # all published documents\ngit docs-restore --list DOCS/CLMS_HRL-Forest_PUM_v2.qmd     # versions of one file\ngit docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      # specific version\ngit docs-restore --latest DOCS/CLMS_HRL-Forest_PUM_v2.qmd   # latest published version"
+    "title": "Technical Library - Editor Guideline",
+    "section": "11.1 Commands",
+    "text": "11.1 Commands\ngit docs-restore --list-all                                 # all published documents\ngit docs-restore --list DOCS/CLMS_HRL-Forest_PUM_v2.qmd     # versions of one file\ngit docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      # specific version\ngit docs-restore --latest DOCS/CLMS_HRL-Forest_PUM_v2.qmd   # latest published version"
   },
   {
     "objectID": "guidelines/guidelines_editor-manual_v1.html#when-to-use-it",
     "href": "guidelines/guidelines_editor-manual_v1.html#when-to-use-it",
-    "title": "Editor Guide",
-    "section": "9.2 When to use it",
-    "text": "9.2 When to use it\nRecover deleted content. You removed a section locally and need it back. Restore the last published version, copy out what you need, then carry on with your current version.\nSomething went wrong in a recent edit. Restore an earlier version (e.g. 2.1.0) and work forward from there rather than trying to untangle the current state.\nResurrect a deleted file. If a file was removed from the project but still exists in the library history, --list-all will find it. Restore brings it back into DOCS/ as if nothing happened."
+    "title": "Technical Library - Editor Guideline",
+    "section": "11.2 When to use it",
+    "text": "11.2 When to use it\nRecover deleted content. You removed a section locally and need it back. Restore the last published version, copy out what you need, then carry on with your current version.\nSomething went wrong in a recent edit. Restore an earlier version (e.g. 2.1.0) and work forward from there rather than trying to untangle the current state.\nResurrect a deleted file. If a file was removed from the project but still exists in the library history, --list-all will find it. Restore brings it back into DOCS/ as if nothing happened."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "",
+    "text": "Contact:"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#how-to-use-the-clms-algorithm-theoretical-basis-document-template",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#how-to-use-the-clms-algorithm-theoretical-basis-document-template",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "How to use the CLMS Algorithm Theoretical Basis Document template",
+    "text": "How to use the CLMS Algorithm Theoretical Basis Document template\nThis is the Algorithm Theoretical Basis Document (ATBD) template. You should use it to write the ATBD reports for the Copernicus Land Monitoring Service. The template provides the structure and guidelines as you develop your report.\nFor more information about the design and style, please refer to the “CLMS Word template CLMS_February” and the CLMS Brand Guidelines or contact the communications team at the EEA.\nThe ATBD template is organised into a set of chapters and subchapters that are mandatory or optional.\nYou may insert a new subchapter (not described in the current structure) if you deem it necessary.\nIf any of the mandatory sections of the ATBD cannot be described or are not applicable, please include a statement in the corresponding section explaining the reason.\nThe ATBD template contains the following information:\n\nThe structure of chapters and subchapters that must be used when editing the report.\nInstructions (e.g. an overview of the content that should be followed when editing the section). This information is presented in yellow boxes and must be deleted and replaced with your content (e.g. text, tables, figures).\nExamples of standard text and tables for chapters or subchapters (these examples are presented in grey boxes) that can be adapted accordingly.\n\nFor visual insets such as charts, graphs, diagrams, tables, maps and photos, follow these guidelines:\n\nAssign each inset a numbered caption with a clear and descriptive title (follow the design and style instructions given in the “CLMS Word template CLMS_February”).\nIn the body text, refer to the inset's caption number in bold, explaining the visual's content (e.g., “As shown in Inset 1, the data highlights the following trend…”).\nLabel all units clearly (e.g., x and y axes, legends, column headers, parts of graphs and diagrams).\nInclude the source of the data or image if you did not create it yourself.\nEnsure that the data or image is not distorted in any way.\n\nTake a look at a guide on best practices and principles for data visualisation."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#scope-and-objectives-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#scope-and-objectives-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "2.1 Scope and objectives (mandatory subchapter)",
+    "text": "2.1 Scope and objectives (mandatory subchapter)\n\nExplains the primary purpose and coverage of the document.\n\n\nHere an example:\nThis Algorithm Theoretical Basis Document summarizes the product characteristics and describes production methodologies and workflows of “PRODUCT SHORT NAME”."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#content-and-structure-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#content-and-structure-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "2.2 Content and structure (mandatory subchapter)",
+    "text": "2.2 Content and structure (mandatory subchapter)\n\nOutlines the document's structure, including chapters on product descriptions, quality, access, and references.\nIn detail, the document is structured as follows:\n\n\n\nChapter 1 provides the executive summary of the project along with a general information about European Union's Earth Observation Programme and Copernicus Land Monitoring Service (CLMS).\nChapter 2 outlines the scope, content and structure of this document.\nChapter 3 details the general thematic content and product descriptions with the methodology, workflows and internal quality control processes.\nChapter 4 discusses know issues of the current methodology and the product.\nChapter 5 presents the terms of use, citation guidelines, and technical support for the product.\nChapter 6 defines key terms used in the document.\nand the Abbreviations & Acronyms, References, Annex, and Appendices Chapters provide citations, supplementary information, and additional reference materials."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#theoretical-background-optional-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#theoretical-background-optional-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.1 Theoretical Background (optional subchapter)",
+    "text": "3.1 Theoretical Background (optional subchapter)\n\nProvides an overview of concepts, common definitions and assumptions of the product and links it to related previous studies and work to allow an understanding of the product and applied methodology."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#methodology-and-workflow-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#methodology-and-workflow-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.2 Methodology and workflow (mandatory subchapter)",
+    "text": "3.2 Methodology and workflow (mandatory subchapter)\n\nProvides an overview of the product generation, highlighting the workflow, the input datasets, key processes involved, and algorithms used. Ideally, the description is complemented by a traceability diagram that allows users to understand the uncertainty budget of the product as a result of its inputs and workflow (if needed, add subchapter).\nBelow is a generic example that should be adapted to the specific needs of the product to provide an overview of the production process workflow.\n\n\n\n\nFigure 1.1 Example of a generic workflow (insert your caption here, delete feature and insert your feature)"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#source-data-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#source-data-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.3 Source data (mandatory subchapter)",
+    "text": "3.3 Source data (mandatory subchapter)\n\nExplain which datasets (e.g., Sentinel-x, DEM, or other CLMS products) serve as input for the product. Clarify internal dependencies within the product, such as primary data used to generate secondary outputs. Reference external thematic data where applicable and ensure the workflow diagram illustrates the connections between different datasets."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#pre-processing-optional-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#pre-processing-optional-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.4 Pre-processing (optional subchapter)",
+    "text": "3.4 Pre-processing (optional subchapter)\n\nDetails the initial steps taken to prepare the data for further processing, including corrections and adjustments to raw data. Sub-chapter structure optional.\n\n\n3.4.1 Pre-processing overview (optional subchapter)\n\nIntroduces the pre-processing stage, outlining its purpose and significance in the overall methodology.\n\n\n\n3.4.2 Input data for pre-processing (optional subchapter)\n\nLists the various input datasets used in the pre-processing stage.\n\n\n\n3.4.3 Pre-processing methodology (optional subchapter)\n\nDescribes the specific workflow and steps involved in pre-processing the input data, including correction (e.g. atmospheric, topographic, geometric corrections) and cleaning operations within the project activities.\n\n\n\n3.4.4 Intermediate outputs (optional subchapter)\n\nSpecifies the types of output data generated from the pre-processing stage, which will be used in subsequent processing steps."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#processing-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#processing-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.5 Processing (mandatory subchapter)",
+    "text": "3.5 Processing (mandatory subchapter)\n\nDetails the core processing steps that transform pre-processed data into the final products, and the configuration of the tools used for corrections. Product derivation tasks, such as aggregation rules and change layer calculation can be described in this section.\nThe subchapter structure is optional.\n\n\n3.5.1 Processing overview (optional subchapter)\n\nSummarizes the main goals and components of the processing stage.\n\n\n\n3.5.2 Input data for processing (optional subchapter)\n\nIdentifies the input data required for the processing stage, including pre-processed datasets and additional ancillary data.\n\n\n\n3.5.3 Processing methodology (optional subchapter)\n\nOutlines the workflow and methods used during the processing stage, detailing each step.\n\n\n\n3.5.4 Algorithm descriptions (optional subchapter)\n\nProvides detailed descriptions of the algorithms used in the processing stage."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#post-processing-optional-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#post-processing-optional-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.6 Post-processing (optional subchapter)",
+    "text": "3.6 Post-processing (optional subchapter)\n\nPresents tasks typically involved in the refinement, quality assurance and control, and finalization of the datasets such has manual steps, filtering and smoothing, integration of ancillary data, reprojecting, resampling or merging, classification improvements and preparing data for end-users. A subchapter structure as suggested with previous sections may be introduced if necessary."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#output-products-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#output-products-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "3.7 Output products (mandatory subchapter)",
+    "text": "3.7 Output products (mandatory subchapter)\n\nSpecifies the types of output products generated (e.g., status layer/change/auxiliary layer, reference layer, near-real time)."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#terms-of-use-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#terms-of-use-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "6.1 Terms of use (mandatory subchapter)",
+    "text": "6.1 Terms of use (mandatory subchapter)\n\nPresents information on the legal use of data for added products or derivative works.\nHere an example of a standard text.\n\n\nThe Terms of Use for the product(s) described in this document, acknowledge the following:\nFree, full and open access to the products and services of the Copernicus Land Monitoring Service is made on the conditions that:\n\nWhen distributing or communicating Copernicus Land Monitoring Service products and services (data, software scripts, web services, user and methodological documentation and similar) to the public, users shall inform the public of the source of these products and services and shall acknowledge that the Copernicus Land Monitoring Service products and services were produced “with funding by the European Union”.\nWhere the Copernicus Land Monitoring Service products and services have been adapted or modified by the user, the user shall clearly state this.\nUsers shall make sure not to convey the impression to the public that the user's activities are officially endorsed by the European Union.\n\nThe user has all intellectual property rights to the products he/she has created based on the Copernicus Land Monitoring Service products and services.\nConsult Data policy — Copernicus Land Monitoring Service for further details"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#citation-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#citation-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "6.2 Citation (mandatory subchapter)",
+    "text": "6.2 Citation (mandatory subchapter)\n\nPresents guidelines on how to properly cite and reference the products and services of the CLMS.\nHere are examples of standard text to be used according to the situation:\n\n\nWhen planning to publish a publication (scientific, commercial, etc.), it shall explicitly mention:\n\n“This publication has been prepared using European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nWhen developing a product or service using the products or services of the Copernicus Land Monitoring Service, it shall explicitly mention:\n\n“Generated using European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nWhen redistributing a part of the Copernicus Land Monitoring Service (product, dataset, documentation, picture, web service, etc.), it shall explicitly mention:\n\n“European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nConsult Data policy — Copernicus Land Monitoring Service for further details"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#product-technical-support-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_ATBD_Template_v1.html#product-technical-support-mandatory-subchapter",
+    "title": "Template – Algorithm Theoretical Basis Document",
+    "section": "6.3 Product technical support (mandatory subchapter)",
+    "text": "6.3 Product technical support (mandatory subchapter)\n\nPresents information on the support available for users of the product, including contact details.\nHere an example of a standard text.\n\n\nProduct technical support is provided by the product custodian through Copernicus Land Monitoring Service – Service desk. Product technical support does not include software specific user support or general GIS or remote sensing support.\nMore information on the products can be found on the Copernicus Land Monitoring Service website (https://land.copernicus.eu/)."
   },
   {
     "objectID": "guidelines/filenaming_clms-filenaming_design-principles_v1.html",
@@ -2303,30 +2436,93 @@
     "text": "1.6 Full Example Walkthrough\nCLMS_\n     ├── WSI-SP-SCD_                  Water & Snow/Ice - Snow Cover Duration\n     │   └── 20240101P1Y_            annual period\n     │       └── R20m_                raster 20m\n     │           └── T38TKL_          MGRS tile\n     │               └── 3035_        EPSG 3035\n     │                   └── V01-R00.tif  version 1, revision 0\n     │\n     └── EGMS-L2a-A_                  European Ground Motion - L2a ascending\n         └── 20190101P5Y_            5-year period\n             └── R20-5m_              irregular grid 20x5m\n                 └── 054-0154-IW1_    IW burst\n                     └── V01-R00.tif  version 1, revision 0\n\nTree version: draft. Each branch represents a valid structural variant of the CLMS filename convention. See CLMS_Filenaming_Design_Principles.md for the full rules."
   },
   {
-    "objectID": "guidelines/guidelines_setup-guide_v1.html",
-    "href": "guidelines/guidelines_setup-guide_v1.html",
-    "title": "Setup Guide",
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html",
+    "title": "Template – Product User Manual",
     "section": "",
     "text": "Contact:"
   },
   {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#how-to-use-the-clms-product-user-manual-template",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#how-to-use-the-clms-product-user-manual-template",
+    "title": "Template – Product User Manual",
+    "section": "How to use the CLMS Product User Manual template",
+    "text": "How to use the CLMS Product User Manual template\nThis is the Product User Manual (PUM) template. You should use it to write the PUM reports for the Copernicus Land Monitoring Service. The template provides the structure and guidelines as you develop your report.\nFor more information about the design and style, please refer to the “CLMS Word template CLMS_February” and the CLMS Brand Guidelines or contact the communications team at the EEA.\nThe PUM template is organised into a set of chapters and subchapters that may be mandatory or optional. Each section is clearly identified as either (mandatory) or (optional).\nYou may insert a new subchapter (not described in the current structure) if you deem it necessary.\nIf any of the mandatory sections of the PUM cannot be described or are not applicable, please include a statement in the corresponding section explaining the reason.\nThe PUM template contains the following information:\n\nThe structure of chapters and subchapters that must be used when editing the report.\nInstructions (e.g. an overview of the content that should be followed when editing the section). This information is presented in yellow boxes and must be deleted and replaced with your content (e.g. text, tables, figures).\nExamples of standard text and tables for chapters or subchapters (these examples are presented in grey boxes) that can be adapted accordingly.\n\nFor visual insets such as charts, graphs, diagrams, tables, maps and photos, follow these guidelines:\n\nAssign each inset a numbered caption with a clear and descriptive title (follow the design and style instructions given in the “CLMS Word template CLMS_February”).\nIn the body text, refer to the inset's caption number in bold, explaining the visual's content (e.g., “As shown in Inset 1, the data highlights the following trend…”).\n\nTake a look at a guide on best practices and principles for data visualisation."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#overview-of-the-product-and-contained-layers-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#overview-of-the-product-and-contained-layers-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "7.1 Overview of the product and contained layers (mandatory subchapter)",
+    "text": "7.1 Overview of the product and contained layers (mandatory subchapter)\n\nIntroduces the product (-suite) including the contained layers and their key features, components and the relation between them. The contained products/layers may be structured as needed. The suggestion is to use either separate third-level subchapters (i.e. 7.1.x) or any useful categorization () of contained products/layers without third-level subchapters."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-characteristics-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-characteristics-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "7.2 Product characteristics (mandatory subchapter)",
+    "text": "7.2 Product characteristics (mandatory subchapter)\n\nDescribes the characteristics of the product, the thematic definition and the relation with different products/layers, the elements included and excluded, classified features and the layer’s coding. Use third-level subchapters to structure if needed."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-specifications-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-specifications-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "7.3 Product specifications (mandatory subchapter)",
+    "text": "7.3 Product specifications (mandatory subchapter)\n\nDetails the description of each layer, including specific details about its resolution, accuracy, data type, other technical specifications, and geographic coverage. Use third-level subchapters to structure if needed.\nThe following tables shall be used as guidance to describe the layers specifications. Use separate tables for separate layers (if applicable).\nPlease note that:\n\nIf a field from Table 1 and Table 2 is not applicable, please insert the code 'NA' in the content description. Tables should ideally be formatted to fit on one page.\nBoth Table 1 and Table 2 must fit on a single page. If any content descriptions are too lengthy and cause these tables to extend beyond one page (e.g., vector attributes), such content should be relocated to the annex section. References to this content must then be included in Table 1 and Table 2 accordingly.\n\n\n\n\n\nTable 1 Vector product/layer sheet (replace with field ‘Layer name’)\n\n\n\n\n\n\n\n\n\n\n\n\nField\nContent description\n\n\n\n\nLayer name\nDescriptive name of the layer (e.g., Urban Atlas Land Cover/Land Use 2021; CLCplus Backbone 2018 vector)\n\n\nAcronym\nAbbreviation or shortened form of the layer name (align with file naming)\n\n\nProduct (group/family)\nBroader category or group to which the layer belongs within the CLMS portfolio (e.g. Urban Atlas (Priority Area Monitoring); CLCplus (Land Cover and Land Use Mapping))\n\n\nLayer category\nCategorization of a layer according to its content, purpose, timeliness, level of processing or similar (e.g. status/change/auxiliary/reference layer; near-real time)\n\n\nSummary\nBrief description of the layer, including the data type (vector), spatial resolution, input data sources, reference dates, and auxiliary features\n\n\nReference year/cycle/period\nSpecific year, cycle or period that the data represents (e.g. 2018, 2017-2024, days 1-10)\n\n\nGeometric resolution\nMapping scale of the vector data (e.g. scale of 1:10 000)\n\n\nCoordinate Reference System\nSpatial reference system used (e.g. European ETRS89 LAEA projection/national projections)\n\n\nCoverage\nGeographic area covered by the product area (and reference of EEA coverage) (e.g. EEA-38 + UK)\n\n\nGeometric accuracy\nPositional accuracy of the product, expressed in meters at a specific % confidence level (e.g. ~11m at 95.5% confidence)\n\n\nThematic accuracy\nAccuracy of the thematic classification (according to the target technical requirements), expressed as a percentage for omission and commission errors (e.g. 95% overall accuracy, with omission errors and commission errors not exceeding 15% per class)\n\n\nMinimum Mapping Unit\nSmallest area that is represented in the product (e.g., 0.5 ha)\n\n\nMinimum Mapping Width\nSmallest width of features that is represented in the product (e.g., 20 m)\n\n\nVector classes\nValues assigned to different thematic categories within the vector data\n11: Very high sealing degree\n21: Pure needle leaved\n...\n\n\nAttributes\nAttribute information associated with vector features, including the following minimum fields:\n\n\nField\nDescription\nType\nValue(s)\nNoData value\n\n\nShape\nPolygon\nGeometry\nPolygon\n\n\n\nShape_Area\nArea\nDouble\n0.001 to 1.8E308\n\n\n\nX_code\nX vector LC class\nInteger\n\n254\n\n\nMetadata\nDescription of the accompanying metadata, including its format and content (e.g. XML metadata files compliant with INSPIRE metadata standards)\n\n\nDelivery format\nFile format in which the layer and ancillary files are delivered (e.g. geopackage, dataset in HDF5, external colour tables in *.lyr and *.lyrx formats)\n\n\nQuality -- Production verification\nQuality statement of the layer detailing the results of production verification: user's/producer's or/and overall quality of the layer (e.g. layer thematic accuracy reached/exceed the 90% producer's and user's target.)\n\n\n\n\n\n\n\nTable 2 Raster product/layer sheet (replace with field ‘Layer name’)\n\n\n\n\n\n\n\n\n\nField\nContent description\n\n\n\n\nLayer name\nDescriptive name of the layer (e.g. HRL Forest - Tree Cover Density 10m)\n\n\nAcronym\nAbbreviation or shortened form of the layer name (align with file naming)\n\n\nProduct (group/family)\nBroader category or group to which the layer belongs within the CLMS portfolio (e.g. VLCC/HRL Forest (Land Cover and Land Use Mapping; HR-VPP (Bio-geophysical Parameters)\n\n\nLayer category\nCategorization of a layer according to its content, purpose, timeliness, level of processing or similar (e.g. status/change/auxiliary/reference layer; near-real time)\n\n\nSummary\nBrief description of the layer, including the data type (vector), spatial resolution, input data sources, reference dates, and auxiliary features\n\n\nReference year/cycle/period\nSpecific year, cycle or period that the data represents (e.g. 2018, 2017-2024, days 1-10)\n\n\nGeometric resolution\nMapping scale of the vector data (e.g. scale of 1:10 000)\n\n\nCoordinate Reference System\nSpatial reference system used (e.g. European ETRS89 LAEA projection/national projections)\n\n\nCoverage\nGeographic area covered by the layer (and reference of EEA coverage) (e.g. EEA-38 + UK)\n\n\nGeometric accuracy\nPositional accuracy of the layer, expressed in meters at a specific % confidence level (e.g. ~11m at 95.5% confidence)\n\n\nThematic accuracy\nAccuracy of the thematic classification (according to the target technical requirements), expressed as a percentage for omission and commission errors (e.g. 95% overall accuracy, with omission errors and commission errors not exceeding 15% per class)\n\n\nMinimum Mapping Unit (MMU)\nSmallest area that is represented in the layer (e.g. 0.5 ha (50 pixels))\n\n\nRaster coding\nValues assigned to different thematic categories within the raster data 0: all non-tree covered areas\n1-100: tree cover density %\n...\n\n\nMetadata\nDescription of the accompanying metadata, including its format and content (e.g. XML metadata files compliant with INSPIRE metadata standards)\n\n\nDelivery format\nFile format in which layer is delivered (e.g. GeoTiff)\n\n\nQuality - Production verification\nQuality statement of the layer detailing the results of production verification: user's/producer's or/and overall quality of the layer (e.g. layer thematic accuracy reached/exceed the 90% producer's and user's target.)"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#known-thematic-overlaps-of-the-product-optional-chapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#known-thematic-overlaps-of-the-product-optional-chapter",
+    "title": "Template – Product User Manual",
+    "section": "7.4 Known thematic overlaps of the product (optional chapter)",
+    "text": "7.4 Known thematic overlaps of the product (optional chapter)\n\nProvides guidance to assist users in selecting the most appropriate dataset when thematic overlaps exist between CLMS products and known external datasets. The guidance can outline criteria for choosing the best product based on factors such as:\n\nTemporal and spatial resolution\nData accuracy and validation\nData harmonization and interoperability\n\nA few illustrative use cases can help users to recognize where they might encounter thematic overlaps. Additionally, introducing a simple decision tree can help guide users through the process of evaluating overlapping datasets, addressing questions such as whether higher spatial resolution is required, the need for the most recent data, and whether the dataset includes the necessary thematic classes."
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#terms-of-use-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#terms-of-use-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "9.1 Terms of use (mandatory subchapter)",
+    "text": "9.1 Terms of use (mandatory subchapter)\n\nPresents information on the legal use of data for added products or derivative works.\nHere an example of a standard text.\n\n\nThe Terms of Use for the product(s) described in this document, acknowledge the following:\nFree, full and open access to the products and services of the Copernicus Land Monitoring Service is made on the conditions that:\n\nWhen distributing or communicating Copernicus Land Monitoring Service products and services (data, software scripts, web services, user and methodological documentation and similar) to the public, users shall inform the public of the source of these products and services and shall acknowledge that the Copernicus Land Monitoring Service products and services were produced “with funding by the European Union”.\nWhere the Copernicus Land Monitoring Service products and services have been adapted or modified by the user, the user shall clearly state this.\nUsers shall make sure not to convey the impression to the public that the user's activities are officially endorsed by the European Union.\n\nThe user has all intellectual property rights to the products he/she has created based on the Copernicus Land Monitoring Service products and services.\nCopernicus Land Monitoring Service - Data policy"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#citation-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#citation-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "9.2 Citation (mandatory subchapter)",
+    "text": "9.2 Citation (mandatory subchapter)\n\nPresents guidelines on how to properly cite and reference the products and services of the CLMS.\nHere are examples of standard text to be used according to the situation:\n\n\nWhen planning to publish a publication (scientific, commercial, etc.), it shall explicitly mention:\n\n“This publication has been prepared using European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nWhen developing a product or service using the products or services of the Copernicus Land Monitoring Service, it should shall explicitly mention:\n\n“Generated using European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nWhen redistributing a part of the Copernicus Land Monitoring Service (product, dataset, documentation, picture, web service, etc.), it shall explicitly mention:\n\n“European Union's Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”\n\nCopernicus Land Monitoring Service - Data policy"
+  },
+  {
+    "objectID": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-technical-support-mandatory-subchapter",
+    "href": "guidelines/guidelines_CLMS_PUM_Template_v1.html#product-technical-support-mandatory-subchapter",
+    "title": "Template – Product User Manual",
+    "section": "9.3 Product Technical support (mandatory subchapter)",
+    "text": "9.3 Product Technical support (mandatory subchapter)\n\nPresents information on the support available for users of the product, including contact details.\nHere an example of a standard text.\n\n\nProduct technical support is provided by the product custodian through Copernicus Land Monitoring Service – Service desk. Product technical support does not include software specific user support or general GIS or remote sensing support.\nMore information on the products can be found on the Copernicus Land Monitoring Service website (https://land.copernicus.eu/)."
+  },
+  {
+    "objectID": "guidelines/guidelines_setup-guide_v1.html",
+    "href": "guidelines/guidelines_setup-guide_v1.html",
+    "title": "Technical Library - Repository Setup Guideline",
+    "section": "",
+    "text": "Contact:\nThis guide is for the person maintaining a project repository. It is a one-time, administrator-level setup: it links that repository to the CLMS Technical Library, so its documentation can be written, previewed and published alongside the rest of the library."
+  },
+  {
     "objectID": "guidelines/guidelines_setup-guide_v1.html#add-the-base-documentation-repository-as-a-remote",
     "href": "guidelines/guidelines_setup-guide_v1.html#add-the-base-documentation-repository-as-a-remote",
-    "title": "Setup Guide",
+    "title": "Technical Library - Repository Setup Guideline",
     "section": "3.1 1. Add the base documentation repository as a remote",
     "text": "3.1 1. Add the base documentation repository as a remote\ngit remote add clms-docs-base git@github.com:eea/CLMS_documents_base.git"
   },
   {
     "objectID": "guidelines/guidelines_setup-guide_v1.html#pull-in-the-docs-folder-as-a-subtree",
     "href": "guidelines/guidelines_setup-guide_v1.html#pull-in-the-docs-folder-as-a-subtree",
-    "title": "Setup Guide",
+    "title": "Technical Library - Repository Setup Guideline",
     "section": "3.2 2. Pull in the DOCS/ folder as a subtree",
     "text": "3.2 2. Pull in the DOCS/ folder as a subtree\ngit subtree add --prefix=DOCS clms-docs-base main --squash\nThis creates the DOCS/ directory and commits it into the project repository."
   },
   {
     "objectID": "guidelines/guidelines_setup-guide_v1.html#configure-the-git-aliases",
     "href": "guidelines/guidelines_setup-guide_v1.html#configure-the-git-aliases",
-    "title": "Setup Guide",
+    "title": "Technical Library - Repository Setup Guideline",
     "section": "3.3 3. Configure the Git aliases",
     "text": "3.3 3. Configure the Git aliases\nRun the setup script for your operating system:\n# macOS or Linux\n./DOCS/_meta/scripts/linux/setup-docs-aliases.sh\n\n# Windows (PowerShell)\n./DOCS/_meta/scripts/win/setup-docs-aliases.ps1\nThis registers four Git aliases for the project:\n\n\n\n\n\n\n\nAlias\nWhat it does\n\n\n\n\ngit docs-update\nPulls updates from the central base repository into DOCS/\n\n\ngit docs-publish\nPushes local documentation changes to the Technical Library\n\n\ngit docs-preview\nRenders the full project locally, including PDF output\n\n\ngit docs-restore\nFetches a published version of a document into the local working copy"
   },
@@ -3574,6 +3770,6 @@
     "href": "guidelines/index.html",
     "title": "Guidelines",
     "section": "",
-    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        version\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n\n\n\n\n\n\nTitle\n\n\n\nversion\n\n\n\nDate\n\n\n\n\n\n\n\n\nCLMS Product Filenaming - Design Principles\n\n\n1.2.0\n\n\nNov 6, 2026\n\n\n\n\n\n\nCLMS Product Filenaming - Filename Tree\n\n\n1.2.0\n\n\nNov 6, 2026\n\n\n\n\n\n\nEditor Guide\n\n\n1.3.0\n\n\nMay 26, 2026\n\n\n\n\n\n\nIT Architecture Principles and Implementation Guidelines\n\n\n1.4.4\n\n\nJun 19, 2025\n\n\n\n\n\n\nSetup Guide\n\n\n1.1.1\n\n\nMay 26, 2026\n\n\n\n\n\n\nNo matching items\n Back to top"
+    "text": "Order By\n      Default\n      \n        Title\n      \n      \n        version\n      \n      \n        Date - Oldest\n      \n      \n        Date - Newest\n      \n    \n  \n\n\n\n\n\n\nTitle\n\n\n\nversion\n\n\n\nDate\n\n\n\n\n\n\n\n\nCLMS Product Filenaming - Design Principles\n\n\n1.2.0\n\n\nNov 6, 2026\n\n\n\n\n\n\nCLMS Product Filenaming - Filename Tree\n\n\n1.2.0\n\n\nNov 6, 2026\n\n\n\n\n\n\nIT Architecture Principles and Implementation Guidelines\n\n\n1.4.5\n\n\nJun 19, 2025\n\n\n\n\n\n\nTechnical Library - Editor Guideline\n\n\n1.4.0\n\n\nMay 26, 2026\n\n\n\n\n\n\nTechnical Library - Repository Setup Guideline\n\n\n1.1.2\n\n\nMay 26, 2026\n\n\n\n\n\n\nTemplate – Algorithm Theoretical Basis Document\n\n\n1.1.0\n\n\nNov 5, 2026\n\n\n\n\n\n\nTemplate – Product User Manual\n\n\n1.1.0\n\n\nNov 5, 2026\n\n\n\n\n\n\nNo matching items\n Back to top"
   }
 ]

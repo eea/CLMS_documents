@@ -4,10 +4,6 @@ Copernicus Land Monitoring Service
 
 This document presents the IT Architecture Principles and Implementation Guidelines for the Copernicus Land Monitoring Service (CLMS). It defines the framework for scalable, secure, and consistent IT solutions. Covering architectural themes such as reproducibility, reusability, transparency, maintainability, security, and resilience, the document supports the CLMS program’s vision. It promotes interoperability, cloud-agnostic solutions, and adherence to industry standards, while ensuring solutions are adaptable, transparent, and efficiently maintained.
 
-Author
-
-European Environment Agency (EEA)
-
 Published
 
 June 19, 2025
@@ -326,6 +322,7 @@ The IT solutions of the CLMS program shall ensure system integrity against vario
 
 | Date | Version | Summary |
 |----|----|----|
+| 2026-12-01 | 1.4.5 | Minor formatting and metadata updates to the YAML frontmatter, including the removal of \`author\` and \`product-name\` fields. |
 | 2026-10-29 | 1.4.4 | Removed document description and version information from the YAML frontmatter for consistency. |
 | 2026-06-03 | 1.4.3 | Updated the internal document version number in the frontmatter. Standardised YAML metadata formatting for consistency and improved table header styling. |
 | 2026-02-10 | 1.4.2 | Document maintenance updates. |

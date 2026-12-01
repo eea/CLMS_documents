@@ -1616,7 +1616,7 @@ Table 0‑5: Excerpt of the LC/LU classes (here Forest) with sub stratification 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-11-27 | 1.3.0 | • Updated product name from 'CLC+ Core' to 'CLCplus Core' in title and subtitle. • Major restructuring of frontmatter and removal of the extensive Document Control, Approver(s) and Reviewer(s), Document History, and Applicable Documents tables from the QMD source. • Added a new 'List of Abbreviations & Acronym' section with over 70 entries. • Significantly updated the 'List of Bar-code value meanings' table with improved definitions and clarity. |
+| 2026-12-01 | 1.3.0 | • Removed outdated document control information, approver/reviewer lists, and document history. • Replaced the previous abbreviations list with a new, updated table format. • Significantly updated the definitions and descriptions for Bar-code values (BCV 1-5) in the Barcoding section. • Standardised spacing and formatting in several tables and sections. |
 | 2026-10-29 | 1.2.0 | Initial publication of the CLC+ Core User Manual, providing comprehensive guidance on system interfaces, functionalities, ingestion, extraction processes, and the EAGLE concept. |
 
 Back to top
