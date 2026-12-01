@@ -32,7 +32,7 @@ KNOWN_TOGGLES = {
     "number-sections",
     "llms",
 }
-KNOWN_FORMATS = {"html", "typst", "gfm"}
+KNOWN_FORMATS = {"html", "typst", "gfm", "docx"}
 DEFAULT_FORMATS = ["html", "typst", "gfm"]
 
 _cache = None

@@ -59,7 +59,7 @@ DEFAULT_MIN_BYTES = 0
 # the same render tree: _site is last render's output (quarto runs --no-clean,
 # so it persists), .quarto is the render cache, and _meta and its subdirectories
 # hold theme and template assets that .typ and CSS reference by hard-coded path.
-SKIP_DIRS = {"_site", ".quarto", "_meta", "templates", "theme", "includes"}
+SKIP_DIRS = {"_site", ".quarto", "_meta", "theme", "includes"}
 
 
 def identify(path, fmt):
