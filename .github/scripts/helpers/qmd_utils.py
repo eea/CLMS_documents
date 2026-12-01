@@ -47,7 +47,7 @@ def find_qmd_files(
     root_dir: Path, blacklisted_dirs: Optional[set] = None
 ) -> list[Path]:
     """Sorted list of .qmd files under root_dir, skipping any whose path contains
-    a directory named in blacklisted_dirs (e.g. {"templates", "_meta"})."""
+    a directory named in blacklisted_dirs (e.g. {"theme", "_meta"})."""
     blacklisted_dirs = blacklisted_dirs or set()
     results = []
     for path in sorted(root_dir.rglob("*.qmd")):

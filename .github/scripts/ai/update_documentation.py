@@ -34,7 +34,6 @@ ROOT_DIR = (SCRIPT_DIR / "../../..").resolve()
 INPUT_DIR = (ROOT_DIR / "DOCS").resolve()
 CACHE_DIR = (ROOT_DIR / ".llm_cache").resolve()
 BLACKLISTED_DIRS = {
-    "templates",
     "includes",
     "theme",
     "_meta",

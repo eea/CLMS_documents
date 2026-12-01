@@ -39,7 +39,7 @@ from helpers.doc_types import allowed_names as allowed_doc_types  # noqa: E402
 
 
 DOCS_DIR = "DOCS"
-EXCLUDED_DOCS_DIRS = {"templates", "theme", "includes", "_meta"}
+EXCLUDED_DOCS_DIRS = {"theme", "includes", "_meta"}
 
 # Allowed categories are the single source of truth in .github/scripts/categories.yml
 ALLOWED_CATEGORIES = allowed_names()
@@ -107,6 +107,10 @@ def validate_qmd(file_path: Path) -> List[str]:
         issues.append(
             f"invalid type {doc_type!r}; allowed: {sorted(ALLOWED_DOC_TYPES)}"
         )
+
+    docx = metadata.get("docx")
+    if docx is not None and not isinstance(docx, bool):
+        issues.append(f"docx, if present, must be true or false, got {docx!r}")
 
     date_v = metadata.get("date")
     if date_v is not None:
