@@ -2,9 +2,15 @@
 
 Copernicus Land Monitoring Service
 
+This document presents the official template for the Copernicus Land Monitoring Service (CLMS) Algorithm Theoretical Basis Document (ATBD). Its purpose is to guide authors in systematically detailing the scientific algorithms, mathematical formulations, and processing methodologies used for CLMS products. The scope covers comprehensive sections on executive summaries, document background, intricate methodology, input/ancillary data, pre-processing, core processing, post-processing, quality control, and technical issues. This ensures transparent, verifiable, and consistent documentation of product generation workflows, supporting scientists and data engineers in understanding the underlying technical foundation of CLMS products.
+
 Published
 
 November 5, 2026
+
+Keywords
+
+Algorithm Theoretical Basis Document template, CLMS ATBD, production methodology, processing workflow, algorithm descriptions, input data stack, data pre-processing, data post-processing, quality control, production verification, accuracy assessment, recognised technical issues
 
   
 **Contact:**
