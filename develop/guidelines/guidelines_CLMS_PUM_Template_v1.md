@@ -885,7 +885,7 @@ Here an example of a standard text.
 
 </div>
 
-<div class="greyw-box" custom-style="grey-box">
+<div class="grey-box" custom-style="grey-box">
 
 Product technical support is provided by the product custodian through
 <a href="https://land.copernicus.eu/en/contact-service-helpdesk"
