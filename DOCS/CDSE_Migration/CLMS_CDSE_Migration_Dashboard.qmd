@@ -382,7 +382,7 @@ onboardingPlot = {
 }
 ```
 
-## Migration Statistics
+## Recently onboarded on CDSE
 
 ```{ojs}
 {
@@ -402,12 +402,6 @@ ${positiveChanges.length > 0 ? htl.html `
 
 ${changes.length === 0 ? htl.html `<div style="background:#f5f5f5;border:1px solid #ddd;border-radius:6px;padding:12px;margin:12px 0;color:#888">No new CLMS products were onboarded this week.</div>` : ""}
 
-${(odataWeeklyDelta || odataDailyDelta || odataHist.length > 0) ? htl.html `
-<div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:12px;margin:12px 0">
-  <strong>📦 File Level Statistics</strong>
-  ${odataDailyAvg ? htl.html `<div style="margin:4px 0;color:#888;font-size:0.85em">Daily average: ${odataDailyAvg.toLocaleString()} new files/day</div>` : ""}
-  ${onboardingPlot}
-</div>` : ""}
 `;
 }
 ```
@@ -655,6 +649,22 @@ soonTable = () => {
 soonTable()
 ```
 
+
+## Migration Statistics
+
+```{ojs}
+{
+  if (data._loadError) return errorSection();
+  return html`
+${(odataWeeklyDelta || odataDailyDelta || odataHist.length > 0) ? htl.html `
+<div style="background:#fff3e0;border:1px solid #ffcc80;border-radius:6px;padding:12px;margin:12px 0">
+  <strong>📦 File Level Statistics</strong>
+  ${odataDailyAvg ? htl.html `<div style="margin:4px 0;color:#888;font-size:0.85em">Daily average: ${odataDailyAvg.toLocaleString()} new files/day</div>` : ""}
+  ${onboardingPlot}
+</div>` : ""}
+`;
+}
+```
 
 ## Services
 
