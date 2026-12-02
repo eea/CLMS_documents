@@ -113,15 +113,16 @@ snapList = data.snapshots || []
 snapLatest = snapList.length ? snapList[snapList.length - 1].date : (data.scraped_at || "").slice(0, 10)
 snapWeekAgo = new Date(new Date(snapLatest).getTime() - 7 * 86400000).toISOString().slice(0, 10)
 snapBase = [...snapList].reverse().find(s => s.date <= snapWeekAgo) || (snapList.length ? snapList[0] : null)
-prevByName = {}
-if (snapBase) {
-  for (const p of snapBase.products || []) {
+prevByName = {
+  const out = Object.create(null)
+  for (const p of (snapBase ? snapBase.products || [] : [])) {
     const k = p.group || ""
-    const b = prevByName[k] || (prevByName[k] = { s3: 0, stac: 0, openeo: 0, on_cdse: 0, ids: [], stac_ids: [], openeo_ids: [] })
+    const b = out[k] || (out[k] = { s3: 0, stac: 0, openeo: 0, on_cdse: 0, ids: [], stac_ids: [], openeo_ids: [] })
     if (p.s3) { b.s3++; b.on_cdse++; b.ids.push(p.id) }
     if (p.stac) { b.stac++; b.stac_ids.push(p.id) }
     if (p.openeo) { b.openeo++; b.openeo_ids.push(p.id) }
   }
+  return out
 }
 changes = (snapBase ? groups : []).map(g => {
   const old = prevByName[g.name] || {}
