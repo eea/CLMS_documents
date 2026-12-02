@@ -17,6 +17,7 @@ project metadata) gets dropped silently.
 """
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -53,8 +54,9 @@ ALLOWLIST = {
 
 # Word options live here, not in _meta/includes: a `docx:` key there would make
 # every doc render Word. Paths are relative to the doc (DOCS/<category>/x.qmd).
-# ponytail: no reference-doc yet, so pandoc's default Word styles; add
-# "reference-doc" here once a CLMS .docx template exists.
+# The CLMS Word template (reference-doc) is picked per document by
+# docx_reference(); it brings the cover header/footer and the yellow-box /
+# grey-box styles the templates use.
 DOCX_OPTS = {
     "filters": [
         "../../.github/scripts/filters/inject_contact_info.lua",
@@ -70,7 +72,14 @@ def is_excluded(qmd_path: Path, source_root: Path) -> bool:
     return any(part in EXCLUDED_DIRS for part in rel_parts)
 
 
-def apply_doc_type(fm: dict) -> None:
+def docx_reference(name: str) -> str:
+    """CLMS Word template for a doc: PUM / ATBD by filename, else guideline."""
+    m = re.search(r"(?<![A-Za-z])(PUM|ATBD)(?![A-Za-z])", name)
+    kind = m.group(1).lower() if m else "guideline"
+    return f"../../_meta/theme/template-{kind}.docx"
+
+
+def apply_doc_type(fm: dict, name: str = "") -> None:
     """Apply the type config to `fm` in place.
 
     Only OFF toggles do anything (ON == the default), so an untyped doc is
@@ -113,7 +122,8 @@ def apply_doc_type(fm: dict) -> None:
             for f in formats
         }
         if "docx" in formats:
-            fm["format"]["docx"] = dict(DOCX_OPTS)
+            fm["format"]["docx"] = {
+                **DOCX_OPTS, "reference-doc": docx_reference(name)}
 
 
 def strip_one(qmd_path: Path) -> tuple[bool, list[str]]:
@@ -124,7 +134,7 @@ def strip_one(qmd_path: Path) -> tuple[bool, list[str]]:
 
     dropped = sorted(k for k in yaml_data.keys() if k not in ALLOWLIST)
     cleaned = {k: v for k, v in yaml_data.items() if k in ALLOWLIST}
-    apply_doc_type(cleaned)
+    apply_doc_type(cleaned, qmd_path.name)
 
     if cleaned == yaml_data:  # nothing dropped and no type deviations -> no-op
         return False, []
