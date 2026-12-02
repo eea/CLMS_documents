@@ -1,0 +1,44 @@
+---
+author: European Environment Agency (EEA)
+category: guidelines
+date: '2026-11-14'
+subtitle: Copernicus Land Monitoring Service - Technical Library
+title: CLMS Product Filenaming - Filename Registry
+---
+
+<!-- GENERATED FILE - do not edit. Source: DOCS/filenaming/registry/*.yml; rebuild with python3 DOCS/filenaming/registry/build_registry_pages.py -->
+
+# CLMS Product Filenaming - Filename Registry
+
+*The registered CLMS product codes, their variables and the filename patterns each variable may use. One page per product family.*
+
+---
+
+## Scope
+
+This registry is the lookup companion to the [Design Principles](filenaming_clms-filenaming_design-principles_v1.html) and the [Filename Tree](filenaming_clms-filenaming_filename-tree_v1.html). Every row is one `{CODE}-{VARIABLE}` combination together with the temporal, resolution and extent tokens it is allowed to carry in a filename.
+
+The pages are generated from one YAML file per product family under `DOCS/filenaming/registry/`, which in turn is derived from the CLMS Product Database. Do not edit the pages directly.
+
+Status values are carried verbatim from the CLMS Product Database (`current`, `legacy`, `pending`); the registry does not define its own status vocabulary.
+
+## Product families
+
+| Family | Title | Code | Variables | Status | parsEO schema |
+|--------|-------|------|----------:|--------|---------------|
+| [HRL](filenaming_clms-filenaming_registry_hrl_v1.html) | High Resolution Layers | `HRL` | 7 | legacy | - |
+| [VLCC](filenaming_clms-filenaming_registry_vlcc_v1.html) | Vegetated Land Cover Characteristics | `VLCC` | 20 | current | - |
+
+**27 variables in 2 families.**
+
+## Column reference
+
+| Column | Meaning |
+|--------|---------|
+| Variable | The `{VARIABLE}` token appended to the product code with a hyphen |
+| Name | Human-readable product name (max 60 characters) |
+| Temporal | Registered temporal forms: `{YYYY}0101P1Y` (annual, also `P3Y`, `P5Y`, `P10Y`), `C{YYYY}-{YYYY}` (change), `{YYYYMMDD}P<n>D|M|Y` (sensing instant plus period) |
+| Resolution | `R<value>m` or `R<value>ha` |
+| Extent | `EU`, the LAEA tile placeholder `E{XXX}N{YYY}`, or a named sub-extent |
+| Status | Product Database status: `current`, `legacy`, `pending` |
+| Source | Where the variable is published (CDSE collection, EEA WMS layer) or the product database when no catalogue entry exists |
