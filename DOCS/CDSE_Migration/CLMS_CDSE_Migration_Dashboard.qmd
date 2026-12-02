@@ -170,6 +170,14 @@ toggleScript = {
 ```
 
 ```{ojs}
+// ── Upcoming products: published from on_cdse_soon.ods via on_cdse_soon.json ──
+soon = await fetch("https://raw.githubusercontent.com/copernicus-land/clms-cdse-migration-data/main/on_cdse_soon.json")
+  .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })
+  .catch(e => { console.warn("on_cdse_soon.json unavailable", e); return {items: []} })
+soonItems = soon.items || []
+```
+
+```{ojs}
 // ── Onboarding history plot ──
 
 onboardingPlot = {
@@ -610,9 +618,32 @@ productGroupsTable = {
 
 ## On CDSE soon
 
-> _Details to be provided — placeholder for upcoming CLMS products planned for CDSE ingestion._
+```{ojs}
+soonTable = () => {
+  if (!soonItems.length) return htl.html`<p><em>No upcoming products listed.</em></p>`;
+  const rows = soonItems.map(d => htl.html`<tr style="border-bottom:1px solid #eee">
+    <td style="padding:4px 8px">${d.group}</td>
+    <td style="padding:4px 8px">${d.component}</td>
+    <td style="padding:4px 8px">${d.product}</td>
+    <td style="padding:4px 8px;text-align:center;white-space:nowrap">${d.expected}</td>
+    <td style="padding:4px 8px;text-align:center">${d.status}</td>
+    <td style="padding:4px 8px">${d.note}</td></tr>`);
+  return htl.html`<table style="width:100%;border-collapse:collapse;font-size:0.85em">
+    <thead><tr style="background:#f0f0f0;text-align:left">
+      <th style="padding:6px">Group</th>
+      <th style="padding:6px">Component</th>
+      <th style="padding:6px">Product</th>
+      <th style="padding:6px">Expected</th>
+      <th style="padding:6px">Status</th>
+      <th style="padding:6px">Note</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+```
 
-Preparing dataset descriptions, expected timelines, and service coverage for the next batch of products to be onboarded.
+```{ojs}
+soonTable()
+```
+
 
 ## Services
 
