@@ -108,11 +108,24 @@ errorSection = () => htl.html`<div style="border:1px solid #e0b4b4;background:#f
   <div style="margin-top:6px">The live data source did not respond${data._loadError ? htl.html` (${data._loadError})` : ""}. Please refresh the page or try again later.</div>
 </div>`
 
-// ── Deltas vs previous run, computed client-side from the embedded snapshot ──
-prevByName = Object.fromEntries((data.previous?.groups || []).map(g => [g.name, g]))
-changes = (data.previous?.groups?.length ? groups : []).map(g => {
+// ── Weekly delta vs the snapshot from ~7 days ago (not the previous run) ──
+snapList = data.snapshots || []
+snapLatest = snapList.length ? snapList[snapList.length - 1].date : (data.scraped_at || "").slice(0, 10)
+snapWeekAgo = new Date(new Date(snapLatest).getTime() - 7 * 86400000).toISOString().slice(0, 10)
+snapBase = [...snapList].reverse().find(s => s.date <= snapWeekAgo) || (snapList.length ? snapList[0] : null)
+prevByName = {}
+if (snapBase) {
+  for (const p of snapBase.products || []) {
+    const k = p.group || ""
+    const b = prevByName[k] || (prevByName[k] = { s3: 0, stac: 0, openeo: 0, on_cdse: 0, ids: [], stac_ids: [], openeo_ids: [] })
+    if (p.s3) { b.s3++; b.on_cdse++; b.ids.push(p.id) }
+    if (p.stac) { b.stac++; b.stac_ids.push(p.id) }
+    if (p.openeo) { b.openeo++; b.openeo_ids.push(p.id) }
+  }
+}
+changes = (snapBase ? groups : []).map(g => {
   const old = prevByName[g.name] || {}
-  const oldIds = new Set(old.cdse_dataset_ids || [])
+  const oldIds = new Set(old.ids || [])
   const oldStac = new Set(old.stac_ids || [])
   const oldOeo = new Set(old.openeo_ids || [])
   const curIds = (g.datasets || []).map(d => d.id)
@@ -130,8 +143,7 @@ changes = (data.previous?.groups?.length ? groups : []).map(g => {
 }).filter(d => d.s3 !== 0 || d.stac !== 0 || d.openeo !== 0)
 newGroups = changes.filter(d => d.newly_on_cdse)
 positiveChanges = changes.filter(d => d.s3 > 0 && !d.newly_on_cdse)
-lastWeek = changes.length > 0 ? "since " + (data.previous?.scraped_at || data.scraped_at).slice(0,10) : ""
-
+lastWeek = changes.length > 0 && snapBase ? "since " + snapBase.date : ""
 // ── Expand/collapse state, kept outside the DOM so it survives the full
 // table rebuild that happens on every filter or search change ──
 expandedCategories = new Set()
