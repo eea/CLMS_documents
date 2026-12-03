@@ -295,10 +295,7 @@ The MR-VPP products are generated from MODIS data in the original MODIS sinusoid
 
 The PPI time-series products provide regular observations of the Plant Phenology Index. PPI is calculated from MODIS NBAR red and near-infrared reflectance and is designed to respond to seasonal variations in photosynthetically active green leaf area. Although daily PPI input is used for VPP estimation, the delivered PPI archive is provided at a nominal 5-day interval to reduce storage volume. The nominal dates are the 1st, 6th, 11th, 16th, 21st and 26th day of each month, resulting in 72 nominal observations per full year. For the first and last years of the input archive, the number of dates may be lower because the available MODIS input record does not necessarily cover the full calendar year. Each PPI layer is accompanied by a corresponding PPI QA layer for the same date. The PPI QA layer describes the quality of the PPI observation and should be used when analysing the PPI time series directly. The PPI and PPI QA product specifications are summarised in Table 1.
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 1. Season trajectory product specification, including PPI time-series, and quality assessment (QA) flag.
 
 :::
@@ -314,10 +311,7 @@ The physical PPI value is obtained by multiplying the digital value by 0.001. Fo
 
 The PPI QA layer provides quality information for each PPI observation. It is derived from MODIS BRDF Albedo quality information for the red and near-infrared bands. In the processing chain, PPI QA values are also used to assign weights during TIMESAT fitting. For user interpretation, lower PPI QA values generally indicate better input quality. The main PPI QA classes are summarised in Table 2.
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 2. PPI QA values and interpretation.
 
 :::
@@ -331,10 +325,7 @@ Table 2. PPI QA values and interpretation.
 
 Several high QA values provide additional diagnostic information. These are useful when inspecting the PPI time series or identifying reasons for missing or modified PPI values. The main diagnostic PPI QA values are listed in Table 3.
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 3. Main diagnostic PPI QA values.
 
 :::
@@ -360,10 +351,7 @@ A maximum of two seasons is reported per year. Seasons are assigned to the year 
 
 The VPP timing parameters are reported as day-of-year values relative to the year of the seasonal peak. Because seasons may cross calendar-year boundaries, some date values can fall outside the usual range of 1-365 or 1-366. The valid range of SOSD is -365 to 365. A negative SOSD value indicates that the season is assigned to the current year because its maximum occurs in the current year, but the start of the season occurred in the previous calendar year. The valid range of EOSD is 0 to 730. An EOSD value greater than 365 indicates that the season is assigned to the current year because its maximum occurs in the current year, but the end of the season extends into the following calendar year.
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 4. MR-VPP Version 5.0 Issue 2.0 VPP parameters and auxiliary QA layer.
 
 :::
@@ -542,10 +530,7 @@ Each phase is assessed separately and then combined into an overall quality indi
 
 For the two-bit phase and overall-quality values, the interpretation is given in Table 5
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 5. Interpretation of two bits quality values
 
 :::
@@ -559,10 +544,7 @@ Table 5. Interpretation of two bits quality values
 
 For practical use, the QA layer can also be interpreted using the summary rules in Table 6.
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 6. Summary interpretation of VPP QA values.
 
 :::
@@ -610,10 +592,7 @@ where:
 - `laea` — ETRS89-LAEA Europe projection
 - `cog.tif` — Cloud Optimised GeoTIFF format
 
-::: tbl-caption
-```{=typst}
-#set text(size: 9pt, fill: rgb("#3E6893"))
-```
+::: {.tbl-caption}
 Table 7. Filename specification for MR-VPP Version 5.0 Issue 2.0.
 
 :::

@@ -27,9 +27,6 @@ import re
 import sys
 from pathlib import Path
 
-# Caption blue — must match build_tbl_caption in
-# tools/pdf_to_qmd/src/pdf_to_qmd/resolve.py and the Typst template's caption-blue.
-_TBL_CAPTION_FILL = "#3E6893"
 _CAPTION_ATTR_RE = re.compile(r"\s*\{[^}]*\}\s*$")
 
 _TBL_RE = re.compile(r"^\s*\*{0,2}\s*Table\s+\d+\s*[.:]", re.I)
@@ -49,19 +46,12 @@ _STAR_WRAP_RE = re.compile(r"^(\*{1,2})(.*?)(\*{1,2})$")
 def build_tbl_caption(caption_text: str) -> str:
     """Return a `.tbl-caption` div for `caption_text`, or "" if no visible text.
 
-    Output must stay byte-identical to build_tbl_caption in
-    tools/pdf_to_qmd/src/pdf_to_qmd/resolve.py."""
+    Plain markdown: HTML styles the class via styles.css, PDF via
+    filters/colour_boxes_typst.lua."""
     caption_text = _CAPTION_ATTR_RE.sub("", caption_text).strip()
     if not caption_text:
         return ""
-    return (
-        "::: {.tbl-caption}\n"
-        "```{=typst}\n"
-        f'#set text(size: 9pt, fill: rgb("{_TBL_CAPTION_FILL}"))\n'
-        "```\n"
-        f"{caption_text}\n"
-        ":::"
-    )
+    return f"::: {{.tbl-caption}}\n{caption_text}\n:::"
 
 
 def _strip_markup(text: str) -> str:

@@ -208,6 +208,10 @@ only run the full build when you need site-level output.
 - **`index.qmd` renders must be serial.** Parallel renders race on shared `_site`
   files (sitemap/search/listings) and fail the build.
 - `qmd-tools` scripts are idempotent — safe to re-run.
+- **Table captions:** a plain `::: {.tbl-caption}` div directly above the
+  table, no raw typst inside (`filters/colour_boxes_typst.lua` styles it for
+  PDF). Don't use pandoc's `: Caption` line: Quarto's Typst writer drops the
+  caption of an unlabeled table, so it vanishes from the PDF.
 - `[skip ci]` in a commit message skips CI (used by the release bot).
 
 ## Conventions
