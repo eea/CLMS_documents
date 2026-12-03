@@ -28,8 +28,8 @@
     - [<span class="toc-section-number">1.5.3</span> 10m functionality
       deactivated in Add
       Ingestion/Extraction](#10m-functionality-deactivated-in-add-ingestionextraction)
-- [<span class="toc-section-number">2</span> List of
-  abbreviations](#list-of-abbreviations)
+- [<span class="toc-section-number">2</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 
 # Admin User only
 
@@ -806,7 +806,7 @@ Commission”, and “European Environment Agency”.
 <span id="_Toc241495824" class="anchor"></span>**Figure 6‑15: 10 m
 deactivated in Add Extraction**
 
-# List of abbreviations
+# List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

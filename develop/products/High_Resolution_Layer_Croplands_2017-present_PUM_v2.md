@@ -64,8 +64,8 @@
   - [<span class="toc-section-number">9.2</span> Citation](#citation)
   - [<span class="toc-section-number">9.3</span> Product technical
     support](#product-technical-support)
-- [<span class="toc-section-number">10</span> List of Abbreviations &
-  Acronyms](#list-of-abbreviations--acronyms)
+- [<span class="toc-section-number">10</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">11</span> References](#references)
 - [<span class="toc-section-number">12</span> Annex I – Colour tables
   for HRL Croplands](#annex-i--colour-tables-for-hrl-croplands)
@@ -1659,7 +1659,7 @@ Copernicus Land Monitoring Service helpdesk at copernicus@eea.europa.eu.
 Product technical support does not include software specific user
 support or general GIS or remote sensing support.
 
-# List of Abbreviations & Acronyms
+# List of abbreviations & acronyms
 
 | Abbreviation | Name                                                         |
 |--------------|--------------------------------------------------------------|

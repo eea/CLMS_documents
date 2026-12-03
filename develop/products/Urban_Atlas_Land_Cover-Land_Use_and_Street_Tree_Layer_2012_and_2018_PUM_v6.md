@@ -56,8 +56,8 @@
     - [4. Wetlands](#4-wetlands)
     - [5. Water](#5-water)
     - [6. Miscellaneous](#6-miscellaneous)
-- [<span class="toc-section-number">5</span> List of
-  abbreviations](#list-of-abbreviations)
+- [<span class="toc-section-number">5</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">6</span> Annex](#annex)
   - [<span class="toc-section-number">6.1</span> Pre-processing and
     geometric adaptation of navigation
@@ -2042,7 +2042,7 @@ This class 9.2 (code 92000) includes areas without available satellite
 image or inadequate imagery (e.g. no STL data can be produced as the
 image acquisition is outside the vegetation period).
 
-# List of abbreviations
+# List of abbreviations & acronyms
 
 | **Abbreviation** | **Full Form** |
 |----|----|

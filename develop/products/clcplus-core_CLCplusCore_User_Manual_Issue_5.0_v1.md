@@ -111,7 +111,7 @@
   separate Annex](#admin-user-only---see-separate-annex)
 - [<span class="toc-section-number">7</span> Glossary](#glossary)
 - [<span class="toc-section-number">8</span> List of abbreviations &
-  acronym](#list-of-abbreviations--acronym)
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">9</span> Annex](#annex)
 
 # Introduction
@@ -6914,7 +6914,7 @@ computation works by:
 3.  Calculating the **Coverage** sum of all selected **Extraction Input
     Classes** (aggregation rule 2).
 
-# List of abbreviations & acronym
+# List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

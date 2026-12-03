@@ -107,8 +107,8 @@
       Crops, Bare Soil, Secondary Crops, Fallow Land and Cropping
       Seasons
       layers](#derivation-of-main-crops-bare-soil-secondary-crops-fallow-land-and-cropping-seasons-layers)
-- [<span class="toc-section-number">4</span> List of
-  abbreviations](#list-of-abbreviations)
+- [<span class="toc-section-number">4</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">5</span> References](#references)
 - [<span class="toc-section-number">6</span> Annex I - Aggregation rules
   for 20m layers TCPC, DLTC and
@@ -3241,7 +3241,7 @@ ensuring reliable **CP** generation for these key crop types. For these
 crop types, the pixel misalignment at the field border is the main
 reason for this 5% loss of **CP** output.
 
-# List of abbreviations
+# List of abbreviations & acronyms
 
 | Abbreviation | Name |
 |----|----|

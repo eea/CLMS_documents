@@ -181,7 +181,7 @@ In the wizard for adding Ingestions or Extractions, the resolution option will n
 
 **Figure 6‑15: 10 m deactivated in Add Extraction**
 
-# 2 List of abbreviations
+# 2 List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

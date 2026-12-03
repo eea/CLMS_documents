@@ -826,7 +826,7 @@ In cases of re-dissemination of the product(s) described in this document or whe
 
 Product technical support is provided by the product custodian through Copernicus Land Monitoring Service helpdesk at copernicus@eea.europa.eu. Product technical support doesn’t include software specific user support or general GIS or remote sensing support.
 
-# 6 Acronyms and Abbreviations
+# 6 List of abbreviations & acronyms
 
 | AD       | Applicable Document                                      |
 |----------|----------------------------------------------------------|

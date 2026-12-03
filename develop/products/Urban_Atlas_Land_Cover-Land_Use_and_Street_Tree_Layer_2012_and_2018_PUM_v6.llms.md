@@ -1160,7 +1160,7 @@ Outside these priority areas, class 9.1 (code 91000) will be used for areas cove
 
 This class 9.2 (code 92000) includes areas without available satellite image or inadequate imagery (e.g. no STL data can be produced as the image acquisition is outside the vegetation period).
 
-# 5 List of abbreviations
+# 5 List of abbreviations & acronyms
 
 | **Abbreviation** | **Full Form** |
 |----|----|

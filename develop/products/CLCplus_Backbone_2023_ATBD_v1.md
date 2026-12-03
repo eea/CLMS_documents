@@ -57,8 +57,8 @@
   - [<span class="toc-section-number">4.2</span> Citation](#citation)
   - [<span class="toc-section-number">4.3</span> Product technical
     support](#product-technical-support)
-- [<span class="toc-section-number">5</span> List of
-  abbreviations](#list-of-abbreviations)
+- [<span class="toc-section-number">5</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">6</span> References](#references)
 - [<span class="toc-section-number">7</span> Applicable
   documents](#applicable-documents)
@@ -966,7 +966,7 @@ general GIS or remote sensing support.
 More information on the products can be found on the Copernicus Land
 Monitoring Service website (https://land.copernicus.eu/)
 
-# List of abbreviations
+# List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

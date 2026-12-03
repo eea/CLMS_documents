@@ -5870,7 +5870,7 @@ Schematic representation of 8.4 Sea and Ocean class (red dot line)
 
 - Computer assisted visual interpretation of SPOT-5 data.
 
-# 6 Abbreviations & Acronyms
+# 6 List of abbreviations & acronyms
 
 | AOI | Area of Interest |
 |----|----|

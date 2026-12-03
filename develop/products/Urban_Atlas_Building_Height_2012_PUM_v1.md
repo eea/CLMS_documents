@@ -91,8 +91,8 @@
   - [<span class="toc-section-number">8.2</span> Citation](#citation)
   - [<span class="toc-section-number">8.3</span> Product technical
     support](#product-technical-support)
-- [<span class="toc-section-number">9</span> Abbreviations &
-  acronyms](#abbreviations--acronyms)
+- [<span class="toc-section-number">9</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">10</span> References](#references)
 - [<span class="toc-section-number">11</span> Annexes](#annexes)
   - [<span class="toc-section-number">11.1</span> Annex 1 – List of
@@ -2300,7 +2300,7 @@ Copernicus Land Monitoring Service helpdesk at
 <copernicus@eea.europa.eu>. Product technical support doesn’t include
 software specific user support or general GIS or remote sensing support.
 
-# Abbreviations & acronyms
+# List of abbreviations & acronyms
 
 | AoI | Area of Interest |
 |----|----|

@@ -425,7 +425,7 @@ Product technical support is provided by the product custodian through [Copernic
 
 More information on the products can be found on the Copernicus Land Monitoring Service website (https://land.copernicus.eu/)
 
-# 5 List of abbreviations
+# 5 List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

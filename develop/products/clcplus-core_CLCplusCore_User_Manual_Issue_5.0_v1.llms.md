@@ -1415,7 +1415,7 @@ A function that computes the **Coverage** of a barcoded EAGLE element for the se
 
 3.  Calculating the **Coverage** sum of all selected **Extraction Input Classes** (aggregation rule 2).
 
-# 8 List of abbreviations & acronym
+# 8 List of abbreviations & acronyms
 
 | Abbreviation | Name | Reference |
 |----|----|----|

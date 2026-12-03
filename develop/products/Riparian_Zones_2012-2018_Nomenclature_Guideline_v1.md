@@ -21,8 +21,8 @@
     vegetation](#6-open-spaces-with-little-or-no-vegetation)
   - [7 Wetland](#7-wetland)
   - [8 Water](#8-water)
-- [<span class="toc-section-number">6</span> Abbreviations &
-  Acronyms](#abbreviations--acronyms)
+- [<span class="toc-section-number">6</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">7</span> Annex 1: Change
   Matrixes](#annex-1-change-matrixes)
 - [<span class="toc-section-number">8</span> Annex 2: Re-coding Table
@@ -14106,7 +14106,7 @@ by the context of a nomenclature guideline for classification.
 
 - Computer assisted visual interpretation of SPOT-5 data.
 
-# Abbreviations & Acronyms
+# List of abbreviations & acronyms
 
 | AOI | Area of Interest |
 |----|----|

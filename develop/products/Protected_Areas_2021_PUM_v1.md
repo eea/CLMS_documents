@@ -60,8 +60,8 @@
   - [<span class="toc-section-number">9.2</span> Citation](#citation)
   - [<span class="toc-section-number">9.3</span> Product technical
     support](#product-technical-support)
-- [<span class="toc-section-number">10</span> List of abbreviations and
-  acronyms](#list-of-abbreviations-and-acronyms)
+- [<span class="toc-section-number">10</span> List of abbreviations &
+  acronyms](#list-of-abbreviations--acronyms)
 - [<span class="toc-section-number">11</span> References](#references)
 
 # Non-technical summary
@@ -2240,7 +2240,7 @@ or general GIS or remote sensing support.
 
 
 
-# List of abbreviations and acronyms
+# List of abbreviations & acronyms
 
 | Abbreviation | Meaning |
 |----|----|
