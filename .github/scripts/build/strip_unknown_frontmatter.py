@@ -58,6 +58,8 @@ ALLOWLIST = {
 # docx_reference(); it brings the cover header/footer and the yellow-box /
 # grey-box styles the templates use.
 DOCX_OPTS = {
+    # Project default is "Index" (HTML sidebar); match the PDF heading.
+    "toc-title": "Table of contents",
     "filters": [
         "../../.github/scripts/filters/inject_contact_info.lua",
         "../../.github/scripts/build/inject_changelog.py",
