@@ -185,6 +185,8 @@ Figure 5‑1 shows how the product is structured, as well as additional nomencla
 
 Figure 5‑1 Structure of the product folders
 
+Table 5‑1 Structure of the BBHM product
+
 |                                                 | Type    |
 |-------------------------------------------------|---------|
 | \> CITY                                         | Zipfile |
@@ -196,8 +198,6 @@ Figure 5‑1 Structure of the product folders
 | *Example:* ES009_VALLADOLID_UA2012_DHM_v010.shp | File    |
 | \> QC                                           | FOLDER  |
 | *Example:* ES009_VALLADOLID_UA2012_DHM_v010.pdf | File    |
-
-Table 5‑1 Structure of the BBHM product {.caption-top .table}
 
 The following subchapters give a description of the content of each of the zipped folders.
 
@@ -248,6 +248,8 @@ The previous example is true for any of the 845 new cities added or capital citi
 
 Table 5‑2 shows the name and description of the different sensors used.
 
+Table 5‑2 List of sensors used
+
 | **Sensor** | **Description** | **Resolution** | **Spectral Bands** |
 |------------|-----------------|----------------|--------------------|
 | WV-01      | Worldview 1     | 0.5            | PAN                |
@@ -256,8 +258,6 @@ Table 5‑2 shows the name and description of the different sensors used.
 | GE-01      | GeoEye 01       | 0.5            | PAN + RGB NIR      |
 | QB-02      | Quickbird 02    | 0.65           | PAN + RGB NIR      |
 | IK         | Ikonos          | 0.5            | PAN + RGB NIR      |
-
-Table 5‑2 List of sensors used {.caption-top .table}
 
 ### 5.2.5 QC
 

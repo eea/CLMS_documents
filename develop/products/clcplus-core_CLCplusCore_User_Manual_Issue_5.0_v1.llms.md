@@ -794,9 +794,9 @@ In the example below, you can see the different states of Ingestions in the Data
 
 **Figure 3‑29: Example of different status of datasets in the CLC+ system**
 
-[TABLE]
+Table 3‑1: Status of ingested datasets
 
-Table 3‑1: Status of ingested datasets {.caption-top .table}
+[TABLE]
 
 The status of an Ingestion is also displayed in the detail view next to the Ingestion Name in the upper left corner (see [Figure 3‑30](#_Ref151989420)). The status of an Ingestion can be changed by triggering some actions. E.g. by adding the EAGLE barcodes and pressing preview for a small area, the status converts from ‘draft’ (see [Figure 3‑30](#_Ref151989420)) to ‘ingested_preview’.
 
@@ -920,9 +920,9 @@ As a consequence of the aggregation to either 100m or 10m, **multiple classes ca
 
 The **status** indicates the current process of the Ingestion or Extraction in the system. The status is displayed in the Data Catalogue for each Ingestion and Extraction in the column ‘Status’ (see [Figure 3‑29](#_Ref151989171)). [Table 4‑1](#_Ref153954038) provides a detailed description of possible status messages.
 
-[TABLE]
+Table 4‑1: Status of Extraction datasets
 
-Table 4‑1: Status of Extraction datasets {.caption-top .table}
+[TABLE]
 
 ## 4.2 Add Extraction
 
@@ -1546,6 +1546,8 @@ In the **current version of the CLC+ Core system**, for the creation of an Extra
 
   
 
+Table 0‑2: Datasets used for Ingestion into the CLC+ Core System by the CLC+ Core Consortium.
+
 | **Product Category** | **Product Name (long)** | **Product Name (short)** | **Reference year** | **Data format** | **comments** |
 |:---|:---|:---|:---|:---|:---|
 | HRLs |  |  |  |  |  |
@@ -1575,8 +1577,6 @@ In the **current version of the CLC+ Core system**, for the creation of an Extra
 | National dataset NL | BRP Agricultural Parcels (Gewasparcelen) | BRP 18 | 2018 | Vector | Aggregated to less classes by consortium |
 | National dataset ES | National Land Cover and Land Use System (SIOSE) - Land Cover | SIOSE - Land Cover | 2017 | Vector |  |
 | National dataset ES | National Land Cover and Land Use System (SIOSE) - Land Use | SIOSE - Land Use | 2017 | Vector |  |
-
-Table 0‑2: Datasets used for Ingestion into the CLC+ Core System by the CLC+ Core Consortium. {.caption-top .table}
 
 Source: <https://land.copernicus.eu/> and national authorities
 

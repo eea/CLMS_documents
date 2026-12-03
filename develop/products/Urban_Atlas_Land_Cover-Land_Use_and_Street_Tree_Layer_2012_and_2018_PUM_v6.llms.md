@@ -78,6 +78,8 @@ The Urban Atlas Mapping Guide is related to the main product and by default refe
 
 The first one is called Street Tree Layer (STL), a separate layer from the Urban Atlas LU/LC map produced within the level 1 urban mask for each FUA (partial coverage for 2012 reference year). It includes contiguous rows or patches of trees along the streets.
 
+Detailed specifications of Urban Atlas STL product
+
 | **Title** | **Street Tree Layer** |
 |----|----|
 | Abstract | Very high-resolution tree cover dataset of inside nomenclature level 1 areas. |
@@ -95,11 +97,11 @@ The first one is called Street Tree Layer (STL), a separate layer from the Urban
 | Positional accuracy | According to geo-location accuracy of satellite imagery delivered by ESA |
 | Overall classification accuracy | ≥ 80 % in urban classes |
 
-Detailed specifications of Urban Atlas STL product {.caption-top .table}
-
 The second one is a Digital Height Model (DHM) providing building bloc height information. This consists of a 10 m x 10 m resolution raster layer containing height information generated for urban areas of selected cities (currently the core area of capitals of all countries covered by the Urban Atlas).
 
 The building height information is derived from IRS-P5 stereo images of the reference year 2012. It contains only the heights of the building bloc itself (i.e. trees are masked out). As described in the terms of reference, the mean absolute error of the height must be below 3m. This is verified by comparing the measured values with reference values and described in a validation report.
+
+Detailed specifications of Urban Atlas DHM product
 
 | **Title** | **Digital Height Model** |
 |----|----|
@@ -118,8 +120,6 @@ The building height information is derived from IRS-P5 stereo images of the refe
 | Horizontal accuracy | Half a pixel |
 | Vertical accuracy | 3 m |
 | Overall classification accuracy | N.A. |
-
-Detailed specifications of Urban Atlas DHM product {.caption-top .table}
 
 ## 4.2 General guidelines
 
@@ -401,6 +401,8 @@ Four hierarchical levels are defined in the nomenclature for artificial surfaces
 
 A decision matric below illustrate the rules followed to apply LULC nomenclature to each identified feature.
 
+UA LULC nomenclature (in bold, classes without any further subdivision)
+
 | **Urban Atlas Land Use/Land Cover** |  |  |  |
 |----|----|----|----|
 | **UA No.** | **Code** | **Nomenclature** | **Additional Information** |
@@ -444,8 +446,6 @@ A decision matric below illustrate the rules followed to apply LULC nomenclature
 | **5** | **50000** | **Water** | **1 ha MMU** |
 | **9.1** | **91000** | **No data (Clouds and shadows)** |  |
 | **9.2** | **92000** | **No data (Missing imagery)** |  |
-
-UA LULC nomenclature (in bold, classes without any further subdivision) {.caption-top .table}
 
 ## 4.4 Decision rules
 
@@ -1371,6 +1371,8 @@ The different types of cartographic products available in the Urban Atlas are de
 
 This data corresponds to the reviewed version of 305 FUAs produced for the Urban Atlas Land Use/Land Cover for the 2006 reference year.
 
+UA 2006 LULC FIELD DESCRIPTION
+
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
 | **COUNTRY** | country 2-letter code (e.g. DK) | String | 50 | 0 | 0 |
@@ -1382,11 +1384,11 @@ This data corresponds to the reviewed version of 305 FUAs produced for the Urban
 | **Shape_Length** | Length of the polygon (in m) | Double | 8 | 0 | 0 |
 | **Shape_Area** | Area of the polygon (in m²) | Double | 8 | 0 | 0 |
 
-UA 2006 LULC FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.2 UA 2012 LULC
 
 This data corresponds to the reviewed version of the FUAs produced for the Urban Atlas Land Use/Land Cover for the 2012 reference year.
+
+UA 2012 LULC FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1401,11 +1403,11 @@ This data corresponds to the reviewed version of the FUAs produced for the Urban
 | **area** | Area of the polygon (in m²) | Double | -1 | 0 | 0 |
 | **comment** | mmu exceptions regarding changes | String | 100 | 0 | 0 |
 
-UA 2012 LULC FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.3 UA 2006-2012 LULC change map
 
 The change 2006-2012 layer is derived from the combined 2006 and 2012 UA data products and corresponds *only to the changes of Land use/Land cover* between those two dates. It concerns 305 FUAs produced for both the 2006 and 2012 reference years. The MMU is reduced up to 0.1 ha with some exceptions (see Section 4.7 LULC change layer).
+
+UA 2006-2012 LULC CHANGE FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1421,11 +1423,11 @@ The change 2006-2012 layer is derived from the combined 2006 and 2012 UA data pr
 | **Shape_Length** | Length of the polygon (in m) | Double | 8 | 0 | 0 |
 | **Shape_Area** | Area of the polygon (in m²) | Double | 8 | 0 | 0 |
 
-UA 2006-2012 LULC CHANGE FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.4 UA 2018 LULC
 
 This data corresponds to the Urban Atlas Land use/Land cover over 788 FUAs for the 2018 reference year.
+
+UA 2018 LULC FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1440,11 +1442,11 @@ This data corresponds to the Urban Atlas Land use/Land cover over 788 FUAs for t
 | **area** | Area of the polygon (in m²) | Double | -1 | 0 | 0 |
 | **comment** | mmu exceptions regarding changes | String | 100 | 0 | 0 |
 
-UA 2018 LULC FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.5 UA 2012-2018 LULC change map
 
 The 2012-2018 LU/LC change layer is derived from the combined UA2012 and UA2018 data products with exceptions in order to correspond *only to the actual changes of Land Use / Land Cover* between those two dates. The MMU is reduced up to 0.1 ha with some exceptions (see further information provided in Section 4.7 LULC change layer).
+
+UA 2012-2018 LULC CHANGE FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1461,11 +1463,11 @@ The 2012-2018 LU/LC change layer is derived from the combined UA2012 and UA2018 
 | **area** | Area of the polygon (in m²) | Double | -1 | 0 | 0 |
 | **comment** | mmu exceptions regarding changes | String | 100 | 0 | 0 |
 
-UA 2012-2018 LULC CHANGE FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.6 UA 2012 STL (street tree layer)
 
 This data corresponds to the Urban Atlas - Street Tree Layer (STL) for the 2012 reference year.
+
+UA 2012 STL FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1476,11 +1478,11 @@ This data corresponds to the Urban Atlas - Street Tree Layer (STL) for the 2012 
 | **Shape_Length** | Length of the polygon (in m) | Double | 8 | 0 | 0 |
 | **Shape_Area** | Area of the polygon (in m²) | Double | 8 | 0 | 0 |
 
-UA 2012 STL FIELD DESCRIPTION {.caption-top .table}
-
 ### 6.3.7 UA 2018 STL (street tree layer)
 
 This data corresponds to the Urban Atlas - Street Tree Layer (STL) for the 2018 reference year.
+
+UA 2018 STL FIELD DESCRIPTION
 
 | **Field Name** | **Description** | **Type** | **Length** | **Precision** | **Scale** |
 |----|----|----|----|----|----|
@@ -1490,8 +1492,6 @@ This data corresponds to the Urban Atlas - Street Tree Layer (STL) for the 2018 
 | **STL** | Legend code (1, 99) | Integer | 2 | 0 | 0 |
 | **perimeter** | Length of the polygon (in m) | Double | -1 | 0 | 0 |
 | **area** | Area of the polygon (in m²) | Double | -1 | 0 | 0 |
-
-UA 2018 STL FIELD DESCRIPTION {.caption-top .table}
 
 ## 6.4 Urban Atlas mapping guide - change records
 

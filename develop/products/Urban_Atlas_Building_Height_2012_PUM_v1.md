@@ -506,6 +506,12 @@ Info’ folder, containing ancillary pixel-based information in .shp (ESRI
 Shapefile) format. 4. The ‘QC’ (Quality Control) folder, containing
 quality control documentation in .pdf (Portable Document Format) format.
 
+<div class="tbl-caption">
+
+Table 5‑1 Structure of the BBHM product
+
+</div>
+
 |                                                 | Type    |
 |-------------------------------------------------|---------|
 | \> CITY                                         | Zipfile |
@@ -517,8 +523,6 @@ quality control documentation in .pdf (Portable Document Format) format.
 | *Example:* ES009_VALLADOLID_UA2012_DHM_v010.shp | File    |
 | \> QC                                           | FOLDER  |
 | *Example:* ES009_VALLADOLID_UA2012_DHM_v010.pdf | File    |
-
-Table 5‑1 Structure of the BBHM product
 
 The following subchapters give a description of the content of each of
 the zipped folders.
@@ -700,6 +704,12 @@ however they have undergone a reprocessing as described in chapter 6.6.
 
 Table 5‑2 shows the name and description of the different sensors used.
 
+<div class="tbl-caption">
+
+Table 5‑2 List of sensors used
+
+</div>
+
 | **Sensor** | **Description** | **Resolution** | **Spectral Bands** |
 |------------|-----------------|----------------|--------------------|
 | WV-01      | Worldview 1     | 0.5            | PAN                |
@@ -708,8 +718,6 @@ Table 5‑2 shows the name and description of the different sensors used.
 | GE-01      | GeoEye 01       | 0.5            | PAN + RGB NIR      |
 | QB-02      | Quickbird 02    | 0.65           | PAN + RGB NIR      |
 | IK         | Ikonos          | 0.5            | PAN + RGB NIR      |
-
-Table 5‑2 List of sensors used
 
 ### QC
 

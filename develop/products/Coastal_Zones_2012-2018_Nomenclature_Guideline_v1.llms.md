@@ -369,9 +369,9 @@ Transitional woodland indicates that a regrowth of forest should appear from 201
 
 The following table represents a high-level description of the CZ nomenclature structure. The full overview including the class hierarchies can be found in **Table 2**, the detailed class definition can be found in this chapter further below.
 
-[TABLE]
+Table 4: High level description of the CZ LC/LU nomenclature
 
-Table 4: High level description of the CZ LC/LU nomenclature {.caption-top .table}
+[TABLE]
 
 The nomenclature of the Coastal Zone mapping is based on a five-digit system representing the thematic *Levels 1 - 5*. *Level 1* represents the highest rank in the hierarchical system and is the most generic level. Each of the 8 *Level 1* parent classes is further subdivided into sub classes (or child classes) one or several more times representing the *Levels 2 - 5*. For consistency purposes in the mapping data, classes ending on *Levels 2 - 4* are filled up with "0" if they are not further subdivided, so every class has a five-digit code on *Level 5* (e.g. "*2.1.1.0.0 Arable irrigated and non-irrigated land*").
 
@@ -3736,6 +3736,8 @@ Hade Edge (United Kingdom). SPOT-5 (2.5 m) (1/2/3 Band Combination). Date: 2012-
 
 Example of grassland with trees. Omex (France). SPOT-5 (2.5 m) (1/2/3 Band Combination). Date: 2011-10-04. Source: CNES 2011©, Distribution Airbus DS/Spot Image
 
+Table 5: Difference between managed (semi-Improved) and semi-natural grasslands
+
 |  | Managed (semi-improved) grassland | Semi-natural grassland |
 |----|----|----|
 | **Land use** | Managed land parcel normally used for hay production | Normally used for grazing either because it cannot be mowed or because it is located on poor soils (calcareous soils, etc.). Normally never used for hay production |
@@ -3743,8 +3745,6 @@ Example of grassland with trees. Omex (France). SPOT-5 (2.5 m) (1/2/3 Band Combi
 | **Degree of management** | Grassland that is more or less frequently mowed and/or managed in other ways. More homogeneous grass coverage. In specific conditions could be irrigated. In the case of grassland with trees they could be also managed (e.g. cut for forage). | The herbaceous plants are natural but are created and maintained as permanent grasslands by non-intensive activities, such as grazing. Less homogenous grass coverage. |
 | **Landscape** | Normally artificially limited by fences, tree lines, small stone walls and other type of structures in order to facilitate its management. Normally small regular parcels. | Normally larger areas, and normally with no parcel structure. In many cases presence of trees and shrubs due process on natural vegetation invasion or land abandonment |
 | **Location** | Near villages, fertile soils of valleys and accessible areas | Normally located on slopes or poor soils which limit the production. Located in less accessible areas. |
-
-Table 5: Difference between managed (semi-Improved) and semi-natural grasslands {.caption-top .table}
 
 ![This image presents a visual comparison between Managed grassland (classified as 4.1.0.0) and Semi-natural grassland (classified as 4.2.1.0), using a central SPOT-5 satellite image from 2011-10-04, alongside six ground-level photographs. The satellite image, with a 2.5 m resolution and 1/2/3 band combination (showing red colours based on infrared, indicating vegetation), depicts a rural landscape near Omex, France, with fields, structures, and varied terrain. The source is CNES 2011©, Distribution Airbus DS/Spot Image. The upper yellow bounding box in the satellite image highlights an area labelled '4.1.0.0 Managed grassland'. This area is associated with three ground photos and descriptions: \* Photo 1: A green field bordered by a stone wall and trees, described as 'Normally with parcel structure'. \* Photo 2: A field with hay bales, described as 'More management. Hay production'. \* Photo 3: A vibrant green, flat field surrounded by trees, described as 'Located in more productive areas/soils'. The lower yellow bounding box in the satellite image highlights an area labelled '4.2.1.0 Semi-natural grassland'. This area is associated with three ground photos and descriptions: \* Photo 1: Rolling hills with sparse vegetation and mountains in the background, described as 'Normally without parcel structure'. \* Photo 2: A green field with scattered shrubs and small trees, described as 'Less management. Usually presence of shrubs/trees'. \* Photo 3: A dry, light brown field with sparse trees, set against snow-capped mountains, described as 'Located in less productive areas/soils'. Yellow arrows connect the ground photos and their descriptions to the corresponding classified areas within the central SPOT-5 satellite image.](Coastal_Zones_2012-2018_Nomenclature_Guideline_v1-media/image226.png)
 
@@ -3846,9 +3846,9 @@ Examples of rows in a grassland parcel due mowing management. Credits: Eurostat.
 
 - Lines of trees with more 10 meters → *3.5 Lines of trees and scrub.*
 
-[TABLE]
+Table 6: Difference between arable land and managed grassland
 
-Table 6: Difference between arable land and managed grassland {.caption-top .table}
+[TABLE]
 
 ### 4.2 Natural & semi-natural grassland
 

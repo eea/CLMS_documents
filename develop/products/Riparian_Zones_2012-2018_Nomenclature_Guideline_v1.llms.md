@@ -213,9 +213,9 @@ For data interpretation, additional data sources like CORINE Land Cover (CLC) 20
 
 In order to clarify certain mapping delineations, there are some comments defined as product attributes.
 
-[TABLE]
+List of Standard Comments
 
-List of Standard Comments {.caption-top .table}
+[TABLE]
 
 # 5 Description of Mapping Features
 

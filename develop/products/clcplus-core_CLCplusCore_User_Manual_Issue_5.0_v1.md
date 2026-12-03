@@ -3767,9 +3767,14 @@ system.
 <span id="_Ref151989171" class="anchor"></span>**Figure 3‑29: Example of
 different status of datasets in the CLC+ system**
 
+<div class="tbl-caption">
+
+<span id="_Ref98940657" class="anchor"></span>Table 3‑1: Status of
+ingested datasets
+
+</div>
+
 <table>
-<caption><span id="_Ref98940657" class="anchor"></span>Table 3‑1: Status
-of ingested datasets</caption>
 <thead>
 <tr>
 <th style="text-align: left;"><strong>Status</strong></th>
@@ -4744,9 +4749,14 @@ for each Ingestion and Extraction in the column ‘Status’ (see [Figure
 3‑29](#_Ref151989171)). [Table 4‑1](#_Ref153954038) provides a detailed
 description of possible status messages.
 
+<div class="tbl-caption">
+
+<span id="_Ref153954038" class="anchor"></span>Table 4‑1: Status of
+Extraction datasets
+
+</div>
+
 <table>
-<caption><span id="_Ref153954038" class="anchor"></span>Table 4‑1:
-Status of Extraction datasets</caption>
 <colgroup>
 <col style="width: 4%" />
 <col style="width: 95%" />
@@ -7091,10 +7101,14 @@ an Extraction, the **following rules** were applied:
 
   
 
+<div class="tbl-caption">
+
+<span id="_Ref151628372" class="anchor"></span>Table 0‑2: Datasets used
+for Ingestion into the CLC+ Core System by the CLC+ Core Consortium.
+
+</div>
+
 <table style="width:98%;">
-<caption><span id="_Ref151628372" class="anchor"></span>Table 0‑2:
-Datasets used for Ingestion into the CLC+ Core System by the CLC+ Core
-Consortium.</caption>
 <colgroup>
 <col style="width: 11%" />
 <col style="width: 31%" />

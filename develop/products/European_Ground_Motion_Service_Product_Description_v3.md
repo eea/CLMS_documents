@@ -435,8 +435,13 @@ decomposition of both geometries.
 
 ## EGMS Basic product specifications
 
+<div class="tbl-caption">
+
+Table 1 EGMS Basic product specifications
+
+</div>
+
 <table>
-<caption>Table 1 EGMS Basic product specifications</caption>
 <colgroup>
 <col style="width: 6%" />
 <col style="width: 93%" />
@@ -583,8 +588,13 @@ MP/km<sup>2</sup>.</p></td>
 
 ## EGMS Calibrated product specifications
 
+<div class="tbl-caption">
+
+Table 2 EGMS Calibrated product specifications
+
+</div>
+
 <table>
-<caption>Table 2 EGMS Calibrated product specifications</caption>
 <colgroup>
 <col style="width: 6%" />
 <col style="width: 93%" />
@@ -731,8 +741,13 @@ MP/km<sup>2</sup>.</p></td>
 
 ## EGMS Ortho product specifications
 
+<div class="tbl-caption">
+
+Table 3 EGMS Ortho product specifications
+
+</div>
+
 <table>
-<caption>Table 3 EGMS Ortho product specifications</caption>
 <colgroup>
 <col style="width: 5%" />
 <col style="width: 94%" />
@@ -900,6 +915,12 @@ The model is available for download via the CLMS page dedicated to EGMS
 (https://land.copernicus.eu/pan-european/european-ground-motion-service)
 .
 
+<div class="tbl-caption">
+
+Table 4 GNSS model product specifications
+
+</div>
+
 | ITEM | Specification |
 |----|----|
 | Tiling | One single CSV file. |
@@ -918,8 +939,6 @@ The model is available for download via the CLMS page dedicated to EGMS
 | Mean velocity STD | Annotated for each velocity component in each grid point. Typical values are 0.1-0.2 mm/yr for East and North, and 0.5 mm/yr for Up. |
 | Displacement STD | N/A |
 | MP density | N/A |
-
-Table 4 GNSS model product specifications
 
 # EGMS Product Attributes
 
@@ -1094,6 +1113,12 @@ A number of non-InSAR datasets are used in the production and validation
 of EGMS products. Table 11 below lists these along with a brief comment
 as to their purpose.
 
+<div class="tbl-caption">
+
+Table 8 Ancillary datasets used in EGMS production
+
+</div>
+
 | ITEM | COMMENT |
 |----|----|
 | Sentinel-1 precise orbit data | Precise orbit information is essential for high-quality InSAR analysis. Precise orbit data are distributed by ESA, with a current latency of about three weeks. See: |
@@ -1105,8 +1130,6 @@ as to their purpose.
 | Snow cover data | The Copernicus Snow Cover Extent product may be used to identify SAR data that is unreliable for InSAR analysis due to snow cover. See: <https://land.copernicus.eu/global/products/sce> |
 | External datum reference | To anchor and make ‘absolute’ *Calibrated* and *Ortho* product measurements, a harmonised GNSS framework is needed. The EUREF and EPN-D networks, along with various derived models are used for this action. See: |
 |  | <http://www.epncb.oma.be/><br><br><https://epnd.sgo-penc.hu/> |
-
-Table 8 Ancillary datasets used in EGMS production
 
 # References
 

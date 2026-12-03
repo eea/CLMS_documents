@@ -103,21 +103,21 @@ This section details the specifications for each of the three EGMS products. Not
 
 ## 4.1 EGMS Basic product specifications
 
-[TABLE]
+Table 1 EGMS Basic product specifications
 
-Table 1 EGMS Basic product specifications {.caption-top .table}
+[TABLE]
 
 ## 4.2 EGMS Calibrated product specifications
 
-[TABLE]
+Table 2 EGMS Calibrated product specifications
 
-Table 2 EGMS Calibrated product specifications {.caption-top .table}
+[TABLE]
 
 ## 4.3 EGMS Ortho product specifications
 
-[TABLE]
+Table 3 EGMS Ortho product specifications
 
-Table 3 EGMS Ortho product specifications {.caption-top .table}
+[TABLE]
 
 \* EEA reference (https://www.eea.europa.eu/data-and-maps/data/eea-reference-grids-2)
 
@@ -129,9 +129,9 @@ For more details please refer to document \[RD8\].
 
 The model is available for download via the CLMS page dedicated to EGMS (https://land.copernicus.eu/pan-european/european-ground-motion-service) .
 
-[TABLE]
+Table 4 GNSS model product specifications
 
-Table 4 GNSS model product specifications {.caption-top .table}
+[TABLE]
 
 # 5 EGMS Product Attributes
 
@@ -246,9 +246,9 @@ The quality of EGMS products is of paramount importance in providing a reliable 
 
 A number of non-InSAR datasets are used in the production and validation of EGMS products. Table 11 below lists these along with a brief comment as to their purpose.
 
-[TABLE]
+Table 8 Ancillary datasets used in EGMS production
 
-Table 8 Ancillary datasets used in EGMS production {.caption-top .table}
+[TABLE]
 
 # 10 References
 

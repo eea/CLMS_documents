@@ -395,6 +395,12 @@ expertise is used.
 In order to clarify certain mapping delineations, there are some
 comments defined as product attributes.
 
+<div class="tbl-caption">
+
+List of Standard Comments
+
+</div>
+
 | **Description; Note** | **Comment** |
 |----|----|
 | **<u>External Border:</u>** | "Area size exception (at RZ_AoI / UA Core Region boundary)" |
@@ -416,8 +422,6 @@ comments defined as product attributes.
 | Only polygons outside UA Core Regions are considered. |  |
 | Gaps between Urban Atlas data and the layer defining Core Regions (URAU_2012_RG_C/UA core region). | “Adjusted data of UA core region” |
 | The gap is not in contact with the regular RZ mapping. |  |
-
-List of Standard Comments
 
 # Description of Mapping Features
 

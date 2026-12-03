@@ -1108,9 +1108,13 @@ nomenclature structure. The full overview including the class
 hierarchies can be found in **Table 2**, the detailed class definition
 can be found in this chapter further below.
 
+<div class="tbl-caption">
+
+Table 4: High level description of the CZ LC/LU nomenclature
+
+</div>
+
 <table>
-<caption>Table 4: High level description of the CZ LC/LU
-nomenclature</caption>
 <colgroup>
 <col style="width: 7%" />
 <col style="width: 92%" />
@@ -9133,6 +9137,13 @@ buildings or other infrastructure. A single, small green dot is
 centrally located within a vegetated land plot. The image source is CNES
 2012©, distributed by Airbus DS/Spot Image.
 
+<div class="tbl-caption">
+
+Table 5: Difference between managed (semi-Improved) and semi-natural
+grasslands
+
+</div>
+
 |  | Managed (semi-improved) grassland | Semi-natural grassland |
 |----|----|----|
 | **Land use** | Managed land parcel normally used for hay production | Normally used for grazing either because it cannot be mowed or because it is located on poor soils (calcareous soils, etc.). Normally never used for hay production |
@@ -9140,9 +9151,6 @@ centrally located within a vegetated land plot. The image source is CNES
 | **Degree of management** | Grassland that is more or less frequently mowed and/or managed in other ways. More homogeneous grass coverage. In specific conditions could be irrigated. In the case of grassland with trees they could be also managed (e.g. cut for forage). | The herbaceous plants are natural but are created and maintained as permanent grasslands by non-intensive activities, such as grazing. Less homogenous grass coverage. |
 | **Landscape** | Normally artificially limited by fences, tree lines, small stone walls and other type of structures in order to facilitate its management. Normally small regular parcels. | Normally larger areas, and normally with no parcel structure. In many cases presence of trees and shrubs due process on natural vegetation invasion or land abandonment |
 | **Location** | Near villages, fertile soils of valleys and accessible areas | Normally located on slopes or poor soils which limit the production. Located in less accessible areas. |
-
-Table 5: Difference between managed (semi-Improved) and semi-natural
-grasslands
 
 <img
 src="Coastal_Zones_2012-2018_Nomenclature_Guideline_v1-media/image226.png"
@@ -9453,9 +9461,13 @@ early autumn.
 
 - Lines of trees with more 10 meters → *3.5 Lines of trees and scrub.*
 
+<div class="tbl-caption">
+
+Table 6: Difference between arable land and managed grassland
+
+</div>
+
 <table style="width:99%;">
-<caption>Table 6: Difference between arable land and managed
-grassland</caption>
 <colgroup>
 <col style="width: 13%" />
 <col style="width: 55%" />
