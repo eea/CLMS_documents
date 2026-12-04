@@ -186,7 +186,7 @@ The **Forest Additional Support Layer (FADSL)** at 10m spatial resolution is use
 
 3.  Hierarchical intersection of the **DLT** (with **TCD** ranging from 10-100%), **CLC 2018** (vector geometries rasterized at 10m spatial resolution) and the gap-filled imperviousness dataset as detailed in Table 2 .
 
-Table 2 FADSL - hierarchical intersection of input layers and resulting thematic classes
+Table 2: FADSL - hierarchical intersection of input layers and resulting thematic classes
 
 | Order | DLT Class | CLCClass | IMDClass | FADSLClass | Class Description |
 |----|----|----|----|----|----|

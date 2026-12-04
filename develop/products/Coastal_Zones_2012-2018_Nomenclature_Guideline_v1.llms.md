@@ -250,6 +250,8 @@ For data interpretation, additional data sources like CORINE Land Cover (CLC) 20
 
 In order to clarify certain mapping delineations, there are some comments defined as product attributes.
 
+Table 3: List of allowed comments
+
 | **Order No** | **Description; Note** | **Comment** |
 |----|----|----|
 | 1 | Polygons \< 0.5 ha at outer AoI site boundary, that have an apparent continuation outside the AoI boundary visible on the image data. | "Area size exception (at Coastal Zones AoI boundary)" |
@@ -258,8 +260,6 @@ In order to clarify certain mapping delineations, there are some comments define
 | 4 | Polygons \< 0.5 ha with no change but connected to change polygons (same code at a neighbouring polygon in one of the two years). | "Areas related to change" |
 | 5 | For areas completely or partially flooded by water (flooded land). Flooding should be an exceptional event and only be used with classes which are not part of a riparian, lake or coastal system. The comment is given only in the year of the flooding event. | "Flooded area 2012" or “Flooded area 2018” |
 | 6 | Different water levels in image data which shows no flood event and occur regularly (e.g. tide on the coastline, difference in water level of reservoirs and dams, seasonal changes of water discharge of rivers). Regarding delineation see above water level rules. | "Different water level" |
-
-Table 3: List of allowed comments {.caption-top .table}
 
 # 5 Definition and rules for change mapping
 

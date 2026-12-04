@@ -894,8 +894,12 @@ followed by another fAPAR growth cycle.
 
 ## Download content, file naming convention and file format(s)
 
+<div class="tbl-caption">
+
 Table 7-2: Download content, file naming convention and file format(s)
 for the HRL Croplands layers
+
+</div>
 
 | Name of layer | Acronym | Abbreviation |
 |----|----|----|
@@ -939,7 +943,11 @@ statistics and Raster Attribute Table.
 
 ## Projection and spatial coverage
 
+<div class="tbl-caption">
+
 Table 7-3: Projection and spatial coverage for the HRL Croplands layers
+
+</div>
 
 | Name of layer                             | Acronym |
 |-------------------------------------------|---------|
@@ -1023,7 +1031,11 @@ of these factors, limited detectability and spatial uncertainty of
 elements at a scale from 10-20 metres should probably be considered for
 the usage and validation of the maps.
 
+<div class="tbl-caption">
+
 Table 7-4: Spatial resolution for the HRL Croplands layers
+
+</div>
 
 | Name of layer                             | Acronym |
 |-------------------------------------------|---------|
@@ -1061,7 +1073,11 @@ Table 7-4: Spatial resolution for the HRL Croplands layers
 
 ## Temporal information
 
+<div class="tbl-caption">
+
 Table 7-5: Temporal information for the HRL Croplands layers
+
+</div>
 
 | Name of layer | Acronym | Reference year |
 |----|----|----|
@@ -1090,8 +1106,12 @@ Table 7-5: Temporal information for the HRL Croplands layers
 
 ## Product characteristics and class codes
 
+<div class="tbl-caption">
+
 Table 7-6: Overview of the used quality flags within the HRL Croplands
 layers
+
+</div>
 
 | Quality flag | Definition |
 |----|----|
@@ -1109,8 +1129,12 @@ layers
 | 65534 | This flag is utilized when none of the aforementioned flags are already in effect, indicating that no confidence can be calculated for the specific Cropping Patterns layer. The confidence assessment for the layers relies on the uncertainty of the satellite time series at the identified emergence and harvest date(s). If the uncertainty is deemed significant or impossible to calculate, this flag will be applied. If this situation happens to derive the confidence level on the harvest date(s), it will impact only those layers that utilized these specific harvest date(s), and similarly for the emergence date(s).<br><br>In case of the CPFLDCL layer, this flag could also occur when the Fallow Land Duration over the years always entails the full calendar year. As a result, it is not possible to calculate a confidence without information on the confidence at the start or end point defined by a harvest event. <br><br>Used for all Cropping Patterns Confidence Layers. |
 | 65535 | Outside area |
 
+<div class="tbl-caption">
+
 Table 7-7: Summary of the applicable quality flags of the HRL Croplands
 layers
+
+</div>
 
 | Name of layer | Acronym | Classified feature | Class coding | Applicable quality flags |
 |----|----|----|----|----|
@@ -1174,7 +1198,11 @@ the availability of essential reference datasets such as LUCAS 2018
 imagery, and publicly available GSAA datasets. An overview of the
 verified layers and their target accuracies is given in Table 8-1.
 
+<div class="tbl-caption">
+
 Table 8-1: Layers to be verified and target accuracies
+
+</div>
 
 | Layers | Reference year or period | Target accuracy |
 |----|----|----|
@@ -1371,7 +1399,11 @@ Units were interpreted at the crop group level (Table 8-2) using guiding
 and reference datasets, considering the surrounding of the sample
 (typically crop parcel) to properly account for the MMU of 0.25 ha.
 
+<div class="tbl-caption">
+
 Table 8-2: Crop Types layer nomenclature and aggregation levels
+
+</div>
 
 | Class code | Land Cover | Crop Group | Level 1(accuracy aggregation) | Crop types (Level 2) |
 |----|----|----|----|----|
@@ -1462,7 +1494,11 @@ the classification rather than presenting an actual class no accuracies
 are given, sample counts are still provided for the sake of
 completeness.
 
+<div class="tbl-caption">
+
 Table 8-3 Crop group level class codes
+
+</div>
 
 | Class code | Crop Group                     |
 |------------|--------------------------------|
@@ -1473,8 +1509,12 @@ Table 8-3 Crop group level class codes
 | 20         | Permanent Crops                |
 | 30         | Unclassified crop              |
 
+<div class="tbl-caption">
+
 Table 8-4 HRL Crop Types accuracies for crop groups, EU27 (for the class
 codes see Table 8-3)
+
+</div>
 
 **CTY2018 - EU27 (Weighted)**
 
@@ -1533,8 +1573,12 @@ codes see Table 8-3)
 | **User Acc.**  | 98.13% | 98.19% | 92.91% | 84.38% | 100.00% | 86.97% |     |
 | **F-score**    | 98.79% | 94.12% | 94.59% | 91.52% | 97.15%  | 86.98% |     |
 
+<div class="tbl-caption">
+
 Table 8-5: HRL Crop Types accuracies for crop groups, EEA38 (for the
 class codes see Table 8-3)
+
+</div>
 
 **CTY2018 - EEA38 (Weighted)**
 
@@ -1612,7 +1656,11 @@ and reference years there is a general tendency for the figures to
 improve with an increasing number of available reference samples (see
 last row in Table 8-6).
 
+<div class="tbl-caption">
+
 Table 8-6: Accuracies for CTY 2018-2021 at aggregation level-1
+
+</div>
 
 |  |  | All GSAA data (2019 2020, 2021) | All GSAA data (2019 2020, 2021) | LUCAS 2018 | LUCAS 2018 | LUCAS 2022 | LUCAS 2022 |
 |----|----|----|----|----|----|----|----|

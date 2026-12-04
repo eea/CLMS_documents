@@ -163,7 +163,21 @@ Use the Quarto shortcode to insert a page break in PDF output:
 
 Note that `---` renders as a horizontal rule, not a page break.
 
-## 5.3 Complex table layouts
+## 5.3 Captions
+
+Add **table captions** inside a `.tbl-caption` block container above the table:
+
+``` markdown
+::: {.tbl-caption}
+Table 1: Applicable project documents
+:::
+
+| Document | Version |
+|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| AD01     | 1.0     |
+```
+
+## 5.4 Complex table layouts
 
 For tables with merged cells, nested content, or custom styling, use HTML tables directly in your `.qmd` file. Both the HTML output and Typst-rendered PDF handle them well.
 
@@ -191,7 +205,7 @@ Standard Markdown tables have limited formatting options. HTML tables let you co
 ```
 ````
 
-## 5.4 Manual heading numbering
+## 5.5 Manual heading numbering
 
 Headings are numbered automatically and continuously through the document. If you need different numbering, e.g. when it should correspond to the hierarchical LC/LU classes, add `{.unnumbered}` to the heading and write the number into the heading text yourself:
 

@@ -169,7 +169,11 @@ have improved the final quality of the measurements.
 
 ## References and Related Documents
 
+<div class="tbl-caption">
+
 Table 1 Reference Documents
+
+</div>
 
 | ID | Reference or Related Document | Date | ID | Source or Link/Location |
 |----|----|----|----|----|
@@ -184,7 +188,11 @@ Table 1 Reference Documents
 
 ## Glossary of terms (in alphabetical order)
 
+<div class="tbl-caption">
+
 Table 2 List of acronyms
+
+</div>
 
 | Acronym | Meaning |
 |----|----|
@@ -240,7 +248,11 @@ Table 2 List of acronyms
 | WAP | Wide Area Processing |
 | WGS84 | World Geodetic System 1984 |
 
+<div class="tbl-caption">
+
 Table 3 Glossary of terms
+
+</div>
 
 | Term | Explanation |
 |----|----|
@@ -2768,7 +2780,11 @@ processing chain.
 
 ## E-Geos
 
+<div class="tbl-caption">
+
 Table 4 Characteristics of E-Geos processing chain.
+
+</div>
 
 | E-Geos |  |
 |----|----|
@@ -2831,7 +2847,11 @@ pp. 2869-2879, July 2014.
 
 ## TRE ALTAMIRA
 
+<div class="tbl-caption">
+
 Table 5 Characteristics of TRE ALTAMIRA processing chain.
+
+</div>
 
 |  | TRE ALTAMIRA |
 |----|----|
@@ -2874,7 +2894,11 @@ Table 5 Characteristics of TRE ALTAMIRA processing chain.
 
 ## NORCE
 
+<div class="tbl-caption">
+
 Table 6 Characteristics of NORCE processing chain.
+
+</div>
 
 |  | NORCE |
 |----|----|
@@ -2923,7 +2947,11 @@ Norway, ESA FRINGE 2021, online event, May 31 - Jun 4, 2021.
 
 ## GAF/DLR
 
+<div class="tbl-caption">
+
 Table 7 Characteristics of GAF/DLR processing chain.
+
+</div>
 
 |  | GAF/DLR |
 |----|----|
@@ -3233,7 +3261,11 @@ likely representing radar acquisition swaths.
 Some nominal characteristics of Sentinel-1’s orbit follow in the table
 below:
 
+<div class="tbl-caption">
+
 Table 8 Sentinel-1 orbit characteristics
+
+</div>
 
 | Altitude | Inclination | Period | Cycle | Tube deviation (90%) | Local time at ascending node |
 |----|----|----|----|----|----|
@@ -3393,8 +3425,12 @@ EGMS processing, i.e. that have occurred during the epochs chosen for
 processing such as the baseline covering February 2015 to December 2020.
 A map of these events and sample table is shown below
 
+<div class="tbl-caption">
+
 Table 9 Example listing of some of the 38 earthquake events of relevance
 to EGMS (in magnitude order). Thresholds of M=5.5
+
+</div>
 
 | When        | Where                                 | Magnitude | Depth (km) |
 |-------------|---------------------------------------|-----------|------------|

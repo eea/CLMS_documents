@@ -607,8 +607,12 @@ layers with **CLC** 2018 and **IMD** 2018.
     resolution) and the gap-filled imperviousness dataset as detailed in
     Table 2 .
 
-Table 2 FADSL - hierarchical intersection of input layers and resulting
+<div class="tbl-caption">
+
+Table 2: FADSL - hierarchical intersection of input layers and resulting
 thematic classes
+
+</div>
 
 | Order | DLT Class | CLCClass | IMDClass | FADSLClass | Class Description |
 |----|----|----|----|----|----|

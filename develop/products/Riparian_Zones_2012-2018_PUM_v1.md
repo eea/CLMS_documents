@@ -1056,7 +1056,11 @@ type with its corresponding CODE Level 3 (8.4.0) and CODE Level 4
 likely representing the assigned colour code for this class within a
 larger classification scheme.
 
-*Table 3: Detailed Nomenclature for the LC/LU dataset*
+<div class="tbl-caption">
+
+Table 3: Detailed Nomenclature for the LC/LU dataset
+
+</div>
 
 **Metadata**
 
@@ -1121,12 +1125,6 @@ The PSIL contains the following specifications shown in Table 4.
 
   
 
-<div class="tbl-caption">
-
-Table 4: PSIL 2012 shapefile attribute definition
-
-</div>
-
 |  | **Class Coding / Attribution** |  |  |  |
 |----|----|----|----|----|
 | **Field** | **Description** | **Definition ArcGIS** | **Definition QGIS** | **Value(s)** |
@@ -1144,13 +1142,13 @@ Table 4: PSIL 2012 shapefile attribute definition
 | \[Shape_Leng\] | Total length of the polygon perimeter, in the units used by the feature class’ coordinate system | Double, Precision 0, Scale 0 |  |  |
 | \[Shape_Area\] | The area of each polygon in the dataset | Double, Precision 0, Scale 0 |  |  |
 
-  
-
 <div class="tbl-caption">
 
-Table 5: PSIL 2018 shapefile attribute definition
+Table 4: PSIL 2012 shapefile attribute definition
 
 </div>
+
+  
 
 |  | **Class Coding / Attribution** |  |  |  |
 |----|----|----|----|----|
@@ -1167,13 +1165,13 @@ Table 5: PSIL 2018 shapefile attribute definition
 | \[ProdName\] | Identifier of the specific product | String, Length 10 | String, Length 10 | RZ2018 |
 | \[DeliveryID\] | Identifier of the Delivery Unit | String, Length 10 | String, Length 10 | Prod_ID |
 
-  
-
 <div class="tbl-caption">
 
-Table 6: List of allowed \[Sensor\] entries
+Table 5: PSIL 2018 shapefile attribute definition
 
 </div>
+
+  
 
 | **Entry for \[Sensor\]** | **Description**                |
 |--------------------------|--------------------------------|
@@ -1195,6 +1193,12 @@ Table 6: List of allowed \[Sensor\] entries
 | DM02                     | Deimos-02                      |
 | TR00                     | TripleSat                      |
 | S2A/B                    | Nominal Sentinel 2 Acquisition |
+
+<div class="tbl-caption">
+
+Table 6: List of allowed \[Sensor\] entries
+
+</div>
 
 # Product methodology and workflow
 
@@ -1342,7 +1346,11 @@ Contribution Missions (CCMs) were considered (see Table 7).
 </tbody>
 </table>
 
-*Table 7: VHR2 CCM considered for scene searches*
+<div class="tbl-caption">
+
+Table 7: VHR2 CCM considered for scene searches
+
+</div>
 
 All remaining gaps after this step were entered into a gap-filling VHR
 scene search which generated the D2_MG2b_NARA_011b dataset which enabled
@@ -1847,7 +1855,11 @@ a semicolon followed by space character (“…; …”).
 
 \* See section below for in-depth explanation
 
-*Table 9: List of Standard Comments*
+<div class="tbl-caption">
+
+Table 9: List of Standard Comments
+
+</div>
 
 **Change mapping**
 
@@ -2877,12 +2889,6 @@ landscapes,” *Journal of Environmental Management,* vol. 249, November
 
 # Annexes
 
-<div class="tbl-caption">
-
-Table 11: Riparian Zones Delivery Units
-
-</div>
-
 | **Riparian Zones Delivery Units** |  |  |  |
 |----|----|----|----|
 | **No.** | **DU ID** | **Catchment Name(s) per Unit** | **RZ AoI Str. 2-9 \[km²\]** |
@@ -2930,6 +2936,12 @@ Table 11: Riparian Zones Delivery Units
 | 42 | DU042A | Iceland | 7.527,65 |
 | 43 | DU043A | Rhone and Coastal Mediterranean | 21.910,16 |
 | **Total area** |  |  | **805.177,34** |
+
+<div class="tbl-caption">
+
+Table 11: Riparian Zones Delivery Units
+
+</div>
 
 [^1]: contribute to climate change mitigation and adaptation, as well as
     sustainable energy; foster sustainable development and efficient

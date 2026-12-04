@@ -33,8 +33,7 @@
     national datasets)](#projections-of-national-datasets)
   - [<span class="toc-section-number">1.9</span> About
     EAGLE](#about-eagle)
-- [<span class="toc-section-number">2</span> <span id="_Toc241571146"
-  class="anchor"></span>EAGLE](#eagle2)
+- [<span class="toc-section-number">2</span> EAGLE](#eagle)
   - [<span class="toc-section-number">2.1</span> General overview of the
     EAGLE concept](#general-overview-of-the-eagle-concept)
   - [<span class="toc-section-number">2.2</span> Approach and
@@ -552,15 +551,19 @@ Profile (User without special roles)**
 In the table below ([Table 1‑1](#_Ref151985895)) the roles possible in
 the CLC+ Core system are listed:
 
+<div class="tbl-caption">
+
+<span id="_Ref151985895" class="anchor"></span>Table 1‑1: different user
+roles in the CLC+ Core system
+
+</div>
+
 | Role | Description |
 |----|----|
 | User Administrator / Support | As an User Administrator / Support you are allowed to manage (Add, Edit, Activate/Inactivate) users and organisations within CLC+ Core. Additionally, you can view and edit any Ingestion and Extraction within the CLC+ Core in order to support users if they are in need of help. |
 | EAGLE maintainer / Approver | As an EAGLE maintainer you are allowed to add a new EAGLE ontology version to the CLC+ Core and approve EAGLE compliance of Ingestions. |
 | System Administrator | For now, this role is only available within CLC+ Core so that it can be seen who is the system administrator. For later this role could be used for additional views like e.g., scheduling view. |
 | Database Administrator | For now, this role is only available within CLC+ Core so that it can be seen who is the database administrator. For later this role could be used for additional views like e.g., performance view. |
-
-<span id="_Ref151985895" class="anchor"></span>Table 1‑1: different user
-roles in the CLC+ Core system
 
 Note: Only the admin can assign a role to the user
 
@@ -1366,12 +1369,12 @@ of the EAGLE group on land.copernicus.eu**
 
 <span id="_Toc65609501" class="anchor"></span>
 
-# [<span id="_Toc241571146" class="anchor"></span>EAGLE](https://land.copernicus.eu/eagle)[^2]
+# EAGLE
 
-Since 2008, the **EAGLE** Group has been developing a solution and proof
-of concept to support the semantic and technical framework of a European
-harmonised information capacity for land monitoring. The EAGLE Group is
-a self-initiated and open group of land monitoring experts from
+Since 2008, the **EAGLE**[^2] Group has been developing a solution and
+proof of concept to support the semantic and technical framework of a
+European harmonised information capacity for land monitoring. The EAGLE
+Group is a self-initiated and open group of land monitoring experts from
 different European Environment Agency (EEA) member countries, mostly –
 but not only – in their roles as EIONET members. Thus, the EAGLE Group
 brings together knowledge and experiences from existing land cover (LC)
@@ -7050,6 +7053,14 @@ elements to take different roles, according to the targeted definitions.
 Similar class definitions should reflect in also similar barcoding
 results.[^11].
 
+<div class="tbl-caption">
+
+<span id="_Ref152071020" class="anchor"></span>Table 0‑1: List of
+Bar-code value meanings. The BCVs define the role of EAGLE elements to
+fulfil a given mapping rule, class definition or landscape situation.
+
+</div>
+
 | BCV | Description |
 |----|----|
 | X | Element is excluded by definition |
@@ -7058,10 +7069,6 @@ results.[^11].
 | 3 | Cumulative mandatory element, AND-logic, all elements with assigned BCV 3 are compulsory and must be present. More than 1 element expected, but can also occur as stand-alone. |
 | 4 | Paired mandatory element, EITHER-AND-OR-logic, at least two out of three or more elements with assigned BCV 4 must be present. |
 | 5 | Exclusive mandatory element, NOTHING-BUT-logic, practically allows only the one solitary element with assigned BCV 5 and excludes any other element from its parent matrix block. |
-
-<span id="_Ref152071020" class="anchor"></span>Table 0‑1: List of
-Bar-code value meanings. The BCVs define the role of EAGLE elements to
-fulfil a given mapping rule, class definition or landscape situation.
 
 **Aggregation Rules**
 
@@ -7615,6 +7622,13 @@ use</td>
 
 </div>
 
+<div class="tbl-caption">
+
+<span id="_Ref151967307" class="anchor"></span>Table 0‑4: supported
+national EPSG codes in the CLC+ Core system
+
+</div>
+
 | 2056 | 5015  |
 |------|-------|
 | 2059 | 5016  |
@@ -7636,9 +7650,6 @@ use</td>
 | 3909 | 32632 |
 | 3912 | 32635 |
 | 5014 | 32636 |
-
-<span id="_Ref151967307" class="anchor"></span>Table 0‑4: supported
-national EPSG codes in the CLC+ Core system
 
 <span id="_Ref105175205" class="anchor"></span>
 

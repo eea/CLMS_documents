@@ -189,8 +189,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#image-folder-convention" id="toc-image-folder-convention" class="nav-link" data-scroll-target="#image-folder-convention"><span class="header-section-number">5.1</span> Image folder convention</a></li>
   <li><a href="#page-breaks" id="toc-page-breaks" class="nav-link" data-scroll-target="#page-breaks"><span class="header-section-number">5.2</span> Page breaks</a></li>
-  <li><a href="#complex-table-layouts" id="toc-complex-table-layouts" class="nav-link" data-scroll-target="#complex-table-layouts"><span class="header-section-number">5.3</span> Complex table layouts</a></li>
-  <li><a href="#manual-heading-numbering" id="toc-manual-heading-numbering" class="nav-link" data-scroll-target="#manual-heading-numbering"><span class="header-section-number">5.4</span> Manual heading numbering</a></li>
+  <li><a href="#captions" id="toc-captions" class="nav-link" data-scroll-target="#captions"><span class="header-section-number">5.3</span> Captions</a></li>
+  <li><a href="#complex-table-layouts" id="toc-complex-table-layouts" class="nav-link" data-scroll-target="#complex-table-layouts"><span class="header-section-number">5.4</span> Complex table layouts</a></li>
+  <li><a href="#manual-heading-numbering" id="toc-manual-heading-numbering" class="nav-link" data-scroll-target="#manual-heading-numbering"><span class="header-section-number">5.5</span> Manual heading numbering</a></li>
   </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">6</span> References</a>
   <ul class="collapse">
@@ -445,40 +446,51 @@ Tip
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that <code>---</code> renders as a horizontal rule, not a page break.</p>
 </section>
-<section id="complex-table-layouts" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="complex-table-layouts"><span class="header-section-number">5.3</span> Complex table layouts</h2>
+<section id="captions" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="captions"><span class="header-section-number">5.3</span> Captions</h2>
+<p>Add <strong>table captions</strong> inside a <code>.tbl-caption</code> block container above the table:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.tbl-caption}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Table 1: Applicable project documents</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Document <span class="pp">|</span> Version <span class="pp">|</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> AD01     <span class="pp">|</span> 1.0     <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="complex-table-layouts" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="complex-table-layouts"><span class="header-section-number">5.4</span> Complex table layouts</h2>
 <p>For tables with merged cells, nested content, or custom styling, use HTML tables directly in your <code>.qmd</code> file. Both the HTML output and Typst-rendered PDF handle them well.</p>
 <p>Standard Markdown tables have limited formatting options. HTML tables let you control exactly how things look - column widths, cell colours, text alignment, borders - using inline CSS:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;table style="width: 100%; border-collapse: collapse;"&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;thead&gt;</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #2c3e50; color: white;"&gt;</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;th colspan="2" style="padding: 10px; text-align: center;"&gt;Product Overview&lt;/th&gt;</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/thead&gt;</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;tbody&gt;</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr&gt;</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;HRL Forest&lt;/td&gt;</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #f2f2f2;"&gt;</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;Water Bodies&lt;/td&gt;</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/tbody&gt;</span></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/table&gt;</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;table style="width: 100%; border-collapse: collapse;"&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;thead&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #2c3e50; color: white;"&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;th colspan="2" style="padding: 10px; text-align: center;"&gt;Product Overview&lt;/th&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/thead&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;tbody&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;HRL Forest&lt;/td&gt;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #f2f2f2;"&gt;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;Water Bodies&lt;/td&gt;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/tbody&gt;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/table&gt;</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="manual-heading-numbering" class="level2" data-number="5.4">
-<h2 data-number="5.4" class="anchored" data-anchor-id="manual-heading-numbering"><span class="header-section-number">5.4</span> Manual heading numbering</h2>
+<section id="manual-heading-numbering" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="manual-heading-numbering"><span class="header-section-number">5.5</span> Manual heading numbering</h2>
 <p>Headings are numbered automatically and continuously through the document. If you need different numbering, e.g.&nbsp;when it should correspond to the hierarchical LC/LU classes, add <code>{.unnumbered}</code> to the heading and write the number into the heading text yourself:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Description of mapping features</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Urban{.unnumbered}</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Description of mapping features</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Urban{.unnumbered}</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The heading is rendered exactly as written and no longer takes part in the automatic numbering, so the next numbered heading carries on from where the previous one left off. Because the number is now part of the heading text, Quarto cannot track it: if you later insert or reorder headings, update the manual numbers yourself.</p>
 </section>
 </section>
@@ -489,7 +501,7 @@ Tip
 <h2 data-number="6.1" class="anchored" data-anchor-id="using-a-bibtex-file-optional"><span class="header-section-number">6.1</span> Using a BibTeX file (optional)</h2>
 <p>Add a BibTeX file to the product’s document folder as <code>bibliography.bib</code>. One BibTeX file holds the references used by all documents related to the product. You can write the BibTeX by hand or export it from a reference manager such as Zotero (File &gt; Export Library).</p>
 <p>Cite with the <code>@key</code> syntax in the body, where <code>key</code> is the entry key in the <code>.bib</code> file:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>...as described by Rivas-Martínez <span class="co">[</span><span class="ot">@rivas1990</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>...as described by Rivas-Martínez <span class="co">[</span><span class="ot">@rivas1990</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>See <a href="https://quarto.org/docs/authoring/citations.html#sec-citations">Citation Syntax</a> for different examples of usage.</p>
 <p>To pick an entry from the file instead of typing its key from memory, switch the editor to visual mode with the <strong>Source / Visual</strong> toggle at the top-left of the editor pane and type <code>@</code> - a popup lists the entries in <code>bibliography.bib</code> and narrows down as you type. The popup exists only in visual mode; in source mode <code>@</code> is plain text and the key has to be typed out.</p>
 <p>Only entries that are actually cited in the text appear in the rendered reference list, which is generated automatically. No need to add a <code># References</code> chapter.</p>
@@ -541,7 +553,7 @@ Tip
 <section id="render-the-full-project" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="render-the-full-project"><span class="header-section-number">7.3</span> Render the full project</h2>
 <p>To render all documents and preview the complete library locally:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -559,9 +571,9 @@ Tip
 </section>
 <section id="publishing-to-develop" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Publishing to Develop</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add DOCS/</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"docs: update [brief description]"</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add DOCS/</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"docs: update [brief description]"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After the pipeline runs, check your document at: <a href="https://eea.github.io/CLMS_documents/develop/index.html" class="uri">https://eea.github.io/CLMS_documents/develop/index.html</a></p>
 <p>Navigation, cross-links, and the sidebar TOC can behave differently than in your local RStudio preview - worth a quick look before calling it done.</p>
 </section>
@@ -595,8 +607,8 @@ Tip
 <li>need the earlier release to keep being citable as a stable reference</li>
 </ul>
 <p>Creating one is a fork, not an update. Copy the file and its media folder, and from that point the two documents are independent: separate version numbers, separate change logs, and no link between them.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The copied filename must carry the new major version (<code>_v3</code> above); the new document then starts at <code>N.0.0</code> at its first release, while the old one keeps its own history.</p>
 </section>
 <section id="dont-rename-after-publishing" class="level2" data-number="10.3">
@@ -648,10 +660,10 @@ Tip
 <p>Restore pulls a published version of a document into your local working copy. It doesn’t roll back the library - think of it as “pick up from version X,” not “undo to version X.”</p>
 <section id="commands" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="commands"><span class="header-section-number">11.1</span> Commands</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list-all</span>                                 <span class="co"># all published documents</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd     <span class="co"># versions of one file</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      <span class="co"># specific version</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--latest</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd   <span class="co"># latest published version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list-all</span>                                 <span class="co"># all published documents</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd     <span class="co"># versions of one file</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      <span class="co"># specific version</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--latest</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd   <span class="co"># latest published version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="when-to-use-it" class="level2" data-number="11.2">
 <h2 data-number="11.2" class="anchored" data-anchor-id="when-to-use-it"><span class="header-section-number">11.2</span> When to use it</h2>

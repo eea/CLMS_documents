@@ -135,14 +135,14 @@ When you click on the context menu action ‘My Profile’ of the User Profile I
 
 In the table below ([Table 1‑1](#_Ref151985895)) the roles possible in the CLC+ Core system are listed:
 
+Table 1‑1: different user roles in the CLC+ Core system
+
 | Role | Description |
 |----|----|
 | User Administrator / Support | As an User Administrator / Support you are allowed to manage (Add, Edit, Activate/Inactivate) users and organisations within CLC+ Core. Additionally, you can view and edit any Ingestion and Extraction within the CLC+ Core in order to support users if they are in need of help. |
 | EAGLE maintainer / Approver | As an EAGLE maintainer you are allowed to add a new EAGLE ontology version to the CLC+ Core and approve EAGLE compliance of Ingestions. |
 | System Administrator | For now, this role is only available within CLC+ Core so that it can be seen who is the system administrator. For later this role could be used for additional views like e.g., scheduling view. |
 | Database Administrator | For now, this role is only available within CLC+ Core so that it can be seen who is the database administrator. For later this role could be used for additional views like e.g., performance view. |
-
-Table 1‑1: different user roles in the CLC+ Core system {.caption-top .table}
 
 Note: Only the admin can assign a role to the user
 
@@ -302,9 +302,9 @@ Within the Navigation Menu you can find the entry “**About EAGLE**” which br
 
 **Figure 1‑21: Homepage of the EAGLE group on land.copernicus.eu**
 
-# 2 [EAGLE](https://land.copernicus.eu/eagle)[^2]
+# 2 EAGLE
 
-Since 2008, the **EAGLE** Group has been developing a solution and proof of concept to support the semantic and technical framework of a European harmonised information capacity for land monitoring. The EAGLE Group is a self-initiated and open group of land monitoring experts from different European Environment Agency (EEA) member countries, mostly – but not only – in their roles as EIONET members. Thus, the EAGLE Group brings together knowledge and experiences from existing land cover (LC) and land use (LU) classification approaches and initiatives in a bottom-up approach.
+Since 2008, the **EAGLE**[^2] Group has been developing a solution and proof of concept to support the semantic and technical framework of a European harmonised information capacity for land monitoring. The EAGLE Group is a self-initiated and open group of land monitoring experts from different European Environment Agency (EEA) member countries, mostly – but not only – in their roles as EIONET members. Thus, the EAGLE Group brings together knowledge and experiences from existing land cover (LC) and land use (LU) classification approaches and initiatives in a bottom-up approach.
 
 Meanwhile, EAGLE barcoding is acknowledged by the Copernicus Land Monitoring Service (CLMS) as an instrumental and crucial component to support a general shift of focus from classification to characterisation, and EAGLE compliance is enforced in all newer CLMS products.
 
@@ -1511,6 +1511,8 @@ The EAGLE matrix elements initially have no specific bar code value (BCV) and ar
 
 This bar-coding approach streamlines the process of representing complex information about different classes, making it easier to handle and to compare among them and with other classification systems. When working with the barcoding exercise, different classes require the EAGLE elements to take different roles, according to the targeted definitions. Similar class definitions should reflect in also similar barcoding results.[^11].
 
+Table 0‑1: List of Bar-code value meanings. The BCVs define the role of EAGLE elements to fulfil a given mapping rule, class definition or landscape situation.
+
 | BCV | Description |
 |----|----|
 | X | Element is excluded by definition |
@@ -1519,8 +1521,6 @@ This bar-coding approach streamlines the process of representing complex informa
 | 3 | Cumulative mandatory element, AND-logic, all elements with assigned BCV 3 are compulsory and must be present. More than 1 element expected, but can also occur as stand-alone. |
 | 4 | Paired mandatory element, EITHER-AND-OR-logic, at least two out of three or more elements with assigned BCV 4 must be present. |
 | 5 | Exclusive mandatory element, NOTHING-BUT-logic, practically allows only the one solitary element with assigned BCV 5 and excludes any other element from its parent matrix block. |
-
-Table 0‑1: List of Bar-code value meanings. The BCVs define the role of EAGLE elements to fulfil a given mapping rule, class definition or landscape situation. {.caption-top .table}
 
 **Aggregation Rules**
 
@@ -1584,6 +1584,8 @@ Table 0‑3: Excerpt of the LC/LU classes (here Grassland) with sub stratificati
 
 [TABLE]
 
+Table 0‑4: supported national EPSG codes in the CLC+ Core system
+
 | 2056 | 5015  |
 |------|-------|
 | 2059 | 5016  |
@@ -1605,8 +1607,6 @@ Table 0‑3: Excerpt of the LC/LU classes (here Grassland) with sub stratificati
 | 3909 | 32632 |
 | 3912 | 32635 |
 | 5014 | 32636 |
-
-Table 0‑4: supported national EPSG codes in the CLC+ Core system {.caption-top .table}
 
 Table 0‑5: Excerpt of the LC/LU classes (here Forest) with sub stratification and applied rulesets done by the CLC+ Instances consortium.
 

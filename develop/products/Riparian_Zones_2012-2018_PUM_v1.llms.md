@@ -306,7 +306,7 @@ The detailed nomenclature guidelines are found in [RZ Nomenclature Guideline v1.
 
 ![/ Colour Swatch / MAES Ecosystem Type (Class Name) / CODE Level 3 / CODE Level 4 / /---/---/---/---/ / (turquoise) / 8.4 Sea and ocean / 8.4.0 / 8.4.0.0 / This table row presents part of the Riparian Zones (RZ) nomenclature, detailing the classification for 'Sea and ocean' as an MAES ecosystem type with its corresponding CODE Level 3 (8.4.0) and CODE Level 4 (8.4.0.0) values. The first column shows a turquoise colour swatch, likely representing the assigned colour code for this class within a larger classification scheme.](Riparian_Zones_2012-2018_PUM_v1-media/Table4.png)
 
-*Table 3: Detailed Nomenclature for the LC/LU dataset*
+Table 3: Detailed Nomenclature for the LC/LU dataset
 
 **Metadata**
 
@@ -346,8 +346,6 @@ The PSIL contains the following specifications shown in Table 4.
 
   
 
-Table 4: PSIL 2012 shapefile attribute definition
-
 |  | **Class Coding / Attribution** |  |  |  |
 |----|----|----|----|----|
 | **Field** | **Description** | **Definition ArcGIS** | **Definition QGIS** | **Value(s)** |
@@ -365,9 +363,9 @@ Table 4: PSIL 2012 shapefile attribute definition
 | \[Shape_Leng\] | Total length of the polygon perimeter, in the units used by the feature class’ coordinate system | Double, Precision 0, Scale 0 |  |  |
 | \[Shape_Area\] | The area of each polygon in the dataset | Double, Precision 0, Scale 0 |  |  |
 
-  
+Table 4: PSIL 2012 shapefile attribute definition
 
-Table 5: PSIL 2018 shapefile attribute definition
+  
 
 |  | **Class Coding / Attribution** |  |  |  |
 |----|----|----|----|----|
@@ -384,9 +382,9 @@ Table 5: PSIL 2018 shapefile attribute definition
 | \[ProdName\] | Identifier of the specific product | String, Length 10 | String, Length 10 | RZ2018 |
 | \[DeliveryID\] | Identifier of the Delivery Unit | String, Length 10 | String, Length 10 | Prod_ID |
 
-  
+Table 5: PSIL 2018 shapefile attribute definition
 
-Table 6: List of allowed \[Sensor\] entries
+  
 
 | **Entry for \[Sensor\]** | **Description**                |
 |--------------------------|--------------------------------|
@@ -408,6 +406,8 @@ Table 6: List of allowed \[Sensor\] entries
 | DM02                     | Deimos-02                      |
 | TR00                     | TripleSat                      |
 | S2A/B                    | Nominal Sentinel 2 Acquisition |
+
+Table 6: List of allowed \[Sensor\] entries
 
 # 6 Product methodology and workflow
 
@@ -457,7 +457,7 @@ According to these requirements, the following eligible Copernicus Contribution 
 
 [TABLE]
 
-*Table 7: VHR2 CCM considered for scene searches*
+Table 7: VHR2 CCM considered for scene searches
 
 All remaining gaps after this step were entered into a gap-filling VHR scene search which generated the D2_MG2b_NARA_011b dataset which enabled the completion of the AoI of 807.177 km².
 
@@ -643,7 +643,7 @@ In order to clarify certain mapping delineations, there are some comments define
 
 \* See section below for in-depth explanation
 
-*Table 9: List of Standard Comments*
+Table 9: List of Standard Comments
 
 **Change mapping**
 
@@ -1060,8 +1060,6 @@ Product technical support is provided by the product custodian through Copernicu
 
 # 11 Annexes
 
-Table 11: Riparian Zones Delivery Units
-
 | **Riparian Zones Delivery Units** |  |  |  |
 |----|----|----|----|
 | **No.** | **DU ID** | **Catchment Name(s) per Unit** | **RZ AoI Str. 2-9 \[km²\]** |
@@ -1109,6 +1107,8 @@ Table 11: Riparian Zones Delivery Units
 | 42 | DU042A | Iceland | 7.527,65 |
 | 43 | DU043A | Rhone and Coastal Mediterranean | 21.910,16 |
 | **Total area** |  |  | **805.177,34** |
+
+Table 11: Riparian Zones Delivery Units
 
 # 12 Change Log
 

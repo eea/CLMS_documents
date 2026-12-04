@@ -950,6 +950,13 @@ decomposition of both geometries
 
 ## Basic and Calibrated product attributes
 
+<div class="tbl-caption">
+
+Table 5 EGMS Basic and Calibrated product attributes. DP, digits
+precision
+
+</div>
+
 | Parameter | Unit of measure | Meaning | Example | Data format |
 |----|----|----|----|----|
 | pid | \- | MP unique identifier – 10 characters. | 3ODTn5TNYv | Alphanumeric Base 62 |
@@ -979,10 +986,13 @@ decomposition of both geometries
 | seasonality_std | mm | Estimated standard deviation of the seasonal amplitude. | 3.4 | 1 DP |
 | Time-series | mm | Displacement values at each image acquisition. The header of each date will be in the format yyyymmdd without any prefix or suffix. | 3.6 | 1 DP |
 
-Table 5 EGMS Basic and Calibrated product attributes. DP, digits
-precision
-
 ## Ortho product attributes
+
+<div class="tbl-caption">
+
+Table 6 EGMS Ortho product attributes
+
+</div>
 
 | Parameter | Unit of Measure | Meaning | Example | Data format |
 |----|----|----|----|----|
@@ -999,11 +1009,15 @@ precision
 | seasonality_std | mm | Estimated standard deviation of the seasonal amplitude. | 3.4 | 1 DP |
 | Time-series | mm | Displacement values at each image acquisition. The header of each date will be in the format yyyymmdd without any prefix or suffix. | 3.6 | 1 DP |
 
-Table 6 EGMS Ortho product attributes
-
 ## GNSS model attributes
 
 For more details please refer to document \[RD8\].
+
+<div class="tbl-caption">
+
+Table 7 GNSS model product Attributes
+
+</div>
 
 | Parameter | Unit of measure | Meaning | Example | Data format |
 |----|----|----|----|----|
@@ -1017,8 +1031,6 @@ For more details please refer to document \[RD8\].
 | SigmaUP | mm/year | Up/down component velocity standard deviation. | 0.23 | 2 DP |
 | easting | m | Easting position in ETRS89-LAEA, multiple of 50000 m. | 4050000 | Integer |
 | northing | m | Northing position in ETRS89-LAEA, multiple of 50000 m. | 2750000 | Integer |
-
-Table 7 GNSS model product Attributes
 
 # EGMS Product Format
 
@@ -1110,7 +1122,7 @@ refer to \[RD?\].
 # Ancillary Datasets
 
 A number of non-InSAR datasets are used in the production and validation
-of EGMS products. Table 11 below lists these along with a brief comment
+of EGMS products. Table 8 below lists these along with a brief comment
 as to their purpose.
 
 <div class="tbl-caption">
@@ -1153,6 +1165,12 @@ code-references as follows:
 
 ## XML Header File
 
+<div class="tbl-caption">
+
+Table 9 XML header file
+
+</div>
+
 | Product | Field | Spec and notes |
 |----|----|----|
 | L2a + L2b + L3 | product_level | L2a, L2b, L3 |
@@ -1170,9 +1188,9 @@ code-references as follows:
 | L2a + L2b | reference | Reference image used to generate the deliverable. It contains tag images and the relative sub-tags. |
 | L2a + L2b | dataset | All images used to generate the deliverables (included the reference image). It contains a set of tags image and the relative sub-tags |
 
-Table 9 XML header file
-
   
+
+*Example of XML header file*
 
 ``` markdown
 <?xml version="1.0"?> 
@@ -1216,14 +1234,14 @@ Table 9 XML header file
 </BURST> 
 ```
 
-*Table 10 Example of XML header file*
-
 ## Convention for Burst Data Files Names
 
 Each burst file name follows a precise convention, which is specified
 and implemented in the following python code.
 
   
+
+*Unique burst cycle ID for Sentinel-1*
 
 ``` markdown
 ​​### This code demonstrates how to calculate​​​ unique burst cycle ID for Sentinel-1 
@@ -1301,8 +1319,6 @@ if __name__ == "__main__":
     uid_egms = get_egms_burst_id(*bc_id_egms, "IW2", "VV") 
     assert uid_egms == "088-0282-IW2-VV" 
 ```
-
-*Table 11 Unique burst cycle ID for Sentinel-1*
 
 EGMS is a one-delivery-per-year project, and, for each delivery, data is
 contained in a pre-defined temporal range.
@@ -1384,6 +1400,9 @@ precise convention, which is specified and implemented in the following
 snipper of code. The MP’s codes are univocal over the entire Europe.
 
   
+
+*Unique MP's code over the entire Europe for Basic and Calibrated
+products.*
 
 ``` markdown
 # DP representation of Sentinel-1 IW swath mnemonics 
@@ -1563,19 +1582,16 @@ if __name__ == "__main__":
     assert uid_decoded["PIXEL"] == pixel 
 ```
 
-*Table 12 Unique MP's code over the entire Europe for Basic and
-Calibrated products.*
-
 Each Ortho product measurement point’s code follows a precise
-convention, outlined by the formula in Table 13.
+convention, outlined by the formula in the example below.
 
   
+
+*Unique MP's code over the entire Europe for Ortho products.*
 
 ``` markdown
 CODE = base62(IPE) + base62(y/100 * 2^32 + x/100)
 ```
-
-*Table 13 Unique MP's code over the entire Europe for Ortho products.*
 
 ## Data Field Evaluation
 
@@ -1584,6 +1600,8 @@ convention which is described and implemented by the following snippet
 of code.
 
   
+
+*Data delivery field evaluation*
 
 ``` markdown
 % File to be used as a "pseudo-code" just to define how the different 
@@ -1679,5 +1697,3 @@ EstimatedSTD_Noise = std(TimeSeries-Model);
 EstimatedSTD_Acc = sqrt(invG(1,1))*EstimatedSTD_Noise; %%% in [mm/yr] 
 Estimated_Acc_And_Std = [EstimatedAcceleration EstimatedSTD_Acc]
 ```
-
-*Table 14 Data delivery field evaluation*
