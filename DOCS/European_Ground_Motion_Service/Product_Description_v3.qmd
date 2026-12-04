@@ -349,6 +349,10 @@ This section details the data-fields (attributes) that are provided with each of
 
 ## Basic and Calibrated product attributes 
 
+::: {.tbl-caption}
+Table 5 EGMS Basic and Calibrated product attributes. DP, digits precision
+:::
+
 |Parameter|Unit of measure|Meaning|Example|Data format|
 |--------------------------------------|-----------------------|-----------------------------------------------------------------------|-------------------------------|------------------------------------|
 |pid|-|MP unique identifier – 10 characters.|3ODTn5TNYv|Alphanumeric Base 62|
@@ -378,9 +382,11 @@ This section details the data-fields (attributes) that are provided with each of
 |seasonality_std|mm|Estimated standard deviation of the seasonal amplitude.|3.4|1 DP|
 |Time-series|mm|Displacement values at each image acquisition. The header of each date will be in the format yyyymmdd without any prefix or suffix.|3.6|1 DP|
 
-  : Table 5 EGMS Basic and Calibrated product attributes. DP, digits precision {tbl-colwidths="[19,11,37,15,18]"}
-
 ## Ortho product attributes
+
+::: {.tbl-caption}
+Table 6 EGMS Ortho product attributes
+:::
 
   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Parameter            Unit of Measure  Meaning                                                                                                                                                                                                                                                                                                   Example         Data format
@@ -410,11 +416,13 @@ This section details the data-fields (attributes) that are provided with each of
   Time-series                mm         Displacement values at each image acquisition. The header of each date will be in the format yyyymmdd without any prefix or suffix.                                                                                                                                                                         3.6               1 DP
   ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  : Table 6 EGMS Ortho product attributes
-
 ## GNSS model attributes
 
 For more details please refer to document \[RD8\].
+
+::: {.tbl-caption}
+Table 7 GNSS model product Attributes
+:::
 
   -----------------------------------------------------------------------------------------------------------------------
   Parameter         Unit of measure  Meaning                                                     Example     Data format
@@ -439,9 +447,6 @@ For more details please refer to document \[RD8\].
 
   northing                 m         Northing position in ETRS89-LAEA, multiple of 50000 m.      2750000       Integer
   -----------------------------------------------------------------------------------------------------------------------
-
-  : Table 7 GNSS model product Attributes
-  
 
 # EGMS Product Format
 
@@ -478,7 +483,7 @@ The quality of EGMS products is of paramount importance in providing a reliable 
 
 # Ancillary Datasets
 
-A number of non-InSAR datasets are used in the production and validation of EGMS products. Table 11 below lists these along with a brief comment as to their purpose.
+A number of non-InSAR datasets are used in the production and validation of EGMS products. Table 8 below lists these along with a brief comment as to their purpose.
 
 ::: {.tbl-caption}
 Table 8 Ancillary datasets used in EGMS production
@@ -532,6 +537,10 @@ Note in these sections, EGMS products names are abbreviated to their code-refere
 
 ## XML Header File
 
+::: {.tbl-caption}
+Table 9 XML header file
+:::
+
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
   Product          Field                    Spec and notes
   ---------------- ------------------------ ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -565,9 +574,9 @@ Note in these sections, EGMS products names are abbreviated to their code-refere
   L2a + L2b        dataset                  All images used to generate the deliverables (included the reference image). It contains a set of tags image and the relative sub-tags
   ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  : Table 9 XML header file
-
 \
+
+*Example of XML header file*
 
 ```markdown
 <?xml version="1.0"?> 
@@ -610,7 +619,6 @@ Note in these sections, EGMS products names are abbreviated to their code-refere
   </dataset> 
 </BURST> 
 ```
-*Table 10 Example of XML header file*
 
 
 ## Convention for Burst Data Files Names
@@ -618,6 +626,8 @@ Note in these sections, EGMS products names are abbreviated to their code-refere
 Each burst file name follows a precise convention, which is specified and implemented in the following python code.
 
 \
+
+*Unique burst cycle ID for Sentinel-1*
 
 ```markdown
 ​​### This code demonstrates how to calculate​​​ unique burst cycle ID for Sentinel-1 
@@ -696,8 +706,6 @@ if __name__ == "__main__":
     assert uid_egms == "088-0282-IW2-VV" 
 ```
 
-*Table 11 Unique burst cycle ID for Sentinel-1*
-
 EGMS is a one-delivery-per-year project, and, for each delivery, data is contained in a pre-defined temporal range.
 
 The rule to be applied from the second update inward is a 5 full years nominal time range (e.g., images from 01/01/2018 to 31/12/2022 for the second update, images from 01/01/2019 to 31/12/2023 for the third update, and so on).
@@ -747,6 +755,8 @@ EGMS_L2a_088_0282_IW2_VV_2018_2022_2.zip
 Each Basic and Calibrated products measurement point's code follows a precise convention, which is specified and implemented in the following snipper of code. The MP's codes are univocal over the entire Europe.
 
 \
+
+*Unique MP\'s code over the entire Europe for Basic and Calibrated products.*
 
 ```markdown
 # DP representation of Sentinel-1 IW swath mnemonics 
@@ -926,23 +936,24 @@ if __name__ == "__main__":
     assert uid_decoded["PIXEL"] == pixel 
 ```
 
-*Table 12 Unique MP\'s code over the entire Europe for Basic and Calibrated products.*
-      
-Each Ortho product measurement point's code follows a precise convention, outlined by the formula in Table 13.
+Each Ortho product measurement point's code follows a precise convention, outlined by the formula in the example below.
 
 \
+
+*Unique MP\'s code over the entire Europe for Ortho products.*
 
 ```markdown
 CODE = base62(IPE) + base62(y/100 * 2^32 + x/100)
 ```
 
-*Table 13 Unique MP\'s code over the entire Europe for Ortho products.*
 
 ## Data Field Evaluation
 
 The evaluation of the fields in Table 5 and Table 6 follows a specific convention which is described and implemented by the following snippet of code.
 
 \
+
+*Data delivery field evaluation*
 
 ```markdown
 % File to be used as a "pseudo-code" just to define how the different 
@@ -1038,7 +1049,3 @@ EstimatedSTD_Noise = std(TimeSeries-Model);
 EstimatedSTD_Acc = sqrt(invG(1,1))*EstimatedSTD_Noise; %%% in [mm/yr] 
 Estimated_Acc_And_Std = [EstimatedAcceleration EstimatedSTD_Acc]
 ```
-
-*Table 14 Data delivery field evaluation*
-
-
