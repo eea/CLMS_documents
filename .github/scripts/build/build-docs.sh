@@ -132,6 +132,10 @@ quarto_render --no-clean
 # echo "	 [BUILD BYPASS] Restoring Ice products..."
 # mv ../origin_DOCS/products_Algorithm_theoretical_basis_document_-_High_Resolution_Ice_products_Europe.qmd products/
 
+# Word shows the template footer's cached TITLE result ("Title"); write each
+# doc's real title into it.
+python3 ../.github/scripts/build/fill_docx_title_field.py --dir _site
+
 # Back up sitemap.xml and llms.txt - the index.qmd renders below regenerate
 # them, and we want to keep the values from this first render.
 sleep 5
