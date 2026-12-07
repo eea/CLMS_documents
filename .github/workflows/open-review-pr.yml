@@ -5,7 +5,8 @@ name: Open Pre-Release Review PR
 #
 # Two modes:
 #   full      - PR from develop straight into test.
-#   selective - build review/<date> with everything and open it as a draft PR
+#   selective - build review/<date> from the default ticks (pipeline only; everything
+#               if only documents changed) and open it as a draft PR
 #               with a checklist. Ready for review runs reconcile-review-pr.yml,
 #               which rebuilds the branch from the ticks.
 #
@@ -160,10 +161,21 @@ jobs:
           body=$(python3 .github/scripts/build_review_checklist.py \
             --build --deleted-from /tmp/deleted.txt < /tmp/changed.txt)
 
-          # Start with everything: the PR needs a branch that differs from test,
-          # and its head can't be changed later.
+          # Start from the default ticks (pipeline only), so the draft diff
+          # matches the boxes. The PR needs a branch that differs from test,
+          # and its head can't be changed later: if only documents changed
+          # (exit 2 = nothing selected, 3 = same as test), start with everything.
+          printf '%s\n' "$body" | python3 .github/scripts/build_review_checklist.py \
+            --parse > /tmp/selection.json
+          rc=0
           python3 .github/scripts/assemble_review_branch.py \
-            --date "$today" --all --push
+            --date "$today" --selection-file /tmp/selection.json --push || rc=$?
+          if [[ $rc -eq 2 || $rc -eq 3 ]]; then
+            python3 .github/scripts/assemble_review_branch.py \
+              --date "$today" --all --push
+          elif [[ $rc -ne 0 ]]; then
+            exit "$rc"
+          fi
 
           url=$(gh pr create \
             --base test \
@@ -172,7 +184,7 @@ jobs:
             --title "chore(docs): Technical Library pre-release ${today}" \
             --body "$body")
           echo "🚀 Selective draft PR opened: $url"
-          echo "   Untick what should wait, then click Ready for review."
+          echo "   Tick the documents to promote, then click Ready for review."
           # Read by check_independent_approval.py: the requester, and whoever
           # clicks Ready for review, can't approve.
           gh pr comment "$url" --body "Requested by **${REQUESTER}**. The requester and whoever clicks **Ready for review** can't approve this PR.
