@@ -23,7 +23,6 @@ ROOT_DIR = (SCRIPT_DIR / "../../..").resolve()
 CACHE_DIR = (ROOT_DIR / ".llm_cache").resolve()
 # skip non-doc dirs, same set as update_documentation.py
 BLACKLISTED_DIRS = {
-    "templates",
     "includes",
     "theme",
     "_meta",

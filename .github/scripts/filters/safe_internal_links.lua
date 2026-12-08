@@ -10,6 +10,19 @@ local function lbl(id)
   return 'label("' .. id:gsub('[\\"]', '\\%0') .. '")'
 end
 
+-- Word bookmarks arrive as empty anchor spans (`[]{#_Toc123 .anchor}`). The
+-- typst writer emits a bare `<id>`, which attaches to whatever precedes it:
+-- nothing at the start of a paragraph/link ("label is not attached to
+-- anything"), or the previous image when two sit in a row ("content labelled
+-- multiple times"). Give each its own invisible element to attach to, so the
+-- warning goes and links to it still resolve.
+function Span(el)
+  if #el.content > 0 or not el.identifier:match("^[%w_:%.%-]+$") then
+    return nil
+  end
+  return pandoc.RawInline("typst", "#metadata(none)<" .. el.identifier .. ">")
+end
+
 function Link(el)
   local id = el.target:match("^#(.+)$")
   if not id then
