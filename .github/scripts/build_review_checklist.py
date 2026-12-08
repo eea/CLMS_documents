@@ -74,7 +74,7 @@ def build(changed_paths, deleted=()) -> str:
     lines = [
         "## 📚 CLMS Technical Library — pre-release",
         "",
-        "Everything ticked below goes to the test site. Untick what isn't ready yet; it'll stay on develop.",
+        "Everything ticked below goes to the test site. Documents start unticked: tick the ones that are ready; the rest stay on develop.",
         "Then click **Ready for review**.",
         "",
         # Keep the blank line above, or GitHub turns the text into a heading.
@@ -94,13 +94,13 @@ def build(changed_paths, deleted=()) -> str:
         lines.append("")
         lines.append(f"### {product}")
         for stem, removed in sorted(products[product]):
-            lines.append(f"- [x] {stem}{REMOVED_SUFFIX if removed else ''}")
+            lines.append(f"- [ ] {stem}{REMOVED_SUFFIX if removed else ''}")
 
     lines += [END, "", "---", ""]
     if any(removed for docs in products.values() for _, removed in docs):
         lines += [
             "<sub>(removed) means it was deleted on develop. "
-            "Leave it ticked to delete it from test too.</sub>",
+            "Tick it to delete it from test too.</sub>",
             "",
         ]
     lines.append(
