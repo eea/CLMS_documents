@@ -6,12 +6,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="European Environment Agency (EEA)">
 <meta name="dcterms.date" content="2026-05-26">
-<meta name="keywords" content="CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown, YAML header configuration, file naming conventions, document versioning, RStudio integration">
-<meta name="description" content="This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, and publishing, explaining the integration of project repositories with the central library via Git subtrees. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, and content formatting. It also outlines procedures for local previewing, publishing to the develop branch, and restoring previous document versions, ensuring consistent and efficient documentation practices for all contributors.">
+<meta name="keywords" content="CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown features, YAML header configuration, file naming conventions, document versioning policy, QMD document migration, Quarto reference management, BibTeX citation system">
+<meta name="description" content="This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, publishing, and migrating existing content, explaining Git subtree integration. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, content formatting, and document licensing policies. It also outlines procedures for local previewing, publishing, and document version management, alongside detailed guidelines on Quarto’s advanced features, including structured reference management using BibTeX and custom heading numbering, ensuring consistent and efficient documentation practices for all contributors.">
 
-<title>Editor Guide – Technical Library</title>
+<title>Technical Library - Editor Guideline – Technical Library</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -112,13 +111,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   {
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
-    "headline": "Editor Guide",
-    "description": "This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, and publishing, explaining the integration of project repositories with the central library via Git subtrees. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, and content formatting. It also outlines procedures for local previewing, publishing to the develop branch, and restoring previous document versions, ensuring consistent and efficient documentation practices for all contributors.",
+    "headline": "Technical Library - Editor Guideline",
+    "description": "This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, publishing, and migrating existing content, explaining Git subtree integration. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, content formatting, and document licensing policies. It also outlines procedures for local previewing, publishing, and document version management, alongside detailed guidelines on Quarto’s advanced features, including structured reference management using BibTeX and custom heading numbering, ensuring consistent and efficient documentation practices for all contributors.",
     "datePublished": "May 26, 2026",
     "author": {
       "@type": "Person",
-      "name": "European Environment Agency (EEA)
-"
+      "name": "?meta:author"
     },
     "publisher": {
       "@type": "Organization",
@@ -176,42 +174,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#starting-a-new-document" id="toc-starting-a-new-document" class="nav-link" data-scroll-target="#starting-a-new-document"><span class="header-section-number">2</span> Starting a New Document</a>
   <ul class="collapse">
-  <li><a href="#from-a-template-recommended" id="toc-from-a-template-recommended" class="nav-link" data-scroll-target="#from-a-template-recommended"><span class="header-section-number">2.1</span> From a template (recommended)</a></li>
+  <li><a href="#from-a-template" id="toc-from-a-template" class="nav-link" data-scroll-target="#from-a-template"><span class="header-section-number">2.1</span> From a template</a></li>
   <li><a href="#from-scratch" id="toc-from-scratch" class="nav-link" data-scroll-target="#from-scratch"><span class="header-section-number">2.2</span> From scratch</a></li>
+  <li><a href="#migrating-an-existing-document" id="toc-migrating-an-existing-document" class="nav-link" data-scroll-target="#migrating-an-existing-document"><span class="header-section-number">2.3</span> Migrating an existing document</a></li>
   </ul></li>
   <li><a href="#the-yaml-header" id="toc-the-yaml-header" class="nav-link" data-scroll-target="#the-yaml-header"><span class="header-section-number">3</span> The YAML Header</a>
   <ul class="collapse">
   <li><a href="#required-fields" id="toc-required-fields" class="nav-link" data-scroll-target="#required-fields"><span class="header-section-number">3.1</span> Required fields</a></li>
-  <li><a href="#optional-fields" id="toc-optional-fields" class="nav-link" data-scroll-target="#optional-fields"><span class="header-section-number">3.2</span> Optional fields</a></li>
+  <li><a href="#other-fields" id="toc-other-fields" class="nav-link" data-scroll-target="#other-fields"><span class="header-section-number">3.2</span> Other fields</a></li>
   <li><a href="#system-managed-fields" id="toc-system-managed-fields" class="nav-link" data-scroll-target="#system-managed-fields"><span class="header-section-number">3.3</span> System-managed fields</a></li>
   </ul></li>
-  <li><a href="#writing-content" id="toc-writing-content" class="nav-link" data-scroll-target="#writing-content"><span class="header-section-number">4</span> Writing Content</a>
+  <li><a href="#licence" id="toc-licence" class="nav-link" data-scroll-target="#licence"><span class="header-section-number">4</span> Licence</a></li>
+  <li><a href="#writing-content" id="toc-writing-content" class="nav-link" data-scroll-target="#writing-content"><span class="header-section-number">5</span> Writing Content</a>
   <ul class="collapse">
-  <li><a href="#image-folder-convention" id="toc-image-folder-convention" class="nav-link" data-scroll-target="#image-folder-convention"><span class="header-section-number">4.1</span> Image folder convention</a></li>
-  <li><a href="#page-breaks" id="toc-page-breaks" class="nav-link" data-scroll-target="#page-breaks"><span class="header-section-number">4.2</span> Page breaks</a></li>
-  <li><a href="#complex-table-layouts" id="toc-complex-table-layouts" class="nav-link" data-scroll-target="#complex-table-layouts"><span class="header-section-number">4.3</span> Complex table layouts</a></li>
+  <li><a href="#image-folder-convention" id="toc-image-folder-convention" class="nav-link" data-scroll-target="#image-folder-convention"><span class="header-section-number">5.1</span> Image folder convention</a></li>
+  <li><a href="#page-breaks" id="toc-page-breaks" class="nav-link" data-scroll-target="#page-breaks"><span class="header-section-number">5.2</span> Page breaks</a></li>
+  <li><a href="#captions" id="toc-captions" class="nav-link" data-scroll-target="#captions"><span class="header-section-number">5.3</span> Captions</a></li>
+  <li><a href="#complex-table-layouts" id="toc-complex-table-layouts" class="nav-link" data-scroll-target="#complex-table-layouts"><span class="header-section-number">5.4</span> Complex table layouts</a></li>
+  <li><a href="#manual-heading-numbering" id="toc-manual-heading-numbering" class="nav-link" data-scroll-target="#manual-heading-numbering"><span class="header-section-number">5.5</span> Manual heading numbering</a></li>
   </ul></li>
-  <li><a href="#editing-and-previewing-locally" id="toc-editing-and-previewing-locally" class="nav-link" data-scroll-target="#editing-and-previewing-locally"><span class="header-section-number">5</span> Editing and Previewing Locally</a>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">6</span> References</a>
   <ul class="collapse">
-  <li><a href="#open-the-project-in-rstudio" id="toc-open-the-project-in-rstudio" class="nav-link" data-scroll-target="#open-the-project-in-rstudio"><span class="header-section-number">5.1</span> Open the project in RStudio</a></li>
-  <li><a href="#preview-your-document" id="toc-preview-your-document" class="nav-link" data-scroll-target="#preview-your-document"><span class="header-section-number">5.2</span> Preview your document</a></li>
-  <li><a href="#render-the-full-project" id="toc-render-the-full-project" class="nav-link" data-scroll-target="#render-the-full-project"><span class="header-section-number">5.3</span> Render the full project</a></li>
+  <li><a href="#using-a-bibtex-file-optional" id="toc-using-a-bibtex-file-optional" class="nav-link" data-scroll-target="#using-a-bibtex-file-optional"><span class="header-section-number">6.1</span> Using a BibTeX file (optional)</a></li>
+  <li><a href="#other-methods" id="toc-other-methods" class="nav-link" data-scroll-target="#other-methods"><span class="header-section-number">6.2</span> Other methods</a></li>
   </ul></li>
-  <li><a href="#publishing-to-develop" id="toc-publishing-to-develop" class="nav-link" data-scroll-target="#publishing-to-develop"><span class="header-section-number">6</span> Publishing to Develop</a></li>
-  <li><a href="#folder-and-file-structure" id="toc-folder-and-file-structure" class="nav-link" data-scroll-target="#folder-and-file-structure"><span class="header-section-number">7</span> Folder and File Structure</a></li>
-  <li><a href="#file-naming-and-versioning" id="toc-file-naming-and-versioning" class="nav-link" data-scroll-target="#file-naming-and-versioning"><span class="header-section-number">8</span> File Naming and Versioning</a>
+  <li><a href="#editing-and-previewing-locally" id="toc-editing-and-previewing-locally" class="nav-link" data-scroll-target="#editing-and-previewing-locally"><span class="header-section-number">7</span> Editing and Previewing Locally</a>
   <ul class="collapse">
-  <li><a href="#the-version-suffix" id="toc-the-version-suffix" class="nav-link" data-scroll-target="#the-version-suffix"><span class="header-section-number">8.1</span> The version suffix</a></li>
-  <li><a href="#when-to-create-a-new-major-version" id="toc-when-to-create-a-new-major-version" class="nav-link" data-scroll-target="#when-to-create-a-new-major-version"><span class="header-section-number">8.2</span> When to create a new major version</a></li>
-  <li><a href="#dont-rename-after-publishing" id="toc-dont-rename-after-publishing" class="nav-link" data-scroll-target="#dont-rename-after-publishing"><span class="header-section-number">8.3</span> Don’t rename after publishing</a></li>
+  <li><a href="#open-the-project-in-rstudio" id="toc-open-the-project-in-rstudio" class="nav-link" data-scroll-target="#open-the-project-in-rstudio"><span class="header-section-number">7.1</span> Open the project in RStudio</a></li>
+  <li><a href="#preview-your-document" id="toc-preview-your-document" class="nav-link" data-scroll-target="#preview-your-document"><span class="header-section-number">7.2</span> Preview your document</a></li>
+  <li><a href="#render-the-full-project" id="toc-render-the-full-project" class="nav-link" data-scroll-target="#render-the-full-project"><span class="header-section-number">7.3</span> Render the full project</a></li>
   </ul></li>
-  <li><a href="#restoring-previous-versions" id="toc-restoring-previous-versions" class="nav-link" data-scroll-target="#restoring-previous-versions"><span class="header-section-number">9</span> Restoring Previous Versions</a>
+  <li><a href="#publishing-to-develop" id="toc-publishing-to-develop" class="nav-link" data-scroll-target="#publishing-to-develop"><span class="header-section-number">8</span> Publishing to Develop</a></li>
+  <li><a href="#folder-and-file-structure" id="toc-folder-and-file-structure" class="nav-link" data-scroll-target="#folder-and-file-structure"><span class="header-section-number">9</span> Folder and File Structure</a></li>
+  <li><a href="#file-naming-versioning-and-changelog" id="toc-file-naming-versioning-and-changelog" class="nav-link" data-scroll-target="#file-naming-versioning-and-changelog"><span class="header-section-number">10</span> File Naming, Versioning, and Changelog</a>
   <ul class="collapse">
-  <li><a href="#commands" id="toc-commands" class="nav-link" data-scroll-target="#commands"><span class="header-section-number">9.1</span> Commands</a></li>
-  <li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link" data-scroll-target="#when-to-use-it"><span class="header-section-number">9.2</span> When to use it</a></li>
+  <li><a href="#the-version-suffix" id="toc-the-version-suffix" class="nav-link" data-scroll-target="#the-version-suffix"><span class="header-section-number">10.1</span> The version suffix</a></li>
+  <li><a href="#when-to-create-a-new-major-version" id="toc-when-to-create-a-new-major-version" class="nav-link" data-scroll-target="#when-to-create-a-new-major-version"><span class="header-section-number">10.2</span> When to create a new major version</a></li>
+  <li><a href="#dont-rename-after-publishing" id="toc-dont-rename-after-publishing" class="nav-link" data-scroll-target="#dont-rename-after-publishing"><span class="header-section-number">10.3</span> Don’t rename after publishing</a></li>
+  <li><a href="#the-change-log" id="toc-the-change-log" class="nav-link" data-scroll-target="#the-change-log"><span class="header-section-number">10.4</span> The change log</a></li>
   </ul></li>
-  <li><a href="#release-path" id="toc-release-path" class="nav-link" data-scroll-target="#release-path"><span class="header-section-number">10</span> Release Path</a></li>
-  <li><a href="#change-log" id="toc-change-log" class="nav-link" data-scroll-target="#change-log"><span class="header-section-number">11</span> Change Log</a></li>
+  <li><a href="#restoring-previous-versions" id="toc-restoring-previous-versions" class="nav-link" data-scroll-target="#restoring-previous-versions"><span class="header-section-number">11</span> Restoring Previous Versions</a>
+  <ul class="collapse">
+  <li><a href="#commands" id="toc-commands" class="nav-link" data-scroll-target="#commands"><span class="header-section-number">11.1</span> Commands</a></li>
+  <li><a href="#when-to-use-it" id="toc-when-to-use-it" class="nav-link" data-scroll-target="#when-to-use-it"><span class="header-section-number">11.2</span> When to use it</a></li>
+  </ul></li>
+  <li><a href="#release-path" id="toc-release-path" class="nav-link" data-scroll-target="#release-path"><span class="header-section-number">12</span> Release Path</a></li>
+  <li><a href="#change-log" id="toc-change-log" class="nav-link" data-scroll-target="#change-log"><span class="header-section-number">13</span> Change Log</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="guidelines_editor-manual_v1.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
@@ -225,7 +233,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     // don't render an empty "Version" heading, and when the doc has no
     // title-meta block at all (nothing to append to). Quarto renders an unset
     // meta key as the placeholder "?meta:version", so treat that as empty too.
-    const raw = `1.3.0`.trim();
+    const raw = `1.4.0`.trim();
     const version = raw.startsWith("?meta:") ? "" : raw;
     const titleMetaEl = document.querySelector(".quarto-title-meta");
     if (!version || !titleMetaEl) return;
@@ -233,7 +241,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     wrapperDiv.innerHTML = `
         <div class="quarto-title-meta-heading">Version</div>
         <div class="quarto-title-meta-contents">
-          <p>1.3.0</p>
+          <p>1.4.0</p>
         </div>
       `;
     titleMetaEl.appendChild(wrapperDiv);
@@ -242,25 +250,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Editor Guide</h1>
-<p class="subtitle lead">Copernicus Land Monitoring Service - Technical Library</p>
+<h1 class="title">Technical Library - Editor Guideline</h1>
+<p class="subtitle lead">Copernicus Land Monitoring Service</p>
 </div>
 
 <div>
   <div class="description">
-    This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, and publishing, explaining the integration of project repositories with the central library via Git subtrees. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, and content formatting. It also outlines procedures for local previewing, publishing to the <code>develop</code> branch, and restoring previous document versions, ensuring consistent and efficient documentation practices for all contributors.
+    This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, publishing, and migrating existing content, explaining Git subtree integration. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, content formatting, and document licensing policies. It also outlines procedures for local previewing, publishing, and document version management, alongside detailed guidelines on Quarto’s advanced features, including structured reference management using BibTeX and custom heading numbering, ensuring consistent and efficient documentation practices for all contributors.
   </div>
 </div>
 
 
 <div class="quarto-title-meta column-page-left">
 
-    <div>
-    <div class="quarto-title-meta-heading">Author</div>
-    <div class="quarto-title-meta-contents">
-             <p>European Environment Agency (EEA) </p>
-          </div>
-  </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
@@ -276,7 +278,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
   <div class="keywords">
     <div class="block-title">Keywords</div>
-    <p>CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown, YAML header configuration, file naming conventions, document versioning, RStudio integration</p>
+    <p>CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown features, YAML header configuration, file naming conventions, document versioning policy, QMD document migration, Quarto reference management, BibTeX citation system</p>
   </div>
 </div>
 
@@ -292,6 +294,7 @@ Kongens Nytorv 6<br>
 Denmark<br>
 <a href="https://land.copernicus.eu/"><strong>https://land.copernicus.eu/</strong></a></p>
 </div>
+<p>This guide is for editors writing and publishing documents in the CLMS Technical Library. It covers the day-to-day workflow: starting a document from a template, previewing it locally, publishing it to the library, and keeping it in step with the central repository.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -302,7 +305,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>This guide assumes your project is already integrated with the Technical Library - the <code>DOCS/</code> subtree is in place and the Git aliases are configured. If that setup isn’t done yet, see the <a href="guidelines_setup-guide_v1.html">Setup Guide</a> first.</p>
+<p>This guide assumes your project is already integrated with the Technical Library - the <code>DOCS/</code> subtree is in place and the Git aliases are configured. If that setup isn’t done yet, see the <a href="guidelines_setup-guide_v1.html">Setup Guideline</a> first.</p>
 </div>
 </div>
 <script type="application/ld+json">
@@ -336,8 +339,8 @@ Note
 </section>
 <section id="starting-a-new-document" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Starting a New Document</h1>
-<section id="from-a-template-recommended" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="from-a-template-recommended"><span class="header-section-number">2.1</span> From a template (recommended)</h2>
+<section id="from-a-template" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="from-a-template"><span class="header-section-number">2.1</span> From a template</h2>
 <p>Pick the template that matches your document type:</p>
 <ul>
 <li><code>CLMS_Template_ATBD.qmd</code> - Algorithm Theoretical Basis Document, for the scientific and technical foundations of a data product</li>
@@ -370,33 +373,47 @@ Tip
 <p>Templates save time even when they don’t feel like an exact fit - the YAML header and section structure are the main things you’d otherwise need to set up manually.</p>
 </div>
 </div>
-<p>Migrating an existing <code>.docx</code>? See the Migration Guide [TBD link].</p>
+</section>
+<section id="migrating-an-existing-document" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="migrating-an-existing-document"><span class="header-section-number">2.3</span> Migrating an existing document</h2>
+<p>Migrate when you already have substantial content in an existing <code>.qmd</code> file; start from a template when you don’t. An existing <code>.qmd</code> can be dropped into the library as-is, but it needs to be adapted first.</p>
+<ol type="1">
+<li><p><strong>Copy.</strong> Place the existing <code>.qmd</code> in <code>DOCS/&lt;product&gt;/</code> and rename it with the pattern above, e.g.&nbsp;<code>CLMS_HRL-Forest_PUM_v1.qmd</code>.</p></li>
+<li><p><strong>Trim the YAML header</strong> down to <code>title</code>, <code>subtitle</code>, <code>category</code>, and <code>date</code> if needed.</p></li>
+<li><p><strong>Move the images</strong> into the sibling <code>&lt;document-name&gt;-media/</code> folder and make every reference relative. Check that the file extension case matches what is on disk: a <code>.PNG</code> referenced as <code>.png</code> renders locally but breaks the published build.</p></li>
+<li><p><strong>Verify</strong> with a local render and the frontmatter check before publishing:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quarto</span> render DOCS/<span class="op">&lt;</span>product<span class="op">&gt;</span>/<span class="op">&lt;</span>document<span class="op">&gt;</span>_v1.qmd</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> .github/scripts/validate_qmd_files.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ol>
 </section>
 </section>
 <section id="the-yaml-header" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> The YAML Header</h1>
-<p>If you copied a template, the header is pre-filled - just update <code>title</code>, <code>subtitle</code>, <code>date</code>, and <code>product-name</code>.</p>
+<p>If you copied a template, the header is pre-filled - just update <code>title</code>, <code>category</code>, and <code>date</code>.</p>
 <section id="required-fields" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="required-fields"><span class="header-section-number">3.1</span> Required fields</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> </span><span class="st">"HRL Forest"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">subtitle</span><span class="kw">:</span><span class="at"> </span><span class="st">"High Resolution Layer - Forest Type"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">category</span><span class="kw">:</span><span class="at"> products</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> </span><span class="st">"2026-01-27"</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">title</span><span class="kw">:</span><span class="at"> HRL Forest - Product User Manual</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">subtitle</span><span class="kw">:</span><span class="at"> Copernicus Land Monitoring Service</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">category</span><span class="kw">:</span><span class="at"> products</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">date</span><span class="kw">:</span><span class="at"> </span><span class="st">'2026-01-27'</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="pp">---</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><code>title</code> - short product name, appears as the document title</li>
-<li><code>subtitle</code> - full product name or document type description</li>
-<li><code>category</code> - one of <code>products</code>, <code>guidelines</code>, <code>reports</code>, <code>uncategorized</code>, <code>non-browsable</code></li>
-<li><code>date</code> - publication or last-updated date in ISO format</li>
+<li><code>subtitle</code> - default is ‘Copernicus Land Monitoring Service’</li>
+<li><code>category</code>:
+<ul>
+<li><code>products</code> - product documentation (such as PUM, ATBD, Nomenclature Guideline)</li>
+<li><code>guidelines</code> - guidance that applies across products (such as Editor Guideline)</li>
+</ul></li>
+<li><code>date</code> - publication or last-updated date in ISO format e.g.&nbsp;‘2026-05-26’</li>
 </ul>
 </section>
-<section id="optional-fields" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="optional-fields"><span class="header-section-number">3.2</span> Optional fields</h2>
+<section id="other-fields" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="other-fields"><span class="header-section-number">3.2</span> Other fields</h2>
 <ul>
-<li><code>type</code> - how the document is built. Leave it out for ordinary documents. Set <code>type: dashboard</code> for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or changelog. New types are added by a Technical Library owner.</li>
-<li><code>product-name</code> - used internally for metadata and indexing</li>
-<li><code>template-version</code> - records which template version was used as the starting point. Set automatically when copying a template; don’t edit it manually.</li>
+<li><code>bibliography: bibliography.bib</code> - points to the BibTeX file holding the document’s references. With it declared, you cite an entry in the body as <code>@key</code> and the reference list is generated automatically at render time. The file sits in the product folder, next to the document; see <a href="#using-a-bibtex-file-optional">Using a BibTeX file (optional)</a> under <a href="#references">References</a> below.</li>
+<li><code>type</code> - how the document is built. Leave it out for ordinary documents. Set <code>type: dashboard</code> for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or change log. New types are added by a Technical Library owner.</li>
 </ul>
 </section>
 <section id="system-managed-fields" class="level2" data-number="3.3">
@@ -408,57 +425,106 @@ Tip
 </ul>
 </section>
 </section>
-<section id="writing-content" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Writing Content</h1>
-<p>Markdown basics - headings, lists, links, images, tables, equations, footnotes, diagrams - are covered in the <a href="https://quarto.org/docs/authoring/markdown-basics.html">Quarto Markdown guide</a>. This chapter covers only what’s specific to this system.</p>
-<section id="image-folder-convention" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="image-folder-convention"><span class="header-section-number">4.1</span> Image folder convention</h2>
-<p>Images go in <code>&lt;your-document-name&gt;-media/</code>, referenced with relative paths:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="licence" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Licence</h1>
+<p><strong>All documents published in the Technical Library are released under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>.</strong> That covers every document type - ATBDs, PUMs, guidelines and reports - and every major version of each.</p>
+<p>Copyright belongs to the European Union, which owns the Copernicus programme. The EEA publishes these documents on the Union’s behalf, so the documents carry the usual line: © European Union, Copernicus Land Monitoring Service &lt;year&gt;, European Environment Agency (EEA).</p>
+<p>You don’t add the licence yourself. The library build applies CC BY 4.0 to every page, both as the visible licence line and in the machine-readable metadata. Leave any <code>license</code> field out of your YAML header.</p>
+<p>If your document contains material that cannot be redistributed under CC BY 4.0 - third-party data, or a figure or table taken from a source with more restrictive terms - remove it, or clear it with a Technical Library owner before the document is published to <code>develop</code>.</p>
 </section>
-<section id="page-breaks" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="page-breaks"><span class="header-section-number">4.2</span> Page breaks</h2>
+<section id="writing-content" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Writing Content</h1>
+<p>Markdown basics - headings, lists, links, images, tables, equations, footnotes, diagrams - are covered in the <a href="https://quarto.org/docs/authoring/markdown-basics.html">Quarto Markdown guide</a>. This chapter covers only what’s specific to this system.</p>
+<section id="image-folder-convention" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="image-folder-convention"><span class="header-section-number">5.1</span> Image folder convention</h2>
+<p>Images go in <code>&lt;your-document-name&gt;-media/</code>, referenced with relative paths:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="al">![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="page-breaks" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="page-breaks"><span class="header-section-number">5.2</span> Page breaks</h2>
 <p>Use the Quarto shortcode to insert a page break in PDF output:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>{{&lt; pagebreak &gt;}}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Note that <code>---</code> renders as a horizontal rule, not a page break.</p>
 </section>
-<section id="complex-table-layouts" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="complex-table-layouts"><span class="header-section-number">4.3</span> Complex table layouts</h2>
+<section id="captions" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="captions"><span class="header-section-number">5.3</span> Captions</h2>
+<p>Add <strong>table captions</strong> inside a <code>.tbl-caption</code> block container above the table:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.tbl-caption}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>Table 1: Applicable project documents</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Document <span class="pp">|</span> Version <span class="pp">|</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="pp">|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> AD01     <span class="pp">|</span> 1.0     <span class="pp">|</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="complex-table-layouts" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="complex-table-layouts"><span class="header-section-number">5.4</span> Complex table layouts</h2>
 <p>For tables with merged cells, nested content, or custom styling, use HTML tables directly in your <code>.qmd</code> file. Both the HTML output and Typst-rendered PDF handle them well.</p>
 <p>Standard Markdown tables have limited formatting options. HTML tables let you control exactly how things look - column widths, cell colours, text alignment, borders - using inline CSS:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;table style="width: 100%; border-collapse: collapse;"&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;thead&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #2c3e50; color: white;"&gt;</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;th colspan="2" style="padding: 10px; text-align: center;"&gt;Product Overview&lt;/th&gt;</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/thead&gt;</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;tbody&gt;</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr&gt;</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;HRL Forest&lt;/td&gt;</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #f2f2f2;"&gt;</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;Water Bodies&lt;/td&gt;</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/tbody&gt;</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/table&gt;</span></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="in">```{=html}</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;table style="width: 100%; border-collapse: collapse;"&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;thead&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #2c3e50; color: white;"&gt;</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;th colspan="2" style="padding: 10px; text-align: center;"&gt;Product Overview&lt;/th&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/thead&gt;</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;tbody&gt;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr&gt;</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;HRL Forest&lt;/td&gt;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;tr style="background-color: #f2f2f2;"&gt;</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc; font-weight: bold;"&gt;Water Bodies&lt;/td&gt;</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="in">      &lt;td style="padding: 8px; border: 1px solid #ccc;"&gt;Active&lt;/td&gt;</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="in">    &lt;/tr&gt;</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="in">  &lt;/tbody&gt;</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="in">&lt;/table&gt;</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="manual-heading-numbering" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="manual-heading-numbering"><span class="header-section-number">5.5</span> Manual heading numbering</h2>
+<p>Headings are numbered automatically and continuously through the document. If you need different numbering, e.g.&nbsp;when it should correspond to the hierarchical LC/LU classes, add <code>{.unnumbered}</code> to the heading and write the number into the heading text yourself:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Description of mapping features</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. Urban{.unnumbered}</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The heading is rendered exactly as written and no longer takes part in the automatic numbering, so the next numbered heading carries on from where the previous one left off. Because the number is now part of the heading text, Quarto cannot track it: if you later insert or reorder headings, update the manual numbers yourself.</p>
 </section>
 </section>
-<section id="editing-and-previewing-locally" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Editing and Previewing Locally</h1>
-<section id="open-the-project-in-rstudio" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="open-the-project-in-rstudio"><span class="header-section-number">5.1</span> Open the project in RStudio</h2>
+<section id="references" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> References</h1>
+<p>The method used to manage references is up to the editor. However, every reference must contain at least the following elements: <strong>author or organisation</strong>, <strong>year</strong>, <strong>title</strong>, <strong>URL</strong>. Further elements, such as journal, publisher, volume, pages, DOI, may be added where they apply.</p>
+<section id="using-a-bibtex-file-optional" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="using-a-bibtex-file-optional"><span class="header-section-number">6.1</span> Using a BibTeX file (optional)</h2>
+<p>Add a BibTeX file to the product’s document folder as <code>bibliography.bib</code>. One BibTeX file holds the references used by all documents related to the product. You can write the BibTeX by hand or export it from a reference manager such as Zotero (File &gt; Export Library).</p>
+<p>Cite with the <code>@key</code> syntax in the body, where <code>key</code> is the entry key in the <code>.bib</code> file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>...as described by Rivas-Martínez <span class="co">[</span><span class="ot">@rivas1990</span><span class="co">]</span>.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <a href="https://quarto.org/docs/authoring/citations.html#sec-citations">Citation Syntax</a> for different examples of usage.</p>
+<p>To pick an entry from the file instead of typing its key from memory, switch the editor to visual mode with the <strong>Source / Visual</strong> toggle at the top-left of the editor pane and type <code>@</code> - a popup lists the entries in <code>bibliography.bib</code> and narrows down as you type. The popup exists only in visual mode; in source mode <code>@</code> is plain text and the key has to be typed out.</p>
+<p>Only entries that are actually cited in the text appear in the rendered reference list, which is generated automatically. No need to add a <code># References</code> chapter.</p>
+</section>
+<section id="other-methods" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="other-methods"><span class="header-section-number">6.2</span> Other methods</h2>
+<p>Without a BibTeX file, references are written as plain text in the document.</p>
+<p><strong>Reference list.</strong> Write the entries under a <code># References</code> chapter at the end of the document and point to them in the text by name or number, e.g.&nbsp;“(Rivas-Martínez 1990)”. The entries are ordinary text: the page shows exactly what you wrote, with no formatting or numbering applied and no links between the text and the list. Adding, removing or reordering a reference therefore means updating both the entry and every place in the text that points to it.</p>
+<p><strong>Footnotes.</strong> Insert the full reference as a footnote where it is cited. Quarto generates the markers and the note text, so there is no separate list to maintain; in the HTML output the notes are collected in a footnotes section at the bottom of the document, in the PDF they appear at the foot of the page where they are cited.</p>
+</section>
+</section>
+<section id="editing-and-previewing-locally" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Editing and Previewing Locally</h1>
+<section id="open-the-project-in-rstudio" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="open-the-project-in-rstudio"><span class="header-section-number">7.1</span> Open the project in RStudio</h2>
 <ol type="1">
 <li>Open RStudio</li>
 <li><strong>File &gt; Open Project…</strong> and select the root folder of your project</li>
 <li>Navigate to <code>DOCS/</code> and open the <code>.qmd</code> file you want to edit</li>
 </ol>
 </section>
-<section id="preview-your-document" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="preview-your-document"><span class="header-section-number">5.2</span> Preview your document</h2>
+<section id="preview-your-document" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="preview-your-document"><span class="header-section-number">7.2</span> Preview your document</h2>
 <p>Click the <strong>Render</strong> button at the top of the editor pane to render HTML or PDF:</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -484,10 +550,10 @@ Tip
 </figure>
 </div>
 </section>
-<section id="render-the-full-project" class="level2" data-number="5.3">
-<h2 data-number="5.3" class="anchored" data-anchor-id="render-the-full-project"><span class="header-section-number">5.3</span> Render the full project</h2>
+<section id="render-the-full-project" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="render-the-full-project"><span class="header-section-number">7.3</span> Render the full project</h2>
 <p>To render all documents and preview the complete library locally:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-preview</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -503,16 +569,16 @@ Tip
 </div>
 </section>
 </section>
-<section id="publishing-to-develop" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Publishing to Develop</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add DOCS/</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"docs: update [brief description]"</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="publishing-to-develop" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Publishing to Develop</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> add DOCS/</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> commit <span class="at">-m</span> <span class="st">"docs: update [brief description]"</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>After the pipeline runs, check your document at: <a href="https://eea.github.io/CLMS_documents/develop/index.html" class="uri">https://eea.github.io/CLMS_documents/develop/index.html</a></p>
 <p>Navigation, cross-links, and the sidebar TOC can behave differently than in your local RStudio preview - worth a quick look before calling it done.</p>
 </section>
-<section id="folder-and-file-structure" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Folder and File Structure</h1>
+<section id="folder-and-file-structure" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Folder and File Structure</h1>
 <pre class="text"><code>DOCS/
 ├── _meta/                            # Scripts, config, metadata - do not edit
 ├── includes/                         # Quarto include files - do not edit
@@ -526,48 +592,88 @@ Tip
 └── ...</code></pre>
 <p>Your work lives in <code>DOCS/</code> directly: one <code>.qmd</code> file per document, plus a matching <code>-media/</code> folder for images and diagrams. The four managed subdirectories (<code>_meta/</code>, <code>includes/</code>, <code>templates/</code>, <code>theme/</code>) are updated centrally - don’t edit them.</p>
 </section>
-<section id="file-naming-and-versioning" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> File Naming and Versioning</h1>
-<section id="the-version-suffix" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="the-version-suffix"><span class="header-section-number">8.1</span> The version suffix</h2>
+<section id="file-naming-versioning-and-changelog" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> File Naming, Versioning, and Changelog</h1>
+<section id="the-version-suffix" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="the-version-suffix"><span class="header-section-number">10.1</span> The version suffix</h2>
 <p>The <code>_v&lt;N&gt;</code> suffix in the filename is the major version - the only version number you control. Minor and patch versions are assigned automatically by AI at library release time based on the scope of changes: small corrections get a patch bump (<code>2.3.5 → 2.3.6</code>), new or revised sections get a minor bump (<code>2.3.0 → 2.4.0</code>). A new file <code>CLMS_HRL-Forest_PUM_v3.qmd</code> starts at <code>3.0.0</code> at its first release. You never set a version number in YAML.</p>
+<p>Version numbers are assigned only when your changes reach <code>main</code>, i.e.&nbsp;at the public release. Publishing to <code>develop</code>, or promoting to <code>test</code>, assigns nothing - the document keeps its previous version until the release build runs.</p>
 </section>
-<section id="when-to-create-a-new-major-version" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="when-to-create-a-new-major-version"><span class="header-section-number">8.2</span> When to create a new major version</h2>
-<p>Edit the existing file for most changes. Create a new major version only when you need to:</p>
+<section id="when-to-create-a-new-major-version" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="when-to-create-a-new-major-version"><span class="header-section-number">10.2</span> When to create a new major version</h2>
+<p>Most changes are an edit to the existing file - the system bumps the minor or patch version for you. Create a new <code>_v&lt;N&gt;</code> file only when the <strong>old version has to stay available exactly as it is</strong>, for example when you:</p>
 <ul>
-<li>rewrite most of the content</li>
-<li>make breaking structural changes</li>
-<li>keep the previous version available as a stable reference</li>
+<li>work on a new product release</li>
+<li>need the earlier release to keep being citable as a stable reference</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Both versions stay in the library and evolve independently from that point on.</p>
+<p>Creating one is a fork, not an update. Copy the file and its media folder, and from that point the two documents are independent: separate version numbers, separate change logs, and no link between them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The copied filename must carry the new major version (<code>_v3</code> above); the new document then starts at <code>N.0.0</code> at its first release, while the old one keeps its own history.</p>
 </section>
-<section id="dont-rename-after-publishing" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="dont-rename-after-publishing"><span class="header-section-number">8.3</span> Don’t rename after publishing</h2>
+<section id="dont-rename-after-publishing" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="dont-rename-after-publishing"><span class="header-section-number">10.3</span> Don’t rename after publishing</h2>
 <p>The filename becomes part of the document’s URL. Renaming breaks links and cross-references. If a significant revision is needed, create a new major version rather than renaming.</p>
 </section>
+<section id="the-change-log" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="the-change-log"><span class="header-section-number">10.4</span> The change log</h2>
+<p>You don’t write the change log. The system generates it at release time and appends a <strong>Change Log</strong> section to the end of your document - a table of date, version, and summary entries:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 19%">
+<col style="width: 53%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Version</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2026-11-06</td>
+<td>2.1.0</td>
+<td>Reworded the coverage section and corrected the tile table</td>
+</tr>
+<tr class="even">
+<td>2026-07-24</td>
+<td>2.0.0</td>
+<td>First published version</td>
+</tr>
+</tbody>
+</table>
+<p>At each release - that is, when a change reaches <code>main</code>, in the same step that assigns the version number - the pipeline compares the document against its last release and writes a short summary of what changed, storing the entry under the new version. A document with no previous release gets an initial entry instead.</p>
+<p>The stored history is what the library build renders, newest entry first, as the <strong>Change Log</strong> section appended after your content. Because it comes from stored history rather than the current diff, it shows up in every built version of the page (<code>develop</code>, <code>test</code> and <code>main</code> alike) - you just won’t see your own change there until it has been released. At most the last 20 entries are kept.</p>
+<p>What this means in practice:</p>
+<ul>
+<li><strong>Nothing to add to the source.</strong> There is no <code>changelog</code> field and no section to maintain.</li>
+<li><strong>Write descriptive commits.</strong> The summary is derived from the diff, so focused changes produce a clearer entry.</li>
+<li><strong>It’s absent from your local preview.</strong> <code>quarto render</code> doesn’t run the library build, so the section only appears on a built page. This document has one too - see its <a href="#change-log">Change Log</a> at the end of the published page.</li>
+<li><strong>Some documents have none.</strong> Interactive pages (<code>type: dashboard</code>) opt out of the change log. Leave <code>type</code> unset unless the document really is one.</li>
+</ul>
 </section>
-<section id="restoring-previous-versions" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Restoring Previous Versions</h1>
+</section>
+<section id="restoring-previous-versions" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Restoring Previous Versions</h1>
 <p>Restore pulls a published version of a document into your local working copy. It doesn’t roll back the library - think of it as “pick up from version X,” not “undo to version X.”</p>
-<section id="commands" class="level2" data-number="9.1">
-<h2 data-number="9.1" class="anchored" data-anchor-id="commands"><span class="header-section-number">9.1</span> Commands</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list-all</span>                                 <span class="co"># all published documents</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd     <span class="co"># versions of one file</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      <span class="co"># specific version</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--latest</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd   <span class="co"># latest published version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="commands" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="commands"><span class="header-section-number">11.1</span> Commands</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list-all</span>                                 <span class="co"># all published documents</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--list</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd     <span class="co"># versions of one file</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      <span class="co"># specific version</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> docs-restore <span class="at">--latest</span> DOCS/CLMS_HRL-Forest_PUM_v2.qmd   <span class="co"># latest published version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="when-to-use-it" class="level2" data-number="9.2">
-<h2 data-number="9.2" class="anchored" data-anchor-id="when-to-use-it"><span class="header-section-number">9.2</span> When to use it</h2>
+<section id="when-to-use-it" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="when-to-use-it"><span class="header-section-number">11.2</span> When to use it</h2>
 <p><strong>Recover deleted content.</strong> You removed a section locally and need it back. Restore the last published version, copy out what you need, then carry on with your current version.</p>
 <p><strong>Something went wrong in a recent edit.</strong> Restore an earlier version (e.g.&nbsp;<code>2.1.0</code>) and work forward from there rather than trying to untangle the current state.</p>
 <p><strong>Resurrect a deleted file.</strong> If a file was removed from the project but still exists in the library history, <code>--list-all</code> will find it. Restore brings it back into <code>DOCS/</code> as if nothing happened.</p>
 </section>
 </section>
-<section id="release-path" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Release Path</h1>
+<section id="release-path" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Release Path</h1>
 <p>Once you publish to <code>develop</code>, the rest of the process belongs to Technical Library owners. Getting from develop to public requires two separate pull requests, each reviewed and approved by a second owner before it merges.</p>
 <table class="caption-top table">
 <thead>
@@ -595,8 +701,8 @@ Tip
 
 
 </section>
-<section id="change-log" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Change Log</h1>
+<section id="change-log" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Change Log</h1>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 15%">
@@ -612,11 +718,20 @@ Tip
 </thead>
 <tbody>
 <tr class="odd">
+<td>2026-12-08</td>
+<td>1.4.0</td>
+<td>• Added document migration instructions for existing .qmd files
+• Added guidance on using BibTeX files for automated reference management
+• Added instructions for manual heading numbering and Quarto shortcodes
+• Clarified automated changelog generation and versioning rules
+• Updated YAML header specifications and licence details</td>
+</tr>
+<tr class="even">
 <td>2026-10-29</td>
 <td>1.3.0</td>
 <td>Updated YAML frontmatter guidelines to include a new 'category' field as required and a new 'type' field as optional, detailing their usage. Removed the `description` field from the document's own metadata.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>2026-06-03</td>
 <td>1.2.0</td>
 <td>• Major restructuring and rewrite of the manual to focus on practical editing aspects for the CLMS Technical Library.
@@ -625,7 +740,7 @@ Tip
 • Added new simplified sections on document lifecycle, publishing flow, folder and file structure, naming conventions, versioning, and restoring previous versions.
 • Updated the document date.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>2026-02-10</td>
 <td>1.1.0</td>
 <td>• Extended explanation for `git docs-restore` functionality.
@@ -633,7 +748,7 @@ Tip
 • Added more precise instructions.
 • Minor edits to wording in various sections.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>2025-12-03</td>
 <td>1.0.0</td>
 <td>Initial release</td>

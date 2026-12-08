@@ -1,12 +1,8 @@
 # CLMS Product Filenaming - Design Principles
 
-Copernicus Land Monitoring Service - Technical Library
+Copernicus Land Monitoring Service
 
 This document outlines the design principles and mandatory conventions for filenaming all new Copernicus Land Monitoring Service (CLMS) products, including reprocessings and new versions. It establishes a consistent, machine-parseable structure, detailing rules for character sets, delimiters, field order, and simplified temporal encoding, alongside spatial definitions and product versioning. The guidelines ensure uniformity across the entire CLMS portfolio, facilitating data discovery, integration, and management for scientists, regulators, and data engineers. Adherence to these principles is crucial for maintaining data consistency within the Copernicus Land Data Store.
-
-Author
-
-European Environment Agency (EEA)
 
 Published
 
@@ -355,7 +351,7 @@ Some aspects genuinely differ between product families and should not be forced 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-11-27 | 1.2.0 | Revised Principle 8 on 'Temporal Coverage', consolidating aggregated, status, and timeseries product temporal formats into a single 'Period' format (\`YYYYMMDDPHHMMSS\`) without a prefix. This change necessitated updating numerous filename examples and relevant rule descriptions across the document for consistency. |
+| 2026-12-08 | 1.2.0 | • Updated Principle 8 to replace status prefix 'S{YYYY}' with ISO period format '{YYYY}0101P1Y' • Revised compliant examples across multiple product categories • Updated publication date in YAML frontmatter • Refined documentation definitions for temporal situation categories |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Design Principles' document, detailing rules for filename structure, allowed characters, delimiters, field order, and product-specific tokens. |
 
 Back to top

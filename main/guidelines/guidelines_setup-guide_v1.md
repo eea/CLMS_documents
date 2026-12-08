@@ -1,5 +1,5 @@
-# Setup Guide
-European Environment Agency (EEA)
+# Technical Library - Repository Setup Guideline
+
 2026-05-26
 
 - [<span class="toc-section-number">1</span> What This Sets
@@ -20,6 +20,17 @@ European Environment Agency (EEA)
 - [<span class="toc-section-number">5</span> Handoff
   Checklist](#handoff-checklist)
 
+This guide is for the person maintaining a project repository. It is a
+one-time, administrator-level setup: it links that repository to the
+CLMS Technical Library, so its documentation can be written, previewed
+and published alongside the rest of the library.
+
+> [!NOTE]
+>
+> Editors don’t need this page. Once the setup below is in place, they
+> work entirely from the [Editor
+> Guideline](guidelines_editor-manual_v1.html).
+
 # What This Sets Up
 
 Running through this guide integrates an existing project repository
@@ -31,7 +42,8 @@ with the CLMS Technical Library. The result is:
   `git docs-preview`, `git docs-restore`) for day-to-day documentation
   workflow
 
-Once done, editors can follow the Editor Guide to create and publish
+Once done, editors can follow the [Editor
+Guideline](guidelines_editor-manual_v1.html) to create and publish
 documents. Your work here is a one-time setup.
 
 # Prerequisites
@@ -44,7 +56,7 @@ responsibility to install, but useful to pass along:
 
 | Tool | Purpose | Download |
 |----|----|----|
-| RStudio | Writing and previewing `.qmd` files | [posit.co](https://posit.co/download/rstudio-desktop/) |
+| RStudio | Writing and previewing `.qmd` files | [posit.co](https://docs.posit.co/ide/user/download.html) |
 | Quarto | Document rendering engine | [quarto.org](https://quarto.org/docs/get-started/) |
 
 Pandoc is bundled with both RStudio and Quarto - editors don’t need to
@@ -112,10 +124,10 @@ Before passing to editors, confirm:
 
 - [ ] All three integration steps completed without errors
 - [ ] Verification checks above pass
-- [ ] Editors have the Editor Guide link: [Editor
-  Guide](guidelines_editor-manual_v1.html)
+- [ ] Editors have the Editor Guideline link: [Editor
+  Guideline](guidelines_editor-manual_v1.html)
 - [ ] Editors know they need RStudio and Quarto on their machines (see
   [Prerequisites](#prerequisites))
 
-The editors’ starting point is the Editor Guide. They don’t need to
+The editors’ starting point is the Editor Guideline. They don’t need to
 touch anything set up here.

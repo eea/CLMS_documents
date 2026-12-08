@@ -1,12 +1,8 @@
-# Editor Guide
+# Technical Library - Editor Guideline
 
-Copernicus Land Monitoring Service - Technical Library
+Copernicus Land Monitoring Service
 
-This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, and publishing, explaining the integration of project repositories with the central library via Git subtrees. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, and content formatting. It also outlines procedures for local previewing, publishing to the `develop` branch, and restoring previous document versions, ensuring consistent and efficient documentation practices for all contributors.
-
-Author
-
-European Environment Agency (EEA)
+This Editor Manual provides comprehensive guidance for contributing to the Copernicus Land Monitoring Service (CLMS) Technical Library. It details the workflow for document creation, editing, publishing, and migrating existing content, explaining Git subtree integration. The manual covers essential aspects such as document lifecycle management, file naming conventions, YAML header configuration, content formatting, and document licensing policies. It also outlines procedures for local previewing, publishing, and document version management, alongside detailed guidelines on Quarto’s advanced features, including structured reference management using BibTeX and custom heading numbering, ensuring consistent and efficient documentation practices for all contributors.
 
 Published
 
@@ -14,7 +10,7 @@ May 26, 2026
 
 Keywords
 
-CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown, YAML header configuration, file naming conventions, document versioning, RStudio integration
+CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown features, YAML header configuration, file naming conventions, document versioning policy, QMD document migration, Quarto reference management, BibTeX citation system
 
   
 **Contact:**
@@ -25,9 +21,11 @@ Kongens Nytorv 6
 Denmark  
 [**https://land.copernicus.eu/**](https://land.copernicus.eu/)
 
+This guide is for editors writing and publishing documents in the CLMS Technical Library. It covers the day-to-day workflow: starting a document from a template, previewing it locally, publishing it to the library, and keeping it in step with the central repository.
+
 > **NOTE:**
 >
-> This guide assumes your project is already integrated with the Technical Library - the `DOCS/` subtree is in place and the Git aliases are configured. If that setup isn’t done yet, see the [Setup Guide](guidelines_setup-guide_v1.llms.md) first.
+> This guide assumes your project is already integrated with the Technical Library - the `DOCS/` subtree is in place and the Git aliases are configured. If that setup isn’t done yet, see the [Setup Guideline](guidelines_setup-guide_v1.llms.md) first.
 
 # 1 How This Works
 
@@ -51,7 +49,7 @@ Major version bumps are your decision - you create a new file with a bumped `_v<
 
 # 2 Starting a New Document
 
-## 2.1 From a template (recommended)
+## 2.1 From a template
 
 Pick the template that matches your document type:
 
@@ -82,33 +80,49 @@ If neither template fits, create a new `.qmd` file directly in `DOCS/`, followin
 >
 > Templates save time even when they don’t feel like an exact fit - the YAML header and section structure are the main things you’d otherwise need to set up manually.
 
-Migrating an existing `.docx`? See the Migration Guide \[TBD link\].
+## 2.3 Migrating an existing document
+
+Migrate when you already have substantial content in an existing `.qmd` file; start from a template when you don’t. An existing `.qmd` can be dropped into the library as-is, but it needs to be adapted first.
+
+1.  **Copy.** Place the existing `.qmd` in `DOCS/<product>/` and rename it with the pattern above, e.g. `CLMS_HRL-Forest_PUM_v1.qmd`.
+
+2.  **Trim the YAML header** down to `title`, `subtitle`, `category`, and `date` if needed.
+
+3.  **Move the images** into the sibling `<document-name>-media/` folder and make every reference relative. Check that the file extension case matches what is on disk: a `.PNG` referenced as `.png` renders locally but breaks the published build.
+
+4.  **Verify** with a local render and the frontmatter check before publishing:
+
+    ``` bash
+    quarto render DOCS/<product>/<document>_v1.qmd
+    python3 .github/scripts/validate_qmd_files.py
+    ```
 
 # 3 The YAML Header
 
-If you copied a template, the header is pre-filled - just update `title`, `subtitle`, `date`, and `product-name`.
+If you copied a template, the header is pre-filled - just update `title`, `category`, and `date`.
 
 ## 3.1 Required fields
 
 ``` yaml
 ---
-title: "HRL Forest"
-subtitle: "High Resolution Layer - Forest Type"
+title: HRL Forest - Product User Manual
+subtitle: Copernicus Land Monitoring Service
 category: products
-date: "2026-01-27"
+date: '2026-01-27'
 ---
 ```
 
 - `title` - short product name, appears as the document title
-- `subtitle` - full product name or document type description
-- `category` - one of `products`, `guidelines`, `reports`, `uncategorized`, `non-browsable`
-- `date` - publication or last-updated date in ISO format
+- `subtitle` - default is ‘Copernicus Land Monitoring Service’
+- `category`:
+  - `products` - product documentation (such as PUM, ATBD, Nomenclature Guideline)
+  - `guidelines` - guidance that applies across products (such as Editor Guideline)
+- `date` - publication or last-updated date in ISO format e.g. ‘2026-05-26’
 
-## 3.2 Optional fields
+## 3.2 Other fields
 
-- `type` - how the document is built. Leave it out for ordinary documents. Set `type: dashboard` for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or changelog. New types are added by a Technical Library owner.
-- `product-name` - used internally for metadata and indexing
-- `template-version` - records which template version was used as the starting point. Set automatically when copying a template; don’t edit it manually.
+- `bibliography: bibliography.bib` - points to the BibTeX file holding the document’s references. With it declared, you cite an entry in the body as `@key` and the reference list is generated automatically at render time. The file sits in the product folder, next to the document; see [Using a BibTeX file (optional)](#using-a-bibtex-file-optional) under [References](#references) below.
+- `type` - how the document is built. Leave it out for ordinary documents. Set `type: dashboard` for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or change log. New types are added by a Technical Library owner.
 
 ## 3.3 System-managed fields
 
@@ -117,11 +131,21 @@ Leave these out of your YAML header entirely - the publishing system handles the
 - `keywords` - AI-generated at publish time based on document content. Anything you add gets overwritten.
 - `version` - carried by the filename suffix, not the YAML. No version field belongs in the header.
 
-# 4 Writing Content
+# 4 Licence
+
+**All documents published in the Technical Library are released under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).** That covers every document type - ATBDs, PUMs, guidelines and reports - and every major version of each.
+
+Copyright belongs to the European Union, which owns the Copernicus programme. The EEA publishes these documents on the Union’s behalf, so the documents carry the usual line: © European Union, Copernicus Land Monitoring Service \<year\>, European Environment Agency (EEA).
+
+You don’t add the licence yourself. The library build applies CC BY 4.0 to every page, both as the visible licence line and in the machine-readable metadata. Leave any `license` field out of your YAML header.
+
+If your document contains material that cannot be redistributed under CC BY 4.0 - third-party data, or a figure or table taken from a source with more restrictive terms - remove it, or clear it with a Technical Library owner before the document is published to `develop`.
+
+# 5 Writing Content
 
 Markdown basics - headings, lists, links, images, tables, equations, footnotes, diagrams - are covered in the [Quarto Markdown guide](https://quarto.org/docs/authoring/markdown-basics.html). This chapter covers only what’s specific to this system.
 
-## 4.1 Image folder convention
+## 5.1 Image folder convention
 
 Images go in `<your-document-name>-media/`, referenced with relative paths:
 
@@ -129,7 +153,7 @@ Images go in `<your-document-name>-media/`, referenced with relative paths:
 ![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png)
 ```
 
-## 4.2 Page breaks
+## 5.2 Page breaks
 
 Use the Quarto shortcode to insert a page break in PDF output:
 
@@ -139,7 +163,21 @@ Use the Quarto shortcode to insert a page break in PDF output:
 
 Note that `---` renders as a horizontal rule, not a page break.
 
-## 4.3 Complex table layouts
+## 5.3 Captions
+
+Add **table captions** inside a `.tbl-caption` block container above the table:
+
+``` markdown
+::: {.tbl-caption}
+Table 1: Applicable project documents
+:::
+
+| Document | Version |
+|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| AD01     | 1.0     |
+```
+
+## 5.4 Complex table layouts
 
 For tables with merged cells, nested content, or custom styling, use HTML tables directly in your `.qmd` file. Both the HTML output and Typst-rendered PDF handle them well.
 
@@ -167,15 +205,59 @@ Standard Markdown tables have limited formatting options. HTML tables let you co
 ```
 ````
 
-# 5 Editing and Previewing Locally
+## 5.5 Manual heading numbering
 
-## 5.1 Open the project in RStudio
+Headings are numbered automatically and continuously through the document. If you need different numbering, e.g. when it should correspond to the hierarchical LC/LU classes, add `{.unnumbered}` to the heading and write the number into the heading text yourself:
+
+``` markdown
+# Description of mapping features
+
+## 1. Urban{.unnumbered}
+
+### 1.1 Urban fabric, industrial, commercial, public, military and private units{.unnumbered}
+
+#### 1.1.1 Urban fabric (predominantly public and private units){.unnumbered}
+```
+
+The heading is rendered exactly as written and no longer takes part in the automatic numbering, so the next numbered heading carries on from where the previous one left off. Because the number is now part of the heading text, Quarto cannot track it: if you later insert or reorder headings, update the manual numbers yourself.
+
+# 6 References
+
+The method used to manage references is up to the editor. However, every reference must contain at least the following elements: **author or organisation**, **year**, **title**, **URL**. Further elements, such as journal, publisher, volume, pages, DOI, may be added where they apply.
+
+## 6.1 Using a BibTeX file (optional)
+
+Add a BibTeX file to the product’s document folder as `bibliography.bib`. One BibTeX file holds the references used by all documents related to the product. You can write the BibTeX by hand or export it from a reference manager such as Zotero (File \> Export Library).
+
+Cite with the `@key` syntax in the body, where `key` is the entry key in the `.bib` file:
+
+``` markdown
+...as described by Rivas-Martínez [@rivas1990].
+```
+
+See [Citation Syntax](https://quarto.org/docs/authoring/citations.html#sec-citations) for different examples of usage.
+
+To pick an entry from the file instead of typing its key from memory, switch the editor to visual mode with the **Source / Visual** toggle at the top-left of the editor pane and type `@` - a popup lists the entries in `bibliography.bib` and narrows down as you type. The popup exists only in visual mode; in source mode `@` is plain text and the key has to be typed out.
+
+Only entries that are actually cited in the text appear in the rendered reference list, which is generated automatically. No need to add a `# References` chapter.
+
+## 6.2 Other methods
+
+Without a BibTeX file, references are written as plain text in the document.
+
+**Reference list.** Write the entries under a `# References` chapter at the end of the document and point to them in the text by name or number, e.g. “(Rivas-Martínez 1990)”. The entries are ordinary text: the page shows exactly what you wrote, with no formatting or numbering applied and no links between the text and the list. Adding, removing or reordering a reference therefore means updating both the entry and every place in the text that points to it.
+
+**Footnotes.** Insert the full reference as a footnote where it is cited. Quarto generates the markers and the note text, so there is no separate list to maintain; in the HTML output the notes are collected in a footnotes section at the bottom of the document, in the PDF they appear at the foot of the page where they are cited.
+
+# 7 Editing and Previewing Locally
+
+## 7.1 Open the project in RStudio
 
 1.  Open RStudio
 2.  **File \> Open Project…** and select the root folder of your project
 3.  Navigate to `DOCS/` and open the `.qmd` file you want to edit
 
-## 5.2 Preview your document
+## 7.2 Preview your document
 
 Click the **Render** button at the top of the editor pane to render HTML or PDF:
 
@@ -193,7 +275,7 @@ If the Viewer tab isn’t showing rendered output, go to **Tools \> Global Optio
 
 ![This image is a screenshot of the 'Options' dialog within the RStudio Integrated Development Environment (IDE), displaying settings for R Markdown. On the left navigation panel, 'R Markdown' is selected. The main pane has four tabs: 'Basic' (currently active), 'Advanced', 'Visual', and 'Citations'. Under the 'Basic' tab for 'R Markdown' settings, the following options are visible: 'Show document outline by default' (unchecked), 'Soft-wrap R Markdown files' (checked), and 'Show in document outline:' (dropdown set to 'Sections Only'). A key setting, 'Show output preview in:', is highlighted with a purple border, and its dropdown is set to 'Viewer Pane'. Below this, 'Show output inline for all R Markdown documents' is checked, 'Show equation and image previews:' is set to 'Inline', and 'Evaluate chunks in directory:' is set to 'Document'.](guidelines_editor-manual_v1-media/rstudio-render-viewer-options.png)
 
-## 5.3 Render the full project
+## 7.3 Render the full project
 
 To render all documents and preview the complete library locally:
 
@@ -205,7 +287,7 @@ git docs-preview
 >
 > The repository ships with the project config renamed to `_quarto-not-used.yaml` so RStudio operates in single-file mode by default - faster for day-to-day editing. When you need to render the full project, rename it to `_quarto.yaml`, run `quarto render`, then rename it back.
 
-# 6 Publishing to Develop
+# 8 Publishing to Develop
 
 ``` bash
 git add DOCS/
@@ -217,7 +299,7 @@ After the pipeline runs, check your document at: <https://eea.github.io/CLMS_doc
 
 Navigation, cross-links, and the sidebar TOC can behave differently than in your local RStudio preview - worth a quick look before calling it done.
 
-# 7 Folder and File Structure
+# 9 Folder and File Structure
 
 ``` text
 DOCS/
@@ -235,36 +317,59 @@ DOCS/
 
 Your work lives in `DOCS/` directly: one `.qmd` file per document, plus a matching `-media/` folder for images and diagrams. The four managed subdirectories (`_meta/`, `includes/`, `templates/`, `theme/`) are updated centrally - don’t edit them.
 
-# 8 File Naming and Versioning
+# 10 File Naming, Versioning, and Changelog
 
-## 8.1 The version suffix
+## 10.1 The version suffix
 
 The `_v<N>` suffix in the filename is the major version - the only version number you control. Minor and patch versions are assigned automatically by AI at library release time based on the scope of changes: small corrections get a patch bump (`2.3.5 → 2.3.6`), new or revised sections get a minor bump (`2.3.0 → 2.4.0`). A new file `CLMS_HRL-Forest_PUM_v3.qmd` starts at `3.0.0` at its first release. You never set a version number in YAML.
 
-## 8.2 When to create a new major version
+Version numbers are assigned only when your changes reach `main`, i.e. at the public release. Publishing to `develop`, or promoting to `test`, assigns nothing - the document keeps its previous version until the release build runs.
 
-Edit the existing file for most changes. Create a new major version only when you need to:
+## 10.2 When to create a new major version
 
-- rewrite most of the content
-- make breaking structural changes
-- keep the previous version available as a stable reference
+Most changes are an edit to the existing file - the system bumps the minor or patch version for you. Create a new `_v<N>` file only when the **old version has to stay available exactly as it is**, for example when you:
+
+- work on a new product release
+- need the earlier release to keep being citable as a stable reference
+
+Creating one is a fork, not an update. Copy the file and its media folder, and from that point the two documents are independent: separate version numbers, separate change logs, and no link between them.
 
 ``` bash
 cp DOCS/CLMS_HRL-Forest_PUM_v2.qmd DOCS/CLMS_HRL-Forest_PUM_v3.qmd
 cp -r DOCS/CLMS_HRL-Forest_PUM_v2-media DOCS/CLMS_HRL-Forest_PUM_v3-media
 ```
 
-Both versions stay in the library and evolve independently from that point on.
+The copied filename must carry the new major version (`_v3` above); the new document then starts at `N.0.0` at its first release, while the old one keeps its own history.
 
-## 8.3 Don’t rename after publishing
+## 10.3 Don’t rename after publishing
 
 The filename becomes part of the document’s URL. Renaming breaks links and cross-references. If a significant revision is needed, create a new major version rather than renaming.
 
-# 9 Restoring Previous Versions
+## 10.4 The change log
+
+You don’t write the change log. The system generates it at release time and appends a **Change Log** section to the end of your document - a table of date, version, and summary entries:
+
+| Date | Version | Summary |
+|----|----|----|
+| 2026-11-06 | 2.1.0 | Reworded the coverage section and corrected the tile table |
+| 2026-07-24 | 2.0.0 | First published version |
+
+At each release - that is, when a change reaches `main`, in the same step that assigns the version number - the pipeline compares the document against its last release and writes a short summary of what changed, storing the entry under the new version. A document with no previous release gets an initial entry instead.
+
+The stored history is what the library build renders, newest entry first, as the **Change Log** section appended after your content. Because it comes from stored history rather than the current diff, it shows up in every built version of the page (`develop`, `test` and `main` alike) - you just won’t see your own change there until it has been released. At most the last 20 entries are kept.
+
+What this means in practice:
+
+- **Nothing to add to the source.** There is no `changelog` field and no section to maintain.
+- **Write descriptive commits.** The summary is derived from the diff, so focused changes produce a clearer entry.
+- **It’s absent from your local preview.** `quarto render` doesn’t run the library build, so the section only appears on a built page. This document has one too - see its [Change Log](#change-log) at the end of the published page.
+- **Some documents have none.** Interactive pages (`type: dashboard`) opt out of the change log. Leave `type` unset unless the document really is one.
+
+# 11 Restoring Previous Versions
 
 Restore pulls a published version of a document into your local working copy. It doesn’t roll back the library - think of it as “pick up from version X,” not “undo to version X.”
 
-## 9.1 Commands
+## 11.1 Commands
 
 ``` bash
 git docs-restore --list-all                                 # all published documents
@@ -273,7 +378,7 @@ git docs-restore DOCS/CLMS_HRL-Forest_PUM_v2.qmd 2.0.0      # specific version
 git docs-restore --latest DOCS/CLMS_HRL-Forest_PUM_v2.qmd   # latest published version
 ```
 
-## 9.2 When to use it
+## 11.2 When to use it
 
 **Recover deleted content.** You removed a section locally and need it back. Restore the last published version, copy out what you need, then carry on with your current version.
 
@@ -281,7 +386,7 @@ git docs-restore --latest DOCS/CLMS_HRL-Forest_PUM_v2.qmd   # latest published v
 
 **Resurrect a deleted file.** If a file was removed from the project but still exists in the library history, `--list-all` will find it. Restore brings it back into `DOCS/` as if nothing happened.
 
-# 10 Release Path
+# 12 Release Path
 
 Once you publish to `develop`, the rest of the process belongs to Technical Library owners. Getting from develop to public requires two separate pull requests, each reviewed and approved by a second owner before it merges.
 
@@ -293,10 +398,11 @@ Once you publish to `develop`, the rest of the process belongs to Technical Libr
 
 At each release, the system assigns version numbers automatically based on what changed.
 
-# 11 Change Log
+# 13 Change Log
 
 | Date | Version | Summary |
 |----|----|----|
+| 2026-12-08 | 1.4.0 | • Added document migration instructions for existing .qmd files • Added guidance on using BibTeX files for automated reference management • Added instructions for manual heading numbering and Quarto shortcodes • Clarified automated changelog generation and versioning rules • Updated YAML header specifications and licence details |
 | 2026-10-29 | 1.3.0 | Updated YAML frontmatter guidelines to include a new 'category' field as required and a new 'type' field as optional, detailing their usage. Removed the \`description\` field from the document's own metadata. |
 | 2026-06-03 | 1.2.0 | • Major restructuring and rewrite of the manual to focus on practical editing aspects for the CLMS Technical Library. • Updated document title to 'Editor Guide' and revised its description. • Removed extensive sections on Quarto and Markdown basics, software installation, detailed rendering, and troubleshooting. • Added new simplified sections on document lifecycle, publishing flow, folder and file structure, naming conventions, versioning, and restoring previous versions. • Updated the document date. |
 | 2026-02-10 | 1.1.0 | • Extended explanation for \`git docs-restore\` functionality. • Added major version upgrade process explanation. • Added more precise instructions. • Minor edits to wording in various sections. |
