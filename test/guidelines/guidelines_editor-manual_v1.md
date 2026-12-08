@@ -33,9 +33,10 @@
     convention](#image-folder-convention)
   - [<span class="toc-section-number">5.2</span> Page
     breaks](#page-breaks)
-  - [<span class="toc-section-number">5.3</span> Complex table
+  - [<span class="toc-section-number">5.3</span> Captions](#captions)
+  - [<span class="toc-section-number">5.4</span> Complex table
     layouts](#complex-table-layouts)
-  - [<span class="toc-section-number">5.4</span> Manual heading
+  - [<span class="toc-section-number">5.5</span> Manual heading
     numbering](#manual-heading-numbering)
 - [<span class="toc-section-number">6</span> References](#references)
   - [<span class="toc-section-number">6.1</span> Using a BibTeX file
@@ -286,6 +287,21 @@ Use the Quarto shortcode to insert a page break in PDF output:
 ```
 
 Note that `---` renders as a horizontal rule, not a page break.
+
+## Captions
+
+Add **table captions** inside a `.tbl-caption` block container above the
+table:
+
+``` markdown
+::: {.tbl-caption}
+Table 1: Applicable project documents
+:::
+
+| Document | Version |
+|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| AD01     | 1.0     |
+```
 
 ## Complex table layouts
 

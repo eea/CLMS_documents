@@ -163,7 +163,21 @@ Use the Quarto shortcode to insert a page break in PDF output:
 
 Note that `---` renders as a horizontal rule, not a page break.
 
-## 5.3 Complex table layouts
+## 5.3 Captions
+
+Add **table captions** inside a `.tbl-caption` block container above the table:
+
+``` markdown
+::: {.tbl-caption}
+Table 1: Applicable project documents
+:::
+
+| Document | Version |
+|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| AD01     | 1.0     |
+```
+
+## 5.4 Complex table layouts
 
 For tables with merged cells, nested content, or custom styling, use HTML tables directly in your `.qmd` file. Both the HTML output and Typst-rendered PDF handle them well.
 
@@ -191,7 +205,7 @@ Standard Markdown tables have limited formatting options. HTML tables let you co
 ```
 ````
 
-## 5.4 Manual heading numbering
+## 5.5 Manual heading numbering
 
 Headings are numbered automatically and continuously through the document. If you need different numbering, e.g. when it should correspond to the hierarchical LC/LU classes, add `{.unnumbered}` to the heading and write the number into the heading text yourself:
 
@@ -388,7 +402,7 @@ At each release, the system assigns version numbers automatically based on what 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.4.0 | • Added new sections covering document migration, licensing, and reference management. • Introduced a dedicated section explaining the automatic changelog generation process. • Expanded YAML header field definitions and updated versioning guidance. • Clarified the conditions for creating new major document versions. • Updated RStudio download link and corrected various formatting issues. |
+| 2026-12-08 | 1.4.0 | • Added document migration instructions for existing .qmd files • Added guidance on using BibTeX files for automated reference management • Added instructions for manual heading numbering and Quarto shortcodes • Clarified automated changelog generation and versioning rules • Updated YAML header specifications and licence details |
 | 2026-10-29 | 1.3.0 | Updated YAML frontmatter guidelines to include a new 'category' field as required and a new 'type' field as optional, detailing their usage. Removed the \`description\` field from the document's own metadata. |
 | 2026-06-03 | 1.2.0 | • Major restructuring and rewrite of the manual to focus on practical editing aspects for the CLMS Technical Library. • Updated document title to 'Editor Guide' and revised its description. • Removed extensive sections on Quarto and Markdown basics, software installation, detailed rendering, and troubleshooting. • Added new simplified sections on document lifecycle, publishing flow, folder and file structure, naming conventions, versioning, and restoring previous versions. • Updated the document date. |
 | 2026-02-10 | 1.1.0 | • Extended explanation for \`git docs-restore\` functionality. • Added major version upgrade process explanation. • Added more precise instructions. • Minor edits to wording in various sections. |

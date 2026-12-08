@@ -281,7 +281,7 @@ Annexes should be kept to a minimum but can be placed as needed to present techn
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.1.0 | Introduced a new comprehensive template for Algorithm Theoretical Basis Documents (ATBD), including detailed chapter structures, content guidelines for mandatory and optional sections, and an example table for methodology overview. |
+| 2026-12-08 | 1.1.0 | Added a standardized ATBD template establishing required document structure, methodology sections, and styling guidelines for future Copernicus Land Monitoring Service theoretical basis reports. |
 
 Back to top
 

@@ -316,7 +316,7 @@ Limit the number of annexes to what is most relevant for the PUM, ensuring they 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.1.0 | Introduced a new comprehensive template for Product User Manuals (PUM), including detailed chapter structures, content guidelines for mandatory and optional sections, and examples for describing vector and raster product/layer specifications. |
+| 2026-12-08 | 1.1.0 | Added a standardized PUM template establishing required document structure, formatting instructions, and content guidelines for future Copernicus Land Monitoring Service products. |
 
 Back to top
 

@@ -322,7 +322,7 @@ The IT solutions of the CLMS program shall ensure system integrity against vario
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.4.5 | Minor formatting and metadata updates to the YAML frontmatter, including the removal of \`author\` and \`product-name\` fields. |
+| 2026-12-08 | 1.4.5 | Streamlined YAML frontmatter metadata structure by reordering and removing redundant product-name fields. |
 | 2026-10-29 | 1.4.4 | Removed document description and version information from the YAML frontmatter for consistency. |
 | 2026-06-03 | 1.4.3 | Updated the internal document version number in the frontmatter. Standardised YAML metadata formatting for consistency and improved table header styling. |
 | 2026-02-10 | 1.4.2 | Document maintenance updates. |

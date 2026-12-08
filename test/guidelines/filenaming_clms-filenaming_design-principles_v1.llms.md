@@ -351,7 +351,7 @@ Some aspects genuinely differ between product families and should not be forced 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.2.0 | • Updated the temporal coverage naming convention to consolidate \`Aggregated\`, \`Status\`, and \`Timeseries\` into a new \`Period\` format (\`{YYYYMMDD}P{duration}\`). • Removed \`Forecast\` as a temporal category. • All examples throughout the document were updated to align with the revised temporal naming convention. • Clarified the rule for \`LCU\` variable and reworded \`Production date inclusion\` exception. |
+| 2026-12-08 | 1.2.0 | • Updated Principle 8 to replace status prefix 'S{YYYY}' with ISO period format '{YYYY}0101P1Y' • Revised compliant examples across multiple product categories • Updated publication date in YAML frontmatter • Refined documentation definitions for temporal situation categories |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Design Principles' document, detailing rules for filename structure, allowed characters, delimiters, field order, and product-specific tokens. |
 
 Back to top

@@ -1616,7 +1616,7 @@ Table 0‑5: Excerpt of the LC/LU classes (here Forest) with sub stratification 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.3.0 | • Removed outdated document control information, approver/reviewer lists, and document history. • Replaced the previous abbreviations list with a new, updated table format. • Significantly updated the definitions and descriptions for Bar-code values (BCV 1-5) in the Barcoding section. • Standardised spacing and formatting in several tables and sections. |
+| 2026-12-08 | 1.3.0 | • Updated user manual to Issue 5.0 with support for 10m resolution features • Streamlined document control metadata and YAML frontmatter • Refreshed abbreviations table and applicable documents list • Corrected minor typographical errors throughout ingestion and extraction sections |
 | 2026-10-29 | 1.2.0 | Initial publication of the CLC+ Core User Manual, providing comprehensive guidance on system interfaces, functionalities, ingestion, extraction processes, and the EAGLE concept. |
 
 Back to top

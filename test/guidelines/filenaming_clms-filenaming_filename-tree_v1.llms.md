@@ -206,7 +206,7 @@ Denmark
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-01 | 1.2.0 | • Updated the filename tree to adopt the new unified \`Period\` temporal naming convention (\`{YYYYMMDD}P{duration}\`). • Removed \`Aggregated\`, \`Status\`, and \`Timeseries\` as distinct temporal categories in the filename structure. • All filename examples were updated to align with the revised temporal naming convention. • Added new variable types for EUHYDRO. |
+| 2026-12-08 | 1.2.0 | • Updated filename examples across vegetation characteristics, water, and hydro products to use '{YYYY}0101P1Y' format • Revised temporal situation hierarchy and example structures • Updated publication date in YAML frontmatter • Refined EGMS and EU Hydro filename tree hierarchies |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Filename Tree' document, offering a visual and structured navigation of CLMS filename variants by product code, temporal situation, resolution, spatial extent, and variable. |
 
 Back to top
