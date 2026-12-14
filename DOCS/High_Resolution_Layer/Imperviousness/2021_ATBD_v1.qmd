@@ -47,14 +47,8 @@ This chapter describes the applied approaches to derive the HRL Imperviousness 2
 ![Figure 2: The HRL Imperviousness 2021 processing graph including all interim and final layers created during the processing](2021_ATBD_v1-media/img-bc669753388b389a7d7632ad70129bbe.png)
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 1: Abbreviations and short description of all interim and final layers]
-```
+Table 1: Abbreviations and short description of all interim and final layers
 :::
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
 
 ```{=html}
 <table>
@@ -311,10 +305,6 @@ This chapter describes the applied approaches to derive the HRL Imperviousness 2
 </table>
 ```
 
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
 ## Input data collection and pre-processing
 
 The mapping and processing of HRL Imperviousness 2021 primary products heavily rely on high-resolution time series Earth Observation (EO) data from the Copernicus Sentinel missions. This section outlines the role of Sentinel-2 imagery, the challenges associated with optical data, and the rationale behind the chosen methodologies for product generation.
@@ -324,10 +314,6 @@ The mapping and processing of HRL Imperviousness 2021 primary products heavily r
 High-Resolution time series EO data from the Copernicus Sentinel missions form the core for the mapping and processing of the HRL Imperviousness 2021 primary products. Sentinel-2 is nowadays a well-established source of optical time-series imagery. The combined dataset of the twin-satellite constellations provides a 5-day revisit time at the equator with even shorter revisit times towards the Poles. Clouds (and cloud shadows) remain a significant drawback for optical sensors, reducing the number of clear sky observations. Although a combination with high-resolution Synthetic Aperture Radar (SAR) data from the Sentinel-1 satellite constellation – specifically the Interferometric Wide (IW) swath Ground Range Detected (GRD) products – is possible when applying the processing methodology, only optical data was considered for the production. The reason for this is that the optical data already leads to highly accurate output products, reducing dependencies on the overall production workflow.
 
 The HRL Imperviousness 2021 products were generated using Sentinel-2 Level-2A (L2A) data, which provides Bottom-Of-Atmosphere (BOA) reflectance images. The classification process utilized data from the reference period of January 1, 2021, to December 31, 2021, while training was conducted using data from the same period in 2018. The full annual time series for 2018/2021 was used, with all scenes downloaded from the Amazon Web Services (AWS) cloud platform. The L2A data was used directly as provided on AWS.
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
 
 ```{=html}
 <table>
@@ -459,10 +445,6 @@ The HRL Imperviousness 2021 products were generated using Sentinel-2 Level-2A (L
 </table>
 ```
 
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
 The L2A product is derived from the associated Level-1C (L1C) products using the Sen2Cor processor [1]. Sen2Cor has undergone several improvements over time, which are reflected in different processor versions and documented through corresponding Processing Baselines (PBs). As a result, the L2A dataset used in this production spans multiple Sen2Cor processing baselines. The reflectance value shift introduced with Processing Baseline 04.00 [2] was consistently accounted for by adjusting the affected data to align with the value range of pre-shift versions, thereby ensuring continuity across the time series.
 
 Recently, ESA started a reprocessing campaign to create a harmonized L2A time series (Collection-1 Processing Baseline); however, this harmonized input product was not available at the time of production. Succeeding data reduction is done using statistical and time-series parameterization-based methodologies and described below in Section 4.1.2.
@@ -499,14 +481,8 @@ Similarly, for the Imperviousness layers, reliance is solely on the HRL Impervio
 This refinement has simplified the workflow and increased efficiency without compromising the quality of the output products. All datasets used in production are summarized in Table 2.
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 2: List of ancillary data used for the production of HRL Imperviousness 2021]
-```
+Table 2: List of ancillary data used for the production of HRL Imperviousness 2021
 :::
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
 
 ```{=html}
 <table>
@@ -558,10 +534,6 @@ This refinement has simplified the workflow and increased efficiency without com
 </table>
 ```
 
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
 ## General methods used in production
 
 In the following chapters, detailed descriptions of the general processes required to derive all HRL Imperviousness 2021 products are provided. The overall production workflow, illustrated in Figure 2, presents an overview that employs generalized algorithms, which are described here in depth. The graph nodes contain the names of specific algorithms, which primarily include aggregation methods, U-Net training, and prediction. All methods are explained below and further elaborated in the subsequent subchapters. Following this, derivations for individual products are presented.
@@ -573,14 +545,8 @@ During satellite data pre-processing, quantiles and harmonic coefficients are ca
 Pre-processing of a specific year includes the following parametrizations (Table 3).
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 3: Overview of parameterizations used to create a specific reference year]
-```
+Table 3: Overview of parameterizations used to create a specific reference year
 :::
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
 
 ```{=html}
 <table>
@@ -605,10 +571,6 @@ Pre-processing of a specific year includes the following parametrizations (Table
     <td>NDVI, degree 3 (see Calculation of harmonic coefficients)</td>
   </tr>
 </table>
-```
-
-```{=typst}
-#show table.cell: set text(size: 9pt)
 ```
 
 \* Lower quantiles effectively reduce the remaining influence of clouds from imperfect cloud masks, while still preserving key spectral information.
@@ -682,9 +644,7 @@ The harmonic coefficients and quantiles of specific bands and indices are used a
 Depending on the training data, the models produce the outputs summarized in Table 4.
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 4: Overview of the model predictions]
-```
+Table 4: Overview of the model predictions
 :::
 
 | Name | Trained on | Symbol/Abbreviation |
@@ -901,9 +861,7 @@ Please note that instances of imperviousness losses were specifically searched f
 In this step, the change is classified into the categories “new cover,” “loss of cover,” “unchanged,” “increased cover”, and “decreased cover.” This is done using a rule-based re-classification and applied to both the real- and technical change layers (Table 5). Classification of the change layers is denoted in processing graphs with the “**Classify_change**” operation.
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 5: Rule base to create the Imperviousness Change Classified (IMCC), Impervious Built-Up Change (SBUC) and Share of Built-Up Change Classified (SBCC) layers]
-```
+Table 5: Rule base to create the Imperviousness Change Classified (IMCC), Impervious Built-Up Change (SBUC) and Share of Built-Up Change Classified (SBCC) layers
 :::
 
 ```{=html}
@@ -1103,6 +1061,101 @@ More information on the products can be found on the Copernicus Land Monitoring 
 
 7 References https://sentiwiki.copernicus.eu/web/s2-processing [2] Copernicus Sentinel Hub.
 
+# List of abbreviations & acronyms
+
+| Abbreviation | Name |
+|--------------|--------------------------------------|
+| AI | Artificial Intelligence |
+| ATBD | Algorithm Theoretical Basis Document |
+| AWS | Amazon Web Services |
+| BOA | Bottom-Of-Atmosphere |
+| CAφ | Harmonic coefficients (Constant, Amplitude, phase. Pre-processing output) |
+| CHM | Refined change mask with sieving applied |
+| CHM_raw | Threshold RMSD_18_21 to create a change mask |
+| CHM_resampled | Aggregated version of the change mask (mean aggregation) |
+| CL | Confidence layer |
+| CLC | CORINE Land Cover |
+| CLCP_18 | CLCplus Backbone 2018 |
+| CLCP_21 | CLCplus Backbone 2021 |
+| CLMS | Copernicus Land Monitoring Services |
+| CNN | Convolutional Neural Network |
+| CSCDA | Copernicus Space Component Data Access |
+| EEA | European Environment Agency |
+| EEA38+UK | The 32 member and 6 cooperating countries of the EEA, and UK |
+| EO | Earth Observation |
+| ESA | European Space Agency |
+| GDAL | Geospatial Data Abstraction Library |
+| GHSL | Global Human Settlement Layer |
+| GIS | Geographic information system |
+| GRD | Ground Range Detected |
+| HRL | High Resolution Layer |
+| IBU | Impervious Built-Up |
+| IBU_18 | Impervious Built-Up 2018 update |
+| IBU_18_mean | Aggregated version of the binary built-up 2018 (mean) |
+| IBU_21 | Impervious Built-Up 2021 update |
+| IBU_21_mean | Aggregated version of the binary built-up 2021 (mean) |
+| IBUC | Impervious Built-Up Change |
+| IBUCL | Confidence layer for Impervious Built-Up (10m) |
+| IBUCS | Impervious Built-Up Change Support layer |
+| IBUD_21 | Calibrated built-up-densities derived from raw predictions |
+| IBUD_21_ref | Reference built-up density |
+| IBUD_21_resampled | Aggregate mean of IBUD to lower resolution |
+| IBUD_model | Model coefficients for the U-NET model used to predict built-up degree |
+| IBUDC | Continuous change of built-up degrees |
+| IBUDC_resampled | Aggregate mean of IBUDC to lower resolution |
+| IBUDCS | Continuous change support of built-up degrees |
+| IBUDCS_resampled | Aggregate mean of IBUDCS to lower resolution |
+| IMCC | Imperviousness Change Classified |
+| IMCC_resampled | Classify change using IMDC_resampled |
+| IMCCS | Imperviousness Change Classified Support layer |
+| IMCCS_resampled | Classify change support using IMDCS_resampled |
+| IMD | Imperviousness Density |
+| IMD_18 | Imperviousness Density 2018 update |
+| IMD_21 | Imperviousness Density 2021 update |
+| IMD_21_resampled | Imperviousness Density, 100m |
+| IMD_MSK_18 | Mask IMD_18 and CLCP_18 for 2021 imperviousness density calibration |
+| IMD_MSK_21 | Mask RIMD_21 and CLCP_21 for 2021 imperviousness density calibration |
+| IMD_calibration | Calibration coefficients to map NDVI to IMD |
+| IMD_model | Model coefficients for the U-NET model used to predict imperviousness density |
+| IMDC | Imperviousness Change |
+| IMDC_resampled | Imperviousness Change |
+| IMDCL | Confidence layer for Imperviousness Density (10m) |
+| IMDCS | Imperviousness Change Support layer |
+| IMDCS_resampled | Imperviousness Change Support layer |
+| JRC | Joint Research Center |
+| L1C | Sentinel-2 Level-1C |
+| L2A | Sentinel-2 Level-2A |
+| MSB | Microsoft Building Footprints |
+| NDVI | Normalized Difference Vegetation Index |
+| NDVI_p0_18 | NDVI reference for 2018 |
+| NDVI_p0_21 | NDVI reference for 2021 |
+| OSM | Open Street Map |
+| PP_18 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2018 |
+| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021 |
+| PUM | Product User Manual |
+| Q[N] | N% Quantile (e.g. Q20) (Pre-processing output) |
+| R | Resolution |
+| RIBUD | RAW imperviousness built-up density (AI model output) |
+| RIBUD_21 | Direct predictions from the U-NET model for 2021 (built-up) |
+| RIBUD_21_sd | Standard deviations of RIBUD |
+| RIMD | RAW imperviousness density (AI model output) |
+| RIMD_21 | Direct predictions from the U-NET model for 2021 (imperviousness) |
+| RIMD_21_sd | Standard deviations of RIMD |
+| RMSD | Root mean squared deviation |
+| RMSD_18_21 | Root mean squared deviation between 2018 and 2021 |
+| SAR | Synthetic-Aperture Radar |
+| SBCC | Share of Built-Up Change Classified |
+| SBCCS | Share of Built-Up Change Classified Support layer |
+| SBU | Share of Built-Up |
+| SBU_21 | Share of Built-Up 2021 update |
+| SBUC | Share of Built-Up Change |
+| SBUCS | Share of Built-Up Change Support layer |
+| SCL | Scene Classification Layer |
+| U-Net | Convolutional Neural Network |
+| UK | United Kingdom |
+| UTM | Universal Transverse Mercator |
+| VHR | Very High Resolution |
+
 # References
 
 [1] European Space Agency. Sentinel-2 Processing Documentation (2023). <https://sentiwiki.copernicus.eu/web/s2-processing>
@@ -1137,436 +1190,13 @@ Data Policy (2025). https://land.copernicus.eu/en/data-policy [9] Copernicus Lan
 
 https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness/imperviousness-density-2015
 
-## List of abbreviations
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
-
-```{=html}
-<table>
-<colgroup>
-<col style="width: 38.0%">
-<col style="width: 62.0%">
-</colgroup>
-  <tr>
-    <td>Abbreviation</td>
-    <td>Name</td>
-  </tr>
-  <tr>
-    <td>AI</td>
-    <td>Artificial Intelligence</td>
-  </tr>
-  <tr>
-    <td>ATBD</td>
-    <td>Algorithm Theoretical Basis Document</td>
-  </tr>
-  <tr>
-    <td>AWS</td>
-    <td>Amazon Web Services</td>
-  </tr>
-  <tr>
-    <td>BOA</td>
-    <td>Bottom-Of-Atmosphere</td>
-  </tr>
-  <tr>
-    <td>CAφ</td>
-    <td>Harmonic coefficients (Constant, Amplitude, phase. Pre-processing output)</td>
-  </tr>
-  <tr>
-    <td>CHM</td>
-    <td>Refined change mask with sieving applied</td>
-  </tr>
-  <tr>
-    <td>CHM_raw</td>
-    <td>Threshold RMSD_18_21 to create a change mask</td>
-  </tr>
-  <tr>
-    <td>CHM_resampled</td>
-    <td>Aggregated version of the change mask (mean aggregation)</td>
-  </tr>
-  <tr>
-    <td>CL</td>
-    <td>Confidence layer</td>
-  </tr>
-  <tr>
-    <td>CLC</td>
-    <td>CORINE Land Cover</td>
-  </tr>
-  <tr>
-    <td>CLCP_18</td>
-    <td>CLCplus Backbone 2018</td>
-  </tr>
-  <tr>
-    <td>CLCP_21</td>
-    <td>CLCplus Backbone 2021</td>
-  </tr>
-  <tr>
-    <td>CLMS</td>
-    <td>Copernicus Land Monitoring Services</td>
-  </tr>
-  <tr>
-    <td>CNN</td>
-    <td>Convolutional Neural Network</td>
-  </tr>
-  <tr>
-    <td>CSCDA</td>
-    <td>Copernicus Space Component Data Access</td>
-  </tr>
-  <tr>
-    <td>EEA</td>
-    <td>European Environment Agency</td>
-  </tr>
-  <tr>
-    <td>EEA38+UK</td>
-    <td>The 32 member and 6 cooperating countries of the EEA, and UK</td>
-  </tr>
-  <tr>
-    <td>EO</td>
-    <td>Earth Observation</td>
-  </tr>
-  <tr>
-    <td>ESA</td>
-    <td>European Space Agency</td>
-  </tr>
-  <tr>
-    <td>GDAL</td>
-    <td>Geospatial Data Abstraction Library</td>
-  </tr>
-  <tr>
-    <td>GHSL</td>
-    <td>Global Human Settlement Layer</td>
-  </tr>
-  <tr>
-    <td>GIS</td>
-    <td>Geographic information system</td>
-  </tr>
-  <tr>
-    <td>GRD</td>
-    <td>Ground Range Detected</td>
-  </tr>
-  <tr>
-    <td>HRL</td>
-    <td>High Resolution Layer</td>
-  </tr>
-  <tr>
-    <td>IBU</td>
-    <td>Impervious Built-Up</td>
-  </tr>
-  <tr>
-    <td>IBU_18</td>
-    <td>Impervious Built-Up 2018 update</td>
-  </tr>
-  <tr>
-    <td>IBU_18_mean</td>
-    <td>Aggregated version of the binary built-up 2018 (mean)</td>
-  </tr>
-  <tr>
-    <td>IBU_21</td>
-    <td>Impervious Built-Up 2021 update</td>
-  </tr>
-  <tr>
-    <td>IBU_21_mean</td>
-    <td>Aggregated version of the binary built-up 2021 (mean)</td>
-  </tr>
-  <tr>
-    <td>IBUC</td>
-    <td>Impervious Built-Up Change</td>
-  </tr>
-  <tr>
-    <td>IBUCL</td>
-    <td>Confidence layer for Impervious Built-Up (10m)</td>
-  </tr>
-  <tr>
-    <td>IBUCS</td>
-    <td>Impervious Built-Up Change Support layer</td>
-  </tr>
-  <tr>
-    <td>IBUD_21</td>
-    <td>Calibrated built-up-densities derived from raw predictions</td>
-  </tr>
-  <tr>
-    <td>IBUD_21_ref</td>
-    <td>Reference built-up density</td>
-  </tr>
-  <tr>
-    <td>IBUD_21_resampled</td>
-    <td>Aggregate mean of IBUD to lower resolution</td>
-  </tr>
-  <tr>
-    <td>IBUD_model</td>
-    <td>Model coefficients for the U-NET model used to predict built-up degree</td>
-  </tr>
-  <tr>
-    <td>IBUDC</td>
-    <td>Continuous change of built-up degrees</td>
-  </tr>
-</table>
-```
-
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
-
-```{=html}
-<table>
-<colgroup>
-<col style="width: 41.6%">
-<col style="width: 58.4%">
-</colgroup>
-  <tr>
-    <td>IBUDC_resampled</td>
-    <td>Aggregate mean of IBUDC to lower resolution</td>
-  </tr>
-  <tr>
-    <td>IBUDCS</td>
-    <td>Continuous change support of built-up degrees</td>
-  </tr>
-  <tr>
-    <td>IBUDCS_resampled</td>
-    <td>Aggregate mean of IBUDCS to lower resolution</td>
-  </tr>
-  <tr>
-    <td>IMCC</td>
-    <td>Imperviousness Change Classified</td>
-  </tr>
-  <tr>
-    <td>IMCC_resampled</td>
-    <td>Classify change using IMDC_resampled</td>
-  </tr>
-  <tr>
-    <td>IMCCS</td>
-    <td>Imperviousness Change Classified Support layer</td>
-  </tr>
-  <tr>
-    <td>IMCCS_resampled</td>
-    <td>Classify change support using IMDCS_resampled</td>
-  </tr>
-  <tr>
-    <td>IMD</td>
-    <td>Imperviousness Density</td>
-  </tr>
-  <tr>
-    <td>IMD_18</td>
-    <td>Imperviousness Density 2018 update</td>
-  </tr>
-  <tr>
-    <td>IMD_21</td>
-    <td>Imperviousness Density 2021 update</td>
-  </tr>
-  <tr>
-    <td>IMD_21_resampled</td>
-    <td>Imperviousness Density, 100m</td>
-  </tr>
-  <tr>
-    <td>IMD_MSK_18</td>
-    <td>Mask IMD_18 and CLCP_18 for 2021 imperviousness density calibration</td>
-  </tr>
-  <tr>
-    <td>IMD_MSK_21</td>
-    <td>Mask RIMD_21 and CLCP_21 for 2021 imperviousness density calibration</td>
-  </tr>
-  <tr>
-    <td>IMD_calibration</td>
-    <td>Calibration coefficients to map NDVI to IMD</td>
-  </tr>
-  <tr>
-    <td>IMD_model</td>
-    <td>Model coefficients for the U-NET model used to predict imperviousness density</td>
-  </tr>
-  <tr>
-    <td>IMDC</td>
-    <td>Imperviousness Change</td>
-  </tr>
-  <tr>
-    <td>IMDC_resampled</td>
-    <td>Imperviousness Change</td>
-  </tr>
-  <tr>
-    <td>IMDCL</td>
-    <td>Confidence layer for Imperviousness Density (10m)</td>
-  </tr>
-  <tr>
-    <td>IMDCS</td>
-    <td>Imperviousness Change Support layer</td>
-  </tr>
-  <tr>
-    <td>IMDCS_resampled</td>
-    <td>Imperviousness Change Support layer</td>
-  </tr>
-  <tr>
-    <td>JRC</td>
-    <td>Joint Research Center</td>
-  </tr>
-  <tr>
-    <td>L1C</td>
-    <td>Sentinel-2 Level-1C</td>
-  </tr>
-  <tr>
-    <td>L2A</td>
-    <td>Sentinel-2 Level-2A</td>
-  </tr>
-  <tr>
-    <td>MSB</td>
-    <td>Microsoft Building Footprints</td>
-  </tr>
-  <tr>
-    <td>NDVI</td>
-    <td>Normalized Difference Vegetation Index</td>
-  </tr>
-  <tr>
-    <td>NDVI_p0_18</td>
-    <td>NDVI reference for 2018</td>
-  </tr>
-  <tr>
-    <td>NDVI_p0_21</td>
-    <td>NDVI reference for 2021</td>
-  </tr>
-  <tr>
-    <td>OSM</td>
-    <td>Open Street Map</td>
-  </tr>
-  <tr>
-    <td>PP_18</td>
-    <td>Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2018</td>
-  </tr>
-  <tr>
-    <td>PP_21</td>
-    <td>Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021</td>
-  </tr>
-  <tr>
-    <td>PUM</td>
-    <td>Product User Manual</td>
-  </tr>
-  <tr>
-    <td>Q[N]</td>
-    <td>N% Quantile (e.g. Q20) (Pre-processing output)</td>
-  </tr>
-  <tr>
-    <td>R</td>
-    <td>Resolution</td>
-  </tr>
-  <tr>
-    <td>RIBUD</td>
-    <td>RAW imperviousness built-up density (AI model output)</td>
-  </tr>
-  <tr>
-    <td>RIBUD_21</td>
-    <td>Direct predictions from the U-NET model for 2021 (built-up)</td>
-  </tr>
-  <tr>
-    <td>RIBUD_21_sd</td>
-    <td>Standard deviations of RIBUD</td>
-  </tr>
-  <tr>
-    <td>RIMD</td>
-    <td>RAW imperviousness density (AI model output)</td>
-  </tr>
-  <tr>
-    <td>RIMD_21</td>
-    <td>Direct predictions from the U-NET model for 2021 (imperviousness)</td>
-  </tr>
-  <tr>
-    <td>RIMD_21_sd</td>
-    <td>Standard deviations of RIMD</td>
-  </tr>
-  <tr>
-    <td>RMSD</td>
-    <td>Root mean squared deviation</td>
-  </tr>
-</table>
-```
-
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
-```{=typst}
-#show table.cell: set text(size: 8.1pt)
-```
-
-```{=html}
-<table>
-<colgroup>
-<col style="width: 30.9%">
-<col style="width: 69.1%">
-</colgroup>
-  <tr>
-    <td>RMSD_18_21</td>
-    <td>Root mean squared deviation between 2018 and 2021</td>
-  </tr>
-  <tr>
-    <td>SAR</td>
-    <td>Synthetic-Aperture Radar</td>
-  </tr>
-  <tr>
-    <td>SBCC</td>
-    <td>Share of Built-Up Change Classified</td>
-  </tr>
-  <tr>
-    <td>SBCCS</td>
-    <td>Share of Built-Up Change Classified Support layer</td>
-  </tr>
-  <tr>
-    <td>SBU</td>
-    <td>Share of Built-Up</td>
-  </tr>
-  <tr>
-    <td>SBU_21</td>
-    <td>Share of Built-Up 2021 update</td>
-  </tr>
-  <tr>
-    <td>SBUC</td>
-    <td>Share of Built-Up Change</td>
-  </tr>
-  <tr>
-    <td>SBUCS</td>
-    <td>Share of Built-Up Change Support layer</td>
-  </tr>
-  <tr>
-    <td>SCL</td>
-    <td>Scene Classification Layer</td>
-  </tr>
-  <tr>
-    <td>U-Net</td>
-    <td>Convolutional Neural Network</td>
-  </tr>
-  <tr>
-    <td>UK</td>
-    <td>United Kingdom</td>
-  </tr>
-  <tr>
-    <td>UTM</td>
-    <td>Universal Transverse Mercator</td>
-  </tr>
-  <tr>
-    <td>VHR</td>
-    <td>Very High Resolution</td>
-  </tr>
-</table>
-```
-
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
-
 # Annex 1 - Cloud mask weighting
 
 All processes relying on weighted approaches (Ordinary least squares and quantiles calculations) use the following assigned weighting based on the Sen2Cor cloud masks that come along with Sentinel-2 L2A products:
 
 ::: {.tbl-caption}
-```{=typst}
-#text(size: 9pt, fill: rgb("#3E6893"))[Table 6: Summary of weights applied during the pre-processing. Class code and class name refer to the Sen2Cor Scene-classification Layer (SCL)]
-```
+Table 6: Summary of weights applied during the pre-processing. Class code and class name refer to the Sen2Cor Scene-classification Layer (SCL)
 :::
-
-```{=typst}
-#show table.cell: set text(size: 9.9pt)
-```
 
 ```{=html}
 <table>
@@ -1643,6 +1273,3 @@ All processes relying on weighted approaches (Ordinary least squares and quantil
 </table>
 ```
 
-```{=typst}
-#show table.cell: set text(size: 9pt)
-```
