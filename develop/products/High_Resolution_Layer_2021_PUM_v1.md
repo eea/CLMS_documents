@@ -10,48 +10,48 @@
   - [<span class="toc-section-number">2.2</span> Content and
     structure](#content-and-structure)
 - [<span class="toc-section-number">3</span> Lineage](#lineage)
-  - [<span class="toc-section-number">3.0.1</span> Initial Release in
+  - [<span class="toc-section-number">3.1</span> Initial Release in
     2006](#initial-release-in-2006)
-  - [<span class="toc-section-number">3.0.2</span> Product update 2009 -
+  - [<span class="toc-section-number">3.2</span> Product update 2009 -
     Enhanced Methodology and Expanded
     Coverage](#product-update-2009---enhanced-methodology-and-expanded-coverage)
-  - [<span class="toc-section-number">3.0.3</span> Product update
+  - [<span class="toc-section-number">3.3</span> Product update
     2012](#product-update-2012)
-  - [<span class="toc-section-number">3.0.4</span> Product update 2015 -
+  - [<span class="toc-section-number">3.4</span> Product update 2015 -
     Sentinel Data Integration and 20-Meter
     Update](#product-update-2015---sentinel-data-integration-and-20-meter-update)
-  - [<span class="toc-section-number">3.0.5</span> Product update 2018 -
+  - [<span class="toc-section-number">3.5</span> Product update 2018 -
     Resolution Upgrade with Full EEA38+UK
     Coverage](#product-update-2018---resolution-upgrade-with-full-eea38uk-coverage)
-  - [<span class="toc-section-number">3.0.6</span> Product update 2021 -
+  - [<span class="toc-section-number">3.6</span> Product update 2021 -
     Continued 10-Meter
     Resolution](#product-update-2021---continued-10-meter-resolution)
 - [<span class="toc-section-number">4</span> Review of user
   requirements](#review-of-user-requirements)
-  - [<span class="toc-section-number">4.0.1</span> General and Thematic
+  - [<span class="toc-section-number">4.1</span> General and Thematic
     Requirements](#general-and-thematic-requirements)
-  - [<span class="toc-section-number">4.0.2</span> Specific Requirements
+  - [<span class="toc-section-number">4.2</span> Specific Requirements
     for Change Mapping](#specific-requirements-for-change-mapping)
-  - [<span class="toc-section-number">4.0.3</span> General Requirements
+  - [<span class="toc-section-number">4.3</span> General Requirements
     for Indicator
     Development](#general-requirements-for-indicator-development)
-  - [<span class="toc-section-number">4.0.4</span> Indicator
-    Facilitation and Integration with Other Data
+  - [<span class="toc-section-number">4.4</span> Indicator Facilitation
+    and Integration with Other Data
     Sources](#indicator-facilitation-and-integration-with-other-data-sources)
 - [<span class="toc-section-number">5</span> Product application areas
   and exemplary use
   cases](#product-application-areas-and-exemplary-use-cases)
-  - [<span class="toc-section-number">5.0.1</span> Use case: Geospatial
+  - [<span class="toc-section-number">5.1</span> Use case: Geospatial
     indicators for European policy
     information](#use-case-geospatial-indicators-for-european-policy-information)
-  - [<span class="toc-section-number">5.0.2</span> Use Case: Geospatial
+  - [<span class="toc-section-number">5.2</span> Use Case: Geospatial
     indicators for national policy
     information](#use-case-geospatial-indicators-for-national-policy-information)
-  - [<span class="toc-section-number">5.0.3</span> Use case: Urban flood
+  - [<span class="toc-section-number">5.3</span> Use case: Urban flood
     management](#use-case-urban-flood-management)
-  - [<span class="toc-section-number">5.0.4</span> Use Case:
-    Biodiversity and Ecosystems](#use-case-biodiversity-and-ecosystems)
-  - [<span class="toc-section-number">5.0.5</span> Use Case: Spatial /
+  - [<span class="toc-section-number">5.4</span> Use Case: Biodiversity
+    and Ecosystems](#use-case-biodiversity-and-ecosystems)
+  - [<span class="toc-section-number">5.5</span> Use Case: Spatial /
     Urban planning for climate change
     adaptation](#use-case-spatial--urban-planning-for-climate-change-adaptation)
 - [<span class="toc-section-number">6</span> Product
@@ -107,40 +107,30 @@
 - [<span class="toc-section-number">10</span> References](#references)
 - [<span class="toc-section-number">11</span> Annex 1 - Product
   examples](#annex-1---product-examples)
-  - [<span class="toc-section-number">11.0.1</span> Imperviousness
-    Density (IMD)](#imperviousness-density-imd)
-  - [<span class="toc-section-number">11.0.2</span> Imperviousness
-    Change (IMDC)](#imperviousness-change-imdc)
-  - [<span class="toc-section-number">11.0.3</span> Imperviousness
-    Change Support (IMDCS)](#imperviousness-change-support-imdcs)
-  - [<span class="toc-section-number">11.0.4</span> Imperviousness
-    Change Classified (IMCC)](#imperviousness-change-classified-imcc)
-  - [<span class="toc-section-number">11.0.5</span> Imperviousness
-    Change Classified Support layer
+  - [Imperviousness Density (IMD)](#imperviousness-density-imd)
+  - [Imperviousness Change (IMDC)](#imperviousness-change-imdc)
+  - [Imperviousness Change Support
+    (IMDCS)](#imperviousness-change-support-imdcs)
+  - [Imperviousness Change Classified
+    (IMCC)](#imperviousness-change-classified-imcc)
+  - [Imperviousness Change Classified Support layer
     (IMCCS)](#imperviousness-change-classified-support-layer-imccs)
-  - [<span class="toc-section-number">11.0.6</span> Confidence Layer for
-    Imperviousness Density
+  - [Confidence Layer for Imperviousness Density
     (IMDCL)](#confidence-layer-for-imperviousness-density-imdcl)
-  - [<span class="toc-section-number">11.0.7</span> Impervious Built-Up
-    (IBU)](#impervious-built-up-ibu)
-  - [<span class="toc-section-number">11.0.8</span> Confidence Layer for
-    Impervious Built-Up
+  - [Impervious Built-Up (IBU)](#impervious-built-up-ibu)
+  - [Confidence Layer for Impervious Built-Up
     (IBUCL)](#confidence-layer-for-impervious-built-up-ibucl)
-  - [<span class="toc-section-number">11.0.9</span> Share of Built-Up
-    (SBU)](#share-of-built-up-sbu)
-  - [<span class="toc-section-number">11.0.10</span> Impervious Built-Up
-    Change (IBUC)](#impervious-built-up-change-ibuc)
-  - [<span class="toc-section-number">11.0.11</span> Impervious Built-Up
-    Change Support (IBUCS)](#impervious-built-up-change-support-ibucs)
-  - [<span class="toc-section-number">11.0.12</span> Share of Built-Up
-    Change Classified (SBCC)](#share-of-built-up-change-classified-sbcc)
-  - [<span class="toc-section-number">11.0.13</span> Share of Built-Up
-    Change Classified Support layer
+  - [Share of Built-Up (SBU)](#share-of-built-up-sbu)
+  - [Impervious Built-Up Change
+    (IBUC)](#impervious-built-up-change-ibuc)
+  - [Impervious Built-Up Change Support
+    (IBUCS)](#impervious-built-up-change-support-ibucs)
+  - [Share of Built-Up Change Classified
+    (SBCC)](#share-of-built-up-change-classified-sbcc)
+  - [Share of Built-Up Change Classified Support layer
     (SBCCS)](#share-of-built-up-change-classified-support-layer-sbccs)
-  - [<span class="toc-section-number">11.0.14</span> Share of Built-Up
-    Change (SBUC)](#share-of-built-up-change-sbuc)
-  - [<span class="toc-section-number">11.0.15</span> Share of Built-Up
-    Change Support layer
+  - [Share of Built-Up Change (SBUC)](#share-of-built-up-change-sbuc)
+  - [Share of Built-Up Change Support layer
     (SBUCS)](#share-of-built-up-change-support-layer-sbucs)
 
 # Executive Summary
@@ -232,7 +222,7 @@ introduction of Impervious Built-Up layers and advanced data processing
 techniques. This evolution is further elaborated in the following
 chapters.
 
-### Initial Release in 2006
+## Initial Release in 2006
 
 The first HRL Imperviousness (back then named: Soil Sealing) product was
 launched in 2006 with a focus on detecting impervious surfaces to
@@ -254,7 +244,7 @@ monitor urbanization and land cover changes to support regional policy
 goals as well as cooperation efforts within the European Environment
 Information and Observation Network (Eionet).
 
-### Product update 2009 - Enhanced Methodology and Expanded Coverage
+## Product update 2009 - Enhanced Methodology and Expanded Coverage
 
 The 2009 update introduced improvements in the methodology for detecting
 imperviousness, aiming to reduce errors and increase accuracy.
@@ -264,13 +254,13 @@ classification techniques to better distinguish impervious surfaces from
 other land cover types. It also laid the groundwork for more detailed
 future releases by refining algorithms.
 
-### Product update 2012
+## Product update 2012
 
 The 2012 product update included primarily detailed change mapping,
 making it possible to track and quantify changes in impervious surfaces
 over time.
 
-### Product update 2015 - Sentinel Data Integration and 20-Meter Update
+## Product update 2015 - Sentinel Data Integration and 20-Meter Update
 
 The 2015 update was the first to incorporate Sentinel-2 satellite
 imagery, which introduced a new era of higher spatial and radiometric
@@ -282,7 +272,7 @@ region. The 2015 update offered more refined change detection
 capabilities, supporting more detailed trend analysis in urban growth
 and impervious surface dynamics.
 
-### Product update 2018 - Resolution Upgrade with Full EEA38+UK Coverage
+## Product update 2018 - Resolution Upgrade with Full EEA38+UK Coverage
 
 In 2018-update, a new thematic layer was introduced into the portfolio -
 the Impervious Built-up. It was developed to differentiate built-up
@@ -297,7 +287,7 @@ buildings. The product retained full EEA38+UK coverage, with
 high-resolution data available consistently across Europe, improving
 cross-border analysis capabilities.
 
-### Product update 2021 - Continued 10-Meter Resolution
+## Product update 2021 - Continued 10-Meter Resolution
 
 The 2021 release continued at 10-meter resolution, further enhancing
 detail and enabling fine-scale environmental assessments. This product
@@ -310,17 +300,12 @@ Table 1: Main parameters of historical and current products
 
 </div>
 
-|  |  |  |  |
-|----|----|----|----|
 | Ref. year | Main input data source | Temporal coverage of input data | Product Res. |
-| 2006 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, | Mono-/bi-temporal from | 20m/100m |
-|  | Landsat-8 | 2005 to 2007 |  |
-| 2009 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, | Mono-/bi-temporal from | 20m/100m |
-|  | Landsat-8 | 2008 to 2010 |  |
-| 2012 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, | Mono-/multi-temporal | 20m/100m |
-|  | Landsat-8 | from 2011 to 2013 |  |
-| 2015 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, | Mono-/multi-temporal | 20m/100m |
-|  | Landsat-8, Sentinel 2 | from 2011 to 2013 |  |
+|----|----|----|----|
+| 2006 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, Landsat-8 | Mono-/bi-temporal from 2005 to 2007 | 20m/100m |
+| 2009 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, Landsat-8 | Mono-/bi-temporal from 2008 to 2010 | 20m/100m |
+| 2012 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, Landsat-8 | Mono-/multi-temporal from 2011 to 2013 | 20m/100m |
+| 2015 | IRS-P6/Resourcesat-2 LISS-III, SPOT 5, Landsat-8, Sentinel 2 | Mono-/multi-temporal from 2011 to 2013 | 20m/100m |
 | 2018 | Sentinel 2 | Multi temporal coverage | 10m/20m/100m |
 | 2021 | Sentinel 2 | Multi temporal coverage | 10m/20m/100m |
 
@@ -342,7 +327,7 @@ specific user requirements associated with the derivation of established
 geospatial indicators guide the production and evolution of HRL
 Imperviousness and its contained layers:
 
-### General and Thematic Requirements
+## General and Thematic Requirements
 
 - **Improved Frequency and Timeliness:** HRLs should be updated more
   frequently and provided with better timeliness than currently
@@ -369,7 +354,7 @@ Imperviousness and its contained layers:
   Tourism impact, particularly in heavily visited areas, is also a
   priority for tracking built-up area changes and vegetation impacts.
 
-### Specific Requirements for Change Mapping
+## Specific Requirements for Change Mapping
 
 - **Meaningful Change Products:** Change products must be meaningful,
   which implies a need for consistent change layers that accurately
@@ -385,7 +370,7 @@ Imperviousness and its contained layers:
   (missed changes) and commission errors (false changes) should be
   minimized and balanced, enhancing the reliability of detected changes.
 
-### General Requirements for Indicator Development
+## General Requirements for Indicator Development
 
 - **Areal Statistics Applicability:** Indicators should be designed with
   a focus on areal (or spatial) statistics, thereby emphasizing change
@@ -404,7 +389,7 @@ Imperviousness and its contained layers:
   critical, especially for datasets intended to support decision-making
   in environmental and spatial planning.
 
-### Indicator Facilitation and Integration with Other Data Sources
+## Indicator Facilitation and Integration with Other Data Sources
 
 - **Enhanced Land Take Indicators:** Indicators for land take (e.g.,
   conversion of natural land to built-up areas) should be refined. These
@@ -442,7 +427,7 @@ development of these sealed areas which are essential for urban
 planning, environmental monitoring, and policy support, helping to
 mitigate the adverse effects of land cover changes.
 
-### Use case: Geospatial indicators for European policy information
+## Use case: Geospatial indicators for European policy information
 
 Quality-controlled, Earth Observation-based data on built-up and sealed
 areas and their changes over time are crucial inputs for statistical
@@ -461,7 +446,7 @@ and trends of surface sealing across the EU, supporting spatial
 planning, environmental monitoring, and climate adaptation strategies.
 \[5\]
 
-### Use Case: Geospatial indicators for national policy information
+## Use Case: Geospatial indicators for national policy information
 
 EU Member States use and benefit from HRL Imperviousness to support
 national (and regional) indicators, specifically in countries where no
@@ -494,7 +479,7 @@ high-resolution IMD data, countries can implement tailored soil
 protection measures, optimize land use, and foster sustainable urban
 planning practices that align with broader SDG goals.
 
-### Use case: Urban flood management
+## Use case: Urban flood management
 
 Predicting urban floods is crucial for authorities and emergency
 management as these events are often sudden, brief, and highly damaging.
@@ -554,7 +539,7 @@ and IBU data can contribute to flood management:
   prioritize those that may need infrastructural adjustments, such as
   adding permeable surfaces or enhancing drainage networks.
 
-### Use Case: Biodiversity and Ecosystems
+## Use Case: Biodiversity and Ecosystems
 
 The issue of land take, the process of converting natural land into
 urban or developed space, is a growing concern across Europe,
@@ -665,7 +650,7 @@ corridors. Here’s how these datasets can be leveraged in this use case:
   interventions, ensuring that they are effective in reconnecting
   fragmented habitats.
 
-### Use Case: Spatial / Urban planning for climate change adaptation
+## Use Case: Spatial / Urban planning for climate change adaptation
 
 Responding to global warming and adapting to climate change effects such
 as heat waves and droughts are key priorities in European and national
@@ -867,40 +852,22 @@ derived layers
 
 </div>
 
-|  |  |
-|----|----|
 | Included elements | Corresponding EAGLE codes |
-| Housing areas (even with scattered houses) | LCC-1_1_1_1_1 |
-|  | LUA-5_1 |
-|  |  |
-| Built-up traffic areas (airports, harbours, railway yards) | LCC-1_1_1_1_1 |
-|  | LUA-4_1 |
-| Non-built-up, sealed traffic areas (airport runways, non-built-up harbour areas, railway | LCC-1_1_1_3 |
-| yards, parking lots) | LUA-4_1 |
-| Sealed roads | LCC-1_1_1_3 |
-|  | LUA-4_1_1 |
-|  |  |
-| Railway tracks associated with other impervious surfaces (i.e. inside built-up areas) | LCC-1_1_2 |
-|  | LUA-4_1 |
-| Industrial, commercial areas, factories, energy production and distribution facilities | LCC-1_1_1_1_1 |
-|  | LUA-3 |
-| Non-built-up sealed surfaces, which are part of categories, such as e.g. allotment | LCC-1_1_1_1_2 |
-| gardens, cemeteries, sport and recreation areas, camp sites, excluding green areas | LUA-3 |
-| associated with them |  |
-| Artificial grass-covered sport pitches | LCC-1_1_2_1 |
-|  | LUA-3_4_3 |
-| Construction sites with discernible evolving built-up structures | LCC-1_1_1_1_1 |
-|  | LUA-6_1 |
-| Single (farm) houses (where possible to identify from satellite imagery) | LCC-1_1_1_1_1 |
-|  | LUA-1_1_2 |
-| Paved borders of water edges | LCC-1_1_1_3 |
-|  | LUA-4_1 |
-| Permanent greenhouses covered through the year (including foil tunnels) | LCC-1_1_1_1_2 |
-|  | LUA-1_1_2 |
-| Solar panel parks | LCC-1_1_1_2 |
-|  | LUA-2_2_4_2 |
-| Green roofs | LCC-1_1_1_1_1 |
-|  | LCH-1_5_7 |
+|----|----|
+| Housing areas (even with scattered houses) | LCC-1_1_1_1_1; LUA-5_1 |
+| Built-up traffic areas (airports, harbours, railway yards) | LCC-1_1_1_1_1; LUA-4_1 |
+| Non-built-up, sealed traffic areas (airport runways, non-built-up harbour areas, railway yards, parking lots) | LCC-1_1_1_3; LUA-4_1 |
+| Sealed roads | LCC-1_1_1_3; LUA-4_1_1 |
+| Railway tracks associated with other impervious surfaces (i.e. inside built-up areas) | LCC-1_1_2; LUA-4_1 |
+| Industrial, commercial areas, factories, energy production and distribution facilities | LCC-1_1_1_1_1; LUA-3 |
+| Non-built-up sealed surfaces, which are part of categories, such as e.g. allotment gardens, cemeteries, sport and recreation areas, camp sites, excluding green areas associated with them | LCC-1_1_1_1_2; LUA-3 |
+| Artificial grass-covered sport pitches | LCC-1_1_2_1; LUA-3_4_3 |
+| Construction sites with discernible evolving built-up structures | LCC-1_1_1_1_1; LUA-6_1 |
+| Single (farm) houses (where possible to identify from satellite imagery) | LCC-1_1_1_1_1; LUA-1_1_2 |
+| Paved borders of water edges | LCC-1_1_1_3; LUA-4_1 |
+| Permanent greenhouses covered through the year (including foil tunnels) | LCC-1_1_1_1_2; LUA-1_1_2 |
+| Solar panel parks | LCC-1_1_1_2; LUA-2_2_4_2 |
+| Green roofs | LCC-1_1_1_1_1; LCH-1_5_7 |
 
 <div class="tbl-caption">
 
@@ -909,19 +876,20 @@ and derived layers
 
 </div>
 
-|  |  |
-|----|----|
 | Excluded elements | Corresponding EAGLE codes |
-| Railway tracks not associated with other impervious surfaces (i.e. outside built-up areas) | LCC-1_1_2_1 |
-|  | LUA-4_1 |
-| Construction sites without discernible evolving built-up structures | LCC: LCC-1_1_1_3 |
-|  | LUA-6_1 |
-| Non-permanent greenhouses (temporal plastic coverage) | LCC-1_1_1_1_2 |
-|  | LUA-1_1_2 |
-| Mines, quarries, peat extraction areas | LCC-1_1_2_1 |
-|  | LUA-1_3 |
-| Sand, sand pits | LCC-1_2_2_1_3 |
-|  | LUA-6_3 |
+|----|----|
+| Railway tracks not associated with other impervious surfaces (i.e. outside built-up areas) | LCC-1_1_2_1; LUA-4_1 |
+| Construction sites without discernible evolving built-up structures | LCC: LCC-1_1_1_3; LUA-6_1 |
+| Non-permanent greenhouses (temporal plastic coverage) | LCC-1_1_1_1_2; LUA-1_1_2 |
+| Mines, quarries, peat extraction areas | LCC-1_1_2_1; LUA-1_3 |
+| Sand, sand pits | LCC-1_2_2_1_3; LUA-6_3 |
+| Dump sites | LCC-1_1_2_2; LUA-4_3_3_1 |
+| Natural, artificial, and cultivated vegetated areas | LCC-2; LUA-6_3 |
+| Unvegetated or sparsely vegetated areas | LCC-1_2; LUA-6_3 |
+| Unvegetated agricultural fields, arable land | LCC-1_2; LUA-1_1_2 |
+| Vineyards, fruit plantations | LCC-2_1; LUA-1_1_2 |
+| Grass surfaces used for sports of any kind | LCC-2_2_1_1; LUA-3_4_3 |
+| Glaciers, snow, water | LCC-3; LUA-6_3 |
 
 ### Imperviousness Change layers
 
@@ -965,27 +933,6 @@ change layer (IMDC) is finally converted into the classified change
 layer (IMCC). For this purpose, the continuous change values are
 thematically aggregated into the categorical classes and to the rulesets
 given in Table 4.
-
-|                                                     |             |
-|-----------------------------------------------------|-------------|
-| Dump sites                                          | LCC-1_1_2_2 |
-|                                                     | LUA-4_3_3_1 |
-| Natural, artificial, and cultivated vegetated areas | LCC-2       |
-|                                                     | LUA-6_3     |
-| Unvegetated or sparsely vegetated areas             | LCC-1_2     |
-|                                                     | LUA-6_3     |
-|                                                     |             |
-| Unvegetated agricultural fields, arable land        | LCC-1_2     |
-|                                                     | LUA-1_1_2   |
-|                                                     |             |
-| Vineyards, fruit plantations                        | LCC-2_1     |
-|                                                     | LUA-1_1_2   |
-|                                                     |             |
-| Grass surfaces used for sports of any kind          | LCC-2_2_1_1 |
-|                                                     | LUA-3_4_3   |
-|                                                     |             |
-| Glaciers, snow, water                               | LCC-3       |
-|                                                     | LUA-6_3     |
 
 <div class="tbl-caption">
 
@@ -1123,11 +1070,11 @@ Imperviousness Density layers
 
 <table data-quarto-postprocess="true">
 <colgroup>
-<col style="width: 19%" />
-<col style="width: 11%" />
-<col style="width: 27%" />
 <col style="width: 21%" />
-<col style="width: 19%" />
+<col style="width: 11%" />
+<col style="width: 31%" />
+<col style="width: 14%" />
+<col style="width: 21%" />
 </colgroup>
 <thead>
 <tr>
@@ -1143,9 +1090,9 @@ Imperviousness Density layers
 <td>Imperviousness Density</td>
 <td>IMD</td>
 <td>IMD_S2021_R10m</td>
-<td rowspan="8">Tiles of Cloud-Optimized GeoTIFF aligned with the 100km
+<td rowspan="9">Tiles of Cloud-Optimized GeoTIFF aligned with the 100km
 LAEA grid and with embedded colormaps</td>
-<td rowspan="8">XML metadata files according to INSPIRE metadata
+<td rowspan="9">XML metadata files according to INSPIRE metadata
 standards and GDAL-style Permanent Auxiliary Metadata (PAM)\*.aux.xml
 including statistics and Raster Attribute Table</td>
 </tr>
@@ -1177,20 +1124,20 @@ including statistics and Raster Attribute Table</td>
 <tr>
 <td>Imperviousness Change Support layer</td>
 <td>IMDCS</td>
-<td>IMDCS_ 2018-2021_R100m</td>
+<td>IMDCS_C2018-2021_R100m</td>
 </tr>
 <tr>
 <td>Imperviousness Change Classified Support layer</td>
 <td>IMCCS</td>
-<td>IMCCS_ 2018-2021_R20m</td>
+<td>IMCCS_C2018-2021_R20m</td>
+</tr>
+<tr>
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+<td>IMDCL_S2021_R10m</td>
 </tr>
 </tbody>
 </table>
-
-|  |  |  |  |  |
-|----|----|----|----|----|
-| **Name of layer** | **Acronym** | **Abbreviation** | **Delivery format** | **Metadata** |
-| Confidence layer for Imperviousness Density (10m) | IMDCL | IMDCL_S2021_R10m |  |  |
 
 ### Projection and spatial coverage
 
@@ -1200,19 +1147,51 @@ Table 6: Projection and spatial coverage for Imperviousness layers
 
 </div>
 
-|  |  |  |  |
-|----|----|----|----|
-| Name of layer | Acrony | Spatial | Coordinate reference |
-|  | m | coverage | system |
-| Imperviousness Density | IMD |  |  |
-| Imperviousness Change | IMDC |  |  |
-| Imperviousness Change Classified Imperviousness Change Support layer Imperviousness Change Classified Support layer | IMCC IMDCS IMCCS | 6.002.167 km² (covering the full EEA38+UK) | European ETRS89 LAEA projection / for French DOMs WGS84 and the respective UTM zone |
-| Confidence layer for Imperviousness Density | IMDCL |  |  |
-| (10m) |  |  |  |
+<table style="width:100%;" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 18%" />
+<col style="width: 22%" />
+<col style="width: 25%" />
+</colgroup>
+<tbody>
+<tr>
+<td>Name of layer</td>
+<td>Acronym</td>
+<td>Spatial coverage</td>
+<td>Coordinate reference system</td>
+</tr>
+<tr>
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td rowspan="6">6.002.167 km² (covering the full EEA38+UK)</td>
+<td rowspan="6">European ETRS89 LAEA projection / for French DOMs WGS84
+and the respective UTM zone</td>
+</tr>
+<tr>
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+</tr>
+<tr>
+<td>Imperviousness Change Classified</td>
+<td>IMCC</td>
+</tr>
+<tr>
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+</tr>
+<tr>
+<td>Imperviousness Change Classified Support layer</td>
+<td>IMCCS</td>
+</tr>
+<tr>
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+</tr>
+</tbody>
+</table>
 
 ### Spatial resolution
-
-Table 7: Spatial resolution for Imperviousness layers
 
 <div class="tbl-caption">
 
@@ -1222,19 +1201,14 @@ Table 7: Spatial resolution for Imperviousness layers
 
 | Name of layer                                     | Acronym | Pixel size |
 |---------------------------------------------------|---------|------------|
-| Imperviousness Density                            | IMD     | 10m        |
-|                                                   | IMD     | 100m       |
-| Imperviousness Change                             | IMDC    | 20m        |
-|                                                   | IMDC    | 100m       |
+| Imperviousness Density                            | IMD     | 10m, 100m  |
+| Imperviousness Change                             | IMDC    | 20m, 100m  |
 | Imperviousness Change Classified                  | IMCC    | 20m        |
-| Imperviousness Change Support layer               | IMDCS   | 20m        |
-|                                                   | IMDCS   | 100m       |
+| Imperviousness Change Support layer               | IMDCS   | 20m, 100m  |
 | Imperviousness Change Classified Support layer    | IMCCS   | 20m        |
 | Confidence layer for Imperviousness Density (10m) | IMDCL   | 10m        |
 
 ### Temporal information
-
-Table 8: Temporal information for Imperviousness layers
 
 <div class="tbl-caption">
 
@@ -1253,30 +1227,30 @@ Table 8: Temporal information for Imperviousness layers
 
 ### Product characteristics
 
-Table 9: Characteristics of Imperviousness layers
-
 <div class="tbl-caption">
 
 Table 9: Characteristics of Imperviousness layers
 
 </div>
 
-<table style="width:100%;" data-quarto-postprocess="true">
+<table data-quarto-postprocess="true">
 <colgroup>
-<col style="width: 20%" />
-<col style="width: 11%" />
-<col style="width: 26%" />
-<col style="width: 25%" />
-<col style="width: 16%" />
+<col style="width: 18%" />
+<col style="width: 10%" />
+<col style="width: 24%" />
+<col style="width: 28%" />
+<col style="width: 19%" />
 </colgroup>
-<tbody>
-<tr style="background-color:#1f4e78;color:#ffffff">
-<td><strong>Name of layer</strong></td>
-<td><strong>Acronym</strong></td>
-<td><strong>Classified feature</strong></td>
-<td><strong>Class coding</strong></td>
-<td><strong>Target Accuracy</strong></td>
+<thead>
+<tr>
+<th data-quarto-table-cell-role="th">Name of layer</th>
+<th data-quarto-table-cell-role="th">Acronym</th>
+<th data-quarto-table-cell-role="th">Classified feature</th>
+<th data-quarto-table-cell-role="th">Class coding</th>
+<th data-quarto-table-cell-role="th">Target Accuracy</th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td>Imperviousness Density</td>
 <td>IMD</td>
@@ -1399,23 +1373,15 @@ and derived layers
 
 </div>
 
-|  |  |
-|----|----|
 | Included elements | Corresponding EAGLE codes |
-| Housing areas (even with scattered houses) | LCC-1_1_1_1_1 |
-|  | LUA-5_1 |
-| Built-up traffic areas (airports, harbours, railway yards) | LCC-1_1_1_1_1 |
-|  | LUA-4_1 |
-| Industrial, commercial areas, factories, energy production and distribution facilities | LCC-1_1_1_1_1 |
-|  | LUA-3 |
-| Construction sites with discernible evolving built-up structures | LCC-1_1_1_1_1 |
-|  | LUA-6_1 |
-| Single (farm) houses (where possible to identify from satellite imagery) | LCC-1_1_1_1_1 |
-|  | LUA-1_1_2 |
-| Permanent greenhouses covered through the year (including foil tunnels) | LCC-1_1_1_1_2 |
-|  | LUA-1_1_2 |
-| Green roofs | LCC-1_1_1_1_1 |
-|  | LCH-1_5_7 |
+|----|----|
+| Housing areas (even with scattered houses) | LCC-1_1_1_1_1; LUA-5_1 |
+| Built-up traffic areas (airports, harbours, railway yards) | LCC-1_1_1_1_1; LUA-4_1 |
+| Industrial, commercial areas, factories, energy production and distribution facilities | LCC-1_1_1_1_1; LUA-3 |
+| Construction sites with discernible evolving built-up structures | LCC-1_1_1_1_1; LUA-6_1 |
+| Single (farm) houses (where possible to identify from satellite imagery) | LCC-1_1_1_1_1; LUA-1_1_2 |
+| Permanent greenhouses covered through the year (including foil tunnels) | LCC-1_1_1_1_2; LUA-1_1_2 |
+| Green roofs | LCC-1_1_1_1_1; LCH-1_5_7 |
 
 <div class="tbl-caption">
 
@@ -1426,12 +1392,12 @@ layer and derived layers
 
 | Excluded elements | Corresponding EAGLE codes |
 |----|----|
-| Non-built-up traffic areas (e.g. airport runways, non-built-up harbor areas, rail yards, open parking lots) | LCC-1_1_1_3<br>LUA-4_1 |
-| Railway tracks associated with other impervious surfaces (i.e. inside built-up areas) | LCC-1_1_2<br>LUA-4_1 |
-| Non-built-up (sealed or unsealed) surfaces associated with diverse and often small-scale thematic elements, e.g. allotment gardens, sport and recreation areas, camp sites or similar | LCC-1_1_2_1<br>LUA-3_4 |
-| Artificial grass-covered sport pitches | LCC-1_1_2_1<br>LUA-3_4_3 |
-| Paved borders of water edges | LCC-1_1_1_3<br>LUA-4_1 |
-| Solar panel parks | LCC-1_1_1_2<br>LUA-2_2_4_2 |
+| Non-built-up traffic areas (e.g. airport runways, non-built-up harbor areas, rail yards, open parking lots) | LCC-1_1_1_3; LUA-4_1 |
+| Railway tracks associated with other impervious surfaces (i.e. inside built-up areas) | LCC-1_1_2; LUA-4_1 |
+| Non-built-up (sealed or unsealed) surfaces associated with diverse and often small-scale thematic elements, e.g. allotment gardens, sport and recreation areas, camp sites or similar | LCC-1_1_2_1; LUA-3_4 |
+| Artificial grass-covered sport pitches | LCC-1_1_2_1; LUA-3_4_3 |
+| Paved borders of water edges | LCC-1_1_1_3; LUA-4_1 |
+| Solar panel parks | LCC-1_1_1_2; LUA-2_2_4_2 |
 
 ### Impervious Built-up Change layers
 
@@ -1475,28 +1441,33 @@ for Impervious Built-Up layers
 
 </div>
 
-<table style="width:100%;" data-quarto-postprocess="true">
+<table data-quarto-postprocess="true">
 <colgroup>
-<col style="width: 16%" />
+<col style="width: 17%" />
 <col style="width: 11%" />
-<col style="width: 26%" />
+<col style="width: 32%" />
+<col style="width: 15%" />
 <col style="width: 23%" />
-<col style="width: 22%" />
 </colgroup>
-<tbody>
-<tr style="background-color:#1f4e78;color:#ffffff">
-<td><strong>Name of layer</strong></td>
-<td><strong>Acronym</strong></td>
-<td><strong>Abbreviation</strong></td>
-<td><strong>Delivery format</strong></td>
-<td><strong>Metadata</strong></td>
+<thead>
+<tr>
+<th data-quarto-table-cell-role="th">Name of layer</th>
+<th data-quarto-table-cell-role="th">Acronym</th>
+<th data-quarto-table-cell-role="th">Abbreviation</th>
+<th data-quarto-table-cell-role="th">Delivery format</th>
+<th data-quarto-table-cell-role="th">Metadata</th>
 </tr>
+</thead>
+<tbody>
 <tr>
 <td>Impervious Built-Up</td>
 <td>IBU</td>
 <td>IBU_S2021_R10m</td>
-<td rowspan="2">Tiles of Cloud-Optimized</td>
-<td rowspan="2">XML metadata files according to</td>
+<td rowspan="9">Tiles of Cloud-Optimized GeoTIFF aligned with the 100km
+LAEA grid and with embedded colormaps</td>
+<td rowspan="9">XML metadata files according to INSPIRE metadata
+standards and GDAL-style Permanent Auxiliary Metadata (PAM)*.aux.xml
+including statistics and Raster Attribute Table</td>
 </tr>
 <tr>
 <td>Share of Built-Up</td>
@@ -1507,78 +1478,36 @@ for Impervious Built-Up layers
 <td>Impervious Built-Up Change</td>
 <td>IBUC</td>
 <td>IBUC_C2018-2021_R20m</td>
-<td>GeoTIFF aligned</td>
-<td>INSPIRE</td>
 </tr>
 <tr>
 <td>Impervious Built-Up Change Support layer</td>
 <td>IBUCS</td>
-<td>IBUCS_C2018- 2021_R20m</td>
-<td>with the 100km LAEA grid and with embedded</td>
-<td>metadata standards and GDAL-style</td>
+<td>IBUCS_C2018-2021_R20m</td>
 </tr>
 <tr>
 <td>Share of Built-Up Change</td>
 <td>SBUC</td>
-<td>SBUC_C2018-</td>
-<td>colormaps</td>
-<td>Permanent</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td>2021_R100m</td>
-<td></td>
-<td>Auxiliary</td>
+<td>SBUC_C2018-2021_R100m</td>
 </tr>
 <tr>
 <td>Share of Built-Up Change Support layer</td>
 <td>SBUCS</td>
-<td>SBUCS_C2018- 2021_R100m</td>
-<td></td>
-<td>Metadata (PAM)\*.aux.xml including</td>
+<td>SBUCS_C2018-2021_R100m</td>
 </tr>
 <tr>
-<td>Share of Built-Up Change</td>
+<td>Share of Built-Up Change Classified</td>
 <td>SBCC</td>
-<td>SBCC_C2018-</td>
-<td></td>
-<td>statistics and</td>
+<td>SBCC_C2018-2021_R100m</td>
 </tr>
 <tr>
-<td>Classified</td>
-<td></td>
-<td>2021_R100m</td>
-<td></td>
-<td>Raster Attribute</td>
-</tr>
-<tr>
-<td>Share of Built-Up Change</td>
+<td>Share of Built-Up Change Classified Support layer</td>
 <td>SBCCS</td>
-<td>SBCCS_C2018-</td>
-<td></td>
-<td>Table</td>
+<td>SBCCS_C2018-2021_R100m</td>
 </tr>
 <tr>
-<td>Classified Support layer</td>
-<td></td>
-<td>2021_R100m</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Confidence layer for</td>
+<td>Confidence layer for Impervious Built-Up (10m)</td>
 <td>IBUCL</td>
 <td>IBUCL_S2021_R10m</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Impervious Built-Up (10m)</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -1591,21 +1520,63 @@ Table 13: Projection and spatial coverage for Impervious Built-Up layers
 
 </div>
 
-|  |  |  |  |
-|----|----|----|----|
-| Name of layer | Acrony | Spatial | Coordinate reference |
-|  | m | coverage | system |
-| Impervious Built-Up | IBU |  |  |
-| Share of Built-Up | SBU |  |  |
-| Impervious Built-Up Change | IBUC |  |  |
-| Impervious Built-Up Change Support layer Share of Built-Up Change Share of Built-Up Change Support layer | IBUCS SBUC SBUCS | 6.002.167 km² (covering the full EEA38+UK) | European ETRS89 LAEA projection / for French DOMs WGS84 and the respective UTM zone |
-| Share of Built-Up Change Classified | SBCC |  |  |
-| Share of Built-Up Change Classified Support layer | SBCCS |  |  |
-| Confidence layer for Impervious Built-Up (10m) | IBUCL |  |  |
+<table data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 18%" />
+<col style="width: 25%" />
+<col style="width: 27%" />
+</colgroup>
+<tbody>
+<tr>
+<td>Name of layer</td>
+<td>Acronym</td>
+<td>Spatial coverage</td>
+<td>Coordinate reference system</td>
+</tr>
+<tr>
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td rowspan="9">6.002.167 km² (covering the full EEA38+UK)</td>
+<td rowspan="9">European ETRS89 LAEA projection / for French DOMs WGS84
+and the respective UTM zone</td>
+</tr>
+<tr>
+<td>Share of Built-Up</td>
+<td>SBU</td>
+</tr>
+<tr>
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+</tr>
+<tr>
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change Classified</td>
+<td>SBCC</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>SBCCS</td>
+</tr>
+<tr>
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+<td>IBUCL</td>
+</tr>
+</tbody>
+</table>
 
 ### Spatial resolution
-
-Table 14: Spatial resolution for Impervious Built-Up layers
 
 <div class="tbl-caption">
 
@@ -1626,8 +1597,6 @@ Table 14: Spatial resolution for Impervious Built-Up layers
 | Confidence layer for Impervious Built-Up (10m)    | IBUCL   | 10m        |
 
 ### Temporal information
-
-Table 15: Temporal information for Impervious Built-Up layers
 
 <div class="tbl-caption">
 
@@ -1655,38 +1624,95 @@ Table 16: Characteristics of Impervious Built-Up layers
 
 </div>
 
-| Name of layer | Acronym | Classified feature | Class coding | Target Accuracy |
-|----|----|----|----|----|
-| Impervious Built-Up | IBU | Binary impervious built-up presence | 0: Non-built-up<br>1: Built-up<br>255: Outside area | 90% user’s accuracy<br>90% producer’s accuracy |
-| Share of Built-Up | SBU | Share of built-up areas 1-100% | 0: All non-built-up areas<br>1-100: 1-100% built-up<br>255: Outside area | n/a |
-| Impervious Built-Up Change | IBUC | Impervious built-up change (i.e. new/removal of impervious built-up) | 0: Unchanged non-built-up areas<br>1: New cover<br>2: Loss of cover<br>10: Unchanged built-up areas<br>11: Increased built-up density<br>12: Decreased built-up density<br>255: Outside area | 90% user’s accuracy<br>90% producer’s accuracy |
-| Impervious Built-Up Change Support layer | IBUCS | Shows loss and gain of impervious built-up due to technical change (as opposed to real change) | 0: Unchanged non-built-up area<br>1: New cover<br>2: Loss of cover<br>10: Unchanged built-up areas<br>11: Increased built-up density<br>12: Decreased built-up density<br>255: Outside area | n/a |
-| Share of Built-Up Change | SBUC | Share of built-up change (i.e. negative change 0 to 99%, positive change 101-200%) | 0 to 99: 1-100% built-up decrease<br>100: Unchanged built-up areas<br>101-200: 1-100% built-up increase<br>201: Unchanged non-built-up areas<br>255: Outside area | n/a |
-| Share of Built-Up Change Support layer | SBUCS | Shows loss and gain of share of built-up due to technical change (as opposed to real change) | 0 to 99: 1-100% built-up decrease<br>100: Unchanged built-up areas<br>101-200: 1-100% built-up increase | n/a |
-
-<table data-quarto-postprocess="true">
+<table style="width:100%;" data-quarto-postprocess="true">
 <colgroup>
-<col style="width: 18%" />
+<col style="width: 16%" />
 <col style="width: 11%" />
-<col style="width: 32%" />
-<col style="width: 24%" />
-<col style="width: 13%" />
+<col style="width: 19%" />
+<col style="width: 30%" />
+<col style="width: 22%" />
 </colgroup>
+<thead>
+<tr>
+<th data-quarto-table-cell-role="th">Name of layer</th>
+<th data-quarto-table-cell-role="th">Acronym</th>
+<th data-quarto-table-cell-role="th">Classified feature</th>
+<th data-quarto-table-cell-role="th">Class coding</th>
+<th data-quarto-table-cell-role="th">Target Accuracy</th>
+</tr>
+</thead>
 <tbody>
-<tr style="background-color:#1f4e78;color:#ffffff">
-<td><strong>Name of layer</strong></td>
-<td><strong>Acronym</strong></td>
-<td><strong>Classified feature</strong></td>
-<td><strong>Class coding</strong></td>
-<td><strong>Target Accuracy</strong></td>
+<tr>
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td>Binary impervious built-up presence</td>
+<td>0: Non-built-up<br />
+1: Built-up<br />
+255: Outside area</td>
+<td>90% user's accuracy<br />
+90% producer's accuracy</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td></td>
-<td>201: Unchanged non-built-up areas<br />
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td>Share of built-up areas 1-100%</td>
+<td>0: All non-built-up areas<br />
+1-100: 1-100% built-up<br />
 255: Outside area</td>
-<td></td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td>Impervious built-up change (i.e. new/removal of impervious
+built-up)</td>
+<td>0: Unchanged non-built-up areas<br />
+1: New cover<br />
+2: Loss of cover<br />
+10: Unchanged built-up areas<br />
+11: Increased built-up density<br />
+12: Decreased built-up density<br />
+255: Outside area</td>
+<td>90% user's accuracy<br />
+90% producer's accuracy</td>
+</tr>
+<tr>
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+<td>Shows loss and gain of impervious built-up due to technical change
+(as opposed to real change)</td>
+<td>0: Unchanged non-built-up area<br />
+1: New cover<br />
+2: Loss of cover<br />
+10: Unchanged built-up areas<br />
+11: Increased built-up density<br />
+12: Decreased built-up density<br />
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+<td>Share of built-up change (i.e. negative change 0 to 99%, positive
+change 101-200%)</td>
+<td>0 to 99: 1-100% built-up decrease<br />
+100: Unchanged built-up areas<br />
+101-200: 1-100% built-up increase<br />
+201: Unchanged non-built-up areas<br />
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr>
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+<td>Shows loss and gain of share of built-up due to technical change (as
+opposed to real change)</td>
+<td>0 to 99: 1-100% built-up decrease<br />
+100: Unchanged built-up areas<br />
+101-200: 1-100% built-up increase<br />
+201: Unchanged non-built-up areas<br />
+255: Outside area</td>
+<td>n/a</td>
 </tr>
 <tr>
 <td>Share of Built-Up Change Classified</td>
@@ -1832,12 +1858,8 @@ Table 17: Concept of change and change support layers
 |  |  |  |
 |----|----|----|
 | Change | Change support | Description |
-| 0 | Gain | Incorrect classification in 2018: The pixel was not detected in 2018 (i.e. |
-|  |  | IMD=0; IBU=0) but is detected in 2021 status layers (i.e. IMD\>0; IBU=1) and |
-|  |  | there is no indication\* for real change between 2018 and 2021 |
-| 0 | Loss | Incorrect classification in 2018: The pixel was not detected in 2021 (i.e. |
-|  |  | IMD=0; IBU=0) but is detected in 2018 status layers (i.e. IMD\>0; IBU=1) and |
-|  |  | there is no indication\* for real change between 2018 and 2021. |
+| 0 | Gain | Incorrect classification in 2018: The pixel was not detected in 2018 (i.e. IMD=0; IBU=0) but is detected in 2021 status layers (i.e. IMD\>0; IBU=1) and there is no indication\* for real change between 2018 and 2021 |
+| 0 | Loss | Incorrect classification in 2018: The pixel was not detected in 2021 (i.e. IMD=0; IBU=0) but is detected in 2018 status layers (i.e. IMD\>0; IBU=1) and there is no indication\* for real change between 2018 and 2021. |
 | Loss | 0 | A real change: Both the 2018 and 2021 status layers are correct and indicate\* a loss of imperviousness/built-up. |
 | Gain | 0 | A real change: Both the 2018 and 2021 status layers are correct and indicate\* an imperviousness/built-up gain. |
 
@@ -2125,11 +2147,12 @@ Helpdesk (2025) <https://land.copernicus.eu/en/contact-service-helpdesk>
 
 ### Imperviousness Density (IMD)
 
+<div>
+
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-afbbfaa4f0919db0857de671025cb521.jpeg"
 style="width:223pt"
-data-fig-alt="Spatial distribution map showing impervious surfaces and built-up areas overlaid in bright red on top of a high-resolution satellite or aerial background image of an urban and surrounding landscape, characteristic of Copernicus Land Monitoring Service High Resolution Layer Imperviousness Density (IMD) products. The geographic area covers a major European urban centre featuring a large meandering river running diagonally from the southwest, an extensive port and industrial dock network in the upper-left quadrant, dense historical city centre cores, and sprawling suburban residential and transport networks spreading eastward and southward. Dark red polygon layers highlight sealed surfaces, buildings, and artificial infrastructure, while unsealed green spaces, forests, and agricultural parcels remain visible beneath the semi-transparent or vector overlay. The spatial pattern illustrates the concentration of artificial surfaces along transport corridors and port infrastructure alongside the dense core, contrasting with fragmented suburban sprawl and surrounding vegetated areas."
-alt="Imperviousness Density (IMD)" />
+data-fig-alt="Spatial distribution map showing impervious surfaces and built-up areas overlaid in bright red on top of a high-resolution satellite or aerial background image of an urban and surrounding landscape, characteristic of Copernicus Land Monitoring Service High Resolution Layer Imperviousness Density (IMD) products. The geographic area covers a major European urban centre featuring a large meandering river running diagonally from the southwest, an extensive port and industrial dock network in the upper-left quadrant, dense historical city centre cores, and sprawling suburban residential and transport networks spreading eastward and southward. Dark red polygon layers highlight sealed surfaces, buildings, and artificial infrastructure, while unsealed green spaces, forests, and agricultural parcels remain visible beneath the semi-transparent or vector overlay. The spatial pattern illustrates the concentration of artificial surfaces along transport corridors and port infrastructure alongside the dense core, contrasting with fragmented suburban sprawl and surrounding vegetated areas." />
 
 Spatial distribution map showing impervious surfaces and built-up areas
 overlaid in bright red on top of a high-resolution satellite or aerial
@@ -2148,23 +2171,26 @@ concentration of artificial surfaces along transport corridors and port
 infrastructure alongside the dense core, contrasting with fragmented
 suburban sprawl and surrounding vegetated areas.
 
-Legend:
+| Class                     | Colour                   |
+|---------------------------|--------------------------|
+| All non-impervious areas  | (transparent)            |
+| 1% imperviousness         |                          |
+| 2% to 49% imperviousness  | colour shades in between |
+| 50% imperviousness        |                          |
+| 51% to 99% imperviousness | colour shades in between |
+| 100% imperviousness       |                          |
+| Outside area              |                          |
 
-- All non-impervious areas
-- 1% imperviousness
-- 2% to 49% imperviousness (colour shades in between)
-- 50% imperviousness
-- 51% to 99% imperviousness (colour shades in between)
-- 100% imperviousness
-- Outside area
+</div>
 
 ### Imperviousness Change (IMDC)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-e27c609e67010700f6255c05afad0d77.jpeg"
 style="width:224pt"
-data-fig-alt="High-resolution spatial data map showing Imperviousness Density (IMD) from the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) product suite, displayed over an urban and peri-urban landscape. The map uses a continuous raster or classified grid overlay representing soil sealing and built-up areas. Light grey to white tones indicate low-to-moderate imperviousness (such as residential housing, sparse urban fabric, and rural settlements), while high-density impervious surfaces (such as dense city centres, industrial areas, large transport infrastructure, and port facilities visible on the upper left) are rendered in brighter tones, reds, yellows, and greens denoting percentage thresholds of artificial cover or change detection depending on the specific product configuration. Natural features such as water bodies (a major river winding through the centre-left) and forested patches remain unsealed or retain background satellite imagery visibility. The geographic extent covers an unspecified European urban-rural fringe, illustrating soil sealing patterns, transport networks, and land use fragmentation. Data source: Copernicus Land Monitoring Service High Resolution Layers Imperviousness."
-alt="Imperviousness Change (IMDC)" />
+data-fig-alt="High-resolution spatial data map showing Imperviousness Density (IMD) from the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) product suite, displayed over an urban and peri-urban landscape. The map uses a continuous raster or classified grid overlay representing soil sealing and built-up areas. Light grey to white tones indicate low-to-moderate imperviousness (such as residential housing, sparse urban fabric, and rural settlements), while high-density impervious surfaces (such as dense city centres, industrial areas, large transport infrastructure, and port facilities visible on the upper left) are rendered in brighter tones, reds, yellows, and greens denoting percentage thresholds of artificial cover or change detection depending on the specific product configuration. Natural features such as water bodies (a major river winding through the centre-left) and forested patches remain unsealed or retain background satellite imagery visibility. The geographic extent covers an unspecified European urban-rural fringe, illustrating soil sealing patterns, transport networks, and land use fragmentation. Data source: Copernicus Land Monitoring Service High Resolution Layers Imperviousness." />
 
 High-resolution spatial data map showing Imperviousness Density (IMD)
 from the Copernicus Land Monitoring Service (CLMS) High Resolution Layer
@@ -2185,29 +2211,32 @@ urban-rural fringe, illustrating soil sealing patterns, transport
 networks, and land use fragmentation. Data source: Copernicus Land
 Monitoring Service High Resolution Layers Imperviousness.
 
-Legend:
+| Class                          | Colour                   |
+|--------------------------------|--------------------------|
+| 100% imperviousness decrease   |                          |
+| 51-99% imperviousness decrease | colour shades in between |
+| 50% imperviousness decrease    |                          |
+| 2-49% imperviousness decrease  | colour shades in between |
+| 1% imperviousness decrease     |                          |
+| Unchanged impervious areas     |                          |
+| 1% imperviousness increase     |                          |
+| 2-49% imperviousness increase  | colour shades in between |
+| 50% imperviousness increase    |                          |
+| 51-99% imperviousness increase | colour shades in between |
+| 100% imperviousness increase   |                          |
+| Unchanged non-impervious areas | (transparent)            |
+| Outside area                   |                          |
 
-- 100% imperviousness decrease
-- 51-99% imperviousness decrease (colour shades in between)
-- 50% imperviousness decrease
-- 2-49% imperviousness decrease (colour shades in between)
-- 1% imperviousness decrease
-- Unchanged impervious areas
-- 1% imperviousness increase
-- 2-49% imperviousness increase (colour shades in between)
-- 50% imperviousness increase
-- 51-99% imperviousness increase (colour shades in between)
-- 100% imperviousness increase
-- Unchanged non-impervious areas
-- Outside area
+</div>
 
 ### Imperviousness Change Support (IMDCS)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-b3d750635ffab37057caa945e33dc7e5.jpeg"
 style="width:224pt"
-data-fig-alt="Geographic map depicting the Copernicus Land Monitoring Service High Resolution Layer Imperviousness Change (IMDC) product. The map displays spatial distribution of soil sealing changes over an urban and surrounding peri-urban landscape, featuring a major river channel winding through the left portion, dense urban cores, and a network of transportation infrastructure. Colour coding represents change intensity: bright green and yellow hues indicate various levels of imperviousness increase (ranging from 1% to 100% increase), dark areas represent unchanged non-impervious surfaces, grey areas represent unchanged impervious or developed areas, and red or orange markers indicate imperviousness decreases. The spatial pattern highlights urban expansion, new infrastructure development, and localized greening or demolition within the monitored area."
-alt="Imperviousness Change Support (IMDCS)" />
+data-fig-alt="Geographic map depicting the Copernicus Land Monitoring Service High Resolution Layer Imperviousness Change (IMDC) product. The map displays spatial distribution of soil sealing changes over an urban and surrounding peri-urban landscape, featuring a major river channel winding through the left portion, dense urban cores, and a network of transportation infrastructure. Colour coding represents change intensity: bright green and yellow hues indicate various levels of imperviousness increase (ranging from 1% to 100% increase), dark areas represent unchanged non-impervious surfaces, grey areas represent unchanged impervious or developed areas, and red or orange markers indicate imperviousness decreases. The spatial pattern highlights urban expansion, new infrastructure development, and localized greening or demolition within the monitored area." />
 
 Geographic map depicting the Copernicus Land Monitoring Service High
 Resolution Layer Imperviousness Change (IMDC) product. The map displays
@@ -2223,29 +2252,32 @@ indicate imperviousness decreases. The spatial pattern highlights urban
 expansion, new infrastructure development, and localized greening or
 demolition within the monitored area.
 
-Legend:
+| Class                          | Colour                   |
+|--------------------------------|--------------------------|
+| 100% imperviousness decrease   |                          |
+| 51-99% imperviousness decrease | colour shades in between |
+| 50% imperviousness decrease    |                          |
+| 2-49% imperviousness decrease  | colour shades in between |
+| 1% imperviousness decrease     |                          |
+| Unchanged impervious areas     |                          |
+| 1% imperviousness increase     |                          |
+| 2-49% imperviousness increase  | colour shades in between |
+| 50% imperviousness increase    |                          |
+| 51-99% imperviousness increase | colour shades in between |
+| 100% imperviousness increase   |                          |
+| Unchanged non-impervious areas | (transparent)            |
+| Outside area                   |                          |
 
-- 100% imperviousness decrease
-- 51-99% imperviousness decrease (colour shades in between)
-- 50% imperviousness decrease
-- 2-49% imperviousness decrease (colour shades in between)
-- 1% imperviousness decrease
-- Unchanged impervious areas
-- 1% imperviousness increase
-- 2-49% imperviousness increase (colour shades in between)
-- 50% imperviousness increase
-- 51-99% imperviousness increase (colour shades in between)
-- 100% imperviousness increase
-- Unchanged non-impervious areas
-- Outside area
+</div>
 
 ### Imperviousness Change Classified (IMCC)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-5d430083fe94d06e2e7ec623db35902b.jpeg"
 style="width:226pt"
-data-fig-alt="Spatial raster map representing the Imperviousness Change Support (IMDCS) layer from the Copernicus Land Monitoring Service High Resolution Layer. The map displays land cover changes associated with artificial surfaces and soil sealing over a geographic area featuring roads, waterways, urban footprints, and agricultural land. Colour coding indicates the magnitude and direction of imperviousness change: grey/neutral areas represent unchanged non-impervious or unchanged impervious surfaces, while coloured pixels highlight changes ranging from 100% imperviousness decrease to 100% imperviousness increase, including intermediate percentage shades. Red and orange highlights indicate increases in imperviousness density (such as new construction or urban expansion), whereas blue or contrasting tones represent decreases in imperviousness density (such as vegetation recovery or demolition). The underlying optical satellite imagery is partially visible beneath the classification overlay, showing rivers, infrastructure networks, and vegetation patterns."
-alt="Imperviousness Change Classified (IMCC)" />
+data-fig-alt="Spatial raster map representing the Imperviousness Change Support (IMDCS) layer from the Copernicus Land Monitoring Service High Resolution Layer. The map displays land cover changes associated with artificial surfaces and soil sealing over a geographic area featuring roads, waterways, urban footprints, and agricultural land. Colour coding indicates the magnitude and direction of imperviousness change: grey/neutral areas represent unchanged non-impervious or unchanged impervious surfaces, while coloured pixels highlight changes ranging from 100% imperviousness decrease to 100% imperviousness increase, including intermediate percentage shades. Red and orange highlights indicate increases in imperviousness density (such as new construction or urban expansion), whereas blue or contrasting tones represent decreases in imperviousness density (such as vegetation recovery or demolition). The underlying optical satellite imagery is partially visible beneath the classification overlay, showing rivers, infrastructure networks, and vegetation patterns." />
 
 Spatial raster map representing the Imperviousness Change Support
 (IMDCS) layer from the Copernicus Land Monitoring Service High
@@ -2264,23 +2296,26 @@ demolition). The underlying optical satellite imagery is partially
 visible beneath the classification overlay, showing rivers,
 infrastructure networks, and vegetation patterns.
 
-Legend:
+| Class                            | Colour        |
+|----------------------------------|---------------|
+| Unchanged non-impervious areas   | (transparent) |
+| New cover                        |               |
+| Loss of cover                    |               |
+| Unchanged impervious areas       |               |
+| Increased imperviousness density |               |
+| Decreased imperviousness density |               |
+| Outside area                     |               |
 
-- Unchanged non-impervious areas
-- New cover
-- Loss of cover
-- Unchanged impervious areas
-- Increased imperviousness density
-- Decreased imperviousness density
-- Outside area
+</div>
 
 ### Imperviousness Change Classified Support layer (IMCCS)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-8f21da96e80f3edc96326e406ec0ee77.jpeg"
 style="width:224pt"
-data-fig-alt="Spatial data map illustrating the Imperviousness Change Classified (IMCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban and peri-urban land cover changes overlaid on a raster grid. Colour coding represents different trajectories of soil sealing and artificial surface dynamics: green shades indicate unchanged non-impervious areas or vegetation; grey areas represent unchanged impervious surfaces or infrastructure; yellow, orange, and red pixels indicate increased imperviousness density, new sealing, or loss of cover; dark tones and other gradations represent decreased imperviousness density or specific change intensities. The spatial pattern reveals dynamic urban expansion, new transport infrastructure development, and localized changes in imperviousness around a major European urban center and river network."
-alt="Imperviousness Change Classified Support layer (IMCCS)" />
+data-fig-alt="Spatial data map illustrating the Imperviousness Change Classified (IMCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban and peri-urban land cover changes overlaid on a raster grid. Colour coding represents different trajectories of soil sealing and artificial surface dynamics: green shades indicate unchanged non-impervious areas or vegetation; grey areas represent unchanged impervious surfaces or infrastructure; yellow, orange, and red pixels indicate increased imperviousness density, new sealing, or loss of cover; dark tones and other gradations represent decreased imperviousness density or specific change intensities. The spatial pattern reveals dynamic urban expansion, new transport infrastructure development, and localized changes in imperviousness around a major European urban center and river network." />
 
 Spatial data map illustrating the Imperviousness Change Classified
 (IMCC) product from the Copernicus Land Monitoring Service High
@@ -2296,23 +2331,26 @@ spatial pattern reveals dynamic urban expansion, new transport
 infrastructure development, and localized changes in imperviousness
 around a major European urban center and river network.
 
-Legend:
+| Class                            | Colour        |
+|----------------------------------|---------------|
+| Unchanged non-impervious areas   | (transparent) |
+| New cover                        |               |
+| Loss of cover                    |               |
+| Unchanged impervious areas       |               |
+| Increased imperviousness density |               |
+| Decreased imperviousness density |               |
+| Outside area                     |               |
 
-- Unchanged non-impervious areas
-- New cover
-- Loss of cover
-- Unchanged impervious areas
-- Increased imperviousness density
-- Decreased imperviousness density
-- Outside area
+</div>
 
 ### Confidence Layer for Imperviousness Density (IMDCL)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-9a1f8029dfb49d38f6fa2776c0079317.jpeg"
 style="width:228pt"
-data-fig-alt="Spatial map displaying the Imperviousness Change Classified (IMCC) layer from the Copernicus Land Monitoring Service High Resolution Layers. The geographic extent shows an urban and surrounding peri-urban landscape featuring a dense network of roads, built-up areas, industrial zones, and a major meandering river. The colour coding classifies land cover change dynamics into distinct categories: unchanged non-impervious areas (dark green), new cover (bright yellow), loss of cover, unchanged impervious areas, increased imperviousness density, decreased imperviousness density, and outside area (black/dark tones). The spatial distribution reveals new impervious surfaces and development radiating outward along transportation corridors from the urban core, contrasted against stable non-impervious rural and vegetated matrices."
-alt="Confidence Layer for Imperviousness Density (IMDCL)" />
+data-fig-alt="Spatial map displaying the Imperviousness Change Classified (IMCC) layer from the Copernicus Land Monitoring Service High Resolution Layers. The geographic extent shows an urban and surrounding peri-urban landscape featuring a dense network of roads, built-up areas, industrial zones, and a major meandering river. The colour coding classifies land cover change dynamics into distinct categories: unchanged non-impervious areas (dark green), new cover (bright yellow), loss of cover, unchanged impervious areas, increased imperviousness density, decreased imperviousness density, and outside area (black/dark tones). The spatial distribution reveals new impervious surfaces and development radiating outward along transportation corridors from the urban core, contrasted against stable non-impervious rural and vegetated matrices." />
 
 Spatial map displaying the Imperviousness Change Classified (IMCC) layer
 from the Copernicus Land Monitoring Service High Resolution Layers. The
@@ -2327,22 +2365,25 @@ distribution reveals new impervious surfaces and development radiating
 outward along transportation corridors from the urban core, contrasted
 against stable non-impervious rural and vegetated matrices.
 
-Legend:
+| Class             | Colour                   |
+|-------------------|--------------------------|
+| 0% confidence     |                          |
+| 1-49% confidence  | colour shades in between |
+| 50% confidence    |                          |
+| 51-99% confidence | colour shades in between |
+| 100% confidence   |                          |
+| Outside area      |                          |
 
-- 0% confidence
-- 1-49% confidence (colour shades in between)
-- 50% confidence
-- 51-99% confidence (colour shades in between)
-- 100% confidence
-- Outside area
+</div>
 
 ### Impervious Built-Up (IBU)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-ca136bf4871b00e90f346ee4a808bc5b.jpeg"
 style="width:222pt"
-data-fig-alt="Geographic map excerpt from the Copernicus Land Monitoring Service High Resolution Layer showing the Impervious Built-Up (IBU) product class overlay. The visual displays an urban and port environment crossed by a major river estuary and transport networks, set against a dark satellite imagery background. Solid yellow shading marks areas classified as &#39;Built-up&#39; (impervious surfaces), while unshaded areas represent &#39;Non-built-up&#39; land cover such as vegetation, bare soil, and water bodies (including the wide river channel running from the upper left to the lower left and branching water features). Dense yellow clusters delineate the historical city centre, surrounding residential and industrial suburbs, and extensive port infrastructure with dock basins located in the upper left quadrant."
-alt="Impervious Built-Up (IBU)" />
+data-fig-alt="Geographic map excerpt from the Copernicus Land Monitoring Service High Resolution Layer showing the Impervious Built-Up (IBU) product class overlay. The visual displays an urban and port environment crossed by a major river estuary and transport networks, set against a dark satellite imagery background. Solid yellow shading marks areas classified as &#39;Built-up&#39; (impervious surfaces), while unshaded areas represent &#39;Non-built-up&#39; land cover such as vegetation, bare soil, and water bodies (including the wide river channel running from the upper left to the lower left and branching water features). Dense yellow clusters delineate the historical city centre, surrounding residential and industrial suburbs, and extensive port infrastructure with dock basins located in the upper left quadrant." />
 
 Geographic map excerpt from the Copernicus Land Monitoring Service High
 Resolution Layer showing the Impervious Built-Up (IBU) product class
@@ -2357,19 +2398,22 @@ delineate the historical city centre, surrounding residential and
 industrial suburbs, and extensive port infrastructure with dock basins
 located in the upper left quadrant.
 
-Legend:
+| Class        | Colour        |
+|--------------|---------------|
+| Non-built-up | (transparent) |
+| Built-up     |               |
+| Outside area |               |
 
-- Non-built-up
-- Built-up
-- Outside area
+</div>
 
 ### Confidence Layer for Impervious Built-Up (IBUCL)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-279dd073aa3ce0cee9d78633d97691fa.jpeg"
 style="width:223pt"
-data-fig-alt="A spatial data sample map representing the Confidence Layer for Imperviousness Density (IMDCL) within the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) portfolio. The geographic extent shows an urban and peri-urban landscape with complex street networks, industrial areas, and surrounding green spaces. The colour coding corresponds to a classification confidence scale ranging from 0% to 100% confidence per pixel or object: dark green tones indicate lower confidence or non-impervious/outside areas, while bright yellow and light green shades represent high confidence (approaching 100%) in the detected Imperviousness Density (IMD) values, particularly over dense urban fabric and artificial surfaces."
-alt="Confidence Layer for Impervious Built-Up (IBUCL)" />
+data-fig-alt="A spatial data sample map representing the Confidence Layer for Imperviousness Density (IMDCL) within the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) portfolio. The geographic extent shows an urban and peri-urban landscape with complex street networks, industrial areas, and surrounding green spaces. The colour coding corresponds to a classification confidence scale ranging from 0% to 100% confidence per pixel or object: dark green tones indicate lower confidence or non-impervious/outside areas, while bright yellow and light green shades represent high confidence (approaching 100%) in the detected Imperviousness Density (IMD) values, particularly over dense urban fabric and artificial surfaces." />
 
 A spatial data sample map representing the Confidence Layer for
 Imperviousness Density (IMDCL) within the Copernicus Land Monitoring
@@ -2383,22 +2427,25 @@ light green shades represent high confidence (approaching 100%) in the
 detected Imperviousness Density (IMD) values, particularly over dense
 urban fabric and artificial surfaces.
 
-Legend:
+| Class             | Colour                   |
+|-------------------|--------------------------|
+| 0% confidence     |                          |
+| 1-49% confidence  | colour shades in between |
+| 50% confidence    |                          |
+| 51-99% confidence | colour shades in between |
+| 100% confidence   |                          |
+| Outside area      |                          |
 
-- 0% confidence
-- 1-49% confidence (colour shades in between)
-- 50% confidence
-- 51-99% confidence (colour shades in between)
-- 100% confidence
-- Outside area
+</div>
 
 ### Share of Built-Up (SBU)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-382f50602547b9172631123ae85f54ed.jpeg"
 style="width:223pt"
-data-fig-alt="Raster spatial map showing the Share of Built-Up (SBU) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a continuous gradient of built-up density overlaid on a landscape featuring a winding river, water bodies, and vegetation. The colour scale ranges from yellow representing low built-up percentages (1% built-up) through orange shades for moderate densities (2% to 29%, 30%, 31% to 69%, 70%, 71% to 99%) to dark orange or red for complete coverage (100% built-up), with non-built-up areas appearing dark or transparent showing underlying features. The spatial pattern highlights dense urban cores, industrial/port infrastructure along the water channel, and scattered rural or suburban settlements radiating outwards."
-alt="Share of Built-Up (SBU)" />
+data-fig-alt="Raster spatial map showing the Share of Built-Up (SBU) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a continuous gradient of built-up density overlaid on a landscape featuring a winding river, water bodies, and vegetation. The colour scale ranges from yellow representing low built-up percentages (1% built-up) through orange shades for moderate densities (2% to 29%, 30%, 31% to 69%, 70%, 71% to 99%) to dark orange or red for complete coverage (100% built-up), with non-built-up areas appearing dark or transparent showing underlying features. The spatial pattern highlights dense urban cores, industrial/port infrastructure along the water channel, and scattered rural or suburban settlements radiating outwards." />
 
 Raster spatial map showing the Share of Built-Up (SBU) product from the
 Copernicus Land Monitoring Service High Resolution Layer. The map
@@ -2412,25 +2459,28 @@ transparent showing underlying features. The spatial pattern highlights
 dense urban cores, industrial/port infrastructure along the water
 channel, and scattered rural or suburban settlements radiating outwards.
 
-Legend:
+| Class                  | Colour                   |
+|------------------------|--------------------------|
+| All non-built-up areas | (transparent)            |
+| 1% built-up            |                          |
+| 2% to 29% built-up     | colour shades in between |
+| 30% built-up           |                          |
+| 31-69% built-up        | colour shades in between |
+| 70% built-up           |                          |
+| 71-99% built-up        | colour shades in between |
+| 100% built-up          |                          |
+| Outside area           |                          |
 
-- All non-built-up areas
-- 1% built-up
-- 2% to 29% built-up (colour shades in between)
-- 30% built-up
-- 31-69% built-up (colour shades in between)
-- 70% built-up
-- 71-99% built-up (colour shades in between)
-- 100% built-up
-- Outside area
+</div>
 
 ### Impervious Built-Up Change (IBUC)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-807b3e852ce2280e6c23d66e8a87f320.jpeg"
 style="width:223pt"
-data-fig-alt="Spatial data extract illustrating the Impervious Built-Up Change (IBUC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map depicts an urban and peri-urban landscape featuring a major river channel, port infrastructure, ring roads, and surrounding agricultural and forested areas. Colour-coded classifications represent land cover dynamics over the monitoring period: unchanged non-built-up areas appear in natural tones, new built-up cover is highlighted in distinct marker colours (such as red), loss of cover is indicated separately, unchanged built-up areas and density variations (increased or decreased built-up density) are mapped across the grey urban core and peripheral settlements, and areas outside the assessment boundary are masked."
-alt="Impervious Built-Up Change (IBUC)" />
+data-fig-alt="Spatial data extract illustrating the Impervious Built-Up Change (IBUC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map depicts an urban and peri-urban landscape featuring a major river channel, port infrastructure, ring roads, and surrounding agricultural and forested areas. Colour-coded classifications represent land cover dynamics over the monitoring period: unchanged non-built-up areas appear in natural tones, new built-up cover is highlighted in distinct marker colours (such as red), loss of cover is indicated separately, unchanged built-up areas and density variations (increased or decreased built-up density) are mapped across the grey urban core and peripheral settlements, and areas outside the assessment boundary are masked." />
 
 Spatial data extract illustrating the Impervious Built-Up Change (IBUC)
 product from the Copernicus Land Monitoring Service High Resolution
@@ -2445,23 +2495,26 @@ or decreased built-up density) are mapped across the grey urban core and
 peripheral settlements, and areas outside the assessment boundary are
 masked.
 
-Legend:
+| Class                        | Colour        |
+|------------------------------|---------------|
+| Unchanged non-built-up areas | (transparent) |
+| New cover                    |               |
+| Loss of cover                |               |
+| Unchanged built-up areas     |               |
+| Increased built-up density   |               |
+| Decreased built-up density   |               |
+| Outside area                 |               |
 
-- Unchanged non-built-up areas
-- New cover
-- Loss of cover
-- Unchanged built-up areas
-- Increased built-up density
-- Decreased built-up density
-- Outside area
+</div>
 
 ### Impervious Built-Up Change Support (IBUCS)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-67206cebeb095c34d1044f936921888d.jpeg"
 style="width:223pt"
-data-fig-alt="Spatial distribution map showing Impervious Built-Up Change (IBUC) from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban land cover change categories over an aerial/satellite backdrop across an urban and peri-urban landscape featuring a major river channel, port or industrial basins, and surrounding agricultural and forested areas. The colour-coded legend categories comprise: unchanged non-built-up areas, new cover (red), loss of cover (green), unchanged built-up areas (grey), increased built-up density, decreased built-up density, and outside area. Spatially, new impervious cover (red) is concentrated in peripheral residential and industrial expansion zones, while loss of cover (green) appears in scattered patches near water bodies and industrial areas. Unchanged built-up areas (grey) dominate the core urban and transportation network grid."
-alt="Impervious Built-Up Change Support (IBUCS)" />
+data-fig-alt="Spatial distribution map showing Impervious Built-Up Change (IBUC) from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban land cover change categories over an aerial/satellite backdrop across an urban and peri-urban landscape featuring a major river channel, port or industrial basins, and surrounding agricultural and forested areas. The colour-coded legend categories comprise: unchanged non-built-up areas, new cover (red), loss of cover (green), unchanged built-up areas (grey), increased built-up density, decreased built-up density, and outside area. Spatially, new impervious cover (red) is concentrated in peripheral residential and industrial expansion zones, while loss of cover (green) appears in scattered patches near water bodies and industrial areas. Unchanged built-up areas (grey) dominate the core urban and transportation network grid." />
 
 Spatial distribution map showing Impervious Built-Up Change (IBUC) from
 the Copernicus Land Monitoring Service High Resolution Layer. The map
@@ -2477,23 +2530,26 @@ zones, while loss of cover (green) appears in scattered patches near
 water bodies and industrial areas. Unchanged built-up areas (grey)
 dominate the core urban and transportation network grid.
 
-Legend:
+| Class                        | Colour        |
+|------------------------------|---------------|
+| Unchanged non-built-up areas | (transparent) |
+| New cover                    |               |
+| Loss of cover                |               |
+| Unchanged built-up areas     |               |
+| Increased built-up density   |               |
+| Decreased built-up density   |               |
+| Outside area                 |               |
 
-- Unchanged non-built-up areas
-- New cover
-- Loss of cover
-- Unchanged built-up areas
-- Increased built-up density
-- Decreased built-up density
-- Outside area
+</div>
 
 ### Share of Built-Up Change Classified (SBCC)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-4e6dad0810ed4e99d8f0930d0afc16ad.jpeg"
 style="width:222pt"
-data-fig-alt="Spatial raster map representing the Impervious Built-Up Change (IBUC) classification product from the Copernicus Land Monitoring Service High Resolution Layer. The geographic extent shows an urban and peri-urban landscape with a major river estuary visible on the left side. The colour-coded grid cells represent seven distinct change categories: grey indicates unchanged non-built-up areas or background; dark green indicates unchanged built-up areas; bright green indicates increased built-up density; yellow indicates new cover or increased density indicators; red and orange indicate loss of cover or decreased built-up density; dark grey/black areas indicate outside area boundaries. The spatial pattern highlights scattered urban development, localized densification along transport corridors, and specific patches of new built-up cover dispersed across agricultural and natural land cover matrixes."
-alt="Share of Built-Up Change Classified (SBCC)" />
+data-fig-alt="Spatial raster map representing the Impervious Built-Up Change (IBUC) classification product from the Copernicus Land Monitoring Service High Resolution Layer. The geographic extent shows an urban and peri-urban landscape with a major river estuary visible on the left side. The colour-coded grid cells represent seven distinct change categories: grey indicates unchanged non-built-up areas or background; dark green indicates unchanged built-up areas; bright green indicates increased built-up density; yellow indicates new cover or increased density indicators; red and orange indicate loss of cover or decreased built-up density; dark grey/black areas indicate outside area boundaries. The spatial pattern highlights scattered urban development, localized densification along transport corridors, and specific patches of new built-up cover dispersed across agricultural and natural land cover matrixes." />
 
 Spatial raster map representing the Impervious Built-Up Change (IBUC)
 classification product from the Copernicus Land Monitoring Service High
@@ -2510,23 +2566,26 @@ densification along transport corridors, and specific patches of new
 built-up cover dispersed across agricultural and natural land cover
 matrixes.
 
-Legend:
+| Class                        | Colour        |
+|------------------------------|---------------|
+| Unchanged non-built-up areas | (transparent) |
+| New cover                    |               |
+| Loss of cover                |               |
+| Unchanged built-up areas     |               |
+| Increased built-up density   |               |
+| Decreased built-up density   |               |
+| Outside area                 |               |
 
-- Unchanged non-built-up areas
-- New cover
-- Loss of cover
-- Unchanged built-up areas
-- Increased built-up density
-- Decreased built-up density
-- Outside area
+</div>
 
 ### Share of Built-Up Change Classified Support layer (SBCCS)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-1950727a2fd7e19f26bffcba2bf4a260.jpeg"
 style="width:223pt"
-data-fig-alt="Raster spatial dataset map representing the Impervious Built-Up Change Support (IBUCS) product within the Copernicus Land Monitoring Service High Resolution Layer framework. The map displays categorized land cover and built-up dynamics over a landscape featuring a major winding river channel on the left and mixed urban-agricultural-forested matrices. The colour coding corresponds to specific built-up change classes: unchanged non-built-up areas appear as dark green/vegetated background; unchanged built-up areas and stable surfaces appear in yellow; new cover and increased built-up density appear in red; loss of cover and decreased built-up density appear in green or grey pixels interspersed across the grid cells. The spatial pattern highlights dense urban cores and expanding built-up fringes delineated against surrounding agricultural and natural land covers."
-alt="Share of Built-Up Change Classified Support layer (SBCCS)" />
+data-fig-alt="Raster spatial dataset map representing the Impervious Built-Up Change Support (IBUCS) product within the Copernicus Land Monitoring Service High Resolution Layer framework. The map displays categorized land cover and built-up dynamics over a landscape featuring a major winding river channel on the left and mixed urban-agricultural-forested matrices. The colour coding corresponds to specific built-up change classes: unchanged non-built-up areas appear as dark green/vegetated background; unchanged built-up areas and stable surfaces appear in yellow; new cover and increased built-up density appear in red; loss of cover and decreased built-up density appear in green or grey pixels interspersed across the grid cells. The spatial pattern highlights dense urban cores and expanding built-up fringes delineated against surrounding agricultural and natural land covers." />
 
 Raster spatial dataset map representing the Impervious Built-Up Change
 Support (IBUCS) product within the Copernicus Land Monitoring Service
@@ -2542,23 +2601,26 @@ grid cells. The spatial pattern highlights dense urban cores and
 expanding built-up fringes delineated against surrounding agricultural
 and natural land covers.
 
-Legend:
+| Class                        | Colour        |
+|------------------------------|---------------|
+| Unchanged non-built-up areas | (transparent) |
+| New cover                    |               |
+| Loss of cover                |               |
+| Unchanged built-up areas     |               |
+| Increased built-up density   |               |
+| Decreased built-up density   |               |
+| Outside area                 |               |
 
-- Unchanged non-built-up areas
-- New cover
-- Loss of cover
-- Unchanged built-up areas
-- Increased built-up density
-- Decreased built-up density
-- Outside area
+</div>
 
 ### Share of Built-Up Change (SBUC)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-a40204bab6498f85d3640c519a1fa970.jpeg"
 style="width:223pt"
-data-fig-alt="Spatial data sample showing the Share of Built-Up Change Classified (SBCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a raster grid overlaid on a satellite image background, illustrating urban land cover and change dynamics. The colour coding represents specific land use and land cover change classes: grey indicates unchanged non-built-up areas or unchanged built-up areas depending on the context, bright yellow and green pixels indicate new cover, loss of cover, or changes in built-up density, and dark linear features on the left trace water bodies. The spatial pattern reveals dispersed minor built-up changes and pixel-level density fluctuations across a mixed agricultural, natural, and semi-urban landscape."
-alt="Share of Built-Up Change (SBUC)" />
+data-fig-alt="Spatial data sample showing the Share of Built-Up Change Classified (SBCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a raster grid overlaid on a satellite image background, illustrating urban land cover and change dynamics. The colour coding represents specific land use and land cover change classes: grey indicates unchanged non-built-up areas or unchanged built-up areas depending on the context, bright yellow and green pixels indicate new cover, loss of cover, or changes in built-up density, and dark linear features on the left trace water bodies. The spatial pattern reveals dispersed minor built-up changes and pixel-level density fluctuations across a mixed agricultural, natural, and semi-urban landscape." />
 
 Spatial data sample showing the Share of Built-Up Change Classified
 (SBCC) product from the Copernicus Land Monitoring Service High
@@ -2573,29 +2635,32 @@ reveals dispersed minor built-up changes and pixel-level density
 fluctuations across a mixed agricultural, natural, and semi-urban
 landscape.
 
-Legend:
+| Class                        | Colour                   |
+|------------------------------|--------------------------|
+| 100% built-up decrease       |                          |
+| 51-99% built-up decrease     | colour shades in between |
+| 50% built-up decrease        |                          |
+| 2-49% built-up decrease      | colour shades in between |
+| 1% built-up decrease         |                          |
+| Unchanged built-up areas     |                          |
+| 1% built-up increase         |                          |
+| 2-49% built-up increase      | colour shades in between |
+| 50% built-up increase        |                          |
+| 51-99% built-up increase     | colour shades in between |
+| 100% built-up increase       |                          |
+| Unchanged non-built-up areas | (transparent)            |
+| Outside area                 |                          |
 
-- 100% built-up decrease
-- 51-99% built-up decrease (colour shades in between)
-- 50% built-up decrease
-- 2-49% built-up decrease (colour shades in between)
-- 1% built-up decrease
-- Unchanged built-up areas
-- 1% built-up increase
-- 2-49% built-up increase (colour shades in between)
-- 50% built-up increase
-- 51-99% built-up increase (colour shades in between)
-- 100% built-up increase
-- Unchanged non-built-up areas
-- Outside area
+</div>
 
 ### Share of Built-Up Change Support layer (SBUCS)
+
+<div>
 
 <img
 src="High_Resolution_Layer_2021_PUM_v1-media/img-472511ad5692a4db1d45bf259d43b37f.jpeg"
 style="width:223pt"
-data-fig-alt="Spatial data visualization map showing the Share of Built-Up Change (SBUC) and Share of Built-Up Change Support layer (SBUCS) from the Copernicus Land Monitoring Service (CLMS). The map displays a raster-based spatial grid overlaid on an aerial or satellite imagery background, capturing built-up area dynamics. Colour coding indicates the intensity and direction of built-up change: bright yellow represents built-up increases (ranging from 1% to 100% increase across shades), grey/neutral tones represent unchanged built-up areas, green shades indicate various levels of built-up decrease (from 1% to 100% decrease), and dark or uncoloured pixels represent unchanged non-built-up areas or outside areas. A winding river or water body feature runs through the western portion of the frame, alongside transport infrastructure and patchy vegetation cover. The spatial pattern reveals concentrated zones of urban expansion (yellow) interspersed with areas of stable or decreasing built-up density (green and grey pixels)."
-alt="Share of Built-Up Change Support layer (SBUCS)" />
+data-fig-alt="Spatial data visualization map showing the Share of Built-Up Change (SBUC) and Share of Built-Up Change Support layer (SBUCS) from the Copernicus Land Monitoring Service (CLMS). The map displays a raster-based spatial grid overlaid on an aerial or satellite imagery background, capturing built-up area dynamics. Colour coding indicates the intensity and direction of built-up change: bright yellow represents built-up increases (ranging from 1% to 100% increase across shades), grey/neutral tones represent unchanged built-up areas, green shades indicate various levels of built-up decrease (from 1% to 100% decrease), and dark or uncoloured pixels represent unchanged non-built-up areas or outside areas. A winding river or water body feature runs through the western portion of the frame, alongside transport infrastructure and patchy vegetation cover. The spatial pattern reveals concentrated zones of urban expansion (yellow) interspersed with areas of stable or decreasing built-up density (green and grey pixels)." />
 
 Spatial data visualization map showing the Share of Built-Up Change
 (SBUC) and Share of Built-Up Change Support layer (SBUCS) from the
@@ -2613,18 +2678,20 @@ patchy vegetation cover. The spatial pattern reveals concentrated zones
 of urban expansion (yellow) interspersed with areas of stable or
 decreasing built-up density (green and grey pixels).
 
-Legend:
+| Class                        | Colour                   |
+|------------------------------|--------------------------|
+| 100% built-up decrease       |                          |
+| 51-99% built-up decrease     | colour shades in between |
+| 50% built-up decrease        |                          |
+| 2-49% built-up decrease      | colour shades in between |
+| 1% built-up decrease         |                          |
+| Unchanged built-up areas     |                          |
+| 1% built-up increase         |                          |
+| 2-49% built-up increase      | colour shades in between |
+| 50% built-up increase        |                          |
+| 51-99% built-up increase     | colour shades in between |
+| 100% built-up increase       |                          |
+| Unchanged non-built-up areas | (transparent)            |
+| Outside area                 |                          |
 
-- 100% built-up decrease
-- 51-99% built-up decrease (colour shades in between)
-- 50% built-up decrease
-- 2-49% built-up decrease (colour shades in between)
-- 1% built-up decrease
-- Unchanged built-up areas
-- 1% built-up increase
-- 2-49% built-up increase (colour shades in between)
-- 50% built-up increase
-- 51-99% built-up increase (colour shades in between)
-- 100% built-up increase
-- Unchanged non-built-up areas
-- Outside area
+</div>

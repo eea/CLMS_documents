@@ -13,69 +13,64 @@
   Overview](#project-overview)
 - [<span class="toc-section-number">4</span> Product Methodology and
   Workflow](#product-methodology-and-workflow)
-  - [<span class="toc-section-number">4.1</span> Input data collection
-    and pre-processing](#input-data-collection-and-pre-processing)
-    - [<span class="toc-section-number">4.1.1</span> Satellite input
-      data](#satellite-input-data)
-    - [<span class="toc-section-number">4.1.2</span> Sentinel-2-based
-      input features](#sentinel-2-based-input-features)
-    - [<span class="toc-section-number">4.1.3</span> VHR
-      data](#vhr-data)
-    - [<span class="toc-section-number">4.1.4</span> Reference
-      databases](#reference-databases)
-    - [<span class="toc-section-number">4.1.5</span> Other ancillary
-      data](#other-ancillary-data)
-  - [<span class="toc-section-number">4.2</span> General methods used in
+  - [<span class="toc-section-number">4.0.1</span> Sentinel-2-based
+    input features](#sentinel-2-based-input-features)
+  - [<span class="toc-section-number">4.0.2</span> VHR data](#vhr-data)
+  - [<span class="toc-section-number">4.0.3</span> Reference
+    databases](#reference-databases)
+  - [<span class="toc-section-number">4.0.4</span> Other ancillary
+    data](#other-ancillary-data)
+  - [<span class="toc-section-number">4.1</span> General methods used in
     production](#general-methods-used-in-production)
-    - [<span class="toc-section-number">4.2.1</span>
+    - [<span class="toc-section-number">4.1.1</span>
       Pre-processing](#pre-processing)
-    - [<span class="toc-section-number">4.2.2</span> Root mean squared
+    - [<span class="toc-section-number">4.1.2</span> Root mean squared
       deviation](#root-mean-squared-deviation)
-    - [<span class="toc-section-number">4.2.3</span> Deep
+    - [<span class="toc-section-number">4.1.3</span> Deep
       learning](#deep-learning)
-    - [<span class="toc-section-number">4.2.4</span> Aggregation
+    - [<span class="toc-section-number">4.1.4</span> Aggregation
       methods](#aggregation-methods)
-    - [<span class="toc-section-number">4.2.5</span> Intermediate layer:
+    - [<span class="toc-section-number">4.1.5</span> Intermediate layer:
       Change mask (CHM)](#intermediate-layer-change-mask-chm)
-  - [<span class="toc-section-number">4.3</span> Production of the
+  - [<span class="toc-section-number">4.2</span> Production of the
     Imperviousness Density
     (IMD)](#production-of-the-imperviousness-density-imd)
-    - [<span class="toc-section-number">4.3.1</span> Method selection,
+    - [<span class="toc-section-number">4.2.1</span> Method selection,
       training, and
       prediction](#method-selection-training-and-prediction)
-    - [<span class="toc-section-number">4.3.2</span> Mapping of
+    - [<span class="toc-section-number">4.2.2</span> Mapping of
       Imperviousness Density](#mapping-of-imperviousness-density)
-    - [<span class="toc-section-number">4.3.3</span> Mapping of United
+    - [<span class="toc-section-number">4.2.3</span> Mapping of United
       Kingdom in HRL Imperviousness
       2021](#mapping-of-united-kingdom-in-hrl-imperviousness-2021)
-  - [<span class="toc-section-number">4.4</span> Production of the
+  - [<span class="toc-section-number">4.3</span> Production of the
     Impervious Built-Up
     (IBU)](#production-of-the-impervious-built-up-ibu)
-    - [<span class="toc-section-number">4.4.1</span> Model training and
+    - [<span class="toc-section-number">4.3.1</span> Model training and
       prediction](#model-training-and-prediction)
-    - [<span class="toc-section-number">4.4.2</span>
+    - [<span class="toc-section-number">4.3.2</span>
       Post-processing](#post-processing)
-  - [<span class="toc-section-number">4.5</span> Change layer
+  - [<span class="toc-section-number">4.4</span> Change layer
     generation](#change-layer-generation)
-    - [<span class="toc-section-number">4.5.1</span> Generation of
+    - [<span class="toc-section-number">4.4.1</span> Generation of
       continuous change layers](#generation-of-continuous-change-layers)
-    - [<span class="toc-section-number">4.5.2</span> Generation of the
+    - [<span class="toc-section-number">4.4.2</span> Generation of the
       classified change
       layers](#generation-of-the-classified-change-layers)
-    - [<span class="toc-section-number">4.5.3</span> Imperviousness
+    - [<span class="toc-section-number">4.4.3</span> Imperviousness
       Change (IMDC) and Imperviousness Density Change Classified
       (IMCC)](#imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc)
-    - [<span class="toc-section-number">4.5.4</span> Impervious Built-Up
+    - [<span class="toc-section-number">4.4.4</span> Impervious Built-Up
       Change (IBUC)](#impervious-built-up-change-ibuc)
-  - [<span class="toc-section-number">4.6</span> Derived layers based on
+  - [<span class="toc-section-number">4.5</span> Derived layers based on
     aggregation](#derived-layers-based-on-aggregation)
-    - [<span class="toc-section-number">4.6.1</span> Generation of the
+    - [<span class="toc-section-number">4.5.1</span> Generation of the
       100m status layers (IMD 2021, SBU
       2021)](#generation-of-the-100m-status-layers-imd-2021-sbu-2021)
-    - [<span class="toc-section-number">4.6.2</span> Generation of 100m
+    - [<span class="toc-section-number">4.5.2</span> Generation of 100m
       change layers (IMDC 1821, SBUC
       1821)](#generation-of-100m-change-layers-imdc-1821-sbuc-1821)
-  - [<span class="toc-section-number">4.7</span> Confidence
+  - [<span class="toc-section-number">4.6</span> Confidence
     layers](#confidence-layers)
 - [<span class="toc-section-number">5</span> Recognized technical
   issues](#recognized-technical-issues)
@@ -294,119 +289,58 @@ layers
 
 </div>
 
-|  |  |  |
-|----|----|----|
 | Abbreviation | Description | Type |
+|----|----|----|
 | CHM | Refined change mask with sieving applied | Change detection input |
 | CHM_raw | Threshold RMSD_18_21 to create a change mask | Change detection (interim) |
-| CHM_resampled | Aggregated version of the change mask (mean | Change detection input |
-|  | aggregation) |  |
+| CHM_resampled | Aggregated version of the change mask (mean aggregation) | Change detection input |
 | CLCP_18 | CLCplus Backbone 2018 | Reference |
 | CLCP_21 | CLCplus Backbone 2021 | Reference |
 | IBU_18 | 2018 built-up (binary) | Reference |
-| IBU_18_mean | Aggregated version of the binary built-up 2018 | Reference |
-|  | (mean) |  |
+| IBU_18_mean | Aggregated version of the binary built-up 2018 (mean) | Reference |
 | IBU_21 | Impervious Built-Up | Status, final output (10m) |
 | IBU_21_mean | Mean aggregation of IBU_21 to lower resolution | Interim layer |
-| IBUC | Impervious Built-Up Change | Classified change, final output |
-|  |  | (20m) |
+| IBUC | Impervious Built-Up Change | Classified change, final output (20m) |
 | IBUCL | Confidence layer for Impervious Built-Up | Confidence, final output (10m) |
-| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output |
-|  |  | (20m) |
-| IBUD_21 | Calibrated built-up-densities derived from raw | Interim layer |
-|  | predictions |  |
+| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output (20m) |
+| IBUD_21 | Calibrated built-up-densities derived from raw predictions | Interim layer |
 | IBUD_21_ref | Reference built-up density | Reference |
 | IBUD_21_resampled | Aggregate mean of IBUD to lower resolution | Interim layer |
-| IBUD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict built-up degree |  |
+| IBUD_model | Model coefficients for the U-NET model used to predict built-up degree | Model coefficients |
 | IBUDC | Continuous change of built-up degrees | Continuous change |
 | IBUDC_resampled | Aggregate mean of IBUDC to lower resolution | Continuous change |
 | IBUDCS | Continuous change support of built-up degrees | Continuous change |
 | IBUDCS_resampled | Aggregate mean of IBUDCS to lower resolution | Continuous change |
 | IMCC | Imperviousness Change Classified | Final output (20m) |
 | IMCC_resampled | Classify change using IMDC_resampled | Change using |
-| IMCCS | Imperviousness Change Classified Support layer | Final output (20m |
+| IMCCS | Imperviousness Change Classified Support layer | Final output (20m) |
 | IMCCS_resampled | Classify change support using IMDCS_resampled | Change support |
 | IMD_18 | 2018 Imperviousness Density | Reference |
 | IMD_21 | Imperviousness Density | Status, final output (10m) |
 | IMD_21_resampled | Imperviousness Density, 100m | Status, final output (100m) |
-| IMD_MSK_18 | Mask IMD_18 and CLCP_18 for 2021 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_MSK_21 | Mask RIMD_21 and CLCP_21 for 2021 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI |
-|  |  | vs IMD) |
-| IMD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict imperviousness density |  |
-| IMDC | Calculate continuous change of imperviousness | Continuous change |
-|  | density |  |
-| IMDC_resampled | Imperviousness Change | Continuous change, final |
-|  |  | output (20m, 100m) |
+| IMD_MSK_18 | Mask IMD_18 and CLCP_18 for 2021 imperviousness density calibration | Binary mask |
+| IMD_MSK_21 | Mask RIMD_21 and CLCP_21 for 2021 imperviousness density calibration | Binary mask |
+| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI vs IMD) |
+| IMD_model | Model coefficients for the U-NET model used to predict imperviousness density | Model coefficients |
+| IMDC | Calculate continuous change of imperviousness density | Continuous change |
+| IMDC_resampled | Imperviousness Change | Continuous change, final output (20m, 100m) |
 | IMDCL | Confidence layer for Imperviousness Density | Confidence, final output (10m) |
-| IMDCS | Calculate continuous change support of | Continuous change, final |
-|  | imperviousness density | output (20m, 100m) |
-
-## Input data collection and pre-processing
-
-The mapping and processing of HRL Imperviousness 2021 primary products
-heavily rely on high-resolution time series Earth Observation (EO) data
-from the Copernicus Sentinel missions. This section outlines the role of
-Sentinel-2 imagery, the challenges associated with optical data, and the
-rationale behind the chosen methodologies for product generation.
-
-### Satellite input data
-
-High-Resolution time series EO data from the Copernicus Sentinel
-missions form the core for the mapping and processing of the HRL
-Imperviousness 2021 primary products. Sentinel-2 is nowadays a
-well-established source of optical time-series imagery. The combined
-dataset of the twin-satellite constellations provides a 5-day revisit
-time at the equator with even shorter revisit times towards the Poles.
-Clouds (and cloud shadows) remain a significant drawback for optical
-sensors, reducing the number of clear sky observations. Although a
-combination with high-resolution Synthetic Aperture Radar (SAR) data
-from the Sentinel-1 satellite constellation – specifically the
-Interferometric Wide (IW) swath Ground Range Detected (GRD) products –
-is possible when applying the processing methodology, only optical data
-was considered for the production. The reason for this is that the
-optical data already leads to highly accurate output products, reducing
-dependencies on the overall production workflow.
-
-The HRL Imperviousness 2021 products were generated using Sentinel-2
-Level-2A (L2A) data, which provides Bottom-Of-Atmosphere (BOA)
-reflectance images. The classification process utilized data from the
-reference period of January 1, 2021, to December 31, 2021, while
-training was conducted using data from the same period in 2018. The full
-annual time series for 2018/2021 was used, with all scenes downloaded
-from the Amazon Web Services (AWS) cloud platform. The L2A data was used
-directly as provided on AWS.
-
-|  |  |  |
-|----|----|----|
+| IMDCS | Calculate continuous change support of imperviousness density | Continuous change, final output (20m, 100m) |
 | IMDCS_resampled | Imperviousness Change Support layer | Mean of IMDCS |
 | NDVI_p0_18 | NDVI reference for 2018 (extracted from PP_18) | Timeseries parametrization |
 | NDVI_p0_21 | NDVI reference for 2021 (extracted from PP_21) | Timeseries parametrization |
-| PP_18 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2018 |  |
-| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2021 |  |
-| RIBUD_21 | Direct predictions from the U-NET model for 2021 | Raw prediction |
-|  | (built-up) |  |
+| PP_18 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2018 | Timeseries parametrization |
+| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021 | Timeseries parametrization |
+| RIBUD_21 | Direct predictions from the U-NET model for 2021 (built-up) | Raw prediction |
 | RIBUD_21_sd | Standard deviations of RIBUD | Standard deviation |
-| RIMD_21 | Direct predictions from the U-NET model for 2021 | Raw prediction |
-|  | (imperviousness) |  |
+| RIMD_21 | Direct predictions from the U-NET model for 2021 (imperviousness) | Raw prediction |
 | RIMD_21_sd | Standard deviations of RIMD | Standard deviation |
-| RMSD_18_21 | Root mean squared deviation between 2018 and | Change detection (interim) |
-|  | 2021 (Harmonics) |  |
-| SBCC | Share of Built-Up Change Classified | Classified change, final output |
-|  |  | (100m) |
-| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output |
-|  |  | (100m) |
+| RMSD_18_21 | Root mean squared deviation between 2018 and 2021 (Harmonics) | Change detection (interim) |
+| SBCC | Share of Built-Up Change Classified | Classified change, final output (100m) |
+| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output (100m) |
 | SBU_21 | Share of Built-Up | Status, final output (100m) |
-| SBUC | Share of Built-Up Change | Continuous change, final |
-|  |  | output (100m) |
-| SBUCS | Share of Built-Up Change Support layer | Continuous change, final |
-|  |  | output (100m) |
+| SBUC | Share of Built-Up Change | Continuous change, final output (100m) |
+| SBUCS | Share of Built-Up Change Support layer | Continuous change, final output (100m) |
 
 The L2A product is derived from the associated Level-1C (L1C) products
 using the Sen2Cor processor \[1\]. Sen2Cor has undergone several
@@ -517,16 +451,15 @@ Imperviousness 2021
 
 </div>
 
-|  |  |  |
-|----|----|----|
 | Name | Type | Source/Reference |
-| OSM buildings | Building footprints | OSM, (from Geofabrik, accessed 12/2023) |
-| MSB buildings | Building footprints | MSB (processing date 25.04.2023) |
-| Google open buildings | Building footprints | Open-buildings v3 |
-| CLCplus Backbone 2018 (Class 1) | Imperviousness reference | CLCplus |
-| Imperviousness Density (IMD) 2018 | Imperviousness reference | HRL Imperviousness |
-| CLCplus Backbone 2021 (Class 1) | Imperviousness calibration | CLCplus |
-| Impervious Built-Up (IBU) 2018 | Imperviousness calibration | HRL Imperviousness |
+|----|----|----|
+| OSM buildings | Building footprints | [OSM](https://www.openstreetmap.org/), (from [Geofabrik](https://geofabrik.de/), accessed 12/2023) |
+| MSB buildings | Building footprints | [MSB](https://planetarycomputer.microsoft.com/dataset/ms-buildings) (processing date 25.04.2023) |
+| Google open buildings | Building footprints | [Open-buildings v3](https://sites.research.google/gr/open-buildings/) |
+| CLCplus Backbone 2018 (Class 1) | Imperviousness reference | [CLCplus](https://land.copernicus.eu/en/products/clc-backbone) |
+| Imperviousness Density (IMD) 2018 | Imperviousness reference | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
+| CLCplus Backbone 2021 (Class 1) | Imperviousness calibration | [CLCplus](https://land.copernicus.eu/en/products/clc-backbone) |
+| Impervious Built-Up (IBU) 2018 | Imperviousness calibration | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
 
 ## General methods used in production
 
@@ -559,11 +492,9 @@ reference year
 
 </div>
 
-|  |  |
-|----|----|
 | Pre-processing Outputs | Details |
-| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 |
-|  | of NDVI |
+|----|----|
+| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 of NDVI |
 | Harmonics | NDVI, degree 3 (see Calculation of harmonic coefficients) |
 
 \* Lower quantiles effectively reduce the remaining influence of clouds
@@ -1147,24 +1078,19 @@ outline of the imperviousness 2018 layer to create the sealing mask for
 2018 (IMD_MSK_18) (see Figure 14).
 
 <img
-src="High_Resolution_Layer_2021_ATBD_v1-media/img-4ce060ba39a4ea0b06f044ac69b82ef3.jpeg"
-style="width:66pt"
-data-fig-alt="Imperviousness Density processing workflow diagram involving CLC+ (CORINE Land Cover plus), IMD (Imperviousness Density), and RIMD (High Resolution Layer Past Imperviousness Density / Residual Imperviousness Density) datasets. The diagram illustrates a sequential process where: 1. Input datasets including CLCplus and IMD/RIMD serve as foundational nodes. 2. If CLCplus data is integrated with IMD/RIMD inputs, then sealing integration procedures are applied to derive consistent multi-temporal imperviousness layers. 3. If specific threshold constraints (such as a 1% threshold to prevent misclassification) are met, then calibration adjustments are executed against Normalised Difference Vegetation Index (NDVI) p0 reference data. Process ends with the generation of a calibrated Imperviousness Density prediction layer for the target year."
+src="High_Resolution_Layer_2021_ATBD_v1-media/img-4ce060ba39a4ea0b06f044ac69b82ef3.jpg"
+style="width:266pt"
+data-fig-alt="Imperviousness Density (IMD) mask generation flowchart with two parallel input branches combining into a logical OR operation. 1. The upper branch takes CLC+ (CORINE Land Cover plus) data as input and applies a Mask Class 1 operation to produce input A. 2. The lower branch takes IMD or RIMD data as input and applies a threshold operation with a condition of &gt;90 (Th) to produce input B. 3. Inputs A and B are processed through an OR logical gate. 4. The process ends with the output of the final Imperviousness Density mask (IMD_MSK)."
 alt="Figure 14: Derivation of a sealing mask based on a combination of IMD and CLCplus Backbone" />
 
-Imperviousness Density processing workflow diagram involving CLC+
-(CORINE Land Cover plus), IMD (Imperviousness Density), and RIMD (High
-Resolution Layer Past Imperviousness Density / Residual Imperviousness
-Density) datasets. The diagram illustrates a sequential process
-where: 1. Input datasets including CLCplus and IMD/RIMD serve as
-foundational nodes. 2. If CLCplus data is integrated with IMD/RIMD
-inputs, then sealing integration procedures are applied to derive
-consistent multi-temporal imperviousness layers. 3. If specific
-threshold constraints (such as a 1% threshold to prevent
-misclassification) are met, then calibration adjustments are executed
-against Normalised Difference Vegetation Index (NDVI) p0 reference data.
-Process ends with the generation of a calibrated Imperviousness Density
-prediction layer for the target year.
+Imperviousness Density (IMD) mask generation flowchart with two parallel
+input branches combining into a logical OR operation. 1. The upper
+branch takes CLC+ (CORINE Land Cover plus) data as input and applies a
+Mask Class 1 operation to produce input A. 2. The lower branch takes IMD
+or RIMD data as input and applies a threshold operation with a condition
+of \>90 (Th) to produce input B. 3. Inputs A and B are processed through
+an OR logical gate. 4. The process ends with the output of the final
+Imperviousness Density mask (IMD_MSK).
 
 The same procedure is used to obtain a sealing mask for 2021, using the
 Raw imperviousness prediction of 2021 and the CLCplus Backbone 2021

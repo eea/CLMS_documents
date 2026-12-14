@@ -286,84 +286,58 @@ layers
 
 </div>
 
-|  |  |  |
-|----|----|----|
 | Abbreviation | Description | Type |
+|----|----|----|
 | CHM | Refined change mask with sieving applied | Change detection input |
 | CHM_raw | Threshold RMSD_21_24 to create a change mask | Change detection (interim) |
-| CHM_resampled | Aggregated version of the change mask (mean | Change detection input |
-|  | aggregation) |  |
+| CHM_resampled | Aggregated version of the change mask (mean aggregation) | Change detection input |
 | CLCP_21 | CLCplus Backbone 2021 | Reference |
 | CLCP_24 | CLCplus Backbone 2024 | Reference |
 | IBU_21 | 2021 built-up (binary) | Reference |
-| IBU_21_mean | Aggregated version of the binary built-up 2021 | Reference |
-|  | (mean) |  |
+| IBU_21_mean | Aggregated version of the binary built-up 2021 (mean) | Reference |
 | IBU_24 | Impervious Built-Up | Status, final output (10m) |
 | IBU_24_mean | Mean aggregation of IBU_24 to lower resolution | Interim layer |
-| IBUC | Impervious Built-Up Change | Classified change, final output |
-|  |  | (20m) |
+| IBUC | Impervious Built-Up Change | Classified change, final output (20m) |
 | IBUCL | Confidence layer for Impervious Built-Up | Confidence, final output (10m) |
-| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output |
-|  |  | (20m) |
-| IBUD_24 | Calibrated built-up-densities derived from raw | Interim layer |
-|  | predictions |  |
+| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output (20m) |
+| IBUD_24 | Calibrated built-up-densities derived from raw predictions | Interim layer |
 | IBUD_24_ref | Reference built-up density | Reference |
 | IBUD_24_resampled | Aggregate mean of IBUD to lower resolution | Interim layer |
-| IBUD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict built-up degree |  |
+| IBUD_model | Model coefficients for the U-NET model used to predict built-up degree | Model coefficients |
 | IBUDC | Continuous change of built-up degrees | Continuous change |
 | IBUDC_resampled | Aggregate mean of IBUDC to lower resolution | Continuous change |
 | IBUDCS | Continuous change support of built-up degrees | Continuous change |
 | IBUDCS_resampled | Aggregate mean of IBUDCS to lower resolution | Continuous change |
 | IMCC | Imperviousness Change Classified | Final output (20m) |
 | IMCC_resampled | Classify change using IMDC_resampled | Change using |
-| IMCCS | Imperviousness Change Classified Support layer | Final output (20m |
+| IMCCS | Imperviousness Change Classified Support layer | Final output (20m) |
 | IMCCS_resampled | Classify change support using IMDCS_resampled | Change support |
 | IMD_21 | 2021 Imperviousness Density | Reference |
 | IMD_24 | Imperviousness Density | Status, final output (10m) |
 | IMD_24_resampled | Imperviousness Density, 100m | Status, final output (100m) |
-| IMD_MSK_21 | Mask IMD_21 and CLCP_21 for 2024 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_MSK_24 | Mask RIMD_24 and CLCP_23 for 2024 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI |
-|  |  | vs IMD) |
-| IMD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict imperviousness density |  |
-| IMDC | Calculate continuous change of imperviousness | Continuous change |
-|  | density |  |
-| IMDC_resampled | Imperviousness Change | Continuous change, final |
-|  |  | output (20m, 100m) |
+| IMD_MSK_21 | Mask IMD_21 and CLCP_21 for 2024 imperviousness density calibration | Binary mask |
+| IMD_MSK_24 | Mask RIMD_24 and CLCP_23 for 2024 imperviousness density calibration | Binary mask |
+| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI vs IMD) |
+| IMD_model | Model coefficients for the U-NET model used to predict imperviousness density | Model coefficients |
+| IMDC | Calculate continuous change of imperviousness density | Continuous change |
+| IMDC_resampled | Imperviousness Change | Continuous change, final output (20m, 100m) |
 | IMDCL | Confidence layer for Imperviousness Density | Confidence, final output (10m) |
-| IMDCS | Calculate continuous change support of | Continuous change, final |
-|  | imperviousness density | output (20m, 100m) |
+| IMDCS | Calculate continuous change support of imperviousness density | Continuous change, final output (20m, 100m) |
 | IMDCS_resampled | Imperviousness Change Support layer | Mean of IMDCS |
-
-|  |  |  |
-|----|----|----|
 | NDVI_p0_21 | NDVI reference for 2021 (extracted from PP_21) | Timeseries parametrization |
 | NDVI_p0_24 | NDVI reference for 2024 (extracted from PP_24) | Timeseries parametrization |
-| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2021 |  |
-| PP_24 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2024 |  |
-| RIBUD_24 | Direct predictions from the U-NET model for 2024 | Raw prediction |
-|  | (built-up) |  |
+| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021 | Timeseries parametrization |
+| PP_24 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2024 | Timeseries parametrization |
+| RIBUD_24 | Direct predictions from the U-NET model for 2024 (built-up) | Raw prediction |
 | RIBUD_24_sd | Standard deviations of RIBUD | Standard deviation |
-| RIMD_24 | Direct predictions from the U-NET model for 2024 | Raw prediction |
-|  | (imperviousness) |  |
+| RIMD_24 | Direct predictions from the U-NET model for 2024 (imperviousness) | Raw prediction |
 | RIMD_24_sd | Standard deviations of RIMD | Standard deviation |
-| RMSD_21_24 | Root mean squared deviation between 2021 and | Change detection (interim) |
-|  | 2024 (Harmonics) |  |
-| SBCC | Share of Built-Up Change Classified | Classified change, final output |
-|  |  | (100m) |
-| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output |
-|  |  | (100m) |
+| RMSD_21_24 | Root mean squared deviation between 2021 and 2024 (Harmonics) | Change detection (interim) |
+| SBCC | Share of Built-Up Change Classified | Classified change, final output (100m) |
+| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output (100m) |
 | SBU_24 | Share of Built-Up | Status, final output (100m) |
-| SBUC | Share of Built-Up Change | Continuous change, final |
-|  |  | output (100m) |
-| SBUCS | Share of Built-Up Change Support layer | Continuous change, final |
-|  |  | output (100m) |
+| SBUC | Share of Built-Up Change | Continuous change, final output (100m) |
+| SBUCS | Share of Built-Up Change Support layer | Continuous change, final output (100m) |
 
 ## Input data collection and pre-processing
 
@@ -514,16 +488,15 @@ Imperviousness 2024
 
 </div>
 
-|  |  |  |
-|----|----|----|
 | Name | Type | Source/Reference |
-| OSM buildings | Building footprints | OSM, (from Geofabrik, accessed 12/2023) |
-| MSB buildings | Building footprints | MSB (processing date 25.04.2023) |
-| Google open buildings | Building footprints | Open buildings v3 |
-| CLCplus Backbone 2021 (Class 1) | Imperviousness reference | CLCplus Backbone |
-| Imperviousness Density (IMD) 2021 | Imperviousness reference | HRL Imperviousness |
-| CLCplus Backbone 2023 (Class 1) | Imperviousness calibration | CLCplus Backbone |
-| Impervious Built-Up (IBU) 2021 | Imperviousness calibration | HRL Imperviousness |
+|----|----|----|
+| OSM buildings | Building footprints | [OSM](https://www.openstreetmap.org/), (from [Geofabrik](https://geofabrik.de/), accessed 12/2023) |
+| MSB buildings | Building footprints | [MSB](https://planetarycomputer.microsoft.com/dataset/ms-buildings) (processing date 25.04.2023) |
+| Google open buildings | Building footprints | [Open buildings v3](https://sites.research.google/gr/open-buildings/) |
+| CLCplus Backbone 2021 (Class 1) | Imperviousness reference | [CLCplus Backbone](https://land.copernicus.eu/en/products/clc-backbone) |
+| Imperviousness Density (IMD) 2021 | Imperviousness reference | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
+| CLCplus Backbone 2023 (Class 1) | Imperviousness calibration | [CLCplus Backbone](https://land.copernicus.eu/en/products/clc-backbone) |
+| Impervious Built-Up (IBU) 2021 | Imperviousness calibration | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
 
 ## General methods used in production
 
@@ -556,11 +529,9 @@ reference year.
 
 </div>
 
-|  |  |
-|----|----|
 | Pre-processing Outputs | Details |
-| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 |
-|  | of NDVI |
+|----|----|
+| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 of NDVI |
 | Harmonics | NDVI, degree 3 (see Calculation of harmonic coefficients) |
 
 \* Lower quantiles effectively reduce the remaining influence of clouds
@@ -1116,8 +1087,8 @@ set of 12 features, including spectral band statistics and derived
 features. To mitigate overfitting, a dropout rate of 10% is applied
 during training. The model employs binary cross-entropy as the loss
 function, enabling direct density prediction of imperviousness and
-built-up areas. Training and inference are implemented using TensorFlow
-V2.18 (https://www.tensorflow.org/), which provides an efficient and
+built-up areas. Training and inference are implemented using [TensorFlow
+V2.18](https://www.tensorflow.org/), which provides an efficient and
 scalable framework for deep learning in high-dimensional remote sensing
 data. This setup ensures that the network effectively captures both
 spatial patterns and sub-pixel structures.
@@ -1207,7 +1178,7 @@ This threshold is particularly important for the 2024 raw predictions,
 but to maintain consistency in the approach across both years, it is
 applied in the same manner as the 2021 data as well.
 
-#### Notes on using CLCplus Backbone 2023
+**Notes on using CLCplus Backbone 2023**
 
 For the 2024 High-Resolution Layer Imperviousness production, the
 methodology for creating the sealing mask was refined. The previous 2021
@@ -1727,6 +1698,75 @@ share of built-up at second reference date</td>
 <td style="border: 1px solid #004B95">IBU(n-1) &gt; 0, IBU(n) = 0</td>
 <td style="border: 1px solid #004B95">SBU(n-1) &gt; 0, SBU(n) = 0</td>
 </tr>
+<tr>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">10</td>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">Unchanged
+cover</td>
+<td style="border: 1px solid #004B95">Unchanged impervious areas,
+imperviousness &gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Unchanged built-up area, built-up
+&gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Unchanged built-up areas, share of
+built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr>
+<td style="border: 1px solid #004B95">IMD(n-1) &gt; 0, IMD(n) &gt;
+0</td>
+<td style="border: 1px solid #004B95">IBU(n-1) &gt; 0, IBU(n) &gt;
+0</td>
+<td style="border: 1px solid #004B95">SBU(n-1) &gt; 0, SBU(n) &gt;
+0</td>
+</tr>
+<tr>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">11</td>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">Increased
+cover</td>
+<td style="border: 1px solid #004B95">Increased imperviousness density,
+imperviousness &gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Increased built-up density,
+built-up &gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Increased share of built-up share
+of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr>
+<td style="border: 1px solid #004B95">IMD(n-1) &gt; 0, IMD(n) &gt; 0
+&amp; IMD(n) &gt; IMD(n-1)</td>
+<td style="border: 1px solid #004B95">IBU(n-1) &gt; 0, IBU(n) &gt; 0
+&amp; IBU(n) &gt; IBU(n-1)</td>
+<td style="border: 1px solid #004B95">SBU(n-1) &gt; 0, SBU(n) &gt; 0
+&amp; SBU(n) &gt; SBU(n-1)</td>
+</tr>
+<tr>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">12</td>
+<td rowspan="2"
+style="text-align: left; border: 1px solid #004B95; vertical-align: top;">Decreased
+cover</td>
+<td style="border: 1px solid #004B95">Decreased imperviousness density,
+imperviousness &gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Decreased built-up density,
+built-up &gt; 0 at both reference dates</td>
+<td style="border: 1px solid #004B95">Decreased share of built-up, share
+of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr>
+<td style="border: 1px solid #004B95">IMD(n-1) &gt; 0, IMD(n) &gt; 0
+&amp; IMD(n) &lt; IMD(n-1)</td>
+<td style="border: 1px solid #004B95">IBU(n-1) &gt; 0, IBU(n) &gt; 0
+&amp; IBU(n) &lt; IBU(n-1)</td>
+<td style="border: 1px solid #004B95">SBU(n-1) &gt; 0, SBU(n) &gt; 0
+&amp; SBU(n) &lt; SBU(n-1)</td>
+</tr>
+<tr>
+<td style="text-align: left; border: 1px solid #004B95;">255</td>
+<td style="text-align: left; border: 1px solid #004B95;">Outside
+area</td>
+<td colspan="3" style="border: 1px solid #004B95"></td>
+</tr>
 </tbody>
 </table>
 
@@ -1738,70 +1778,6 @@ previous HRL implementations (2006, 2009, 2012, 2015, 2018, 2021). As
 such, the spatial resolution of 20 m for IMDC and IMCC is kept. Both the
 imperviousness change, and its classified version are derived as shown
 in Figure 23.
-
-<table data-quarto-postprocess="true">
-<colgroup>
-<col style="width: 7%" />
-<col style="width: 17%" />
-<col style="width: 31%" />
-<col style="width: 21%" />
-<col style="width: 21%" />
-</colgroup>
-<thead>
-<tr>
-<th rowspan="2" data-quarto-table-cell-role="th">10</th>
-<th rowspan="2" data-quarto-table-cell-role="th">Unchanged cover</th>
-<th>Unchanged impervious areas, imperviousness &gt; 0 at both reference
-dates</th>
-<th>Unchanged built-up area, built-up &gt; 0 at both reference
-dates</th>
-<th>Unchanged built-up areas, share of built-up &gt; 0 at both reference
-dates</th>
-</tr>
-<tr>
-<th>IMD(n-1) &gt; 0, IMD(n) &gt; 0</th>
-<th>IBU(n-1) &gt; 0, IBU(n) &gt; 0</th>
-<th>SBU(n-1) &gt; 0, SBU(n) &gt; 0</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td rowspan="2" data-quarto-table-cell-role="th">11</td>
-<td rowspan="2">Increased cover</td>
-<td>Increased imperviousness density, imperviousness &gt; 0 at both
-reference dates</td>
-<td>Increased built-up density, built-up &gt; 0 at both reference
-dates</td>
-<td>Increased share of built-up share of built-up &gt; 0 at both
-reference dates</td>
-</tr>
-<tr>
-<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &gt; IMD(n-1)</td>
-<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &gt; IBU(n-1)</td>
-<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &gt; SBU(n-1)</td>
-</tr>
-<tr>
-<td rowspan="2" data-quarto-table-cell-role="th">12</td>
-<td rowspan="2">Decreased cover</td>
-<td>Decreased imperviousness density, imperviousness &gt; 0 at both
-reference dates</td>
-<td>Decreased built-up density, built-up &gt; 0 at both reference
-dates</td>
-<td>Decreased share of built-up, share of built-up &gt; 0 at both
-reference dates</td>
-</tr>
-<tr>
-<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &lt; IMD(n-1)</td>
-<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &lt; IBU(n-1)</td>
-<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &lt; SBU(n-1)</td>
-</tr>
-<tr>
-<td data-quarto-table-cell-role="th">255</td>
-<td>Outside area</td>
-<td colspan="3"></td>
-</tr>
-</tbody>
-</table>
 
 <img
 src="High_Resolution_Layer_2024_ATBD_v1-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg"

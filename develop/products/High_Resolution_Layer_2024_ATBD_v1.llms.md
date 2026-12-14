@@ -70,84 +70,58 @@ Figure 2: The HRL Imperviousness 2024 processing graph includes all interim and 
 
 Table 1: Abbreviations and short description of all interim and final layers
 
-|  |  |  |
-|----|----|----|
 | Abbreviation | Description | Type |
+|----|----|----|
 | CHM | Refined change mask with sieving applied | Change detection input |
 | CHM_raw | Threshold RMSD_21_24 to create a change mask | Change detection (interim) |
-| CHM_resampled | Aggregated version of the change mask (mean | Change detection input |
-|  | aggregation) |  |
+| CHM_resampled | Aggregated version of the change mask (mean aggregation) | Change detection input |
 | CLCP_21 | CLCplus Backbone 2021 | Reference |
 | CLCP_24 | CLCplus Backbone 2024 | Reference |
 | IBU_21 | 2021 built-up (binary) | Reference |
-| IBU_21_mean | Aggregated version of the binary built-up 2021 | Reference |
-|  | (mean) |  |
+| IBU_21_mean | Aggregated version of the binary built-up 2021 (mean) | Reference |
 | IBU_24 | Impervious Built-Up | Status, final output (10m) |
 | IBU_24_mean | Mean aggregation of IBU_24 to lower resolution | Interim layer |
-| IBUC | Impervious Built-Up Change | Classified change, final output |
-|  |  | (20m) |
+| IBUC | Impervious Built-Up Change | Classified change, final output (20m) |
 | IBUCL | Confidence layer for Impervious Built-Up | Confidence, final output (10m) |
-| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output |
-|  |  | (20m) |
-| IBUD_24 | Calibrated built-up-densities derived from raw | Interim layer |
-|  | predictions |  |
+| IBUCS | Impervious Built-Up Change Support layer | Classified change, final output (20m) |
+| IBUD_24 | Calibrated built-up-densities derived from raw predictions | Interim layer |
 | IBUD_24_ref | Reference built-up density | Reference |
 | IBUD_24_resampled | Aggregate mean of IBUD to lower resolution | Interim layer |
-| IBUD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict built-up degree |  |
+| IBUD_model | Model coefficients for the U-NET model used to predict built-up degree | Model coefficients |
 | IBUDC | Continuous change of built-up degrees | Continuous change |
 | IBUDC_resampled | Aggregate mean of IBUDC to lower resolution | Continuous change |
 | IBUDCS | Continuous change support of built-up degrees | Continuous change |
 | IBUDCS_resampled | Aggregate mean of IBUDCS to lower resolution | Continuous change |
 | IMCC | Imperviousness Change Classified | Final output (20m) |
 | IMCC_resampled | Classify change using IMDC_resampled | Change using |
-| IMCCS | Imperviousness Change Classified Support layer | Final output (20m |
+| IMCCS | Imperviousness Change Classified Support layer | Final output (20m) |
 | IMCCS_resampled | Classify change support using IMDCS_resampled | Change support |
 | IMD_21 | 2021 Imperviousness Density | Reference |
 | IMD_24 | Imperviousness Density | Status, final output (10m) |
 | IMD_24_resampled | Imperviousness Density, 100m | Status, final output (100m) |
-| IMD_MSK_21 | Mask IMD_21 and CLCP_21 for 2024 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_MSK_24 | Mask RIMD_24 and CLCP_23 for 2024 | Binary mask |
-|  | imperviousness density calibration |  |
-| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI |
-|  |  | vs IMD) |
-| IMD_model | Model coefficients for the U-NET model used to | Model coefficients |
-|  | predict imperviousness density |  |
-| IMDC | Calculate continuous change of imperviousness | Continuous change |
-|  | density |  |
-| IMDC_resampled | Imperviousness Change | Continuous change, final |
-|  |  | output (20m, 100m) |
+| IMD_MSK_21 | Mask IMD_21 and CLCP_21 for 2024 imperviousness density calibration | Binary mask |
+| IMD_MSK_24 | Mask RIMD_24 and CLCP_23 for 2024 imperviousness density calibration | Binary mask |
+| IMD_calibration | Calibration coefficients to map NDVI to IMD | Calibration Coefficients (NDVI vs IMD) |
+| IMD_model | Model coefficients for the U-NET model used to predict imperviousness density | Model coefficients |
+| IMDC | Calculate continuous change of imperviousness density | Continuous change |
+| IMDC_resampled | Imperviousness Change | Continuous change, final output (20m, 100m) |
 | IMDCL | Confidence layer for Imperviousness Density | Confidence, final output (10m) |
-| IMDCS | Calculate continuous change support of | Continuous change, final |
-|  | imperviousness density | output (20m, 100m) |
+| IMDCS | Calculate continuous change support of imperviousness density | Continuous change, final output (20m, 100m) |
 | IMDCS_resampled | Imperviousness Change Support layer | Mean of IMDCS |
-
-|  |  |  |
-|----|----|----|
 | NDVI_p0_21 | NDVI reference for 2021 (extracted from PP_21) | Timeseries parametrization |
 | NDVI_p0_24 | NDVI reference for 2024 (extracted from PP_24) | Timeseries parametrization |
-| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2021 |  |
-| PP_24 | Sentinel-2 pre-processing: Harmonic coefficients | Timeseries parametrization |
-|  | and quantiles for 2024 |  |
-| RIBUD_24 | Direct predictions from the U-NET model for 2024 | Raw prediction |
-|  | (built-up) |  |
+| PP_21 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021 | Timeseries parametrization |
+| PP_24 | Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2024 | Timeseries parametrization |
+| RIBUD_24 | Direct predictions from the U-NET model for 2024 (built-up) | Raw prediction |
 | RIBUD_24_sd | Standard deviations of RIBUD | Standard deviation |
-| RIMD_24 | Direct predictions from the U-NET model for 2024 | Raw prediction |
-|  | (imperviousness) |  |
+| RIMD_24 | Direct predictions from the U-NET model for 2024 (imperviousness) | Raw prediction |
 | RIMD_24_sd | Standard deviations of RIMD | Standard deviation |
-| RMSD_21_24 | Root mean squared deviation between 2021 and | Change detection (interim) |
-|  | 2024 (Harmonics) |  |
-| SBCC | Share of Built-Up Change Classified | Classified change, final output |
-|  |  | (100m) |
-| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output |
-|  |  | (100m) |
+| RMSD_21_24 | Root mean squared deviation between 2021 and 2024 (Harmonics) | Change detection (interim) |
+| SBCC | Share of Built-Up Change Classified | Classified change, final output (100m) |
+| SBCCS | Share of Built-Up Change Classified Support layer | Classified change, final output (100m) |
 | SBU_24 | Share of Built-Up | Status, final output (100m) |
-| SBUC | Share of Built-Up Change | Continuous change, final |
-|  |  | output (100m) |
-| SBUCS | Share of Built-Up Change Support layer | Continuous change, final |
-|  |  | output (100m) |
+| SBUC | Share of Built-Up Change | Continuous change, final output (100m) |
+| SBUCS | Share of Built-Up Change Support layer | Continuous change, final output (100m) |
 
 ## 4.1 Input data collection and pre-processing
 
@@ -200,16 +174,15 @@ This refinement has simplified the workflow and increased efficiency without com
 
 Table 2: List of ancillary data used for the production of HRL Imperviousness 2024
 
-|  |  |  |
-|----|----|----|
 | Name | Type | Source/Reference |
-| OSM buildings | Building footprints | OSM, (from Geofabrik, accessed 12/2023) |
-| MSB buildings | Building footprints | MSB (processing date 25.04.2023) |
-| Google open buildings | Building footprints | Open buildings v3 |
-| CLCplus Backbone 2021 (Class 1) | Imperviousness reference | CLCplus Backbone |
-| Imperviousness Density (IMD) 2021 | Imperviousness reference | HRL Imperviousness |
-| CLCplus Backbone 2023 (Class 1) | Imperviousness calibration | CLCplus Backbone |
-| Impervious Built-Up (IBU) 2021 | Imperviousness calibration | HRL Imperviousness |
+|----|----|----|
+| OSM buildings | Building footprints | [OSM](https://www.openstreetmap.org/), (from [Geofabrik](https://geofabrik.de/), accessed 12/2023) |
+| MSB buildings | Building footprints | [MSB](https://planetarycomputer.microsoft.com/dataset/ms-buildings) (processing date 25.04.2023) |
+| Google open buildings | Building footprints | [Open buildings v3](https://sites.research.google/gr/open-buildings/) |
+| CLCplus Backbone 2021 (Class 1) | Imperviousness reference | [CLCplus Backbone](https://land.copernicus.eu/en/products/clc-backbone) |
+| Imperviousness Density (IMD) 2021 | Imperviousness reference | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
+| CLCplus Backbone 2023 (Class 1) | Imperviousness calibration | [CLCplus Backbone](https://land.copernicus.eu/en/products/clc-backbone) |
+| Impervious Built-Up (IBU) 2021 | Imperviousness calibration | [HRL Imperviousness](https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness) |
 
 ## 4.2 General methods used in production
 
@@ -223,11 +196,9 @@ Pre-processing of a specific year includes the following parametrizations (Table
 
 Table 3: Overview of parameterizations used to create a specific reference year.
 
-|  |  |
-|----|----|
 | Pre-processing Outputs | Details |
-| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 |
-|  | of NDVI |
+|----|----|
+| Quantiles | q20\* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90 of NDVI |
 | Harmonics | NDVI, degree 3 (see Calculation of harmonic coefficients) |
 
 \* Lower quantiles effectively reduce the remaining influence of clouds from imperfect cloud masks, while still preserving key spectral information.
@@ -416,7 +387,7 @@ For the 2024 production cycle, an additional harmonization step was implemented 
 
 To produce IMD, a highly efficient and noise-reducing time-series parameterization methodology (see Chapters 4.1.2 and 4.2.1) is combined with a modified deep convolutional neural network (CNN) called U-Net \[5\]. This has proven to work well for image segmentation tasks and has also successfully been demonstrated for previously released Global Human Settlement Layer (GHSL) products \[6\]. The U-Net model can assign classifications to each pixel while considering the surrounding shapes and edges. It has, therefore, proven superior to traditional pixel-based approaches like decision trees, Support Vector Machines, Random Forests, or other bootstrapping methodologies \[7\].
 
-The U-Net, a convolutional auto-encoder network, is built in a classical way with equal resolution of input and output images. The training is carried out on an 80/20 train-validation-split of the data. Predictions are carried out on the reference year 2024 data, which are clipped into 256x256 pixel images. The U-Net architecture is optimized for an input set of 12 features, including spectral band statistics and derived features. To mitigate overfitting, a dropout rate of 10% is applied during training. The model employs binary cross-entropy as the loss function, enabling direct density prediction of imperviousness and built-up areas. Training and inference are implemented using TensorFlow V2.18 (https://www.tensorflow.org/), which provides an efficient and scalable framework for deep learning in high-dimensional remote sensing data. This setup ensures that the network effectively captures both spatial patterns and sub-pixel structures.
+The U-Net, a convolutional auto-encoder network, is built in a classical way with equal resolution of input and output images. The training is carried out on an 80/20 train-validation-split of the data. Predictions are carried out on the reference year 2024 data, which are clipped into 256x256 pixel images. The U-Net architecture is optimized for an input set of 12 features, including spectral band statistics and derived features. To mitigate overfitting, a dropout rate of 10% is applied during training. The model employs binary cross-entropy as the loss function, enabling direct density prediction of imperviousness and built-up areas. Training and inference are implemented using [TensorFlow V2.18](https://www.tensorflow.org/), which provides an efficient and scalable framework for deep learning in high-dimensional remote sensing data. This setup ensures that the network effectively captures both spatial patterns and sub-pixel structures.
 
 ### 4.3.2 Mapping of Imperviousness Density
 
@@ -450,7 +421,7 @@ The 2021 sealing mask is used specifically to calibrate the model on 2021 values
 
 Additionally, to prevent misclassification in areas with uncertain or borderline imperviousness, a threshold of 70% is applied to the inputs of the IMD layer (either the 2021 IMD layer or 2024 raw classification). This threshold is particularly important for the 2024 raw predictions, but to maintain consistency in the approach across both years, it is applied in the same manner as the 2021 data as well.
 
-#### 4.3.2.3 Notes on using CLCplus Backbone 2023
+**Notes on using CLCplus Backbone 2023**
 
 For the 2024 High-Resolution Layer Imperviousness production, the methodology for creating the sealing mask was refined. The previous 2021 workflow combined the CLCplus Backbone 2021 sealed class with raw predictions exceeding a strict 90% prediction probability threshold to minimize noise and misclassifications. In the current iteration, the CLCplus Backbone 2023 is used.
 
@@ -458,7 +429,7 @@ The 2024 prediction model leverages the validated 2021 production data for train
 
 The updated strategy incorporates the entire CLCplus Backbone 2023 sealed class as a baseline calibration area and supplements it with pixels predicted as sealed with a probability of 70% or greater. This adjustment not only accommodates the temporal difference of the CLCplus Backbone data but also improves the final product by capturing both omission errors and genuine land cover changes that occurred between 2023 and 2024.
 
-#### 4.3.2.4 Absolute calibration
+#### 4.3.2.3 Absolute calibration
 
 In previous productions until reference year 2018, calibration was performed using a sample point reference database. However, this approach often faced challenges with an insufficient number of calibration points, necessitating frequent manual adjustments and the inclusion of points from nearby regions, which occasionally resulted in incomplete or unreliable calibrations. To address these issues, the method has transitioned to a more stable and robust process, directly calibrating on the IMD 2021 layer.
 
@@ -471,7 +442,7 @@ This new method offers several key advantages:
 
 The calibration procedure is divided into multiple steps that are described in the following subsections.
 
-#### 4.3.2.5 Calibration on NDVI
+#### 4.3.2.4 Calibration on NDVI
 
 The sealing mask (Figure 14) is used to extract density values from the IMD 2021 layer and calculate regression coefficients. For this, a linear regression model is used which maps Normalize Difference Vegetation Index (NDVI) values linearly to IMD. This mapping is performed on a densely sampled grid with a resolution of 60 meters. The output of this operation is the regression coefficient vector R (Figure 15).
 
@@ -479,7 +450,7 @@ The sealing mask (Figure 14) is used to extract density values from the IMD 2021
 
 Figure 15: Retrieval of regression coefficients to calibrate the imperviousness outline on the mean NDVI values (NDVI p_0)
 
-#### 4.3.2.6 High-density sealing areas
+#### 4.3.2.5 High-density sealing areas
 
 In some regions, particularly in northern cities, large impervious areas such as facilities and parking lots were inaccurately assigned a value well below 100% in the IMD 2021 layer. This underrepresentation of high-density sealing areas, especially in places like Iceland, is addressed through the method described in this section.
 
@@ -489,7 +460,7 @@ To enhance high-density sealed surfaces, the IBU 2021 is used to sample from the
 
 Figure 16: The Impervious Built-Up (IBU) 2021 layer is used as a mask to find the mean predicted sealing density of these high-density sealing areas
 
-#### 4.3.2.7 Automatic density re-scaling
+#### 4.3.2.6 Automatic density re-scaling
 
 This step uses an optimization algorithm to find a new minimum IMD value, ensuring that rescaling the predicted values does not change the average imperviousness density in that area. In simple terms, this step adjusts a threshold in a feedback loop to find a lower threshold on imperviousness densities for re-scaling, making sure the average density of all impervious pixels stays close to the values obtained in 2021 (see Figure 17).
 
@@ -497,7 +468,7 @@ This step uses an optimization algorithm to find a new minimum IMD value, ensuri
 
 Figure 17: An optimization algorithm used to find a new minimum value for rescaling such that the mean predicted density of 2024 remains consistent with the values from 2021
 
-#### 4.3.2.8 Application to produce the IMD 2024 layer
+#### 4.3.2.7 Application to produce the IMD 2024 layer
 
 The regression coefficients and re-scaling values obtained in the previous steps (R, min, max) are applied to data from 2024 to produce the IMD 2024 layer. For lower resolutions (e.g., IMD 100 m), mean aggregation is applied (see Figure 18). The parameters retrieved in the previous steps, i.e., the calibration coefficients (R) and the rescaling values (min, max), are used in the final steps to create IMD 2024.
 
@@ -505,7 +476,7 @@ The regression coefficients and re-scaling values obtained in the previous steps
 
 Figure 18: Algorithm used for producing the IMD 2024 layer
 
-#### 4.3.2.9 Calibration refinement of the IMD 2024 layer
+#### 4.3.2.8 Calibration refinement of the IMD 2024 layer
 
 To improve the consistency between the IMD 2021 and 2024 status layers, an additional processing step was implemented on top of the standard calibration of the 2024 production. This step specifically addresses systematic calibration offsets and minimizes artificial variance in pixel values across stable impervious areas. The primary objective is to mitigate mean density deviations between the reference years while maintaining the integrity of the existing 2024 binary outline.
 
@@ -594,19 +565,17 @@ Table 6: Rule base to create the Imperviousness Change Classified (IMCC), Imperv
 |  |  | IMD(n-1) = 0, IMD(n) \> 0 | IBU(n-1) = 0, IBU(n) \> 0 | SBU(n-1) = 0, SBU(n) \> 0 |
 | 2 | Loss of cover | Decreasing imperviousness density, no imperviousness at second reference date | Decreased built-up density, no built-up at second reference date | Decreased built-up density, no share of built-up at second reference date |
 |  |  | IMD(n-1) \> 0, IMD(n) = 0 | IBU(n-1) \> 0, IBU(n) = 0 | SBU(n-1) \> 0, SBU(n) = 0 |
-
-### 4.5.3 Imperviousness Change (IMDC) and Imperviousness Density Change Classified (IMCC)
-
-The layers representing the change in imperviousness between 2021 and 2024 continue the legacy of the 20 m IMDC/IMCC products generated in the previous HRL implementations (2006, 2009, 2012, 2015, 2018, 2021). As such, the spatial resolution of 20 m for IMDC and IMCC is kept. Both the imperviousness change, and its classified version are derived as shown in Figure 23.
-
 | 10 | Unchanged cover | Unchanged impervious areas, imperviousness \> 0 at both reference dates | Unchanged built-up area, built-up \> 0 at both reference dates | Unchanged built-up areas, share of built-up \> 0 at both reference dates |
-|----|----|----|----|----|
 |  |  | IMD(n-1) \> 0, IMD(n) \> 0 | IBU(n-1) \> 0, IBU(n) \> 0 | SBU(n-1) \> 0, SBU(n) \> 0 |
 | 11 | Increased cover | Increased imperviousness density, imperviousness \> 0 at both reference dates | Increased built-up density, built-up \> 0 at both reference dates | Increased share of built-up share of built-up \> 0 at both reference dates |
 |  |  | IMD(n-1) \> 0, IMD(n) \> 0 & IMD(n) \> IMD(n-1) | IBU(n-1) \> 0, IBU(n) \> 0 & IBU(n) \> IBU(n-1) | SBU(n-1) \> 0, SBU(n) \> 0 & SBU(n) \> SBU(n-1) |
 | 12 | Decreased cover | Decreased imperviousness density, imperviousness \> 0 at both reference dates | Decreased built-up density, built-up \> 0 at both reference dates | Decreased share of built-up, share of built-up \> 0 at both reference dates |
 |  |  | IMD(n-1) \> 0, IMD(n) \> 0 & IMD(n) \< IMD(n-1) | IBU(n-1) \> 0, IBU(n) \> 0 & IBU(n) \< IBU(n-1) | SBU(n-1) \> 0, SBU(n) \> 0 & SBU(n) \< SBU(n-1) |
 | 255 | Outside area |  |  |  |
+
+### 4.5.3 Imperviousness Change (IMDC) and Imperviousness Density Change Classified (IMCC)
+
+The layers representing the change in imperviousness between 2021 and 2024 continue the legacy of the 20 m IMDC/IMCC products generated in the previous HRL implementations (2006, 2009, 2012, 2015, 2018, 2021). As such, the spatial resolution of 20 m for IMDC and IMCC is kept. Both the imperviousness change, and its classified version are derived as shown in Figure 23.
 
 ![Data processing and machine learning workflow diagram for generating Imperviousness Density (IMD) layers, change detection, and support layers for Copernicus Land Monitoring Service (CLMS). The sequential processing steps and logic rules are defined as follows: 1. Initial data loading and masking: - IF inputs IMD_21, CLCP_21, and PP_21 are loaded, THEN they feed into the mask process to generate IMD_MSK_21. - Simultaneously, CLCP_21 and PP_21 feed into the unet_train process to generate the IMD_model. 2. Prediction and calibration: - The IMD_model and PP_24 feed into unet_predict to generate RIMD_24. - IF IMD_21 and IMD_MSK_21 are combined with the output of IBU_21, THEN they process through calibrate to generate IMD_calibration. 3. 2024 IMD generation: - RIMD_24 and CLCP_23 feed into a mask process to generate IMD_MSK_24. - IF IMD_MSK_24, IMD_calibration, the output of apply_calibration (using NDVI_p0_24 and sieved CHM), and PP_24 are processed, THEN the final IMD_24 layer is produced. 4. Canopy Height Model (CHM) processing: - PP_21 and PP_24 feed into RMSD_21_24. - IF RMSD_21_24 exceeds threshold values (lower_th=97.5, upper_th=99), THEN CHM_raw is generated. - CHM_raw passes through a sieve process (n=8) to produce the final CHM layer. 5. Resampling: - IMD_21, IMD_24, and CHM are each processed through aggregate_mean at resolution r to generate IMD_21_resampled, IMD_24_resampled, and CHM_resampled. 6. Change detection and classification: - IF IMD_21_resampled and IMD_24_resampled are combined, THEN change_continuous produces IMDC (Continuous Imperviousness Change). - IF IMD_21_resampled, IMD_24_resampled, and CHM_resampled are combined, THEN change_continuous_support produces IMDCS (Continuous Imperviousness Change Support). - Finally, IMDC passes through classify_change to yield IMCC (Imperviousness Change Class), and IMDCS passes through classify_change to yield IMCCS (Imperviousness Change Class Support).](High_Resolution_Layer_2024_ATBD_v1-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg)
 
