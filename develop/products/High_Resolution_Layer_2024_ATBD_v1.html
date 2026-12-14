@@ -1,0 +1,2464 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-05-08">
+<meta name="keywords" content="Algorithm Theoretical Basis Document, Imperviousness Density, U-Net architecture, Sentinel-2 time series, deep learning, change detection, radiometric calibration, feature extraction, land cover classification, root mean squared deviation, Copernicus Land Monitoring Service">
+<meta name="description" content="This Algorithm Theoretical Basis Document details the scientific foundations, processing workflows, and deep learning methodologies used to generate the High-Resolution Layer Imperviousness 2024 datasets within the Copernicus Land Monitoring Service. Focusing on Sentinel-2 time series analysis and U-Net convolutional neural networks, the document explains advanced calibration techniques, harmonic feature extraction, and change detection procedures designed to separate real environmental transitions from technical adjustments across the EEA38 region.">
+
+<title>High Resolution Layer Imperviousness 2024 - Algorithm Theoretical Basis Document – Technical Library</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fe6e7194a871e42d4b9aa87001bfd5ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search ...",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "High Resolution Layer Imperviousness 2024 - Algorithm Theoretical Basis Document",
+    "description": "This Algorithm Theoretical Basis Document details the scientific foundations, processing workflows, and deep learning methodologies used to generate the High-Resolution Layer Imperviousness 2024 datasets within the Copernicus Land Monitoring Service. Focusing on Sentinel-2 time series analysis and U-Net convolutional neural networks, the document explains advanced calibration techniques, harmonic feature extraction, and change detection procedures designed to separate real environmental transitions from technical adjustments across the EEA38 region.",
+    "datePublished": "May 8, 2026",
+    "author": {
+      "@type": "Person",
+      "name": "?meta:author"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Copernicus Land Monitoring Service",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://land.copernicus.eu/static/media/ccl-icon-land-text-2.e04af716.svg"
+      }
+    },
+    "articleSection": "General",
+    "isAccessibleForFree": "true",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": "article p"
+    }
+  }
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../_meta/theme/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Technical Library</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Index</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive Summary</a></li>
+  <li><a href="#background-of-the-document" id="toc-background-of-the-document" class="nav-link" data-scroll-target="#background-of-the-document"><span class="header-section-number">2</span> Background of the document</a>
+  <ul class="collapse">
+  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope"><span class="header-section-number">2.1</span> Scope</a></li>
+  <li><a href="#content-and-structure" id="toc-content-and-structure" class="nav-link" data-scroll-target="#content-and-structure"><span class="header-section-number">2.2</span> Content and structure</a></li>
+  </ul></li>
+  <li><a href="#project-overview" id="toc-project-overview" class="nav-link" data-scroll-target="#project-overview"><span class="header-section-number">3</span> Project Overview</a></li>
+  <li><a href="#product-methodology-and-workflow" id="toc-product-methodology-and-workflow" class="nav-link" data-scroll-target="#product-methodology-and-workflow"><span class="header-section-number">4</span> Product Methodology and Workflow</a>
+  <ul class="collapse">
+  <li><a href="#input-data-collection-and-pre-processing" id="toc-input-data-collection-and-pre-processing" class="nav-link" data-scroll-target="#input-data-collection-and-pre-processing"><span class="header-section-number">4.1</span> Input data collection and pre-processing</a>
+  <ul class="collapse">
+  <li><a href="#satellite-input-data" id="toc-satellite-input-data" class="nav-link" data-scroll-target="#satellite-input-data"><span class="header-section-number">4.1.1</span> Satellite input data</a></li>
+  <li><a href="#sentinel-2-based-input-features" id="toc-sentinel-2-based-input-features" class="nav-link" data-scroll-target="#sentinel-2-based-input-features"><span class="header-section-number">4.1.2</span> Sentinel-2-based input features</a></li>
+  <li><a href="#vhr-data" id="toc-vhr-data" class="nav-link" data-scroll-target="#vhr-data"><span class="header-section-number">4.1.3</span> VHR data</a></li>
+  <li><a href="#reference-databases" id="toc-reference-databases" class="nav-link" data-scroll-target="#reference-databases"><span class="header-section-number">4.1.4</span> Reference databases</a></li>
+  <li><a href="#other-ancillary-data" id="toc-other-ancillary-data" class="nav-link" data-scroll-target="#other-ancillary-data"><span class="header-section-number">4.1.5</span> Other ancillary data</a></li>
+  </ul></li>
+  <li><a href="#general-methods-used-in-production" id="toc-general-methods-used-in-production" class="nav-link" data-scroll-target="#general-methods-used-in-production"><span class="header-section-number">4.2</span> General methods used in production</a>
+  <ul class="collapse">
+  <li><a href="#pre-processing" id="toc-pre-processing" class="nav-link" data-scroll-target="#pre-processing"><span class="header-section-number">4.2.1</span> Pre-processing</a></li>
+  <li><a href="#root-mean-squared-deviation" id="toc-root-mean-squared-deviation" class="nav-link" data-scroll-target="#root-mean-squared-deviation"><span class="header-section-number">4.2.2</span> Root mean squared deviation</a></li>
+  <li><a href="#deep-learning" id="toc-deep-learning" class="nav-link" data-scroll-target="#deep-learning"><span class="header-section-number">4.2.3</span> Deep learning</a></li>
+  <li><a href="#aggregation-methods" id="toc-aggregation-methods" class="nav-link" data-scroll-target="#aggregation-methods"><span class="header-section-number">4.2.4</span> Aggregation methods</a></li>
+  <li><a href="#intermediate-layer-change-mask-chm" id="toc-intermediate-layer-change-mask-chm" class="nav-link" data-scroll-target="#intermediate-layer-change-mask-chm"><span class="header-section-number">4.2.5</span> Intermediate layer: Change mask (CHM)</a></li>
+  </ul></li>
+  <li><a href="#production-of-the-imperviousness-density-imd" id="toc-production-of-the-imperviousness-density-imd" class="nav-link" data-scroll-target="#production-of-the-imperviousness-density-imd"><span class="header-section-number">4.3</span> Production of the Imperviousness Density (IMD)</a>
+  <ul class="collapse">
+  <li><a href="#method-selection-training-and-prediction" id="toc-method-selection-training-and-prediction" class="nav-link" data-scroll-target="#method-selection-training-and-prediction"><span class="header-section-number">4.3.1</span> Method selection, training, and prediction</a></li>
+  <li><a href="#mapping-of-imperviousness-density" id="toc-mapping-of-imperviousness-density" class="nav-link" data-scroll-target="#mapping-of-imperviousness-density"><span class="header-section-number">4.3.2</span> Mapping of Imperviousness Density</a></li>
+  </ul></li>
+  <li><a href="#production-of-the-impervious-built-up-ibu" id="toc-production-of-the-impervious-built-up-ibu" class="nav-link" data-scroll-target="#production-of-the-impervious-built-up-ibu"><span class="header-section-number">4.4</span> Production of the Impervious Built-Up (IBU)</a>
+  <ul class="collapse">
+  <li><a href="#model-training-and-prediction" id="toc-model-training-and-prediction" class="nav-link" data-scroll-target="#model-training-and-prediction"><span class="header-section-number">4.4.1</span> Model training and prediction</a></li>
+  <li><a href="#post-processing" id="toc-post-processing" class="nav-link" data-scroll-target="#post-processing"><span class="header-section-number">4.4.2</span> Post-processing</a></li>
+  </ul></li>
+  <li><a href="#change-layer-generation" id="toc-change-layer-generation" class="nav-link" data-scroll-target="#change-layer-generation"><span class="header-section-number">4.5</span> Change layer generation</a>
+  <ul class="collapse">
+  <li><a href="#generation-of-continuous-change-layers" id="toc-generation-of-continuous-change-layers" class="nav-link" data-scroll-target="#generation-of-continuous-change-layers"><span class="header-section-number">4.5.1</span> Generation of continuous change layers</a></li>
+  <li><a href="#generation-of-the-classified-change-layers" id="toc-generation-of-the-classified-change-layers" class="nav-link" data-scroll-target="#generation-of-the-classified-change-layers"><span class="header-section-number">4.5.2</span> Generation of the classified change layers</a></li>
+  <li><a href="#imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc" id="toc-imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc" class="nav-link" data-scroll-target="#imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc"><span class="header-section-number">4.5.3</span> Imperviousness Change (IMDC) and Imperviousness Density Change Classified (IMCC)</a></li>
+  <li><a href="#impervious-built-up-change-ibuc" id="toc-impervious-built-up-change-ibuc" class="nav-link" data-scroll-target="#impervious-built-up-change-ibuc"><span class="header-section-number">4.5.4</span> Impervious Built-Up Change (IBUC)</a></li>
+  </ul></li>
+  <li><a href="#derived-layers-based-on-aggregation" id="toc-derived-layers-based-on-aggregation" class="nav-link" data-scroll-target="#derived-layers-based-on-aggregation"><span class="header-section-number">4.6</span> Derived layers based on aggregation</a>
+  <ul class="collapse">
+  <li><a href="#generation-of-the-100m-status-layers-imd-2024-sbu-2024" id="toc-generation-of-the-100m-status-layers-imd-2024-sbu-2024" class="nav-link" data-scroll-target="#generation-of-the-100m-status-layers-imd-2024-sbu-2024"><span class="header-section-number">4.6.1</span> Generation of the 100m status layers (IMD 2024, SBU 2024)</a></li>
+  <li><a href="#generation-of-100m-change-layers-imdc-2124-sbuc-2124" id="toc-generation-of-100m-change-layers-imdc-2124-sbuc-2124" class="nav-link" data-scroll-target="#generation-of-100m-change-layers-imdc-2124-sbuc-2124"><span class="header-section-number">4.6.2</span> Generation of 100m change layers (IMDC 2124, SBUC 2124)</a></li>
+  </ul></li>
+  <li><a href="#confidence-layers" id="toc-confidence-layers" class="nav-link" data-scroll-target="#confidence-layers"><span class="header-section-number">4.7</span> Confidence layers</a></li>
+  </ul></li>
+  <li><a href="#recognized-technical-issues" id="toc-recognized-technical-issues" class="nav-link" data-scroll-target="#recognized-technical-issues"><span class="header-section-number">5</span> Recognized technical issues</a>
+  <ul class="collapse">
+  <li><a href="#density-calibration" id="toc-density-calibration" class="nav-link" data-scroll-target="#density-calibration"><span class="header-section-number">5.1</span> Density calibration</a></li>
+  <li><a href="#reference-data" id="toc-reference-data" class="nav-link" data-scroll-target="#reference-data"><span class="header-section-number">5.2</span> Reference data</a></li>
+  <li><a href="#small-scale-change" id="toc-small-scale-change" class="nav-link" data-scroll-target="#small-scale-change"><span class="header-section-number">5.3</span> Small-scale change</a></li>
+  <li><a href="#imperviousness-decrease" id="toc-imperviousness-decrease" class="nav-link" data-scroll-target="#imperviousness-decrease"><span class="header-section-number">5.4</span> Imperviousness decrease</a></li>
+  <li><a href="#gdal-library" id="toc-gdal-library" class="nav-link" data-scroll-target="#gdal-library"><span class="header-section-number">5.5</span> GDAL library</a></li>
+  </ul></li>
+  <li><a href="#terms-of-use-and-product-technical-support" id="toc-terms-of-use-and-product-technical-support" class="nav-link" data-scroll-target="#terms-of-use-and-product-technical-support"><span class="header-section-number">6</span> Terms of use and product technical support</a>
+  <ul class="collapse">
+  <li><a href="#terms-of-use" id="toc-terms-of-use" class="nav-link" data-scroll-target="#terms-of-use"><span class="header-section-number">6.1</span> Terms of use</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation"><span class="header-section-number">6.2</span> Citation</a></li>
+  <li><a href="#product-technical-support" id="toc-product-technical-support" class="nav-link" data-scroll-target="#product-technical-support"><span class="header-section-number">6.3</span> Product technical support</a></li>
+  </ul></li>
+  <li><a href="#list-of-abbreviations-acronyms" id="toc-list-of-abbreviations-acronyms" class="nav-link" data-scroll-target="#list-of-abbreviations-acronyms"><span class="header-section-number">7</span> List of abbreviations &amp; acronyms</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">8</span> References</a></li>
+  <li><a href="#annex-1---cloud-mask-weighting" id="toc-annex-1---cloud-mask-weighting" class="nav-link" data-scroll-target="#annex-1---cloud-mask-weighting"><span class="header-section-number">9</span> Annex 1 - Cloud mask weighting</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="High_Resolution_Layer_2024_ATBD_v1.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Add Version to the title's metadata
+    //
+    // Skip when there's no version (e.g. document-type with version off) so we
+    // don't render an empty "Version" heading, and when the doc has no
+    // title-meta block at all (nothing to append to). Quarto renders an unset
+    // meta key as the placeholder "?meta:version", so treat that as empty too.
+    const raw = `1.0.0`.trim();
+    const version = raw.startsWith("?meta:") ? "" : raw;
+    const titleMetaEl = document.querySelector(".quarto-title-meta");
+    if (!version || !titleMetaEl) return;
+    const wrapperDiv = document.createElement("div");
+    wrapperDiv.innerHTML = `
+        <div class="quarto-title-meta-heading">Version</div>
+        <div class="quarto-title-meta-contents">
+          <p>1.0.0</p>
+        </div>
+      `;
+    titleMetaEl.appendChild(wrapperDiv);
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">High Resolution Layer Imperviousness 2024 - Algorithm Theoretical Basis Document</h1>
+<p class="subtitle lead">Copernicus Land Monitoring Service</p>
+</div>
+
+<div>
+  <div class="description">
+    This Algorithm Theoretical Basis Document details the scientific foundations, processing workflows, and deep learning methodologies used to generate the High-Resolution Layer Imperviousness 2024 datasets within the Copernicus Land Monitoring Service. Focusing on Sentinel-2 time series analysis and U-Net convolutional neural networks, the document explains advanced calibration techniques, harmonic feature extraction, and change detection procedures designed to separate real environmental transitions from technical adjustments across the EEA38 region.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>Algorithm Theoretical Basis Document, Imperviousness Density, U-Net architecture, Sentinel-2 time series, deep learning, change detection, radiometric calibration, feature extraction, land cover classification, root mean squared deviation, Copernicus Land Monitoring Service</p>
+  </div>
+</div>
+
+</header>
+
+
+<p><br>
+<strong>Contact:</strong></p>
+<div data-custom-style="LeftAlign">
+<p>European Environment Agency (EEA)<br>
+Kongens Nytorv 6<br>
+1050 Copenhagen K<br>
+Denmark<br>
+<a href="https://land.copernicus.eu/"><strong>https://land.copernicus.eu/</strong></a></p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ImageObject","caption":"Figure  1:  High-level  overview  of  the  input  data  and  final  products  and  layers  of  HRL  Imperviousness  2024.","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-1a35fafc5f5b8881d7b4cf8fd536a010.jpeg","width":"439pt"},{"@type":"ImageObject","caption":"Figure  2:  The  HRL  Imperviousness  2024  processing  graph  includes  all  interim  and  final  layers  created  during  the  processing.  Note  that  the  process  remained  the  same  as  in  the  2021  production","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-50f7259b4db84894586adcecdeddd2d5.png"},{"@type":"ImageObject","caption":"Figure  3:  Simplified  workflow  for  the  calculation  of  quantiles","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-6adc9623e3bd5decce60845d70670bdb.jpeg","width":"207pt"},{"@type":"ImageObject","caption":"Figure  4:  Simplified  workflow  for  the  calculation  of  harmonic  coefficients","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-684316b1256e22e2203dd28082660b29.jpeg","width":"219pt"},{"@type":"ImageObject","caption":"Figure  5:  Subgraph  showing  the  dependencies  for  the  Root  Mean  Squared  Deviation  (RMSD)  calculation  from  the  pre-processed  data","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-db77caa47e6442b9b0f759ccf0bc5edf.jpeg","width":"126pt"},{"@type":"ImageObject","caption":"Figure  6:  Calculation  of  the  Root  Mean  Squared  Deviation  (RMSD)  from  the  harmonic  coefficients","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-802b4d46564f80af0a926122333e8e16.jpeg","width":"193pt"},{"@type":"ImageObject","caption":"Figure  7:  Overview  of  the  inputs  used  for  the  U-Net  prediction","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-a5af3d241119ee8dd2f739415837f376.jpeg","width":"240pt"},{"@type":"ImageObject","caption":"Figure  8:  General  approach  for  the  mean  status  aggregation  to  lower  resolutions  (R)","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-89d4012ea496193477fe00d2eb720907.jpeg","width":"429pt"},{"@type":"ImageObject","caption":"Figure  9:  General  approach  for  the  aggregation  of  changes  to  lower  resolutions  (R)","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-bfcee52388e8d9bd36399d2af19b3b41.jpeg","width":"435pt"},{"@type":"ImageObject","caption":"Figure  10:  General  approach  for  the  maximum  aggregation  to  a  lower  resolution  (R)","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-022fbb34b1ba6dd3c0401b9cc279c112.jpeg","width":"409pt"},{"@type":"ImageObject","caption":"Figure  11:  Creation  of  a  unified  change  mask  (CHM).  This  mask  is  derived  from  the  RMSD  calculation  by  applying  a  thresholding  approach  followed  by  a  sieving","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-8bb39544d8dbfdd9c26e2dad2e28260e.png","width":"431pt"},{"@type":"ImageObject","caption":"Figure  12:  Creation  of  the  change  mask  using  a  thresholding  approach  and  sieving","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-3c245544ddde363b1552cc1b064bd70f.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Figure  13:  Processing  graph  for  the  IMD  2024  –  New  density  calibration","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-1cc4f5a9a5e22b860b09046b357df507.png","width":"433pt"},{"@type":"ImageObject","caption":"Figure  14:  Derivation  of  a  sealing  mask  based  on  a  combination  of  IMD  and  CLCplus  Backbone","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-8c270e9e50f2ae6bacc75dba2d52a629.jpeg","width":"267pt"},{"@type":"ImageObject","caption":"Figure  15:  Retrieval  of  regression  coefficients  to  calibrate  the  imperviousness  outline  on  the  mean  NDVI  values  (NDVI  p_0)","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-a773a9d63af0851e2b89fe55a0e76e61.jpeg","width":"246pt"},{"@type":"ImageObject","caption":"Figure  16:  The  Impervious  Built-Up  (IBU)  2021  layer  is  used  as  a  mask  to  find  the  mean  predicted  sealing  density  of  these  high-density  sealing  areas","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-cf281acb0f0371aa6e7fa1c715c61813.jpeg","width":"271pt"},{"@type":"ImageObject","caption":"Figure  17:  An  optimization  algorithm  used  to  find  a  new  minimum  value  for  rescaling  such  that  the  mean  predicted  density  of  2024  remains  consistent  with  the  values  from  2021","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-8e93aec6c734cf54d002059c64e98431.jpeg","width":"402pt"},{"@type":"ImageObject","caption":"Figure  18:  Algorithm  used  for  producing  the  IMD  2024  layer","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-38aa76492b3957ee8c9a923f55326dfd.jpeg","width":"352pt"},{"@type":"ImageObject","caption":"Figure  19:  The  processing  graph  to  produce  the  IBU  layer","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-fd0069ff389526923301da98413c3994.png","width":"433pt"},{"@type":"ImageObject","caption":"Figure  20:  Examples  of  built-up  prediction  in  a  test  area  around  Poiniers,  France.  From  left  to  right:  (1)  The  previous  IBU  product  (2018),  (2)  a  prediction  carried  out  with  a  model  trained  on  GHSL,  (3)  a  prediction  carried  out  with  a  model  trained  on  OSM,  (4)  the  ground  truth,  based  on  a  rasterized  version  of  OSM  building  footprints","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-78b7ec5238e0e75b0b8013df73a6ad47.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Figure  21:  IBU  2024  created  using  a  threshold  on  the  Raw  Imperviousness  Built-up  (RIBUD)  layer","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-86d5f1c4bc60e5b9dab9f48339814771.jpeg","width":"277pt"},{"@type":"ImageObject","caption":"Figure  22:  General  workflow  to  compute  change  and  change  support  layers  for  adjustable  resolutions.  In  this  case,  the  two  status  layer  inputs  are  the  IMD/IBU  layers  of  the  years  2024  and  2021,  respectively","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-acfd722c40f36c958ed8aa94090bf8a1.jpeg","width":"389pt"},{"@type":"ImageObject","caption":"Figure  23:  Full  processing  graph  to  obtain  IMDC  and  IMCC  products  along  with  their  support  layers  (IMDCS  and  IMCCS).  The  resampling  resolution  is  set  to  R  =  20m.","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg","width":"368pt"},{"@type":"ImageObject","caption":"Figure  24:  Full  processing  graph  to  obtain  IBUC  along  with  the  support  layer  (IBUCS).  The  resampling  resolution  is  set  to  R  =  20m","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-f12f21dc32789ada20f945f7ce6e8cd2.jpg","width":"274pt"},{"@type":"ImageObject","caption":"Figure  25:  Processing  graph  of  the  100m  aggregated  IMD  24  layer.  The  target  resolution  is  set  to  R  =  100m.","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-7641bcb48272604c24e9b9248cf37539.jpg","width":"343pt"},{"@type":"ImageObject","caption":"Figure  26:  Processing  graph  for  the  creation  of  the  SBU  layer  as  100m  mean  aggregation  from  the  the  10m  IBU  layer","url":"High_Resolution_Layer_2024_ATBD_v1-media/img-4d08304fbee11a023f5ca11b829d64df.jpeg","width":"433pt"}]}
+</script>
+<section id="executive-summary" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Executive Summary</h1>
+<p>Copernicus is the Earth Observation component of the European Union’s Space Program. It offers space-based Earth observation and in situ (non-space) data as well as thematic data products. Copernicus data and products are freely and openly accessible to its users and six thematic Copernicus services (atmosphere monitoring, marine environment monitoring, land monitoring, climate change, emergency management and security) offer various operational thematic data products and services.</p>
+<p>The Copernicus Land Monitoring Service (CLMS) provides geographical information on land cover and its changes, land use, vegetation state, water cycle and earth surface energy variables to a broad range of users in Europe and across the world for various domains and applications. CLMS is jointly implemented by the European Environment Agency (EEA) and the European Commission’s Directorate-General Joint Research Centre (JRC).</p>
+<p>The High-Resolution Layer (HRL) Imperviousness is part of the pan-European CLMS portfolio that currently covers the EEA38+UK countries. It consists of two products: Imperviousness and Impervious Built-Up, along with their derived and supporting layers.</p>
+<p>All layers contained here are derived from high-resolution optical satellite image time series (Sentinel-2) via automatic image processing methods and provide dedicated information on Impervious and Built-Up surfaces during the reference year 2024 (i.e.&nbsp;status) and detected dynamics between 2021 and 2024 (i.e.&nbsp;change). The aim of these layers is to provide reliable status and updates on artificial sealing characteristics across Europe to facilitate environmental monitoring applications, regional and transnational analyses and, generally, to support decision-making that is based on spatial evidence.</p>
+<p>This Algorithm Theoretical Basis Document (ATBD) describes and justifies the algorithms used to generate the HRL Imperviousness 2024 by describing each element of the processing, allowing users to understand the details of the products.</p>
+</section>
+<section id="background-of-the-document" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Background of the document</h1>
+<section id="scope" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="scope"><span class="header-section-number">2.1</span> Scope</h2>
+<p>The Algorithm Theoretical Basis Document (ATBD) provides in-depth technical insights and explanations of the underlying methodologies of HRL Imperviousness 2024. It is intended for users such as data scientists, developers, and researchers who need a detailed technical understanding. It does not serve general informational purposes like describing product characteristics, usage, or support details, these are covered in the Product User Manual (PUM) instead.</p>
+</section>
+<section id="content-and-structure" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="content-and-structure"><span class="header-section-number">2.2</span> Content and structure</h2>
+<p>The document is structured as follows:</p>
+<ul>
+<li>Chapter 3 gives an overview of the project</li>
+<li>Chapter 4 specifies production methodology and its workflows</li>
+<li>Chapter 5 summarizes the recognized technical changes</li>
+<li>Chapter 6 lists the relevant references</li>
+</ul>
+</section>
+</section>
+<section id="project-overview" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Project Overview</h1>
+<p>The aim of this HRL Imperviousness 2024 production is the update and continuity of HRL Imperviousness, the contained Imperviousness Density and Impervious Built-Up products as well as their respective derived layers for the reference year 2024. A generalized overview of the products and layers of this production is given in Figure 1 below. The workflow encompasses data pre-processing, classification, and postprocessing to ensure the information remains accurate and relevant.</p>
+<p>The technical aspects of the data processing and algorithmic methodologies used in this project are discussed in detail in the following chapters. These sections provide comprehensive insights into the scientific foundations, the computational steps involved, and the measures taken to maintain robustness of the production of the 2024 reference year.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-1a35fafc5f5b8881d7b4cf8fd536a010.jpeg" class="img-fluid figure-img" style="width:439pt" alt="High-Resolution Layer (HRL) Imperviousness processing architecture and workflow diagram consisting of input data streams, auxiliary inputs, a core processing module, and output product layers. The workflow is structured into sequential processing stages: 1. Input data ingestion begins with Multispectral Satellite Images (Sentinel-2) passing through preprocessing to generate Percentiles (20% for 10 m and 20 m bands, 90% for Normalised Difference Vegetation Index (NDVI)) and NDVI Timeseries Parametrization ('Harmonics'). 2. Training and auxiliary inputs are ingested in parallel, consisting of High-Resolution Layer Imperviousness Density (HRL IMD 2021), Building Footprints, and CORINE Land Cover Plus Basic Batches (CLCplus BB 2021/23). 3. All inputs feed into the Core Processing Module including Machine Learning. 4. The Core Processing Module generates multiple output product layers across different spatial resolutions (10 m, 20 m, and 100 m) and categories, structured as follows: - Imperviousness Density (IMD) layers: IMD 10 m, IMD 100 m, and Imperviousness Density Classes (IMDCL 20 m). - Impervious Built-Up (IBU) layers: IBU 10 m, Sealed Built-Up (SBU 100 m), and Impervious Built-Up Classes (IBUCL 20 m). - Imperviousness Change (IMDC) layers: IMDC 20 m, IMDC 100 m, and Imperviousness Change Classes (IMCC 20 m). - Imperviousness Change Status (IMDCS) layers: IMDCS 20 m and IMDCS 100 m. - Impervious Built-Up Change (IBUC) layers: IBUC 20 m, Sealed Built-Up Change (SBUC 100 m), and Sealed Built-Up Change Classes (SBCC 100 m). - Impervious Built-Up Change Status (IMBUCS / SBUCS / SBCCS) layers: IBUCS 20 m, SBUCS 100 m, and SBCCS 100 m."></p>
+<figcaption>Figure 1: High-level overview of the input data and final products and layers of HRL Imperviousness 2024.</figcaption>
+</figure>
+</div>
+<p>For abbreviations, value ranges, and product descriptions, please refer to the corresponding chapters.</p>
+</section>
+<section id="product-methodology-and-workflow" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Product Methodology and Workflow</h1>
+<p>This chapter describes the applied approaches to derive the HRL Imperviousness 2024 products in detail. The production of HRL Imperviousness 2024 combines state-of-the-art image and time-series analysis techniques to leverage the full potential of the dense Sentinel-2 time series. While the overall generic production workflow is based on the process applied in 2018, notable methodological improvements have been introduced to produce the 2021 dataset and have been applied to the production of 2024 in a similar manner. These enhancements include a refined approach to classify sealing outlines and built-up areas, distinguishing this production from the previous HRL Imperviousness 2018 workflow. Figure 2 below provides a schematic representation of the workflow, which is further detailed in the subsequent chapters. It effectively illustrates the full dependency tree of the project. Each component of the workflow has been carefully designed to maximize the accuracy and reliability of the derived layers while maintaining a clear topological order of all processing steps. Subgraphs for target products are provided and explained in the respective chapters of this document. All abbreviations used in Figure 2 are described in Table 1 below.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-50f7259b4db84894586adcecdeddd2d5.png" class="img-fluid figure-img" alt="Processing workflow diagram for the Copernicus Land Monitoring Service High Resolution Layer Imperviousness 2024 production, showing data loading, machine learning model training, calibration, thresholding, aggregation, and continuous change derivation steps. Key inputs loaded at the start of the process include: - IMD_21: Imperviousness Density for reference year 2021 - CLCP_21: CORINE Land Cover product / CLC+ for 2021 - PP_21: Post-processing or predictor data for 2021 - IBU_24_ref: Impervious Built-Up reference data for 2024 - NDVI_p0_21: Normalised Difference Vegetation Index percentile 0 for 2021 - IBU_21: Impervious Built-Up for 2021 - CLCP_23: CORINE Land Cover product / CLC+ for 2023 - PP_24: Post-processing or predictor data for 2024 - NDVI_p0_24: Normalised Difference Vegetation Index percentile 0 for 2024 - CHM_raw: Canopy Height Model raw data Processing logic and sequential dependencies: 1. Data loading operations feed into masking, model training, and calibration steps. Specifically, IMD_21 and PP_21 are masked using IMD_MSK_21 (derived from IMD_21, CLCP_21, and NDVI_p0_21) to perform IMD_calibration (IMD_calibration). 2. Machine learning models are trained using U-Net architecture: unet_train using PP_21 and IBU_24_ref generates IBUD_model, while unet_train using CLCP_21, PP_21, and IMD_21 generates IMD_model. 3. Prediction steps (unet_predict and unet_predict_sd) generate raw imperviousness density (RIMD_24, RIMD_24_sd) and built-up layers (RIBU_24, RIBU_24_sd). 4. Root Mean Square Difference layers are calculated: RMSD_21_24 and RMSD_21_24. 5. Canopy Height Model (CHM) is processed using a sieve filter (sieve: n=8) on thresholded CHM_raw data. 6. IMD_24 is produced by applying calibration (apply_calibration) using IMD_MSK_24 (masked via CLCP_23 and NDVI_p0_21) and the calibrated IMD model output. 7. IBU_24 is derived by applying a threshold (threshold: th=0) to the predicted RIBU_24. 8. Resampling and aggregation steps (aggregate_mean, aggregate_max with resolution=r or resolution=100) are performed on IMD_21, IMD_24, CHM, IBU_21, IBU_24, and SBU_24 to generate resampled and mean products (IMD_21_resampled, IMD_24_resampled, CHM_resampled, IBU_21_mean, IBU_24_mean, SBU_24). 9. Continuous change and change support layers are calculated from the resampled products: IMDC (change_continuous), IMDCS (change_continuous_support), IBUDC (change_continuous), and IBUDCS (change_continuous_support). 10. Final classification of change (classify_change) and aggregate mean change processing generate the end-state products: IMCC, IMCC_resampled, IMCCS, IMCCS_resampled, IBUC, SBUC, SBCC, IBUCS, SBUCS, and SBUCCS."></p>
+<figcaption>Figure 2: The HRL Imperviousness 2024 processing graph includes all interim and final layers created during the processing. Note that the process remained the same as in the 2021 production</figcaption>
+</figure>
+</div>
+<div class="tbl-caption">
+<p>Table 1: Abbreviations and short description of all interim and final layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 41%">
+<col style="width: 28%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Abbreviation</td>
+<td>Description</td>
+<td>Type</td>
+</tr>
+<tr class="even">
+<td>CHM</td>
+<td>Refined change mask with sieving applied</td>
+<td>Change detection input</td>
+</tr>
+<tr class="odd">
+<td>CHM_raw</td>
+<td>Threshold RMSD_21_24 to create a change mask</td>
+<td>Change detection (interim)</td>
+</tr>
+<tr class="even">
+<td>CHM_resampled</td>
+<td>Aggregated version of the change mask (mean</td>
+<td>Change detection input</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>aggregation)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>CLCP_21</td>
+<td>CLCplus Backbone 2021</td>
+<td>Reference</td>
+</tr>
+<tr class="odd">
+<td>CLCP_24</td>
+<td>CLCplus Backbone 2024</td>
+<td>Reference</td>
+</tr>
+<tr class="even">
+<td>IBU_21</td>
+<td>2021 built-up (binary)</td>
+<td>Reference</td>
+</tr>
+<tr class="odd">
+<td>IBU_21_mean</td>
+<td>Aggregated version of the binary built-up 2021</td>
+<td>Reference</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>(mean)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>IBU_24</td>
+<td>Impervious Built-Up</td>
+<td>Status, final output (10m)</td>
+</tr>
+<tr class="even">
+<td>IBU_24_mean</td>
+<td>Mean aggregation of IBU_24 to lower resolution</td>
+<td>Interim layer</td>
+</tr>
+<tr class="odd">
+<td>IBUC</td>
+<td>Impervious Built-Up Change</td>
+<td>Classified change, final output</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>(20m)</td>
+</tr>
+<tr class="odd">
+<td>IBUCL</td>
+<td>Confidence layer for Impervious Built-Up</td>
+<td>Confidence, final output (10m)</td>
+</tr>
+<tr class="even">
+<td>IBUCS</td>
+<td>Impervious Built-Up Change Support layer</td>
+<td>Classified change, final output</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>(20m)</td>
+</tr>
+<tr class="even">
+<td>IBUD_24</td>
+<td>Calibrated built-up-densities derived from raw</td>
+<td>Interim layer</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>predictions</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>IBUD_24_ref</td>
+<td>Reference built-up density</td>
+<td>Reference</td>
+</tr>
+<tr class="odd">
+<td>IBUD_24_resampled</td>
+<td>Aggregate mean of IBUD to lower resolution</td>
+<td>Interim layer</td>
+</tr>
+<tr class="even">
+<td>IBUD_model</td>
+<td>Model coefficients for the U-NET model used to</td>
+<td>Model coefficients</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>predict built-up degree</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>IBUDC</td>
+<td>Continuous change of built-up degrees</td>
+<td>Continuous change</td>
+</tr>
+<tr class="odd">
+<td>IBUDC_resampled</td>
+<td>Aggregate mean of IBUDC to lower resolution</td>
+<td>Continuous change</td>
+</tr>
+<tr class="even">
+<td>IBUDCS</td>
+<td>Continuous change support of built-up degrees</td>
+<td>Continuous change</td>
+</tr>
+<tr class="odd">
+<td>IBUDCS_resampled</td>
+<td>Aggregate mean of IBUDCS to lower resolution</td>
+<td>Continuous change</td>
+</tr>
+<tr class="even">
+<td>IMCC</td>
+<td>Imperviousness Change Classified</td>
+<td>Final output (20m)</td>
+</tr>
+<tr class="odd">
+<td>IMCC_resampled</td>
+<td>Classify change using IMDC_resampled</td>
+<td>Change using</td>
+</tr>
+<tr class="even">
+<td>IMCCS</td>
+<td>Imperviousness Change Classified Support layer</td>
+<td>Final output (20m</td>
+</tr>
+<tr class="odd">
+<td>IMCCS_resampled</td>
+<td>Classify change support using IMDCS_resampled</td>
+<td>Change support</td>
+</tr>
+<tr class="even">
+<td>IMD_21</td>
+<td>2021 Imperviousness Density</td>
+<td>Reference</td>
+</tr>
+<tr class="odd">
+<td>IMD_24</td>
+<td>Imperviousness Density</td>
+<td>Status, final output (10m)</td>
+</tr>
+<tr class="even">
+<td>IMD_24_resampled</td>
+<td>Imperviousness Density, 100m</td>
+<td>Status, final output (100m)</td>
+</tr>
+<tr class="odd">
+<td>IMD_MSK_21</td>
+<td>Mask IMD_21 and CLCP_21 for 2024</td>
+<td>Binary mask</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>imperviousness density calibration</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>IMD_MSK_24</td>
+<td>Mask RIMD_24 and CLCP_23 for 2024</td>
+<td>Binary mask</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>imperviousness density calibration</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>IMD_calibration</td>
+<td>Calibration coefficients to map NDVI to IMD</td>
+<td>Calibration Coefficients (NDVI</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>vs IMD)</td>
+</tr>
+<tr class="odd">
+<td>IMD_model</td>
+<td>Model coefficients for the U-NET model used to</td>
+<td>Model coefficients</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>predict imperviousness density</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>IMDC</td>
+<td>Calculate continuous change of imperviousness</td>
+<td>Continuous change</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>density</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>IMDC_resampled</td>
+<td>Imperviousness Change</td>
+<td>Continuous change, final</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>output (20m, 100m)</td>
+</tr>
+<tr class="odd">
+<td>IMDCL</td>
+<td>Confidence layer for Imperviousness Density</td>
+<td>Confidence, final output (10m)</td>
+</tr>
+<tr class="even">
+<td>IMDCS</td>
+<td>Calculate continuous change support of</td>
+<td>Continuous change, final</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>imperviousness density</td>
+<td>output (20m, 100m)</td>
+</tr>
+<tr class="even">
+<td>IMDCS_resampled</td>
+<td>Imperviousness Change Support layer</td>
+<td>Mean of IMDCS</td>
+</tr>
+</tbody>
+</table>
+
+
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 42%">
+<col style="width: 35%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>NDVI_p0_21</td>
+<td>NDVI reference for 2021 (extracted from PP_21)</td>
+<td>Timeseries parametrization</td>
+</tr>
+<tr class="even">
+<td>NDVI_p0_24</td>
+<td>NDVI reference for 2024 (extracted from PP_24)</td>
+<td>Timeseries parametrization</td>
+</tr>
+<tr class="odd">
+<td>PP_21</td>
+<td>Sentinel-2 pre-processing: Harmonic coefficients</td>
+<td>Timeseries parametrization</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>and quantiles for 2021</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>PP_24</td>
+<td>Sentinel-2 pre-processing: Harmonic coefficients</td>
+<td>Timeseries parametrization</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>and quantiles for 2024</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>RIBUD_24</td>
+<td>Direct predictions from the U-NET model for 2024</td>
+<td>Raw prediction</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>(built-up)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>RIBUD_24_sd</td>
+<td>Standard deviations of RIBUD</td>
+<td>Standard deviation</td>
+</tr>
+<tr class="even">
+<td>RIMD_24</td>
+<td>Direct predictions from the U-NET model for 2024</td>
+<td>Raw prediction</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>(imperviousness)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>RIMD_24_sd</td>
+<td>Standard deviations of RIMD</td>
+<td>Standard deviation</td>
+</tr>
+<tr class="odd">
+<td>RMSD_21_24</td>
+<td>Root mean squared deviation between 2021 and</td>
+<td>Change detection (interim)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>2024 (Harmonics)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>SBCC</td>
+<td>Share of Built-Up Change Classified</td>
+<td>Classified change, final output</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>(100m)</td>
+</tr>
+<tr class="odd">
+<td>SBCCS</td>
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>Classified change, final output</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td>(100m)</td>
+</tr>
+<tr class="odd">
+<td>SBU_24</td>
+<td>Share of Built-Up</td>
+<td>Status, final output (100m)</td>
+</tr>
+<tr class="even">
+<td>SBUC</td>
+<td>Share of Built-Up Change</td>
+<td>Continuous change, final</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>output (100m)</td>
+</tr>
+<tr class="even">
+<td>SBUCS</td>
+<td>Share of Built-Up Change Support layer</td>
+<td>Continuous change, final</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>output (100m)</td>
+</tr>
+</tbody>
+</table>
+<section id="input-data-collection-and-pre-processing" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="input-data-collection-and-pre-processing"><span class="header-section-number">4.1</span> Input data collection and pre-processing</h2>
+<p>The mapping and processing of HRL Imperviousness 2024 primary products heavily rely on high-resolution time series Earth Observation (EO) data from the Copernicus Sentinel missions. This section outlines the role of Sentinel-2 imagery, the challenges associated with optical data, and the rationale behind the chosen methodologies for product generation.</p>
+<section id="satellite-input-data" class="level3" data-number="4.1.1">
+<h3 data-number="4.1.1" class="anchored" data-anchor-id="satellite-input-data"><span class="header-section-number">4.1.1</span> Satellite input data</h3>
+<p>High-Resolution time series EO data from the Copernicus Sentinel missions form the core for the mapping and processing of the HRL Imperviousness 2024 primary products. Sentinel-2 is nowadays a well-established source of optical time-series imagery. The combined dataset of the twin-satellite constellations provides a 5-day revisit time at the equator with even shorter revisit times towards the Poles. Clouds (and cloud shadows) remain a significant drawback for optical sensors, reducing the number of clear sky observations. Although a combination with high-resolution Synthetic Aperture Radar (SAR) data from the Sentinel-1 satellite constellation - specifically the Interferometric Wide (IW) swath Ground Range Detected (GRD) products - is possible when applying the processing methodology, only optical data was considered for the production. The reason for this is that the optical data already leads to highly accurate output products, reducing dependencies on the overall production workflow.</p>
+<p>The HRL Imperviousness 2024 products were generated using Sentinel-2 Level-2A (L2A) data, which provides Bottom-Of-Atmosphere (BOA) reflectance images. The classification process utilized data from the reference period of January 1, 2024, to December 31, 2024, while training was conducted using data from the same period in 2021. The full annual time series for 2021/2024 was used, with all scenes downloaded from the Amazon Web Services (AWS) cloud platform. The L2A data was used directly as provided on AWS.</p>
+<p>The L2A product is derived from the associated Level-1C (L1C) products using the Sen2Cor processor [1]. Sen2Cor has undergone several improvements over time, which are reflected in different processor versions and documented through corresponding Processing Baselines (PBs).</p>
+<p>The L2A dataset used in this production was retrieved via AWS commercial buckets, the dataset predominantly consisted of Processing Baseline 5.10 and above. To ensure temporal continuity and compatibility with models trained on previous versions, an automatic baseline correction was applied. This involved subtracting the radiometric offset introduced in PB &gt;4.00 to align the new data with the value range of the pre-shift versions.</p>
+<p>Regarding the comparison with IMD 21, no significant deviations in processing results linked to recent processor advancements were observed. It is noted that frequent changes in data calibration present a recurring challenge for time-series stability rather than an immediate improvement. To address known limitations in standard Sen2Cor cloud masking, robust data reduction and statistical parameterization steps were applied (Section 4.1.2) to ensure data quality.</p>
+</section>
+<section id="sentinel-2-based-input-features" class="level3" data-number="4.1.2">
+<h3 data-number="4.1.2" class="anchored" data-anchor-id="sentinel-2-based-input-features"><span class="header-section-number">4.1.2</span> Sentinel-2-based input features</h3>
+<p>The dense optical time series offered through the Sentinel-2 satellite constellation delivers unprecedented observation capacity. However, this also requires performing data reduction procedures to efficiently extract the relevant features associated with impervious areas. Two main approaches can be considered for data reduction: (1) extracting temporal statistics based on seasonal to annual data (this also refers to a cloud-free best-pixel image composite), and (2) applying a time-series modelling approach to reduce the information content into a pre-defined set of model coefficients.</p>
+<p>For this HRL Imperviousness production, features derived from both approaches were used in combination. This dual strategy was adopted to take advantage of the complementary information provided by each method. Specifically, statistical features, such as band quantiles, were computed for the 10 m resolution input bands (i.e., B02, B03, B04, B08) and for B12 over the defined reference period, to capture spectral characteristics of the surface. Concurrently, the temporal behavior of the landscape was characterized by using a modelling approach based on a combination of polynomial and harmonic functions fitted to the time series of the Normalized Difference Vegetation Index (NDVI). This modeling captures the temporal dynamics of vegetation and phenology, which can be critical in distinguishing between impervious and non-impervious surfaces over time.</p>
+<p>The features generated from both the statistical and time series modelling approaches were jointly fed into the classifier. This integrated feature set enhances the classification process by providing both robust spectral summaries and detailed temporal signatures, improving the overall accuracy and stability of the impervious surface classification.</p>
+</section>
+<section id="vhr-data" class="level3" data-number="4.1.3">
+<h3 data-number="4.1.3" class="anchored" data-anchor-id="vhr-data"><span class="header-section-number">4.1.3</span> VHR data</h3>
+<p>The ESA Copernicus Space Component Data Access (CSCDA) dataset VHR_IMAGE_2024 was used for quality control and product verification wherever possible. This dataset consists of one cloud-free Very-High Resolution (VHR) optical coverage of EEA38+UK territory (including all islands and French Overseas Departments) acquired within the vegetation seasons in 2023-2024-2025. This dataset is the result of VHR acquisition from several contributing missions:</p>
+<ul>
+<li>Pleiades (2m native)</li>
+<li>Pleiades Neo (2m native)</li>
+<li>Geosat-2 (2m - Super Resolution)</li>
+<li>Vision-1 (2m - True Sharp)</li>
+</ul>
+<p>Acquisition years of this dataset being 2023-2024-2025, some uncertainties may be induced during verification. Additional open datasets (e.g.&nbsp;Google Earth, Bing Imagery, National geoportals, etc.) were used as cross-reference when needed.</p>
+</section>
+<section id="reference-databases" class="level3" data-number="4.1.4">
+<h3 data-number="4.1.4" class="anchored" data-anchor-id="reference-databases"><span class="header-section-number">4.1.4</span> Reference databases</h3>
+<p>The reference database, (see Product User Manual 2015 [11] for more information) as used for the absolute calibration of the Imperviousness Densities 2015 and 2018 layers, was not updated and used to produce the 2024 layer.</p>
+<p>However, the product verification database, which was set up independently for the 2015 and 2018 production, has been updated and used for the thematic assessment of HRL Imperviousness 2024 layers.</p>
+</section>
+<section id="other-ancillary-data" class="level3" data-number="4.1.5">
+<h3 data-number="4.1.5" class="anchored" data-anchor-id="other-ancillary-data"><span class="header-section-number">4.1.5</span> Other ancillary data</h3>
+<p>In the production of HRL Imperviousness 2024, most dependencies on various in-situ datasets were successfully reduced. For the Impervious Built-Up, only building footprints (such as OSM, Microsoft buildings, and Google building footprints) are required, streamlining the process while maintaining high quality.</p>
+<p>Similarly, for the Imperviousness layers, reliance is solely on the HRL Imperviousness 2021 and CLCplus Backbone 2021 for classifier training as well as CLCplus Backbone 2023 for IMD calibration. Please note that the CLCplus Backbone layer is not available for the production year 2024, which required a slight adaptation of the masking scheme. This is described in chapter 4.3.2. In addition, the same building footprints as used for the Impervious Built-Up production serve as input for calibration to retrieve samples of 100% IMD.</p>
+<p>This refinement has simplified the workflow and increased efficiency without compromising the quality of the output products. All datasets used in production are summarized in Table 2.</p>
+<div class="tbl-caption">
+<p>Table 2: List of ancillary data used for the production of HRL Imperviousness 2024</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 32%">
+<col style="width: 30%">
+<col style="width: 37%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Name</td>
+<td>Type</td>
+<td>Source/Reference</td>
+</tr>
+<tr class="even">
+<td>OSM buildings</td>
+<td>Building footprints</td>
+<td>OSM, (from Geofabrik, accessed 12/2023)</td>
+</tr>
+<tr class="odd">
+<td>MSB buildings</td>
+<td>Building footprints</td>
+<td>MSB (processing date 25.04.2023)</td>
+</tr>
+<tr class="even">
+<td>Google open buildings</td>
+<td>Building footprints</td>
+<td>Open buildings v3</td>
+</tr>
+<tr class="odd">
+<td>CLCplus Backbone 2021 (Class 1)</td>
+<td>Imperviousness reference</td>
+<td>CLCplus Backbone</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Density (IMD) 2021</td>
+<td>Imperviousness reference</td>
+<td>HRL Imperviousness</td>
+</tr>
+<tr class="odd">
+<td>CLCplus Backbone 2023 (Class 1)</td>
+<td>Imperviousness calibration</td>
+<td>CLCplus Backbone</td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up (IBU) 2021</td>
+<td>Imperviousness calibration</td>
+<td>HRL Imperviousness</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="general-methods-used-in-production" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="general-methods-used-in-production"><span class="header-section-number">4.2</span> General methods used in production</h2>
+<p>In the following chapters, detailed descriptions of the general processes required to derive all HRL Imperviousness 2024 products are provided. The overall production workflow, illustrated in Figure 2, presents an overview that employs generalized algorithms, which are described here in depth. The graph nodes contain the names of specific algorithms, which primarily include aggregation methods, U-Net training, and prediction. All methods are explained below and further elaborated in the subsequent subchapters. Following this, derivations for individual products are presented.</p>
+<section id="pre-processing" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="pre-processing"><span class="header-section-number">4.2.1</span> Pre-processing</h3>
+<p>During satellite data pre-processing, quantiles and harmonic coefficients are calculated to support subsequent model training and prediction (as described below). The entire set of these features is utilized comprehensively in the modeling process. The pre-processed feature sets are referred to as <strong>PP_21</strong> and <strong>PP_24</strong>, depending on the respective year in the following description.</p>
+<p>Pre-processing of a specific year includes the following parametrizations (Table 3).</p>
+<div class="tbl-caption">
+<p>Table 3: Overview of parameterizations used to create a specific reference year.</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 54%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Pre-processing Outputs</td>
+<td>Details</td>
+</tr>
+<tr class="even">
+<td>Quantiles</td>
+<td>q20* of bands B02, B03, B04, B05, B06, B07, B08, B8A, B11, B12; q90</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>of NDVI</td>
+</tr>
+<tr class="even">
+<td>Harmonics</td>
+<td>NDVI, degree 3 (see Calculation of harmonic coefficients)</td>
+</tr>
+</tbody>
+</table>
+<p>* Lower quantiles effectively reduce the remaining influence of clouds from imperfect cloud masks, while still preserving key spectral information.</p>
+<section id="calculation-of-quantiles" class="level4" data-number="4.2.1.1">
+<h4 data-number="4.2.1.1" class="anchored" data-anchor-id="calculation-of-quantiles"><span class="header-section-number">4.2.1.1</span> Calculation of quantiles</h4>
+<p>As part of the pre-processing, quantiles are calculated in a weighted manner using a specific band from all available scenes, with weights based on the Sentinel-2 L2A Scene Classification Layer (SCL) mask (see Table 7 in Annex 1).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-6adc9623e3bd5decce60845d70670bdb.jpeg" class="img-fluid figure-img" style="width:207pt" alt="Quantile calculation processing workflow diagram with two input data streams, a central processing operator, and an output layer. 1. Input data consists of a 'Timeseries' of raster scenes providing values as a function of time $f(t)$ and a corresponding 'Cloud Mask' providing the mask layer (MSK) based on the Sentinel-2 L2A Scene Classification Layer. 2. Both inputs feed into a central quantile operator (Q) alongside a parameter input specifying the quantile percentage (N). 3. If the timeseries values and cloud masks are processed with a given quantile percentage N, then the operator outputs a weighted quantile layer designated as 'QN' (for example, Q20 representing the 20th percentile). Process ends with the generation of the QN output layer, which preserves key spectral information while reducing cloud influence."></p>
+<figcaption>Figure 3: Simplified workflow for the calculation of quantiles</figcaption>
+</figure>
+</div>
+<p>The process involves using a time series of a specific band or index, along with the corresponding cloud masks (SCL). This method ensures that only relevant data points, unaffected by clouds, contribute to the quantile calculation. The quantile number, N, indicates the specific quantile being calculated. For example, if N is set to 20%, the resulting output layer is labeled as “Q20”. This layer represents the 20th percentile of the data, providing a clear representation of the distribution of the values within the selected band (see Figure 3).</p>
+</section>
+<section id="calculation-of-harmonic-coefficients" class="level4" data-number="4.2.1.2">
+<h4 data-number="4.2.1.2" class="anchored" data-anchor-id="calculation-of-harmonic-coefficients"><span class="header-section-number">4.2.1.2</span> Calculation of harmonic coefficients</h4>
+<p>This pre-processing step transforms a variable number of input observations into a fixed set of model curve coefficients. This is done by fitting the following function to the input time series to retrieve the model curve coefficients <span class="math inline">\(p_0\)</span> and <span class="math inline">\(a_k\)</span> (for a function of order N):</p>
+<p><span class="math display">\[f(t) = p_0 + \sum_{k=0}^{N} a_k \sin(k\omega t + \phi_k)\]</span></p>
+<p>This fitting process can be applied to any input band; in the context of HRL Imperviousness 2024, it is specifically applied to the NDVI time series. The coefficients are subsequently used for various operations in the process. The calculation requires input like those needed for quantile calculation. In this context, the number N represents the order of the harmonic series, with a default value of N=3. The model coefficients serve to approximate the full time series of a certain band or index. These coefficients are calculated using a weighted ordinary least squares approach. The output consists of a set of 3N+1 coefficients, which includes coefficients for the amplitude and phase of each mode, plus a constant term. This set of coefficients is abbreviated as “CA<span class="math inline">\(\phi\)</span>” (Constant, Amplitude, Phase) (see Figure 4).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-684316b1256e22e2203dd28082660b29.jpeg" class="img-fluid figure-img" style="width:219pt" alt="Data processing flowchart illustrating the integration of satellite image time series and cloud masks to calculate harmonic coefficients or quantiles. The process involves two primary parallel input streams: 1. A series of spatial data frames representing a 'Timeseries' yielding a function $f(t)$. 2. A corresponding series of spatial data frames representing a 'Cloud Mask' yielding mask input 'MSK'. Both inputs feed into a central mathematical processing node that applies a summation equation containing variables $N$, $C_k$, $\omega$, and $\phi$. The processing node outputs a final resulting data layer designated as 'CA$\Phi$'."></p>
+<figcaption>Figure 4: Simplified workflow for the calculation of harmonic coefficients</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="root-mean-squared-deviation" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="root-mean-squared-deviation"><span class="header-section-number">4.2.2</span> Root mean squared deviation</h3>
+<p>The first derived interim layer is obtained by calculating the Root Mean Squared Deviation (RMSD) using the harmonic coefficients of the NDVI from two distinct years. This RMSD serves as a proxy for detecting possible land-cover changes and is used to derive a change mask which is consistently used throughout the production of every change layer provided with HRL Imperviousness 2024.</p>
+<p>Figure 5 below shows the dependencies for the RMSD calculation from the pre-processed data: The pre-processed data of 2021 and 2024 (PP21 and PP24) is used to derive the RMSD of the NDVI time series of two years.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-db77caa47e6442b9b0f759ccf0bc5edf.jpeg" class="img-fluid figure-img" style="width:126pt" alt="Data processing flowchart illustrating the sequential steps for calculating root-mean-square deviation (RMSD) or quantiles from pre-processed satellite image time series data. The process involves two parallel input loading steps that feed into a central calculation process. 1. Step 1a: Load pre-processed data product PP_21. 2. Step 1b: Load pre-processed data product PP_24 in parallel with PP_21. 3. Step 2: Both input products (PP_21 and PP_24) are directed into the processing unit for RMSD calculation. 4. Final outcome: The processing unit executes the operation, resulting in output product RMSD_21_24."></p>
+<figcaption>Figure 5: Subgraph showing the dependencies for the Root Mean Squared Deviation (RMSD) calculation from the pre-processed data</figcaption>
+</figure>
+</div>
+<p>For identifying changes in built-up and impervious areas, the NDVI time series is particularly sensitive and effective.</p>
+<p>The RMSD is mathematically represented as follows:</p>
+<p><span class="math display">\[\text{RMSD}^2 = \frac{1}{T} \int_{0}^{T} (f_1(t) - f_2(t))^2 dt \propto \sum_{k=0}^{N} (C_{k,1} - C_{k,2})^2\]</span></p>
+<p>By using the harmonic model coefficients (<span class="math inline">\(C_k\)</span>) as input, this calculation simplifies determining the Euclidean distance between the coefficients of the two years. This simplification allows for a fast and efficient computation of an independent change indicator (see Figure 6).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-802b4d46564f80af0a926122333e8e16.jpeg" class="img-fluid figure-img" style="width:193pt" alt="Data processing flowchart illustrating the calculation of Root Mean Square Difference (RMSD) for Copernicus Land Monitoring Service (CLMS) High Resolution Layers (HRL) processing. 1. Input data consists of two time series or bands labeled 'CΑΦ 21' (representing Normalised Difference Vegetation Index, NDVI) and 'CΑΦ 24'. 2. The input data stream 'CΑΦ 21' feeds into the central RMSD calculation node as variable Y1. 3. The input data stream 'CΑΦ 24' feeds into the central RMSD calculation node as variable Y2. 4. The central RMSD node processes inputs Y1 and Y2 to compute the Root Mean Square Difference. 5. The output of the process generates the final layer labeled 'RMSD 21-24'."></p>
+<figcaption>Figure 6: Calculation of the Root Mean Squared Deviation (RMSD) from the harmonic coefficients</figcaption>
+</figure>
+</div>
+</section>
+<section id="deep-learning" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="deep-learning"><span class="header-section-number">4.2.3</span> Deep learning</h3>
+<p>Deep learning techniques are employed to develop models for classifying the fractional coverage of built-up and impervious pixels using a U-Net architecture.</p>
+<section id="training-data" class="level4" data-number="4.2.3.1">
+<h4 data-number="4.2.3.1" class="anchored" data-anchor-id="training-data"><span class="header-section-number">4.2.3.1</span> Training Data</h4>
+<p>The models are trained using high-quality built-up vector footprints and imperviousness outlines (see Chapter 4.1.5):</p>
+<ul>
+<li><strong>Built-up vector footprints</strong> are sourced from OpenStreetMap (OSM), Microsoft buildings, and Google building footprints.</li>
+<li><strong>Imperviousness outlines</strong> come from the 2021 datasets of CLCplus Backbone (class 1) and IMD.</li>
+</ul>
+</section>
+<section id="data-and-model-transferability" class="level4" data-number="4.2.3.2">
+<h4 data-number="4.2.3.2" class="anchored" data-anchor-id="data-and-model-transferability"><span class="header-section-number">4.2.3.2</span> Data and Model Transferability</h4>
+<p>All models are trained exclusively with information from Sentinel-2 satellite images. No additional data is needed for making raw predictions. It has been verified that these models are transferable over the years. For instance, a model trained with 2018 image data can be applied to reliably and accurately predict IBU and IMD for the 2024 reference year.</p>
+</section>
+<section id="input-features" class="level4" data-number="4.2.3.3">
+<h4 data-number="4.2.3.3" class="anchored" data-anchor-id="input-features"><span class="header-section-number">4.2.3.3</span> Input Features</h4>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-a5af3d241119ee8dd2f739415837f376.jpeg" class="img-fluid figure-img" style="width:240pt" alt="System architecture and data processing workflow diagram showing the inputs, dual U-Net neural network models, and outputs for generating built-up and imperviousness indicators. On the left, a dashed boundary encloses a set of twelve pre-processed spatial and spectral data inputs consisting of: - Four Sentinel-2 bands at 20 metre resolution: Q20 B02, Q20 B03, Q20 B04, and Q20 B08. - Seven additional spectral bands: Q20 B05, Q20 B06, Q20 B07, Q20 B8A, Q20 B11, and Q20 B12. - Two Normalised Difference Vegetation Index (NDVI) derived metrics: CAΦ NDVI and Q90 NDVI. The input data branches into two parallel U-Net deep learning architectures on the right: 1. The top U-Net model receives inputs governed by the IBUD_model configuration and produces the RIBUD (built-up) output. 2. The bottom U-Net model receives inputs governed by the IMD_model configuration and produces the RIMD (Imperviousness Density) output. Process logic operates as follows: - IF the input features within the dashed boundary are fed into the top U-Net architecture combined with the IBUD_model, THEN the system outputs the RIBUD product. - IF the input features are fed into the bottom U-Net architecture combined with the IMD_model, THEN the system outputs the RIMD product. - Both U-Net processing streams operate in parallel using the shared 20 metre resolution spectral bands and NDVI metrics as inputs."></p>
+<figcaption>Figure 7: Overview of the inputs used for the U-Net prediction</figcaption>
+</figure>
+</div>
+<p>All inputs are generated using data that has been pre-processed by the Quantiles or Harmonics approach. An overview of these inputs is shown in Figure 7 and the according methodology for these calculations is outlined in the previous section (Chapter 4.2.1).</p>
+<p>The harmonic coefficients and quantiles of specific bands and indices are used as input features:</p>
+<ul>
+<li><strong>10 m harmonic coefficients</strong>: NDVI</li>
+<li><strong>10 m quantiles (20%)</strong>: B02, B03, B04, B08</li>
+<li><strong>10 m quantiles (90%)</strong>: NDVI</li>
+<li><strong>20 m quantiles (20%)</strong>: B05, B06, B07, B08, B8A, B11, B12</li>
+</ul>
+</section>
+<section id="model-outputs" class="level4" data-number="4.2.3.4">
+<h4 data-number="4.2.3.4" class="anchored" data-anchor-id="model-outputs"><span class="header-section-number">4.2.3.4</span> Model Outputs</h4>
+<p>Depending on the training data, the models produce the outputs summarized in Table 4.</p>
+<div class="tbl-caption">
+<p>Table 4: Overview of the model predictions</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 35%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Trained on</th>
+<th>Symbol/Abbreviation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>RAW Impervious Built-Up density</td>
+<td>building footprints</td>
+<td>RIBUD</td>
+</tr>
+<tr class="even">
+<td>RAW Imperviousness density</td>
+<td>CLCplus Backbone (class 1) 21, IMD 21</td>
+<td>RIMD</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="aggregation-methods" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="aggregation-methods"><span class="header-section-number">4.2.4</span> Aggregation methods</h3>
+<p>The following methods are used for specific steps in the production process where a reduction of resolution is required. This is, for example, necessary to produce the change layers in a resolution of 20m, or to generate 100m aggregated products.</p>
+<section id="mean-status-aggregation" class="level4" data-number="4.2.4.1">
+<h4 data-number="4.2.4.1" class="anchored" data-anchor-id="mean-status-aggregation"><span class="header-section-number">4.2.4.1</span> Mean status aggregation</h4>
+<p>Denoted as “<strong>aggregate_mean</strong>” in the processing graph (Figure 2). This type of aggregation calculates the mean value of all valid pixels contributing to a lower resolution pixel and is implemented in the following way:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-89d4012ea496193477fe00d2eb720907.jpeg" class="img-fluid figure-img" style="width:429pt" alt="Processing graph workflow diagram detailing the Mean Status Aggregation method. On the left, an 'Aggregate MEAN' node with a resolution input parameter (R) is equated to a multi-step sub-process enclosed in a dashed border. The sub-process operates on a 'Status' input and proceeds as follows: 1. The Status input branches into two parallel paths. 2. In the upper path, the Status data and a 'Resolution' parameter (R) enter an 'Aggregate SUM' process to produce output A. 3. In the lower path, the Status data passes through a 'Valid Pixel Mask', then combines with the Resolution parameter (R) in a second 'Aggregate SUM' process to produce output B. 4. Outputs A and B enter a division block (A/B) which incorporates the Resolution parameter. 5. The final output of the division block produces the 'Mean Aggregation' result."></p>
+<figcaption>Figure 8: General approach for the mean status aggregation to lower resolutions (R)</figcaption>
+</figure>
+</div>
+<p>Note that the mean value is only calculated using valid pixels. Valid pixels are all values other than the no data value (see Figure 8).</p>
+</section>
+<section id="mean-change-aggregation" class="level4" data-number="4.2.4.2">
+<h4 data-number="4.2.4.2" class="anchored" data-anchor-id="mean-change-aggregation"><span class="header-section-number">4.2.4.2</span> Mean change aggregation</h4>
+<p>Denoted as “<strong>aggregate_mean_change</strong>” in the processing graph (Figure 2).</p>
+<p>In principle, change layers can be aggregated using the mean aggregation on valid pixels as described above (even though the value range is shifted from [-100, 100] to [0,200]). However, there is a “special case” in the change layers, which makes the aggregation more complex. This case is denoted by the pixel value 201, marking pixels without change where IMD=0 in both contributing status layers (i.e., no imperviousness in both years) (see Figure 9):</p>
+<ul>
+<li>These pixels are first reset to the no change value (100)</li>
+<li>Then, the mean aggregation is applied</li>
+<li>Afterwards, aggregated pixels which had a 201 in all contributing 10m pixels are re-set to 201</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-bfcee52388e8d9bd36399d2af19b3b41.jpeg" class="img-fluid figure-img" style="width:435pt" alt="Processing graph workflow for aggregate change aggregation in Copernicus Land Monitoring Service (CLMS) data production, showing how input change data is processed into a lower resolution output. The workflow operates as follows: 1. The process begins with an input node labelled 'Change' (grey oval) entering a dashed container box, which is equivalent to an orange 'Aggregate CHANGE' node receiving input resolution R. 2. The 'Change' data branches into two parallel paths: - Upper path: Evaluates whether 'Both Years = 0' with a 'Mask (201)'. This splits further into a direct flow to an 'Aggregate SUM' node (pink trapezoid) and a condition where 'Both Years = 0 For all pixels' feeds into a final value setting step. - Lower path: The 'Change' data enters a 'Set Value' node (yellow trapezoid) with value V set to 100 and mask MSK. 3. The output of the lower 'Set Value' node splits into two processing routes: - One route feeds an 'Aggregate MEAN' node (green trapezoid) controlled by a 'Resolution' input parameter (R). - The other route passes directly into the 'Aggregate SUM' node (pink trapezoid), which also receives the 'Resolution' (R) input. 4. The output from the 'Aggregate MEAN' node and the processed upper path merge into a final 'Set Value' node (yellow trapezoid) with value V set to 201 and mask MSK. 5. The final output exits to a terminal node labelled 'Change Aggregation' (orange oval)."></p>
+<figcaption>Figure 9: General approach for the aggregation of changes to lower resolutions (R)</figcaption>
+</figure>
+</div>
+</section>
+<section id="maximum-status-aggregation" class="level4" data-number="4.2.4.3">
+<h4 data-number="4.2.4.3" class="anchored" data-anchor-id="maximum-status-aggregation"><span class="header-section-number">4.2.4.3</span> Maximum status aggregation</h4>
+<p>Denoted as “<strong>aggregate_max</strong>” in the processing graph (Figure 2). This type of aggregation is required to implement the “touching rule” for binary layers (e.g., IBU), i.e., a pixel that contains at least one true value results in a true output at lower resolution. Maximum aggregation is available as a resampling method in the Geospatial Data Abstraction Library (GDAL). A slight modification is needed to ensure that only valid pixels are considered (see Figure 10).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-022fbb34b1ba6dd3c0401b9cc279c112.jpeg" class="img-fluid figure-img" style="width:409pt" alt="Data processing flowchart illustrating the 'aggregate_mean' method used in the Copernicus Land Monitoring Service (CLMS) High Resolution Layer processing to reduce raster resolution. The process operates as follows: 1. Input data enters from a 'Status' raster layer. 2. The Status layer splits into two parallel streams: one supplying raw pixel values (path A) and the other passing through a 'Valid Pixel Mask' filter to exclude no-data values (path B). 3. Both streams feed into a multiplication operation ('AxB') to isolate valid pixels. 4. The output combines with a target 'Resolution' parameter (R) and enters an 'Aggregate MAX (GDAL)' function [Note: Although titled MAX in the diagram visual, the surrounding text defines this processing graph step as 'aggregate_mean' for calculating mean values of valid contributing pixels]. 5. The process ends with the output of the aggregated raster product ('Max Aggregation')."></p>
+<figcaption>Figure 10: General approach for the maximum aggregation to a lower resolution (R)</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="intermediate-layer-change-mask-chm" class="level3" data-number="4.2.5">
+<h3 data-number="4.2.5" class="anchored" data-anchor-id="intermediate-layer-change-mask-chm"><span class="header-section-number">4.2.5</span> Intermediate layer: Change mask (CHM)</h3>
+<p>A general indicator of potential changes between the two production years is needed to distinguish between real and technical changes. This indicator is derived from the RMSD by applying a thresholding approach. The subgraph of the processing workflow (Figure 2), which leads to the final change mask, is shown in Figure 11.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-8bb39544d8dbfdd9c26e2dad2e28260e.png" class="img-fluid figure-img" style="width:431pt" alt="Processing graph workflow consisting of five sequential steps for raster data analysis and Canopy Height Model (CHM) generation: 1. Two input nodes, 'load PP_21' and 'load PP_24', feed into a processing node. 2. The data flows into the pink processing node 'RMSD_21_24' which calculates the root-mean-square deviation between inputs PP_21 and PP_24. 3. The output flows into the pink thresholding node 'CHM_raw', where the operation 'threshold: lower_th=97.5 upper_th=99' is applied. 4. The output flows into the green filtering node 'CHM', where the operation 'sieve: n=8' is applied to remove isolated pixels. 5. Finally, the data flows into the blue output node 'CHM_resampled', where the operation 'aggregate_mean: resolution=r' is executed to produce the aggregated CHM dataset at resolution r."></p>
+<figcaption>Figure 11: Creation of a unified change mask (CHM). This mask is derived from the RMSD calculation by applying a thresholding approach followed by a sieving</figcaption>
+</figure>
+</div>
+<p>To derive this CHM, two types of thresholds are defined:</p>
+<ul>
+<li><strong>Lower Threshold</strong>: This defines the extent of a change.</li>
+<li><strong>Upper Threshold</strong>: Patches identified by the lower threshold are considered a change only if at least one pixel within the patch exceeds this threshold.</li>
+</ul>
+<p>The resulting binary mask is then filtered using a sieving approach to enhance change reliability for small patches, which have a higher probability to reflect noise inherent to EO time series. The sieving size S is set to 8 pixels in the full 10m resolution (i.e., equivalent to 2 pixels in 20m resolution).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-3c245544ddde363b1552cc1b064bd70f.jpeg" class="img-fluid figure-img" style="width:433pt" alt="Data processing and filtering workflow diagram for Root Mean Square Deviation (RMSD) layers (RMSD 21-24) involving thresholding, connected component analysis, filtering, sieving, and optional mean aggregation resulting in a Canopy Height Model (CHM) or similar output. The process executes as follows: 1. Input data (RMSD 21-24) splits into two parallel processing branches. 2. In the upper branch, data passes through a Threshold operation governed by a 'Lower Th.' condition, followed by an 'OpenCV connected components' analysis to generate 'Patches Set 1'. 3. In the lower branch, data passes through a Threshold operation governed by an 'Upper Th.' condition, followed by an 'OpenCV connected components' analysis to generate 'Patches Set 2'. 4. Both patch sets feed into a conditional filter step: IF a patch from Patches Set 1 contains at least one patch from Patches Set 2, THEN it is kept, OTHERWISE it is filtered out. 5. The filtered output passes through a Sieve operation (governed by parameter S). 6. Finally, the data passes through an optional Aggregate MEAN operation (governed by parameter R, enclosed in a dashed box labelled 'optional') before producing the final CHM output."></p>
+<figcaption>Figure 12: Creation of the change mask using a thresholding approach and sieving</figcaption>
+</figure>
+</div>
+<p>The main algorithm used for this process is OpenCV’s “connected components” [4], which identifies all spatially connected pixel patches in a binary layer and assigns a unique label (or component ID) to each group of connected pixels. This allows each contiguous feature to be individually referenced and processed in subsequent steps (see Figure 12).</p>
+<section id="implementation-details" class="level4" data-number="4.2.5.1">
+<h4 data-number="4.2.5.1" class="anchored" data-anchor-id="implementation-details"><span class="header-section-number">4.2.5.1</span> Implementation Details</h4>
+<ol type="1">
+<li><strong>Resolution and Aggregation</strong>:
+<ul>
+<li>The CHM layer can be retrieved in any resolution down to 10 meters. This is achieved by incorporating the mean aggregation algorithm.</li>
+<li>The layer can have values between 0 and 1, being binary only at the native 10-meter resolution. At lower resolutions, it represents the percentage change per pixel.</li>
+</ul></li>
+<li><strong>Thresholds</strong>:
+<ul>
+<li>Thresholds are determined individually for each tile (based on the EEA 100 km reference grid) by calculating the 97.5th and 99th percentiles (quantiles) of the RMSD values within that tile. This results in tile-specific upper and lower thresholds in pixel value space.</li>
+<li>The relative positions of the thresholds, set at the 97.5% (lower) and 99% (upper) levels, were established empirically via iterative testing and visual inspection during the 2021 production phase. To ensure methodological consistency, these values were applied unchanged in the 2024 production. This semi-automatic approach ensures consistent and reliable separation of outliers across diverse tile conditions.</li>
+</ul></li>
+<li><strong>Mask and Change Type Identification</strong>:
+<ul>
+<li>The resulting mask highlights pixels where a real change between reference years of any kind has been detected.</li>
+</ul></li>
+</ol>
+<p>The change mask is not specific to changes in impervious surfaces and includes, e.g., agricultural fields or forests that are subject to changes. The specific type of change (e.g., IBU loss, IMD increase) is determined only after combining CHM layer with the corresponding status layers (see chapter 4.5).</p>
+</section>
+</section>
+</section>
+<section id="production-of-the-imperviousness-density-imd" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="production-of-the-imperviousness-density-imd"><span class="header-section-number">4.3</span> Production of the Imperviousness Density (IMD)</h2>
+<p>The production steps to derive the IMD layer contain three main steps:</p>
+<ol type="1">
+<li><p>the retrieval of the non- / impervious surface mask through image classification</p></li>
+<li><p>the estimation and calibration of IMD 2024 values based on the 2024 satellite data input</p></li>
+<li><p>the harmonization with the previous production using the change analysis.</p></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-1cc4f5a9a5e22b860b09046b357df507.png" class="img-fluid figure-img" style="width:433pt" alt="Data processing and machine learning workflow diagram for generating Imperviousness Density (IMD) layers, specifically showing the pipeline for 2021 and 2024 data under the Copernicus Land Monitoring Service (CLMS). The actors and entities involved are data loading nodes (PP_21, PP_24, NDVI_p0_21, NDVI_p0_24, CLCP_21, CLCP_23, IBU_21, IMD_21), processing steps (unet_train, unet_predict, calibrate, mask, apply_calibration), and intermediate/final outputs (IMD_model, RIMD_24, IMD_MSK_21, IMD_MSK_24, IMD_24, IMD_calibration). The logical sequence and dependencies operate as follows: 1. Historical reference data is loaded: PP_21, NDVI_p0_21, CLCP_21 (CORINE Land Cover Plus 2021), IBU_21, and IMD_21. 2. If training is executed, then PP_21, CLCP_21, and IMD_21 feed into `unet_train` to produce the machine learning model `IMD_model`. 3. Historical data `IMD_21` and `IBU_21` feed into a masking step to generate `IMD_MSK_21`. 4. Historical inputs `CLCP_21`, `IBU_21`, and `IMD_21` also feed into the calibration module `IMD_calibration` to compute calibration parameters. 5. For the target year 2024, inputs `PP_24` and `NDVI_p0_21` (or `NDVI_p0_24`) combine with the `IMD_model` in `unet_predict` to generate raw predictions `RIMD_24`. 6. Raw predictions `RIMD_24` combine with reference data `CLCP_23` in a masking step to produce `IMD_MSK_24`. 7. Raw predictions `RIMD_24` and calibration parameters from `IMD_calibration` feed into the calibration process. 8. The final output `IMD_24` is produced by applying calibration (`apply_calibration`) using the calibrated parameters, `IMD_MSK_24`, and `NDVI_p0_24`."></p>
+<figcaption>Figure 13: Processing graph for the IMD 2024 – New density calibration</figcaption>
+</figure>
+</div>
+<p>The processing graph to calculate the IMD densities of the current production is shown in Figure 13 above. The first essential step is the collection of relevant input data (i.e., EO data, auxiliary geospatial dataset) for training and verification input. These datasets are then prepared for the following data analytics and processing steps:</p>
+<ul>
+<li>Creation of a training input: Time-series statistics and parametrization (Sentinel-2) through percentiles and harmonic functions (PP_21, PP_24, see Chapter 4.2.1).</li>
+<li>Creation of a training mask: Using available, high-quality ground-truth data of a specific year for direct training and prediction of the imperviousness densities from the satellite input.</li>
+<li>Pre-processing: All Input features (see 4.2.3), as well as the training mask, are prepared for the U-Net classification.</li>
+<li>U-Net training: All input features and training masks are used to train a U-Net. To speed up the training effort and improve results, a transfer learning approach is implemented, using pre-trained models from neighboring tiles (if available) to provide a better initialization of the model weights and enhance generalization.</li>
+<li>Prediction: The trained model is used to predict imperviousness densities on newly processed data from the prediction year.</li>
+<li>Post-processing: Calibration coefficients are first derived by fitting IMD 2021 to NDVI p0 (2021) within the imperviousness 2021 outline (IMD_MSK_21). Samples for fully impervious areas (i.e.&nbsp;100% IMD pixels) are retrieved from the IBU_21 dataset (green box “calibrate” in Figure 13). These coefficients are then applied to NDVI p0 (2024) to recalibrate raw predictions. CLCplus Backbone 2023 is used to refine and enhance the imperviousness outline.</li>
+</ul>
+<p>For the 2024 production cycle, an additional harmonization step was implemented to ensure consistency between newly calculated densities and the 2021 IMD baseline. Details regarding this process are provided in the ‘<strong>Calibration refinement of the IMD 2024 layer</strong>’ section below. Change and aggregated 100 m layers are described separately in sections 4.5 and 4.6.</p>
+<section id="method-selection-training-and-prediction" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="method-selection-training-and-prediction"><span class="header-section-number">4.3.1</span> Method selection, training, and prediction</h3>
+<p>To produce IMD, a highly efficient and noise-reducing time-series parameterization methodology (see Chapters 4.1.2 and 4.2.1) is combined with a modified deep convolutional neural network (CNN) called U-Net [5]. This has proven to work well for image segmentation tasks and has also successfully been demonstrated for previously released Global Human Settlement Layer (GHSL) products [6]. The U-Net model can assign classifications to each pixel while considering the surrounding shapes and edges. It has, therefore, proven superior to traditional pixel-based approaches like decision trees, Support Vector Machines, Random Forests, or other bootstrapping methodologies [7].</p>
+<p>The U-Net, a convolutional auto-encoder network, is built in a classical way with equal resolution of input and output images. The training is carried out on an 80/20 train-validation-split of the data. Predictions are carried out on the reference year 2024 data, which are clipped into 256x256 pixel images. The U-Net architecture is optimized for an input set of 12 features, including spectral band statistics and derived features. To mitigate overfitting, a dropout rate of 10% is applied during training. The model employs binary cross-entropy as the loss function, enabling direct density prediction of imperviousness and built-up areas. Training and inference are implemented using TensorFlow V2.18 (https://www.tensorflow.org/), which provides an efficient and scalable framework for deep learning in high-dimensional remote sensing data. This setup ensures that the network effectively captures both spatial patterns and sub-pixel structures.</p>
+</section>
+<section id="mapping-of-imperviousness-density" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="mapping-of-imperviousness-density"><span class="header-section-number">4.3.2</span> Mapping of Imperviousness Density</h3>
+<p>The IMD layer is a high-resolution map of the percentage of surface area covered by artificial sealing for the reference year 2024, produced using automatic image processing methods. As for previous productions, calibration of the resulting IMD values and consistency with the historical layers (2006-2009-2012-2015-2018-2021) are key requirements.</p>
+<p>Due to the technical complexity of integrating binary auxiliary data with multi-temporal status layers, an extended workflow is required to ensure accurate density values.</p>
+<section id="summary-of-the-calibration-process" class="level4" data-number="4.3.2.1">
+<h4 data-number="4.3.2.1" class="anchored" data-anchor-id="summary-of-the-calibration-process"><span class="header-section-number">4.3.2.1</span> Summary of the Calibration Process</h4>
+<p>While the full methodology involves intricate technical optimizations to maintain scientific rigor, the core workflow consists of three primary phases:</p>
+<ul>
+<li><strong>Sealing Mask Creation</strong>: A binary spatial outline is generated by combining raw 2024 predictions with auxiliary inputs (CLCplus Backbone) to define the extent of sealed surfaces.</li>
+<li><strong>Density Calibration</strong>: To assign precise imperviousness percentages within the mask, the density is refined through two sub-steps:
+<ul>
+<li><strong>NDVI Calibration</strong>: Values are mapped via linear regression against the IMD 2021 baseline.</li>
+<li><strong>Density Re-scaling</strong>: An optimization algorithm corrects historical inaccuracies by using 100% sealing samples from the built-up mask to re-scale densities without altering regional averages.</li>
+</ul></li>
+<li><strong>Calibration Refinement</strong>: New to the 2024 production, this step minimizes artificial variance by “carrying over” stable density values from IMD 2021. This ensures that reported differences between years represent actual land-cover changes rather than technical artifacts.</li>
+</ul>
+<p>The following sections provide a comprehensive technical breakdown of these procedures. This depth of documentation is provided to ensure full transparency of the development process and to support the long-term reproducibility of the IMD 2024 results</p>
+</section>
+<section id="sealing-mask-creation" class="level4" data-number="4.3.2.2">
+<h4 data-number="4.3.2.2" class="anchored" data-anchor-id="sealing-mask-creation"><span class="header-section-number">4.3.2.2</span> Sealing mask creation</h4>
+<p>The first step in the calibration process is the creation of a binary sealing mask. This is needed for the production year 2021 to be able to calibrate only on values that are part of the sealed areas. Therefore, class 1 (Sealed areas) from CLCplus Backbone 2021 is combined with the sealing outline of the IMD 2021 layer to create the sealing mask for 2021 (IMD_MSK_21) (see Figure 14).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-8c270e9e50f2ae6bacc75dba2d52a629.jpeg" class="img-fluid figure-img" style="width:267pt" alt="Logic workflow diagram for generating the Imperviousness Density (IMD) mask (IMD_MSK) involving two parallel input processing paths and a logical OR gate. Key entities involved: CLCplus (CORINE Land Cover Plus), Mask Class 1, IMD/RIMD (Imperviousness Density / Reference Imperviousness Density), Threshold processor, and an OR gate. 1. The top path processes CLCplus data through a 'Mask Class 1' filter to generate input A for the logic gate. 2. The bottom path processes IMD/RIMD data through a 'Threshold' processor with a threshold condition of >70 (Th) to generate input B for the logic gate. 3. Both inputs enter an OR logical operator. 4. If input A OR input B evaluates to true, the process outputs the final Imperviousness Density mask (IMD_MSK)."></p>
+<figcaption>Figure 14: Derivation of a sealing mask based on a combination of IMD and CLCplus Backbone</figcaption>
+</figure>
+</div>
+<p>The same procedure is used to obtain a sealing mask for 2024, using the Raw imperviousness prediction of 2024 (RIMD) and the CLCplus Backbone 2023 layer. This is used for the final step in producing the IMD 2024 layer.</p>
+<p>The 2021 sealing mask is used specifically to calibrate the model on 2021 values, ensuring that the calibration is only applied to areas identified as sealed in that year. For the 2024 production, a similar procedure is followed, but the 2024 sealing mask, derived from the raw imperviousness prediction (RIMD) and the CLCplus Backbone 2023 layer, is used to apply the calibration that was based on the 2021 data.</p>
+<p>Additionally, to prevent misclassification in areas with uncertain or borderline imperviousness, a threshold of 70% is applied to the inputs of the IMD layer (either the 2021 IMD layer or 2024 raw classification). This threshold is particularly important for the 2024 raw predictions, but to maintain consistency in the approach across both years, it is applied in the same manner as the 2021 data as well.</p>
+</section>
+<section id="notes-on-using-clcplus-backbone-2023" class="level4" data-number="4.3.2.3">
+<h4 data-number="4.3.2.3" class="anchored" data-anchor-id="notes-on-using-clcplus-backbone-2023"><span class="header-section-number">4.3.2.3</span> Notes on using CLCplus Backbone 2023</h4>
+<p>For the 2024 High-Resolution Layer Imperviousness production, the methodology for creating the sealing mask was refined. The previous 2021 workflow combined the CLCplus Backbone 2021 sealed class with raw predictions exceeding a strict 90% prediction probability threshold to minimize noise and misclassifications. In the current iteration, the CLCplus Backbone 2023 is used.</p>
+<p>The 2024 prediction model leverages the validated 2021 production data for training, which offers improved semantic consistency compared to previous reference years. Specifically, the 2021 dataset incorporated street networks more comprehensively and applied re-calibrated densities to address regional biases, such as the underestimation of northern cities observed in 2018. Consequently, the overall detection rate of sealed areas increased. These improvements minimized confusion in the training data, leading to higher expected prediction accuracy and allowing for a reduced probability threshold of 70%.</p>
+<p>The updated strategy incorporates the entire CLCplus Backbone 2023 sealed class as a baseline calibration area and supplements it with pixels predicted as sealed with a probability of 70% or greater. This adjustment not only accommodates the temporal difference of the CLCplus Backbone data but also improves the final product by capturing both omission errors and genuine land cover changes that occurred between 2023 and 2024.</p>
+</section>
+<section id="absolute-calibration" class="level4" data-number="4.3.2.4">
+<h4 data-number="4.3.2.4" class="anchored" data-anchor-id="absolute-calibration"><span class="header-section-number">4.3.2.4</span> Absolute calibration</h4>
+<p>In previous productions until reference year 2018, calibration was performed using a sample point reference database. However, this approach often faced challenges with an insufficient number of calibration points, necessitating frequent manual adjustments and the inclusion of points from nearby regions, which occasionally resulted in incomplete or unreliable calibrations. To address these issues, the method has transitioned to a more stable and robust process, directly calibrating on the IMD 2021 layer.</p>
+<p>This new method offers several key advantages:</p>
+<ul>
+<li><strong>Consistency</strong>: By calibrating directly on previous IMD products, it ensures a higher level of consistency in the results. This method leverages the existing data infrastructure and aligns more closely with established production workflows.</li>
+<li><strong>Efficiency</strong>: The new calibration process eliminates the need for time-consuming manual interactions associated with sample point reference databases. This streamlines the production process, reducing the likelihood of human error, and increasing overall efficiency.</li>
+<li><strong>Data Utilization</strong>: Direct calibration allows for a massive increase in the number of data points used. This leads to more robust and reliable models, as they are trained on a larger and more representative dataset.</li>
+<li><strong>Cost-Effectiveness</strong>: By removing the dependency on the sample point reference database, it reduces costs associated with database maintenance and manual data handling. This makes the production process more economical and sustainable in the long term.</li>
+</ul>
+<p>The calibration procedure is divided into multiple steps that are described in the following subsections.</p>
+</section>
+<section id="calibration-on-ndvi" class="level4" data-number="4.3.2.5">
+<h4 data-number="4.3.2.5" class="anchored" data-anchor-id="calibration-on-ndvi"><span class="header-section-number">4.3.2.5</span> Calibration on NDVI</h4>
+<p>The sealing mask (Figure 14) is used to extract density values from the IMD 2021 layer and calculate regression coefficients. For this, a linear regression model is used which maps Normalize Difference Vegetation Index (NDVI) values linearly to IMD. This mapping is performed on a densely sampled grid with a resolution of 60 meters. The output of this operation is the regression coefficient vector R (Figure 15).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-a773a9d63af0851e2b89fe55a0e76e61.jpeg" class="img-fluid figure-img" style="width:246pt" alt="Imperviousness Density (IMD) calibration workflow for the 2021 reference year consisting of masking, sampling, and regression steps. 1. The inputs comprise the 2021 Imperviousness Density layer ('IMD 21') and the 2021 Normalised Difference Vegetation Index percentile 0 layer ('NDVI p_0 2021'). 2. A sealing mask ('IMD_MSK_21') is applied as a filter (labelled 'MSK') to both input streams. 3. Both 'IMD 21' and 'NDVI p_0 2021' undergo independent sampling processes constrained by the MSK boundary. 4. The sampled outputs are fed jointly into a 'Regression' processing step. 5. The regression process outputs a final calibrated result designated as 'R'."></p>
+<figcaption>Figure 15: Retrieval of regression coefficients to calibrate the imperviousness outline on the mean NDVI values (NDVI p_0)</figcaption>
+</figure>
+</div>
+</section>
+<section id="high-density-sealing-areas" class="level4" data-number="4.3.2.6">
+<h4 data-number="4.3.2.6" class="anchored" data-anchor-id="high-density-sealing-areas"><span class="header-section-number">4.3.2.6</span> High-density sealing areas</h4>
+<p>In some regions, particularly in northern cities, large impervious areas such as facilities and parking lots were inaccurately assigned a value well below 100% in the IMD 2021 layer. This underrepresentation of high-density sealing areas, especially in places like Iceland, is addressed through the method described in this section.</p>
+<p>To enhance high-density sealed surfaces, the IBU 2021 is used to sample from the IMD 2021 and estimate the maximum value of predicted densities based on known areas of 100% density (see Figure 16). This value is then used as a subsequent optimization step for automatic re-scaling of the prediction.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-cf281acb0f0371aa6e7fa1c715c61813.jpeg" class="img-fluid figure-img" style="width:271pt" alt="Data processing and spatial calibration workflow diagram with 4 sequential steps and inputs. 1. The inputs consist of IBU 21 (reference year 2021) and Imperviousness Density (IMD) 21 (reference year 2021). 2. IMD 21 data enters the Sampling step, where IBU 21 is applied as a mask (MSK). 3. The sampled data is processed through a Mean (x) calculation step. 4. The output from the Mean (x) step passes into a final maximum (max) aggregation step. The process flows sequentially from left to right, utilizing IBU 21 as a spatial constraint/mask on the IMD 21 dataset before statistical reduction."></p>
+<figcaption>Figure 16: The Impervious Built-Up (IBU) 2021 layer is used as a mask to find the mean predicted sealing density of these high-density sealing areas</figcaption>
+</figure>
+</div>
+</section>
+<section id="automatic-density-re-scaling" class="level4" data-number="4.3.2.7">
+<h4 data-number="4.3.2.7" class="anchored" data-anchor-id="automatic-density-re-scaling"><span class="header-section-number">4.3.2.7</span> Automatic density re-scaling</h4>
+<p>This step uses an optimization algorithm to find a new minimum IMD value, ensuring that rescaling the predicted values does not change the average imperviousness density in that area. In simple terms, this step adjusts a threshold in a feedback loop to find a lower threshold on imperviousness densities for re-scaling, making sure the average density of all impervious pixels stays close to the values obtained in 2021 (see Figure 17).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-8e93aec6c734cf54d002059c64e98431.jpeg" class="img-fluid figure-img" style="width:402pt" alt="Data processing and calibration workflow diagram for Imperviousness Density (IMD) layers, specifically incorporating IMD 21, RIMD 24, and IMD_MSK_21. The sequential processing steps are: 1. Inputs IMD 21 and RIMD 24 are processed through a sampling step (MSK) regulated by the mask input IMD_MSK_21. 2. The sampled output from IMD 21 is fed into an absolute difference operation (/A-B/), where it is compared against feedback input B. 3. The resulting absolute difference passes through a Mean(x) calculation, which then feeds into a 'Minimize A' operation initialized by an 'Initialization' parameter. 4. The output from 'Minimize A' flows into a Rescale function, which also receives the sampled RIMD 24 data as its primary input and a 'max' bounding value from a purple process box. 5. The output of the Rescale function splits: one path loops back as input B to the absolute difference operation (/A-B/) via a dashed feedback line, while the main path continues through a final Mean(x) calculation. 6. The process ends at a terminal output node yielding the final 'min' value."></p>
+<figcaption>Figure 17: An optimization algorithm used to find a new minimum value for rescaling such that the mean predicted density of 2024 remains consistent with the values from 2021</figcaption>
+</figure>
+</div>
+</section>
+<section id="application-to-produce-the-imd-2024-layer" class="level4" data-number="4.3.2.8">
+<h4 data-number="4.3.2.8" class="anchored" data-anchor-id="application-to-produce-the-imd-2024-layer"><span class="header-section-number">4.3.2.8</span> Application to produce the IMD 2024 layer</h4>
+<p>The regression coefficients and re-scaling values obtained in the previous steps (R, min, max) are applied to data from 2024 to produce the IMD 2024 layer. For lower resolutions (e.g., IMD 100 m), mean aggregation is applied (see Figure 18). The parameters retrieved in the previous steps, i.e., the calibration coefficients (R) and the rescaling values (min, max), are used in the final steps to create IMD 2024.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-38aa76492b3957ee8c9a923f55326dfd.jpeg" class="img-fluid figure-img" style="width:352pt" alt="Data processing flowchart detailing the calibration workflow for calculating Imperviousness Density (IMD 24). The process follows a sequential path with parallel inputs: 1. Input data consists of the sealing mask layer (IMD_MSK_24) and mean Normalised Difference Vegetation Index values for 2024 (NDVI_P_0 2024). 2. The NDVI values are processed through an 'Apply Regression' step using regression coefficients (Coefs labelled R) to generate intermediate output B. 3. The sealing mask (IMD_MSK_24) provides input A. 4. Inputs A and B are multiplied together in an 'AxB' operation. 5. The resulting product passes through a 'Rescale' operation bounded by specified 'max' and 'min' threshold values. 6. The rescaled output enters an optional processing block enclosed in a dashed border, where it undergoes an 'Aggregate MEAN' operation using parameter R. 7. The process concludes with the final output of the Imperviousness Density layer (IMD 24)."></p>
+<figcaption>Figure 18: Algorithm used for producing the IMD 2024 layer</figcaption>
+</figure>
+</div>
+</section>
+<section id="calibration-refinement-of-the-imd-2024-layer" class="level4" data-number="4.3.2.9">
+<h4 data-number="4.3.2.9" class="anchored" data-anchor-id="calibration-refinement-of-the-imd-2024-layer"><span class="header-section-number">4.3.2.9</span> Calibration refinement of the IMD 2024 layer</h4>
+<p>To improve the consistency between the IMD 2021 and 2024 status layers, an additional processing step was implemented on top of the standard calibration of the 2024 production. This step specifically addresses systematic calibration offsets and minimizes artificial variance in pixel values across stable impervious areas. The primary objective is to mitigate mean density deviations between the reference years while maintaining the integrity of the existing 2024 binary outline.</p>
+<p>This methodology employs a strict ruleset based on the intersection of the 2021 and 2024 binary outlines and the intermediate change mask (CHM). The logic for adopting specific density values is detailed in Table 5 and follows these core principles:</p>
+<ul>
+<li><strong>Stable Built-up Areas</strong>: In regions where the 2021 and 2024 outlines overlap and the change mask indicates no physical transition, the density values from the 2021 production are integrated into the 2024 layer.</li>
+<li><strong>Physical Transitions</strong>: The calibrated 2024 density values are retained in locations where a change has been detected to ensure that actual land-cover changes are accurately reported.</li>
+<li><strong>Outline Consistency</strong>: The 2024 binary outline remains unchanged. If a pixel is present in the 2024 outline but was absent in 2021 (or vice versa), the 2024 density value is maintained. This ensures that the alignment only affects the internal density of shared, stable footprints rather than altering the spatial extent of the resultant IMD 24.</li>
+</ul>
+<div class="tbl-caption">
+<p>Table 5: Pixel refinement ruleset</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 19%">
+<col style="width: 19%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change mask (CHM)</th>
+<th>IMD24 &gt; 0</th>
+<th>IMD21 &gt; 0</th>
+<th>Resultant IMD24 pixel value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>IMD24</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>IMD21</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>IMD24</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>IMD24</td>
+</tr>
+</tbody>
+</table>
+<p>By prioritizing the IMD 2021 calibrated values for stable pixels, the statistical histograms of the IMD 2024 are largely aligned with the IMD 2021 baseline.</p>
+</section>
+</section>
+</section>
+<section id="production-of-the-impervious-built-up-ibu" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="production-of-the-impervious-built-up-ibu"><span class="header-section-number">4.4</span> Production of the Impervious Built-Up (IBU)</h2>
+<p>This section describes the approach to map Impervious Built-Up (IBU), which allows to differentiate above-ground built-up areas from all impervious and, specifically, the remaining flat impervious surfaces that are included in the IMD.</p>
+<p>The processing graph of the production is shown in Figure 19, and the necessary steps for production are described in more detail in the following chapters.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-fd0069ff389526923301da98413c3994.png" class="img-fluid figure-img" style="width:433pt" alt="Processing workflow diagram for Impervious Built-up Density (IBUD) modelling involving data loading, model training, prediction, rescaling, thresholding, and resampling. The sequential steps and logic are as follows: 1. Data loading: Datasets `IBUD_24_ref` and `PP_21` are loaded as inputs. 2. Model training: IF `IBUD_24_ref` AND `PP_21` are provided, THEN they are processed through the `unet_train` function to produce the `IBUD_model`. 3. Prediction: IF `IBUD_model` AND a newly loaded dataset `PP_24` are provided, THEN they are fed into the `unet_predict` function to generate raw predictions designated as `RIBUD_24`. 4. Rescaling: IF `RIBUD_24` is generated, THEN it undergoes a `rescale` operation with parameters `min=10` and `max=90`, producing the scaled `IBUD_24` dataset. 5. Thresholding: IF `IBUD_24` is produced, THEN it passes through a `threshold` operation with parameter `th=0`, resulting in `IBU_24`. 6. Aggregation and resampling: IF `IBU_24` is produced, THEN it undergoes an `aggregate_max` operation with parameter `th=0`, resulting in the final output `IBU_24_resampled`."></p>
+<figcaption>Figure 19: The processing graph to produce the IBU layer</figcaption>
+</figure>
+</div>
+<p>The processing follows a methodology very similar to that used to produce IMD. For IBU, no re-calibration is necessary, as superior training data, derived from high-quality ground-truth sources (i.e.&nbsp;OSM, MSB, and Google Open Buildings), is available. Additionally, the final output of IBU is a binary mask in which pixels representing buildings and other above-ground constructions are assigned a value of 1. It is important to note that a continuous layer (IBUD 24) is generated as an intermediate step to ensure consistency in the processing scheme across both IMD and IBU prediction workflows.</p>
+<section id="model-training-and-prediction" class="level3" data-number="4.4.1">
+<h3 data-number="4.4.1" class="anchored" data-anchor-id="model-training-and-prediction"><span class="header-section-number">4.4.1</span> Model training and prediction</h3>
+<p>Built-up areas for the IBU are derived with the same U-Net classification approach as impervious areas (Chapters 4.2.3 and 4.3.1). Tests have shown that the input training data quality strongly affects the resulting output product, as demonstrated in Figure 20. The figure focuses on a test area around Poiniers in France. The ground-truth image was generated by using OSM building footprints. On the left-hand side, the IBU 2018 layer is shown for reference.</p>
+<p>From visual comparisons, training based on GHSL (Global Human Settlement Layer) produces similar results to the IBU 2018 layer, while the model trained on OSM data captures reality more accurately.</p>
+<p>Analysis of the test phase products, as well as the final production, confirmed that a consistent classification based on high-quality training data can be performed for the entire EEA38 region. It has been observed through both visual inspection and technical analysis that the classifier generalizes well. The results consistently demonstrate that the prediction quality remains high even when training is performed using data from areas surrounding the target area, typically covering larger regions with similar characteristics. This ensures reliable performance across different spatial contexts. Furthermore, the available training datasets cover large portions of the European continent and span across a large variety of different biogeographical regions.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-78b7ec5238e0e75b0b8013df73a6ad47.jpeg" class="img-fluid figure-img" style="width:433pt" alt="Comparison of Impervious Built-Up (IBU) 2018 spatial data against various training datasets and ground truth reference data, displayed in a two-row grid of binary spatial maps representing urban land cover. The top row shows full extent views of an urban area with a river network crossing diagonally, featuring a red bounding box indicating a specific subset region. The bottom row displays zoomed-in detail views corresponding to the red boxed area above. The columns represent four distinct datasets from left to right: (1) 'IBU 2018' showing generalized built-up pixel classifications; (2) 'GHSL Training' displaying Global Human Settlement Layer training data; (3) 'OSM Training' showing OpenStreetMap training data with finer linear feature delineation; and (4) 'Ground truth' showing high-resolution reference data with dense structural detail. Black pixels represent built-up structures and impervious surfaces, while white pixels represent non-built-up areas. The zoom-in views illustrate how different training inputs affect the spatial resolution and morphological accuracy of the resulting IBU mapping, with OSM Training and Ground truth showing sharper, more defined building footprints compared to the coarser GHSL Training and IBU 2018 outputs."></p>
+<figcaption>Figure 20: Examples of built-up prediction in a test area around Poiniers, France. From left to right: (1) The previous IBU product (2018), (2) a prediction carried out with a model trained on GHSL, (3) a prediction carried out with a model trained on OSM, (4) the ground truth, based on a rasterized version of OSM building footprints</figcaption>
+</figure>
+</div>
+</section>
+<section id="post-processing" class="level3" data-number="4.4.2">
+<h3 data-number="4.4.2" class="anchored" data-anchor-id="post-processing"><span class="header-section-number">4.4.2</span> Post-processing</h3>
+<p>The prediction output of the classification consists of built-up densities for each pixel (such as the IMD layer). Since the IBU product is binary, a simple threshold of 10% is applied to the predicted built-up densities. This is well seen in Figure 21 where the IBU 2024 is created using a threshold on the Raw Imperviousness Built-up (RIBUD) layer. Lower resolutions can be retrieved by applying maximum aggregation. This aligns with the definition that a pixel should be marked as built-up, if it contains a building.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-86d5f1c4bc60e5b9dab9f48339814771.jpeg" class="img-fluid figure-img" style="width:277pt" alt="Processing workflow diagram for the production of the Impervious Built-Up (IBU) layer within the Copernicus Land Monitoring Service High Resolution Layer. The process takes the input dataset RIBUD (Raw Impervious Built-Up Density) and applies sequential processing steps. 1. RIBUD enters a thresholding step using the parameter 'IBU Th' (Threshold). 2. The output from the thresholding step enters an optional aggregation step, enclosed in a dashed box labelled 'optional', which performs an 'Aggregate MAX' operation using parameter 'R'. 3. The final output of the workflow is the binary Impervious Built-Up (IBU) layer."></p>
+<figcaption>Figure 21: IBU 2024 created using a threshold on the Raw Imperviousness Built-up (RIBUD) layer</figcaption>
+</figure>
+</div>
+<p>A 10% threshold has been selected as it offers a balanced trade-off between maintaining classification accuracy and minimizing false positives. Lower thresholds, such as values just above 0%, tend to overestimate built-up areas due to inherent numerical limitations, making 10% a practical and robust choice.</p>
+<p>Note: The share of the built-up (SBU) layer is produced by using the above approach with an output resolution of 100 m and an average resampling instead of the maximum resampling.</p>
+</section>
+</section>
+<section id="change-layer-generation" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="change-layer-generation"><span class="header-section-number">4.5</span> Change layer generation</h2>
+<p>This section describes the approach to generating the change layer between the 2021 and 2024 status products (both IMD and IBU), including the classified change layer. Both change layers (continuous and classified) are accompanied by a support layer which outlines the technical changes between both years. The generation of the change products follows a unified processing scheme which is described in the following sections.</p>
+<section id="generation-of-continuous-change-layers" class="level3" data-number="4.5.1">
+<h3 data-number="4.5.1" class="anchored" data-anchor-id="generation-of-continuous-change-layers"><span class="header-section-number">4.5.1</span> Generation of continuous change layers</h3>
+<p>This generalized approach is denoted as “<strong>change_continuous</strong>” and “<strong>change_continuous support</strong>” in the processing graphs. The continuous change is derived from two status products (IMD, IBU) by applying the change mask (see Chapter 4.2.5), followed by an averaging operation (see Figure 22). The change support layer is then generated by subtraction, ensuring that the total change (e.g., IMD 2024 - IMD 2021) is given by the sum of real and technical changes.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-acfd722c40f36c958ed8aa94090bf8a1.jpeg" class="img-fluid figure-img" style="width:389pt" alt="Data processing flowchart for land monitoring change analysis and support generation involving status layers from two different reference years, a change mask, aggregation steps, and mathematical operations. 1. Input data consists of 'Status year2' (input A) and 'Status year1' (input B), alongside a separate 'Change Mask' input. 2. The initial difference between Status year2 and Status year1 is calculated using an 'A-B' subtraction operation. 3. The output of the initial A-B operation splits into two parallel paths: - Path 1 enters an 'Aggregate MEAN' process. - Path 2 enters an 'AxB' multiplication operation as input A, where it is combined with the 'Change Mask' input acting as input B. 4. The output of the 'AxB' operation passes into a second 'Aggregate MEAN' process. 5. Both 'Aggregate MEAN' processes incorporate a weighting or reference parameter (R) derived from a shared intermediate node. 6. The output from the first 'Aggregate MEAN' process routes as input A into a final 'A-B' subtraction operation. 7. The output from the second 'Aggregate MEAN' process routes as input B into the final 'A-B' subtraction operation, and also exits directly as the 'Change' output. 8. The final 'A-B' subtraction operation produces the 'Support' output. Process ends with two terminal data products: 'Support' and 'Change'."></p>
+<figcaption>Figure 22: General workflow to compute change and change support layers for adjustable resolutions. In this case, the two status layer inputs are the IMD/IBU layers of the years 2024 and 2021, respectively</figcaption>
+</figure>
+</div>
+<p>The creation of the change and change support layers is done in two steps: Step 1 aggregates the differences of both status layers from 10 to 20 m spatial resolution by applying a mean aggregation method. Step 2 involves filtering the result for real and technical changes. This is achieved by intersection with the change mask.</p>
+</section>
+<section id="generation-of-the-classified-change-layers" class="level3" data-number="4.5.2">
+<h3 data-number="4.5.2" class="anchored" data-anchor-id="generation-of-the-classified-change-layers"><span class="header-section-number">4.5.2</span> Generation of the classified change layers</h3>
+<p>In this step, the change is classified into the categories “new cover,” “loss of cover,” “unchanged,” “increased cover”, and “decreased cover.” This is done using a rule-based re-classification and applied to both the real- and technical change layers (Table 6). Classification of the change layers is denoted in processing graphs with the “<strong>Classify_change</strong>” operation.</p>
+<div class="tbl-caption">
+<p>Table 6: Rule base to create the Imperviousness Change Classified (IMCC), Impervious Built-Up Change (SBUC) and Share of Built-Up Change Classified (SBCC) layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: #004B95; border: 1px solid #004B95;">Code</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: #004B95; border: 1px solid #004B95;">Class name</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #004B95; border: 1px solid #004B95">IMCC</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #004B95; border: 1px solid #004B95">IBUC</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #004B95; border: 1px solid #004B95">SBCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">0</td>
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">Unchanged areas</td>
+<td style="border: 1px solid #004B95">Unchanged non-impervious areas</td>
+<td style="border: 1px solid #004B95">Unchanged non-built-up areas</td>
+<td style="border: 1px solid #004B95">Unchanged non-built-up areas</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #004B95">IMD(n-1) = 0, IMD(n) = 0</td>
+<td style="border: 1px solid #004B95">IBU(n-1) = 0, IBU(n) = 0</td>
+<td style="border: 1px solid #004B95">SBU(n-1) = 0, SBU(n) = 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">1</td>
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">New cover</td>
+<td style="border: 1px solid #004B95">Increased imperviousness density, no imperviousness at first reference date</td>
+<td style="border: 1px solid #004B95">Increased built-up density, no built-up at first reference date</td>
+<td style="border: 1px solid #004B95">Increased built-up density, no share of built-up at first reference date</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #004B95">IMD(n-1) = 0, IMD(n) &gt; 0</td>
+<td style="border: 1px solid #004B95">IBU(n-1) = 0, IBU(n) &gt; 0</td>
+<td style="border: 1px solid #004B95">SBU(n-1) = 0, SBU(n) &gt; 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">2</td>
+<td rowspan="2" style="text-align: left; border: 1px solid #004B95; vertical-align: top;">Loss of cover</td>
+<td style="border: 1px solid #004B95">Decreasing imperviousness density, no imperviousness at second reference date</td>
+<td style="border: 1px solid #004B95">Decreased built-up density, no built-up at second reference date</td>
+<td style="border: 1px solid #004B95">Decreased built-up density, no share of built-up at second reference date</td>
+</tr>
+<tr class="even">
+<td style="border: 1px solid #004B95">IMD(n-1) &gt; 0, IMD(n) = 0</td>
+<td style="border: 1px solid #004B95">IBU(n-1) &gt; 0, IBU(n) = 0</td>
+<td style="border: 1px solid #004B95">SBU(n-1) &gt; 0, SBU(n) = 0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc" class="level3" data-number="4.5.3">
+<h3 data-number="4.5.3" class="anchored" data-anchor-id="imperviousness-change-imdc-and-imperviousness-density-change-classified-imcc"><span class="header-section-number">4.5.3</span> Imperviousness Change (IMDC) and Imperviousness Density Change Classified (IMCC)</h3>
+<p>The layers representing the change in imperviousness between 2021 and 2024 continue the legacy of the 20 m IMDC/IMCC products generated in the previous HRL implementations (2006, 2009, 2012, 2015, 2018, 2021). As such, the spatial resolution of 20 m for IMDC and IMCC is kept. Both the imperviousness change, and its classified version are derived as shown in Figure 23.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 17%">
+<col style="width: 31%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th rowspan="2" data-quarto-table-cell-role="th">10</th>
+<th rowspan="2" data-quarto-table-cell-role="th">Unchanged cover</th>
+<td>Unchanged impervious areas, imperviousness &gt; 0 at both reference dates</td>
+<td>Unchanged built-up area, built-up &gt; 0 at both reference dates</td>
+<td>Unchanged built-up areas, share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0</td>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th">11</th>
+<td rowspan="2">Increased cover</td>
+<td>Increased imperviousness density, imperviousness &gt; 0 at both reference dates</td>
+<td>Increased built-up density, built-up &gt; 0 at both reference dates</td>
+<td>Increased share of built-up share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &gt; IMD(n-1)</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &gt; IBU(n-1)</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &gt; SBU(n-1)</td>
+</tr>
+<tr class="odd">
+<th rowspan="2" data-quarto-table-cell-role="th">12</th>
+<td rowspan="2">Decreased cover</td>
+<td>Decreased imperviousness density, imperviousness &gt; 0 at both reference dates</td>
+<td>Decreased built-up density, built-up &gt; 0 at both reference dates</td>
+<td>Decreased share of built-up, share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &lt; IMD(n-1)</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &lt; IBU(n-1)</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &lt; SBU(n-1)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">255</th>
+<td>Outside area</td>
+<td colspan="3"></td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg" class="img-fluid figure-img" style="width:368pt" alt="Data processing and machine learning workflow diagram for generating Imperviousness Density (IMD) layers, change detection, and support layers for Copernicus Land Monitoring Service (CLMS). The sequential processing steps and logic rules are defined as follows: 1. Initial data loading and masking: - IF inputs IMD_21, CLCP_21, and PP_21 are loaded, THEN they feed into the mask process to generate IMD_MSK_21. - Simultaneously, CLCP_21 and PP_21 feed into the unet_train process to generate the IMD_model. 2. Prediction and calibration: - The IMD_model and PP_24 feed into unet_predict to generate RIMD_24. - IF IMD_21 and IMD_MSK_21 are combined with the output of IBU_21, THEN they process through calibrate to generate IMD_calibration. 3. 2024 IMD generation: - RIMD_24 and CLCP_23 feed into a mask process to generate IMD_MSK_24. - IF IMD_MSK_24, IMD_calibration, the output of apply_calibration (using NDVI_p0_24 and sieved CHM), and PP_24 are processed, THEN the final IMD_24 layer is produced. 4. Canopy Height Model (CHM) processing: - PP_21 and PP_24 feed into RMSD_21_24. - IF RMSD_21_24 exceeds threshold values (lower_th=97.5, upper_th=99), THEN CHM_raw is generated. - CHM_raw passes through a sieve process (n=8) to produce the final CHM layer. 5. Resampling: - IMD_21, IMD_24, and CHM are each processed through aggregate_mean at resolution r to generate IMD_21_resampled, IMD_24_resampled, and CHM_resampled. 6. Change detection and classification: - IF IMD_21_resampled and IMD_24_resampled are combined, THEN change_continuous produces IMDC (Continuous Imperviousness Change). - IF IMD_21_resampled, IMD_24_resampled, and CHM_resampled are combined, THEN change_continuous_support produces IMDCS (Continuous Imperviousness Change Support). - Finally, IMDC passes through classify_change to yield IMCC (Imperviousness Change Class), and IMDCS passes through classify_change to yield IMCCS (Imperviousness Change Class Support)."></p>
+<figcaption>Figure 23: Full processing graph to obtain IMDC and IMCC products along with their support layers (IMDCS and IMCCS). The resampling resolution is set to R = 20m.</figcaption>
+</figure>
+</div>
+<p>The change and corresponding support layers are derived from the aggregated versions of the IMD 2021 and IMD 2024 with the help of the change mask (see 4.2.5). This is done in a consistent manner to ensure that the total change of each pixel value (i.e., IMD 2024 - IMD 2021) is equal to the sum of real changes (IMDC) and technical changes (IMDCS).</p>
+</section>
+<section id="impervious-built-up-change-ibuc" class="level3" data-number="4.5.4">
+<h3 data-number="4.5.4" class="anchored" data-anchor-id="impervious-built-up-change-ibuc"><span class="header-section-number">4.5.4</span> Impervious Built-Up Change (IBUC)</h3>
+<p>The IBUC is derived using a similar generalized workflow to that employed in the creation of the IMDC and IMCC layers (Figure 24).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-f12f21dc32789ada20f945f7ce6e8cd2.jpg" class="img-fluid figure-img" style="width:274pt" alt="Processing workflow diagram illustrating the generation of the Impervious Built-Up Change (IBUC) product, its support layers (IBUDCS), and intermediate layers from reference data, prediction models, and multitemporal inputs. The workflow contains the following sequential and parallel steps: 1. Load inputs IBUD_24_ref (reference impervious built-up density data for 2024) and PP_21 (probabilistic predictions or features for 2021). 2. Train a U-Net model (`unet_train`) using IBUD_24_ref and PP_21 to generate `IBUD_model`. 3. Load PP_24 (features for 2024) and apply the `unet_predict` function using `IBUD_model` and PP_24 to produce `RIBUD_24` (raw impervious built-up density for 2024). 4. Rescale `RIBUD_24` with parameters min=10, max=90 to obtain `IBUD_24`. 5. Apply a threshold (`th=0`) to `IBUD_24` to create binary or thresholded layer `IBU_24`. 6. Simultaneously, load PP_21 and PP_24 to compute root mean square difference (`RMSD_21_24`). 7. Apply a threshold to `RMSD_21_24` with `lower_th=97.5` and `upper_th=99` to produce `CHM_raw` (change-history mask raw). 8. Apply a sieve filter (`n=8`) to `CHM_raw` to generate the final change-history mask `CHM`. 9. Aggregate `IBU_24` with `aggregate_mean` at resolution `r` to produce `IBU_24_mean`. 10. Load `IBU_21` (reference data for 2021) and aggregate with `aggregate_mean` at resolution `r` to produce `IBU_21_mean`. 11. Aggregate `CHM` with `aggregate_mean` at resolution `r` to produce `CHM_resampled`. 12. Combine `IBU_24_mean`, `IBU_21_mean`, and `CHM_resampled` in the `change_continuous` process to generate continuous change layer `IBUDC`. 13. Combine `IBU_24_mean`, `IBU_21_mean`, and `CHM_resampled` in the `change_continuous_support` process to generate continuous change support layer `IBUDCS`. 14. Process `IBUDC` through `classify_change` to produce the final categorical Impervious Built-Up Change layer (`IBUC`). 15. Process `IBUDCS` through `classify_change` to produce the final change support layer (`IBUDCS` categorized as `IBUCS`)."></p>
+<figcaption>Figure 24: Full processing graph to obtain IBUC along with the support layer (IBUCS). The resampling resolution is set to R = 20m</figcaption>
+</figure>
+</div>
+<p>This approach ensures consistency between the two products and allows for the unified implementation of the necessary methods. Additionally, the use of 20 m mean aggregation (see 4.2.4) supports a consistent definition of classified changes by considering the full 10 m resolution for detecting changes. This means that both classes, increase and decrease, are accessible and clearly defined.</p>
+</section>
+</section>
+<section id="derived-layers-based-on-aggregation" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="derived-layers-based-on-aggregation"><span class="header-section-number">4.6</span> Derived layers based on aggregation</h2>
+<p>This section describes the production of the aggregated layers IMD 2024, IMDC 2124, IBU 2024 with a 100m spatial resolution. Geometric aggregation rules follow the aggregation approach applied to the HRL Imperviousness 2021 production. Please also refer to Chapter 4.2.4 for a general description of the aggregation methods.</p>
+<section id="generation-of-the-100m-status-layers-imd-2024-sbu-2024" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="generation-of-the-100m-status-layers-imd-2024-sbu-2024"><span class="header-section-number">4.6.1</span> Generation of the 100m status layers (IMD 2024, SBU 2024)</h3>
+<p>The 100m aggregated layers are generated using the mean aggregation method described in Chapter 4.2.4. The IMD 2024 100m dataset uses the mean aggregation method on the 10m IMD 2024 product (Figure 25).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-7641bcb48272604c24e9b9248cf37539.jpg" class="img-fluid figure-img" style="width:343pt" alt="Processing workflow diagram for generating the Copernicus Land Monitoring Service (CLMS) Imperviousness Density (IMD) 2024 product. The graph details the data inputs, machine learning model training, prediction, calibration, masking, and spatial aggregation steps: 1. Data loading inputs include: PP_21 (probabilistic product 21), CLCP_21 (CORINE Land Cover plus 21), IMD_21 (Imperviousness Density 21), PP_24, NDVI_p0_21 (Normalised Difference Vegetation Index percentiles 21), IBU_21 (Impervious Built-Up 21), CLCP_23, and PP_24. 2. Model Training: Inputs PP_21, CLCP_21, and IMD_21 feed into the `unet_train` node to generate the `IMD_model`. 3. Masking (2021): Inputs CLCP_21 and IMD_21 feed into the `mask` node to produce `IMD_MSK_21`. 4. Calibration: Inputs from `IMD_model`, `IMD_21`, `IBU_21`, and `IMD_MSK_21` feed into the `calibrate` node to produce `IMD_calibration`. 5. Prediction (2024): Inputs PP_24, NDVI_p0_21, and `IMD_model` feed into `unet_predict` to generate `RIMD_24` (raw IMD 24). 6. Masking (2024): Inputs `RIMD_24` and CLCP_23 feed into a `mask` node to produce `IMD_MSK_24`. 7. Calibration Application: Inputs NDVI_p0_24, `RIMD_24`, `IMD_MSK_24`, and `IMD_calibration` feed into `apply_calibration` to generate the final unresampled `IMD_24` product. 8. Spatial Aggregation: The `IMD_24` product passes through an `aggregate_mean` node (with resolution=r) to produce the final output `IMD_24_resampled`."></p>
+<figcaption>Figure 25: Processing graph of the 100m aggregated IMD 24 layer. The target resolution is set to R = 100m.</figcaption>
+</figure>
+</div>
+<p>Similarly, the SBU is derived from a mean aggregation to 100m from the binary IBU 2024 layer (see Figure 26).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2024_ATBD_v1-media/img-4d08304fbee11a023f5ca11b829d64df.jpeg" class="img-fluid figure-img" style="width:433pt" alt="Processing workflow diagram for generating Impervious Built-Up Density (IBUD) and related layers using a U-Net machine learning model. The process involves the following sequential steps and inputs: 1. Load reference data 'IBUD_24_ref' and predictor features 'PP_21'. 2. Feed both inputs into the model training step ('unet_train') to produce the trained model 'IBUD_model'. 3. Feed 'IBUD_model' along with predictor features 'PP_24' into the prediction step ('unet_predict') to generate the raw prediction output 'RIBUD_24'. 4. Rescale the raw prediction ('rescale: min=10, max=90') to produce the Impervious Built-Up Density layer 'IBUD_24'. 5. Apply a threshold ('threshold: th=0') to 'IBUD_24' to generate the binary or filtered layer 'IBU_24'. 6. Perform mean aggregation ('aggregate_mean: resolution=100') on 'IBU_24' to produce the final aggregated product 'SBU_24'."></p>
+<figcaption>Figure 26: Processing graph for the creation of the SBU layer as 100m mean aggregation from the the 10m IBU layer</figcaption>
+</figure>
+</div>
+</section>
+<section id="generation-of-100m-change-layers-imdc-2124-sbuc-2124" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="generation-of-100m-change-layers-imdc-2124-sbuc-2124"><span class="header-section-number">4.6.2</span> Generation of 100m change layers (IMDC 2124, SBUC 2124)</h3>
+<p>A unified workflow for producing products at lower resolutions has been applied consistently across all products. Consequently, the aggregated 100m change products adhere to the same concept as detailed in sections 4.2.4 and 4.6.1.</p>
+</section>
+</section>
+<section id="confidence-layers" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="confidence-layers"><span class="header-section-number">4.7</span> Confidence layers</h2>
+<p>Confidence layers are derived from deviations in the 10m status layer predictions (IMD and IBU). For this, the U-Net classification is applied multiple times using different models from nearby tiles (up to 10 predictions, depending on the availability of trained models). The resulting standard deviation of the predictions is directly used as an indicator for the classification of confidence per pixel.</p>
+<p>To create an intuitive confidence scale ranging from 0 to 100, the standard deviation of each pixel prediction is used as the basis. A standard deviation of 0 indicating full agreement across all model predictions is always mapped to the maximum confidence value of 100. Conversely, the minimum confidence value of 50 is assigned when there is maximum disagreement, specifically when half of the binary classified predictions (based on a 50% density threshold) are 0 and the other half are 1. This ensures the confidence values reflect the level of consensus among models in a consistent and interpretable way.</p>
+</section>
+</section>
+<section id="recognized-technical-issues" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Recognized technical issues</h1>
+<p>The production of HRL Imperviousness 2024 addressed several technical constraints to ensure high-quality output. A primary challenge remains in the absence of harmonized, high-quality ground-truth data (e.g., artificial imperviousness densities). Consequently, calibration relied on the validated IMD 2021. While this approach proved superior to using sparsely distributed sample points, it inherently propagates certain characteristics from the previous production.</p>
+<section id="density-calibration" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="density-calibration"><span class="header-section-number">5.1</span> Density calibration</h2>
+<p>In terms of statistical consistency, the core calibration methodology applied was identical to that of the 2021 production. Despite this, a systematic mean deviation of approximately 5% was observed, reflecting the current limits of achievable consistency within this methodological paradigm. To mitigate these discrepancies, it was determined after extensive technical review to align the reported densities for 2024 with the previously calibrated 2021 values (section 4.3.2). This adjustment is applied specifically to the common spatial extent (i.e.&nbsp;the intersection of the 2021 and 2024 binary IMD outlines) in areas where the change detection layer indicates no physical transition. By adopting this approach, the technical change layer is significantly streamlined, effectively isolating systematic noise without compromising the integrity of the real change layer. To ensure accurate reporting, it is still advised to use the dedicated Density Change (<strong>IMDC</strong>) layer. Remaining technical changes are still present in areas where the IMD outline has shifted. Therefore, a simple subtraction of status layers would still incorporate these residual artifacts rather than purely physical changes.</p>
+</section>
+<section id="reference-data" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="reference-data"><span class="header-section-number">5.2</span> Reference data</h2>
+<p>Regarding reference data, the CLCplus Backbone 2023 was utilized to refine the 2024 outlines. Although this introduced a slight temporal offset relative to the 2024 imagery, extensive testing confirmed that this combination yielded higher consistency than predictions generated without external references. However, the dependency on external datasets introduces constraints, such as the potential transfer of commission errors from the Backbone to the IMD product. Future product advancements should therefore aim to reduce dependencies on auxiliary datasets, moving toward a fully automated, Sentinel-2-driven workflow.</p>
+</section>
+<section id="small-scale-change" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="small-scale-change"><span class="header-section-number">5.3</span> Small-scale change</h2>
+<p>While the classifier has significantly improved, residual commission errors can still occur, particularly in regions with spectral characteristics resembling impervious surfaces, such as beaches, gravel fields, bare soil, or construction sites. An additional complication arises from the presence of semi-impervious surfaces, such as cobblestones, permeable pavements, and other porous materials used in urban design. These materials introduce sub-pixel level variability and spectral ambiguity, making them difficult to distinguish from fully sealed surfaces using remote sensing data alone. This poses a specific challenge when assessing imperviousness decreases, as urban redesign strategies often replace fully sealed surfaces with partially permeable alternatives rather than removing them entirely.</p>
+<p>Change detection remains a complex task, particularly regarding the detection of imperviousness losses. These events are statistically rare, often small-scale and hence, difficult to capture accurately, leading to challenges in ensuring precise calibration. Furthermore, the cumulative nature of errors across different operations poses additional challenges. To mitigate this, the change detection methodology relies on the rigorous statistical filtering described in previous sections to ensure that the change maps remain reliable despite these inherent difficulties.</p>
+</section>
+<section id="imperviousness-decrease" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="imperviousness-decrease"><span class="header-section-number">5.4</span> Imperviousness decrease</h2>
+<p>The occurrence of imperviousness decrease is rare and, when it does happen, it is more likely due to re-greening (complete de-sealing) of an impervious surface rather than an actual decrease in imperviousness. Such changes typically produce a very high signal in the derived change mask. To address the issue, the sensitivity for detecting imperviousness losses was reduced by a factor of 10 by implementing an additional check based on the status layers. This adjustment lowers the model’s sensitivity to smaller changes in the data, helping to minimize false positives, where non-impervious areas are incorrectly identified as having undergone imperviousness changes. Despite this reduction, the model still responds appropriately to clear instances of actual imperviousness losses, ensuring that significant changes are accurately detected while avoiding over-detection of minor or irrelevant changes.</p>
+<p>Please note that the reliable detection of imperviousness loss (i.e.&nbsp;de-sealing) remains a methodological challenge. While an increase in loss signals was recorded in the current production, this is attributed to statistical effects arising from the extremely low (and usually small-scale) real-world occurrence of de-sealing processes (i.e.&nbsp;the ‘rare class’ phenomenon). Without a dedicated reference map for imperviousness losses to serve as a training layer, distinguishing these statistical anomalies from genuine changes remains challenging.</p>
+</section>
+<section id="gdal-library" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="gdal-library"><span class="header-section-number">5.5</span> GDAL library</h2>
+<p>Finally, a technical note regarding the GDAL library remains relevant for end-users. The software may prioritize pre-generated pyramids over full-resolution data during resampling, potentially causing artifacts. While this behavior was strictly managed during production by enforcing full-resolution processing, users are advised to exercise caution when resampling HRL data (or other data containing overviews) to avoid introducing unintended errors into derived datasets.</p>
+</section>
+</section>
+<section id="terms-of-use-and-product-technical-support" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Terms of use and product technical support</h1>
+<section id="terms-of-use" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="terms-of-use"><span class="header-section-number">6.1</span> Terms of use</h2>
+<p>The Terms of Use for the product(s) described in this document, acknowledge that:</p>
+<p>“Free, full and open access to the products and services of the Copernicus Land Monitoring Service is made on the conditions that:</p>
+<ol type="1">
+<li>When distributing or communicating Copernicus Land Monitoring Service products and services (data, software scripts, web services, user and methodological documentation and similar) to the public, users shall inform the public of the source of these products and services and shall acknowledge that the Copernicus Land Monitoring Service products and services were produced “with funding by the European Union”.</li>
+<li>Where the Copernicus Land Monitoring Service products and services have been adapted or modified by the user, the user shall clearly state this.</li>
+</ol>
+<p>Users shall make sure not to convey the impression to the public that the user’s activities are officially endorsed by the European Union.</p>
+<p>The user has all intellectual property rights to the products he/she has created based on the Copernicus Land Monitoring Service products and services.”</p>
+</section>
+<section id="citation" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="citation"><span class="header-section-number">6.2</span> Citation</h2>
+<p>When <strong>planning to publish a publication (scientific, commercial, etc.)</strong>, it shall explicitly mention:</p>
+<blockquote class="blockquote">
+<p>“This publication has been prepared using European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;” [8]</p>
+</blockquote>
+<p>When developing a <strong>product or service using the products or services of the Copernicus Land Monitoring Service</strong>, it shall explicitly mention:</p>
+<blockquote class="blockquote">
+<p>“Generated using European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”</p>
+</blockquote>
+<p>When <strong>redistributing a part of the Copernicus Land Monitoring Service (product, dataset, documentation, picture, web service, etc.)</strong>, it shall explicitly mention:</p>
+<blockquote class="blockquote">
+<p>“European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;” [8]</p>
+</blockquote>
+<p>&lt;insert all relevant DOI links here, if applicable&gt;” [8]</p>
+</section>
+<section id="product-technical-support" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="product-technical-support"><span class="header-section-number">6.3</span> Product technical support</h2>
+<p>Product technical support is provided by the product custodian through Copernicus Land Monitoring Service desk [9]. Product technical support does not include software specific user support or general GIS or remote sensing support.</p>
+<p>More information on the product can be found on the Copernicus Land Monitoring Service product page [10].</p>
+</section>
+</section>
+<section id="list-of-abbreviations-acronyms" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> List of abbreviations &amp; acronyms</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 73%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abbreviation</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI</td>
+<td>Artificial Intelligence</td>
+</tr>
+<tr class="even">
+<td>ATBD</td>
+<td>Algorithm Theoretical Basis Document</td>
+</tr>
+<tr class="odd">
+<td>AWS</td>
+<td>Amazon Web Services</td>
+</tr>
+<tr class="even">
+<td>BOA</td>
+<td>Bottom-Of-Atmosphere</td>
+</tr>
+<tr class="odd">
+<td>CAφ</td>
+<td>Harmonic coefficients (Constant, Amplitude, phase. Pre-processing output)</td>
+</tr>
+<tr class="even">
+<td>CHM</td>
+<td>Refined change mask with sieving applied</td>
+</tr>
+<tr class="odd">
+<td>CHM_raw</td>
+<td>Threshold RMSD_21_24 to create a change mask</td>
+</tr>
+<tr class="even">
+<td>CHM_resampled</td>
+<td>Aggregated version of the change mask (mean aggregation)</td>
+</tr>
+<tr class="odd">
+<td>CL</td>
+<td>Confidence layer</td>
+</tr>
+<tr class="even">
+<td>CLC</td>
+<td>CORINE Land Cover</td>
+</tr>
+<tr class="odd">
+<td>CLCP_21</td>
+<td>CLCplus Backbone 2021</td>
+</tr>
+<tr class="even">
+<td>CLCP_23</td>
+<td>CLCplus Backbone 2023</td>
+</tr>
+<tr class="odd">
+<td>CLMS</td>
+<td>Copernicus Land Monitoring Services</td>
+</tr>
+<tr class="even">
+<td>CNN</td>
+<td>Convolutional Neural Network</td>
+</tr>
+<tr class="odd">
+<td>CSCDA</td>
+<td>Copernicus Space Component Data Access</td>
+</tr>
+<tr class="even">
+<td>EEA</td>
+<td>European Environment Agency</td>
+</tr>
+<tr class="odd">
+<td>EEA38+UK</td>
+<td>The 32 member and 6 cooperating countries of the EEA, and UK</td>
+</tr>
+<tr class="even">
+<td>EO</td>
+<td>Earth Observation</td>
+</tr>
+<tr class="odd">
+<td>ESA</td>
+<td>European Space Agency</td>
+</tr>
+<tr class="even">
+<td>GDAL</td>
+<td>Geospatial Data Abstraction Library</td>
+</tr>
+<tr class="odd">
+<td>GHSL</td>
+<td>Global Human Settlement Layer</td>
+</tr>
+<tr class="even">
+<td>GIS</td>
+<td>Geographic information system</td>
+</tr>
+<tr class="odd">
+<td>GRD</td>
+<td>Ground Range Detected</td>
+</tr>
+<tr class="even">
+<td>HRL</td>
+<td>High Resolution Layer</td>
+</tr>
+<tr class="odd">
+<td>IBU</td>
+<td>Impervious Built-Up</td>
+</tr>
+<tr class="even">
+<td>IBU_21</td>
+<td>Impervious Built-Up 2021 update</td>
+</tr>
+<tr class="odd">
+<td>IBU_21_mean</td>
+<td>Aggregated version of the binary built-up 2021 (mean)</td>
+</tr>
+<tr class="even">
+<td>IBU_24</td>
+<td>Impervious Built-Up 2024 update</td>
+</tr>
+<tr class="odd">
+<td>IBU_24_mean</td>
+<td>Aggregated version of the binary built-up 2024 (mean)</td>
+</tr>
+<tr class="even">
+<td>IBUC</td>
+<td>Impervious Built-Up Change</td>
+</tr>
+<tr class="odd">
+<td>IBUCL</td>
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+</tr>
+<tr class="even">
+<td>IBUCS</td>
+<td>Impervious Built-Up Change Support layer</td>
+</tr>
+<tr class="odd">
+<td>IBUD_24</td>
+<td>Calibrated built-up-densities derived from raw predictions</td>
+</tr>
+<tr class="even">
+<td>IBUD_24_ref</td>
+<td>Reference built-up density</td>
+</tr>
+<tr class="odd">
+<td>IBUD_24_resampled</td>
+<td>Aggregate mean of IBUD to lower resolution</td>
+</tr>
+<tr class="even">
+<td>IBUD_model</td>
+<td>Model coefficients for the U-NET model used to predict built-up degree</td>
+</tr>
+<tr class="odd">
+<td>IBUDC</td>
+<td>Continuous change of built-up degrees</td>
+</tr>
+<tr class="even">
+<td>IBUDC_resampled</td>
+<td>Aggregate mean of IBUDC to lower resolution</td>
+</tr>
+<tr class="odd">
+<td>IBUDCS</td>
+<td>Continuous change support of built-up degrees</td>
+</tr>
+<tr class="even">
+<td>IBUDCS_resampled</td>
+<td>Aggregate mean of IBUDCS to lower resolution</td>
+</tr>
+<tr class="odd">
+<td>IMCC</td>
+<td>Imperviousness Change Classified</td>
+</tr>
+<tr class="even">
+<td>IMCC_resampled</td>
+<td>Classify change using IMDC_resampled</td>
+</tr>
+<tr class="odd">
+<td>IMCCS</td>
+<td>Imperviousness Change Classified Support layer</td>
+</tr>
+<tr class="even">
+<td>IMCCS_resampled</td>
+<td>Classify change support using IMDCS_resampled</td>
+</tr>
+<tr class="odd">
+<td>IMD</td>
+<td>Imperviousness Density</td>
+</tr>
+<tr class="even">
+<td>IMD_21</td>
+<td>Imperviousness Density 2021 update</td>
+</tr>
+<tr class="odd">
+<td>IMD_24</td>
+<td>Imperviousness Density 2024 update</td>
+</tr>
+<tr class="even">
+<td>IMD_24_resampled</td>
+<td>Imperviousness Density, 100m</td>
+</tr>
+<tr class="odd">
+<td>IMD_MSK_21</td>
+<td>Mask IMD_21 and CLCP_21 for 2024 imperviousness density calibration</td>
+</tr>
+<tr class="even">
+<td>IMD_MSK_24</td>
+<td>Mask RIMD_24 and CLCP_23 for 2024 imperviousness density calibration</td>
+</tr>
+<tr class="odd">
+<td>IMD_calibration</td>
+<td>Calibration coefficients to map NDVI to IMD</td>
+</tr>
+<tr class="even">
+<td>IMD_model</td>
+<td>Model coefficients for the U-NET model used to predict imperviousness density</td>
+</tr>
+<tr class="odd">
+<td>IMDC</td>
+<td>Imperviousness Change</td>
+</tr>
+<tr class="even">
+<td>IMDC_resampled</td>
+<td>Imperviousness Change</td>
+</tr>
+<tr class="odd">
+<td>IMDCL</td>
+<td>Confidence layer for Imperviousness Density (10m)</td>
+</tr>
+<tr class="even">
+<td>IMDCS</td>
+<td>Imperviousness Change Support layer</td>
+</tr>
+<tr class="odd">
+<td>IMDCS_resampled</td>
+<td>Imperviousness Change Support layer</td>
+</tr>
+<tr class="even">
+<td>JRC</td>
+<td>Joint Research Center</td>
+</tr>
+<tr class="odd">
+<td>L1C</td>
+<td>Sentinel-2 Level-1C</td>
+</tr>
+<tr class="even">
+<td>L2A</td>
+<td>Sentinel-2 Level-2A</td>
+</tr>
+<tr class="odd">
+<td>MSB</td>
+<td>Microsoft Building Footprints</td>
+</tr>
+<tr class="even">
+<td>NDVI</td>
+<td>Normalized Difference Vegetation Index</td>
+</tr>
+<tr class="odd">
+<td>NDVI_p0_21</td>
+<td>NDVI reference for 2021</td>
+</tr>
+<tr class="even">
+<td>NDVI_p0_24</td>
+<td>NDVI reference for 2024</td>
+</tr>
+<tr class="odd">
+<td>OSM</td>
+<td>Open Street Map</td>
+</tr>
+<tr class="even">
+<td>PP_21</td>
+<td>Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2021</td>
+</tr>
+<tr class="odd">
+<td>PP_24</td>
+<td>Sentinel-2 pre-processing: Harmonic coefficients and quantiles for 2024</td>
+</tr>
+<tr class="even">
+<td>PUM</td>
+<td>Product User Manual</td>
+</tr>
+<tr class="odd">
+<td>Q[N]</td>
+<td>N% Quantile (e.g.&nbsp;Q20) (Pre-processing output)</td>
+</tr>
+<tr class="even">
+<td>R</td>
+<td>Resolution</td>
+</tr>
+<tr class="odd">
+<td>RIBUD</td>
+<td>RAW imperviousness built-up density (AI model output)</td>
+</tr>
+<tr class="even">
+<td>RIBUD_24</td>
+<td>Direct predictions from the U-NET model for 2024 (built-up)</td>
+</tr>
+<tr class="odd">
+<td>RIBUD_24_sd</td>
+<td>Standard deviations of RIBUD</td>
+</tr>
+<tr class="even">
+<td>RIMD</td>
+<td>RAW imperviousness density (AI model output)</td>
+</tr>
+<tr class="odd">
+<td>RIMD_24</td>
+<td>Direct predictions from the U-NET model for 2024 (imperviousness)</td>
+</tr>
+<tr class="even">
+<td>RIMD_24_sd</td>
+<td>Standard deviations of RIMD</td>
+</tr>
+<tr class="odd">
+<td>RMSD</td>
+<td>Root mean squared deviation</td>
+</tr>
+<tr class="even">
+<td>RMSD_21_24</td>
+<td>Root mean squared deviation between 2021 and 2024</td>
+</tr>
+<tr class="odd">
+<td>SAR</td>
+<td>Synthetic-Aperture Radar</td>
+</tr>
+<tr class="even">
+<td>SBCC</td>
+<td>Share of Built-Up Change Classified</td>
+</tr>
+<tr class="odd">
+<td>SBCCS</td>
+<td>Share of Built-Up Change Classified Support layer</td>
+</tr>
+<tr class="even">
+<td>SBU</td>
+<td>Share of Built-Up</td>
+</tr>
+<tr class="odd">
+<td>SBU_24</td>
+<td>Share of Built-Up 2024 update</td>
+</tr>
+<tr class="even">
+<td>SBUC</td>
+<td>Share of Built-Up Change</td>
+</tr>
+<tr class="odd">
+<td>SBUCS</td>
+<td>Share of Built-Up Change Support layer</td>
+</tr>
+<tr class="even">
+<td>SCL</td>
+<td>Scene Classification Layer</td>
+</tr>
+<tr class="odd">
+<td>U-Net</td>
+<td>Convolutional Neural Network</td>
+</tr>
+<tr class="even">
+<td>UK</td>
+<td>United Kingdom</td>
+</tr>
+<tr class="odd">
+<td>UTM</td>
+<td>Universal Transverse Mercator</td>
+</tr>
+<tr class="even">
+<td>VHR</td>
+<td>Very High Resolution</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> References</h1>
+<p>[1] European Space Agency. Sentinel-2 Processing Documentation (2023). <a href="https://sentiwiki.copernicus.eu/web/s2-processing">https://sentiwiki.copernicus.eu/web/s2-processing</a>, accessed on May 6, 2026.</p>
+<p>[2] Copernicus Sentinel Hub. Sentinel-2 Processing Collection: Processing Baseline (2023). <a href="https://sentiwiki.copernicus.eu/web/s2-processing#S2Processing-Collection-1ProcessingBaselineS2-Processing-Collection-Processing-Baseline">https://sentiwiki.copernicus.eu/web/s2-processing#S2Processing-Collection-1ProcessingBaselineS2-Processing-Collection-Processing-Baseline</a>, accessed on May 6, 2026.</p>
+<p>[3] Copernicus Space Component Data Access. Optical VHR Coverage Over Europe: VHR Image 2021 (2023). <a href="https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/VHR-IMAGE-2021">https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/VHR-IMAGE-2021</a> , accessed 2026-05-06</p>
+<p>[4] OpenCV Documentation. Image Processing: Shape Transformation Functions (Version 3.4). OpenCV (2023). <a href="https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html">https://docs.opencv.org/3.4/d3/dc0/group__imgproc__shape.html</a>, accessed on May 6, 2026.</p>
+<p>[5] Ronneberger, O., Fischer, P., &amp; Brox, T. (2015). U-net: Convolutional networks for biomedical image segmentation. In <em>International Conference on Medical image computing and computer-assisted intervention</em> (pp.&nbsp;234-241). Springer, Cham.</p>
+<p>[6] Corbane, C., Syrris, V., Sabo, F., Politis, P., Melchiorri, M., Pesaresi, M., … &amp; Kemper, T. (2021). Convolutional neural networks for global human settlements mapping from Sentinel-2 satellite imagery. <em>Neural Computing and Applications</em>, 33(12), 6697-6720.</p>
+<p>[7] Tong, X.-Y., Xia, G.-S., Lu, Q., Shen, H., Li, S., You, S., &amp; Zhang, L. (2020). Land-cover classification with high-resolution remote sensing images using transferable deep models. <em>Remote Sensing of Environment</em>, 237(111322), 111322. doi:10.1016/j.rse.2019.111322.</p>
+<p>[8] Copernicus Land Monitoring Service. Data Policy (2025). <a href="https://land.copernicus.eu/en/data-policy">https://land.copernicus.eu/en/data-policy</a>, accessed on May 6, 2026.</p>
+<p>[9] Copernicus Land Monitoring Service (CLMS). Contact Service Helpdesk (2025) <a href="https://land.copernicus.eu/en/contact-service-helpdesk">https://land.copernicus.eu/en/contact-service-helpdesk</a>, accessed on May 6, 2026.</p>
+<p>[10] Copernicus Land Monitoring Service. High Resolution Layer Imperviousness (2025). <a href="https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness">https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness</a>, accessed on May 6, 2026.</p>
+<p>[11] Imperviousness density 2015 (Raster 20 m and 100 m), Europe, 3-yearly. Copernicus Land Monitoring Service. <a href="https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness/imperviousness-density-2015">https://land.copernicus.eu/en/products/high-resolution-layer-imperviousness/imperviousness-density-2015</a>, accessed on May 6, 2026.</p>
+</section>
+<section id="annex-1---cloud-mask-weighting" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Annex 1 - Cloud mask weighting</h1>
+<p>All processes relying on weighted approaches (Ordinary least squares and quantiles calculations) use the following assigned weighting based on the Sen2Cor cloud masks that come along with Sentinel-2 L2A products.</p>
+<div class="tbl-caption">
+<p>Table 7: Summary of weights applied during pre-processing. Class code and class name refer to the Sen2Cor Scene-classification Layer (SCL)</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 47%">
+<col style="width: 28%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Class code</td>
+<td>Class name</td>
+<td>Weight value</td>
+</tr>
+<tr class="even">
+<td style="background-color: #000000; color: #FFFFFF">0</td>
+<td style="background-color: #000000; color: #FFFFFF">No data</td>
+<td style="background-color: #000000; color: #FFFFFF">0</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #FF3333; color: #000000">1</td>
+<td style="background-color: #FF3333; color: #000000">Saturated or defective</td>
+<td style="background-color: #FF3333; color: #000000">0</td>
+</tr>
+<tr class="even">
+<td style="background-color: #666666; color: #000000">2</td>
+<td style="background-color: #666666; color: #000000">Dark area pixels</td>
+<td style="background-color: #666666; color: #000000">0</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #996600; color: #000000">3</td>
+<td style="background-color: #996600; color: #000000">Cloud shadows</td>
+<td style="background-color: #996600; color: #000000">10</td>
+</tr>
+<tr class="even">
+<td style="background-color: #66FF66; color: #000000">4</td>
+<td style="background-color: #66FF66; color: #000000">Vegetation</td>
+<td style="background-color: #66FF66; color: #000000">50</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #FFFF00; color: #000000">5</td>
+<td style="background-color: #FFFF00; color: #000000">Bare soils</td>
+<td style="background-color: #FFFF00; color: #000000">50</td>
+</tr>
+<tr class="even">
+<td style="background-color: #0084D1; color: #000000">6</td>
+<td style="background-color: #0084D1; color: #000000">Water</td>
+<td style="background-color: #0084D1; color: #000000">50</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #B2B2B2; color: #000000">7</td>
+<td style="background-color: #B2B2B2; color: #000000">Cloud low probability</td>
+<td style="background-color: #B2B2B2; color: #000000">10</td>
+</tr>
+<tr class="even">
+<td style="background-color: #DDDDDD; color: #000000">8</td>
+<td style="background-color: #DDDDDD; color: #000000">Cloud medium probability</td>
+<td style="background-color: #DDDDDD; color: #000000">5</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Cloud high probability</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td style="background-color: #83CAFF; color: #000000">10</td>
+<td style="background-color: #83CAFF; color: #000000">Thin cirrus</td>
+<td style="background-color: #83CAFF; color: #000000">1</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #FF99CC; color: #000000">11</td>
+<td style="background-color: #FF99CC; color: #000000">Snow</td>
+<td style="background-color: #FF99CC; color: #000000">1</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section></div></main> <!-- /main -->
+<!-- Mobile-only "Contents" button that reveals the section TOC, which the
+     full-width HTML layout hides on small screens. Styling is in
+     theme/styles.css (.toc-mobile-btn / body.toc-mobile-open). -->
+<script>
+(function () {
+  var toc = document.getElementById('TOC');
+  if (!toc) return; // no section TOC on this page (e.g. listings) -> no button
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'toc-mobile-btn';
+  btn.setAttribute('aria-label', 'Toggle table of contents');
+  btn.innerHTML = '☰ Contents';
+  btn.addEventListener('click', function () {
+    document.body.classList.toggle('toc-mobile-open');
+  });
+  document.body.appendChild(btn);
+
+  // Tapping a TOC link closes the panel.
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a')) document.body.classList.remove('toc-mobile-open');
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/library\.land\.copernicus\.eu");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>2026 EEA. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

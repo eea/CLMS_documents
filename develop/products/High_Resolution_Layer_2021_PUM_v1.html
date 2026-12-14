@@ -1,0 +1,3027 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-03-16">
+<meta name="keywords" content="High Resolution Layer, Imperviousness Density, Impervious Built-Up, soil sealing, land cover classification, Copernicus Land Monitoring Service, urban expansion, change detection, spatial resolution, cloud-optimized geotiff, European Environment Agency">
+<meta name="description" content="This Product User Manual provides a comprehensive non-technical overview of the High-Resolution Layer Imperviousness 2021 dataset delivered by the Copernicus Land Monitoring Service. It outlines product characteristics, spatial resolutions, nomenclature standards, and data access methods for pan-European monitoring of artificial land sealing and built-up structures. Designed for environmental analysts, spatial planners, and policy regulators, the document details practical application domains such as urban growth analysis, flood modeling, and climate change adaptation, alongside essential licensing conditions and technical support channels.">
+
+<title>High Resolution Layer Imperviousness 2021 - Product User Manual – Technical Library</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-fe6e7194a871e42d4b9aa87001bfd5ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "Search ...",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "High Resolution Layer Imperviousness 2021 - Product User Manual",
+    "description": "This Product User Manual provides a comprehensive non-technical overview of the High-Resolution Layer Imperviousness 2021 dataset delivered by the Copernicus Land Monitoring Service. It outlines product characteristics, spatial resolutions, nomenclature standards, and data access methods for pan-European monitoring of artificial land sealing and built-up structures. Designed for environmental analysts, spatial planners, and policy regulators, the document details practical application domains such as urban growth analysis, flood modeling, and climate change adaptation, alongside essential licensing conditions and technical support channels.",
+    "datePublished": "March 16, 2026",
+    "author": {
+      "@type": "Person",
+      "name": "?meta:author"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Copernicus Land Monitoring Service",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://land.copernicus.eu/static/media/ccl-icon-land-text-2.e04af716.svg"
+      }
+    },
+    "articleSection": "General",
+    "isAccessibleForFree": "true",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": "article p"
+    }
+  }
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../_meta/theme/styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Technical Library</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+</div>
+          <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Index</h2>
+   
+  <ul>
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary"><span class="header-section-number">1</span> Executive Summary</a></li>
+  <li><a href="#background-of-the-document" id="toc-background-of-the-document" class="nav-link" data-scroll-target="#background-of-the-document"><span class="header-section-number">2</span> Background of the document</a>
+  <ul class="collapse">
+  <li><a href="#scope" id="toc-scope" class="nav-link" data-scroll-target="#scope"><span class="header-section-number">2.1</span> Scope</a></li>
+  <li><a href="#content-and-structure" id="toc-content-and-structure" class="nav-link" data-scroll-target="#content-and-structure"><span class="header-section-number">2.2</span> Content and structure</a></li>
+  </ul></li>
+  <li><a href="#lineage" id="toc-lineage" class="nav-link" data-scroll-target="#lineage"><span class="header-section-number">3</span> Lineage</a>
+  <ul class="collapse">
+  <li><a href="#initial-release-in-2006" id="toc-initial-release-in-2006" class="nav-link" data-scroll-target="#initial-release-in-2006"><span class="header-section-number">3.0.1</span> Initial Release in 2006</a></li>
+  <li><a href="#product-update-2009---enhanced-methodology-and-expanded-coverage" id="toc-product-update-2009---enhanced-methodology-and-expanded-coverage" class="nav-link" data-scroll-target="#product-update-2009---enhanced-methodology-and-expanded-coverage"><span class="header-section-number">3.0.2</span> Product update 2009 - Enhanced Methodology and Expanded Coverage</a></li>
+  <li><a href="#product-update-2012" id="toc-product-update-2012" class="nav-link" data-scroll-target="#product-update-2012"><span class="header-section-number">3.0.3</span> Product update 2012</a></li>
+  <li><a href="#product-update-2015---sentinel-data-integration-and-20-meter-update" id="toc-product-update-2015---sentinel-data-integration-and-20-meter-update" class="nav-link" data-scroll-target="#product-update-2015---sentinel-data-integration-and-20-meter-update"><span class="header-section-number">3.0.4</span> Product update 2015 - Sentinel Data Integration and 20-Meter Update</a></li>
+  <li><a href="#product-update-2018---resolution-upgrade-with-full-eea38uk-coverage" id="toc-product-update-2018---resolution-upgrade-with-full-eea38uk-coverage" class="nav-link" data-scroll-target="#product-update-2018---resolution-upgrade-with-full-eea38uk-coverage"><span class="header-section-number">3.0.5</span> Product update 2018 - Resolution Upgrade with Full EEA38+UK Coverage</a></li>
+  <li><a href="#product-update-2021---continued-10-meter-resolution" id="toc-product-update-2021---continued-10-meter-resolution" class="nav-link" data-scroll-target="#product-update-2021---continued-10-meter-resolution"><span class="header-section-number">3.0.6</span> Product update 2021 - Continued 10-Meter Resolution</a></li>
+  </ul></li>
+  <li><a href="#review-of-user-requirements" id="toc-review-of-user-requirements" class="nav-link" data-scroll-target="#review-of-user-requirements"><span class="header-section-number">4</span> Review of user requirements</a>
+  <ul class="collapse">
+  <li><a href="#general-and-thematic-requirements" id="toc-general-and-thematic-requirements" class="nav-link" data-scroll-target="#general-and-thematic-requirements"><span class="header-section-number">4.0.1</span> General and Thematic Requirements</a></li>
+  <li><a href="#specific-requirements-for-change-mapping" id="toc-specific-requirements-for-change-mapping" class="nav-link" data-scroll-target="#specific-requirements-for-change-mapping"><span class="header-section-number">4.0.2</span> Specific Requirements for Change Mapping</a></li>
+  <li><a href="#general-requirements-for-indicator-development" id="toc-general-requirements-for-indicator-development" class="nav-link" data-scroll-target="#general-requirements-for-indicator-development"><span class="header-section-number">4.0.3</span> General Requirements for Indicator Development</a></li>
+  <li><a href="#indicator-facilitation-and-integration-with-other-data-sources" id="toc-indicator-facilitation-and-integration-with-other-data-sources" class="nav-link" data-scroll-target="#indicator-facilitation-and-integration-with-other-data-sources"><span class="header-section-number">4.0.4</span> Indicator Facilitation and Integration with Other Data Sources</a></li>
+  </ul></li>
+  <li><a href="#product-application-areas-and-exemplary-use-cases" id="toc-product-application-areas-and-exemplary-use-cases" class="nav-link" data-scroll-target="#product-application-areas-and-exemplary-use-cases"><span class="header-section-number">5</span> Product application areas and exemplary use cases</a>
+  <ul class="collapse">
+  <li><a href="#use-case-geospatial-indicators-for-european-policy-information" id="toc-use-case-geospatial-indicators-for-european-policy-information" class="nav-link" data-scroll-target="#use-case-geospatial-indicators-for-european-policy-information"><span class="header-section-number">5.0.1</span> Use case: Geospatial indicators for European policy information</a></li>
+  <li><a href="#use-case-geospatial-indicators-for-national-policy-information" id="toc-use-case-geospatial-indicators-for-national-policy-information" class="nav-link" data-scroll-target="#use-case-geospatial-indicators-for-national-policy-information"><span class="header-section-number">5.0.2</span> Use Case: Geospatial indicators for national policy information</a></li>
+  <li><a href="#use-case-urban-flood-management" id="toc-use-case-urban-flood-management" class="nav-link" data-scroll-target="#use-case-urban-flood-management"><span class="header-section-number">5.0.3</span> Use case: Urban flood management</a></li>
+  <li><a href="#use-case-biodiversity-and-ecosystems" id="toc-use-case-biodiversity-and-ecosystems" class="nav-link" data-scroll-target="#use-case-biodiversity-and-ecosystems"><span class="header-section-number">5.0.4</span> Use Case: Biodiversity and Ecosystems</a></li>
+  <li><a href="#use-case-spatial-urban-planning-for-climate-change-adaptation" id="toc-use-case-spatial-urban-planning-for-climate-change-adaptation" class="nav-link" data-scroll-target="#use-case-spatial-urban-planning-for-climate-change-adaptation"><span class="header-section-number">5.0.5</span> Use Case: Spatial / Urban planning for climate change adaptation</a></li>
+  </ul></li>
+  <li><a href="#product-description" id="toc-product-description" class="nav-link" data-scroll-target="#product-description"><span class="header-section-number">6</span> Product Description</a>
+  <ul class="collapse">
+  <li><a href="#product-overview" id="toc-product-overview" class="nav-link" data-scroll-target="#product-overview"><span class="header-section-number">6.1</span> Product overview</a></li>
+  <li><a href="#imperviousness-product" id="toc-imperviousness-product" class="nav-link" data-scroll-target="#imperviousness-product"><span class="header-section-number">6.2</span> Imperviousness product</a>
+  <ul class="collapse">
+  <li><a href="#imperviousness-change-layers" id="toc-imperviousness-change-layers" class="nav-link" data-scroll-target="#imperviousness-change-layers"><span class="header-section-number">6.2.1</span> Imperviousness Change layers</a></li>
+  <li><a href="#download-content-file-naming-convention-and-file-formats" id="toc-download-content-file-naming-convention-and-file-formats" class="nav-link" data-scroll-target="#download-content-file-naming-convention-and-file-formats"><span class="header-section-number">6.2.2</span> Download content, file naming convention and file format(s)</a></li>
+  <li><a href="#projection-and-spatial-coverage" id="toc-projection-and-spatial-coverage" class="nav-link" data-scroll-target="#projection-and-spatial-coverage"><span class="header-section-number">6.2.3</span> Projection and spatial coverage</a></li>
+  <li><a href="#spatial-resolution" id="toc-spatial-resolution" class="nav-link" data-scroll-target="#spatial-resolution"><span class="header-section-number">6.2.4</span> Spatial resolution</a></li>
+  <li><a href="#temporal-information" id="toc-temporal-information" class="nav-link" data-scroll-target="#temporal-information"><span class="header-section-number">6.2.5</span> Temporal information</a></li>
+  <li><a href="#product-characteristics" id="toc-product-characteristics" class="nav-link" data-scroll-target="#product-characteristics"><span class="header-section-number">6.2.6</span> Product characteristics</a></li>
+  </ul></li>
+  <li><a href="#impervious-built-up-product" id="toc-impervious-built-up-product" class="nav-link" data-scroll-target="#impervious-built-up-product"><span class="header-section-number">6.3</span> Impervious Built-Up product</a>
+  <ul class="collapse">
+  <li><a href="#impervious-built-up-change-layers" id="toc-impervious-built-up-change-layers" class="nav-link" data-scroll-target="#impervious-built-up-change-layers"><span class="header-section-number">6.3.1</span> Impervious Built-up Change layers</a></li>
+  <li><a href="#download-content-file-naming-convention-and-file-formats-1" id="toc-download-content-file-naming-convention-and-file-formats-1" class="nav-link" data-scroll-target="#download-content-file-naming-convention-and-file-formats-1"><span class="header-section-number">6.3.2</span> Download content, file naming convention and file format(s)</a></li>
+  <li><a href="#projection-and-spatial-coverage-1" id="toc-projection-and-spatial-coverage-1" class="nav-link" data-scroll-target="#projection-and-spatial-coverage-1"><span class="header-section-number">6.3.3</span> Projection and spatial coverage</a></li>
+  <li><a href="#spatial-resolution-1" id="toc-spatial-resolution-1" class="nav-link" data-scroll-target="#spatial-resolution-1"><span class="header-section-number">6.3.4</span> Spatial resolution</a></li>
+  <li><a href="#temporal-information-1" id="toc-temporal-information-1" class="nav-link" data-scroll-target="#temporal-information-1"><span class="header-section-number">6.3.5</span> Temporal information</a></li>
+  <li><a href="#product-characteristics-1" id="toc-product-characteristics-1" class="nav-link" data-scroll-target="#product-characteristics-1"><span class="header-section-number">6.3.6</span> Product characteristics</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#interpretation-of-auxiliary-layers" id="toc-interpretation-of-auxiliary-layers" class="nav-link" data-scroll-target="#interpretation-of-auxiliary-layers"><span class="header-section-number">7</span> Interpretation of auxiliary layers</a>
+  <ul class="collapse">
+  <li><a href="#confidence-layers-imdcl-ibucl" id="toc-confidence-layers-imdcl-ibucl" class="nav-link" data-scroll-target="#confidence-layers-imdcl-ibucl"><span class="header-section-number">7.1</span> Confidence layers (IMDCL, IBUCL)</a></li>
+  <li><a href="#change-support-layers-imdcs-imccs-ibucs-sbucs-sbccs" id="toc-change-support-layers-imdcs-imccs-ibucs-sbucs-sbccs" class="nav-link" data-scroll-target="#change-support-layers-imdcs-imccs-ibucs-sbucs-sbccs"><span class="header-section-number">7.2</span> Change support layers (IMDCS, IMCCS, IBUCS, SBUCS, SBCCS)</a></li>
+  </ul></li>
+  <li><a href="#terms-of-use-and-product-technical-support" id="toc-terms-of-use-and-product-technical-support" class="nav-link" data-scroll-target="#terms-of-use-and-product-technical-support"><span class="header-section-number">8</span> Terms of use and product technical support</a>
+  <ul class="collapse">
+  <li><a href="#terms-of-use" id="toc-terms-of-use" class="nav-link" data-scroll-target="#terms-of-use"><span class="header-section-number">8.1</span> Terms of use</a></li>
+  <li><a href="#citation" id="toc-citation" class="nav-link" data-scroll-target="#citation"><span class="header-section-number">8.2</span> Citation</a></li>
+  <li><a href="#product-technical-support" id="toc-product-technical-support" class="nav-link" data-scroll-target="#product-technical-support"><span class="header-section-number">8.3</span> Product technical support</a></li>
+  </ul></li>
+  <li><a href="#list-of-abbreviations-acronyms" id="toc-list-of-abbreviations-acronyms" class="nav-link" data-scroll-target="#list-of-abbreviations-acronyms"><span class="header-section-number">9</span> List of abbreviations &amp; acronyms</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">10</span> References</a></li>
+  <li><a href="#annex-1---product-examples" id="toc-annex-1---product-examples" class="nav-link" data-scroll-target="#annex-1---product-examples"><span class="header-section-number">11</span> Annex 1 - Product examples</a>
+  <ul class="collapse">
+  <li><a href="#imperviousness-density-imd" id="toc-imperviousness-density-imd" class="nav-link" data-scroll-target="#imperviousness-density-imd"><span class="header-section-number">11.0.1</span> Imperviousness Density (IMD)</a></li>
+  <li><a href="#imperviousness-change-imdc" id="toc-imperviousness-change-imdc" class="nav-link" data-scroll-target="#imperviousness-change-imdc"><span class="header-section-number">11.0.2</span> Imperviousness Change (IMDC)</a></li>
+  <li><a href="#imperviousness-change-support-imdcs" id="toc-imperviousness-change-support-imdcs" class="nav-link" data-scroll-target="#imperviousness-change-support-imdcs"><span class="header-section-number">11.0.3</span> Imperviousness Change Support (IMDCS)</a></li>
+  <li><a href="#imperviousness-change-classified-imcc" id="toc-imperviousness-change-classified-imcc" class="nav-link" data-scroll-target="#imperviousness-change-classified-imcc"><span class="header-section-number">11.0.4</span> Imperviousness Change Classified (IMCC)</a></li>
+  <li><a href="#imperviousness-change-classified-support-layer-imccs" id="toc-imperviousness-change-classified-support-layer-imccs" class="nav-link" data-scroll-target="#imperviousness-change-classified-support-layer-imccs"><span class="header-section-number">11.0.5</span> Imperviousness Change Classified Support layer (IMCCS)</a></li>
+  <li><a href="#confidence-layer-for-imperviousness-density-imdcl" id="toc-confidence-layer-for-imperviousness-density-imdcl" class="nav-link" data-scroll-target="#confidence-layer-for-imperviousness-density-imdcl"><span class="header-section-number">11.0.6</span> Confidence Layer for Imperviousness Density (IMDCL)</a></li>
+  <li><a href="#impervious-built-up-ibu" id="toc-impervious-built-up-ibu" class="nav-link" data-scroll-target="#impervious-built-up-ibu"><span class="header-section-number">11.0.7</span> Impervious Built-Up (IBU)</a></li>
+  <li><a href="#confidence-layer-for-impervious-built-up-ibucl" id="toc-confidence-layer-for-impervious-built-up-ibucl" class="nav-link" data-scroll-target="#confidence-layer-for-impervious-built-up-ibucl"><span class="header-section-number">11.0.8</span> Confidence Layer for Impervious Built-Up (IBUCL)</a></li>
+  <li><a href="#share-of-built-up-sbu" id="toc-share-of-built-up-sbu" class="nav-link" data-scroll-target="#share-of-built-up-sbu"><span class="header-section-number">11.0.9</span> Share of Built-Up (SBU)</a></li>
+  <li><a href="#impervious-built-up-change-ibuc" id="toc-impervious-built-up-change-ibuc" class="nav-link" data-scroll-target="#impervious-built-up-change-ibuc"><span class="header-section-number">11.0.10</span> Impervious Built-Up Change (IBUC)</a></li>
+  <li><a href="#impervious-built-up-change-support-ibucs" id="toc-impervious-built-up-change-support-ibucs" class="nav-link" data-scroll-target="#impervious-built-up-change-support-ibucs"><span class="header-section-number">11.0.11</span> Impervious Built-Up Change Support (IBUCS)</a></li>
+  <li><a href="#share-of-built-up-change-classified-sbcc" id="toc-share-of-built-up-change-classified-sbcc" class="nav-link" data-scroll-target="#share-of-built-up-change-classified-sbcc"><span class="header-section-number">11.0.12</span> Share of Built-Up Change Classified (SBCC)</a></li>
+  <li><a href="#share-of-built-up-change-classified-support-layer-sbccs" id="toc-share-of-built-up-change-classified-support-layer-sbccs" class="nav-link" data-scroll-target="#share-of-built-up-change-classified-support-layer-sbccs"><span class="header-section-number">11.0.13</span> Share of Built-Up Change Classified Support layer (SBCCS)</a></li>
+  <li><a href="#share-of-built-up-change-sbuc" id="toc-share-of-built-up-change-sbuc" class="nav-link" data-scroll-target="#share-of-built-up-change-sbuc"><span class="header-section-number">11.0.14</span> Share of Built-Up Change (SBUC)</a></li>
+  <li><a href="#share-of-built-up-change-support-layer-sbucs" id="toc-share-of-built-up-change-support-layer-sbucs" class="nav-link" data-scroll-target="#share-of-built-up-change-support-layer-sbucs"><span class="header-section-number">11.0.15</span> Share of Built-Up Change Support layer (SBUCS)</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="High_Resolution_Layer_2021_PUM_v1.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Add Version to the title's metadata
+    //
+    // Skip when there's no version (e.g. document-type with version off) so we
+    // don't render an empty "Version" heading, and when the doc has no
+    // title-meta block at all (nothing to append to). Quarto renders an unset
+    // meta key as the placeholder "?meta:version", so treat that as empty too.
+    const raw = `1.0.0`.trim();
+    const version = raw.startsWith("?meta:") ? "" : raw;
+    const titleMetaEl = document.querySelector(".quarto-title-meta");
+    if (!version || !titleMetaEl) return;
+    const wrapperDiv = document.createElement("div");
+    wrapperDiv.innerHTML = `
+        <div class="quarto-title-meta-heading">Version</div>
+        <div class="quarto-title-meta-contents">
+          <p>1.0.0</p>
+        </div>
+      `;
+    titleMetaEl.appendChild(wrapperDiv);
+  });
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">High Resolution Layer Imperviousness 2021 - Product User Manual</h1>
+<p class="subtitle lead">Copernicus Land Monitoring Service</p>
+</div>
+
+<div>
+  <div class="description">
+    This Product User Manual provides a comprehensive non-technical overview of the High-Resolution Layer Imperviousness 2021 dataset delivered by the Copernicus Land Monitoring Service. It outlines product characteristics, spatial resolutions, nomenclature standards, and data access methods for pan-European monitoring of artificial land sealing and built-up structures. Designed for environmental analysts, spatial planners, and policy regulators, the document details practical application domains such as urban growth analysis, flood modeling, and climate change adaptation, alongside essential licensing conditions and technical support channels.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">March 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+<div>
+  <div class="keywords">
+    <div class="block-title">Keywords</div>
+    <p>High Resolution Layer, Imperviousness Density, Impervious Built-Up, soil sealing, land cover classification, Copernicus Land Monitoring Service, urban expansion, change detection, spatial resolution, cloud-optimized geotiff, European Environment Agency</p>
+  </div>
+</div>
+
+</header>
+
+
+<p><br>
+<strong>Contact:</strong></p>
+<div data-custom-style="LeftAlign">
+<p>European Environment Agency (EEA)<br>
+Kongens Nytorv 6<br>
+1050 Copenhagen K<br>
+Denmark<br>
+<a href="https://land.copernicus.eu/"><strong>https://land.copernicus.eu/</strong></a></p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ImageObject","caption":"Figure  1:  Overview  of  the  HRL  Imperviousness  2021  and  contained  layers","url":"High_Resolution_Layer_2021_PUM_v1-media/img-cd52ca353d2f617cc060fe0505a8fbd8.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Figure  2:  The  EEA  tiling  grid  overlaying  the  IMD  dataset  (10m)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-a010a437cccd4ef351c8e220aa2dfc16.jpeg","width":"427pt"},{"@type":"ImageObject","caption":"Figure  3:  The  Imperviousness  product  and  contained  layers","url":"High_Resolution_Layer_2021_PUM_v1-media/img-663ddae7d2b26bcc518556abcf984e94.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Figure  4:  The  Impervious  Built-Up  product  and  contained  layers","url":"High_Resolution_Layer_2021_PUM_v1-media/img-f4d3f151f2df15f6b082806d18aa0c9d.jpeg","width":"435pt"},{"@type":"ImageObject","caption":"Figure  5:  Example  of  a  technical  change  between  2018  and  2021","url":"High_Resolution_Layer_2021_PUM_v1-media/img-8964d8d9e5d118e04d82950e1af21638.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Figure  6:  Example  of  a  real  change  of  IMD  between  2018  and  2021","url":"High_Resolution_Layer_2021_PUM_v1-media/img-ddb40d09824949055c4a281940c9c12c.jpeg","width":"433pt"},{"@type":"ImageObject","caption":"Imperviousness  Density  (IMD)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-afbbfaa4f0919db0857de671025cb521.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Imperviousness  Change  (IMDC)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-e27c609e67010700f6255c05afad0d77.jpeg","width":"224pt"},{"@type":"ImageObject","caption":"Imperviousness  Change  Support  (IMDCS)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-b3d750635ffab37057caa945e33dc7e5.jpeg","width":"224pt"},{"@type":"ImageObject","caption":"Imperviousness  Change  Classified  (IMCC)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-5d430083fe94d06e2e7ec623db35902b.jpeg","width":"226pt"},{"@type":"ImageObject","caption":"Imperviousness  Change  Classified  Support  layer  (IMCCS)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-8f21da96e80f3edc96326e406ec0ee77.jpeg","width":"224pt"},{"@type":"ImageObject","caption":"Confidence  Layer  for  Imperviousness  Density  (IMDCL)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-9a1f8029dfb49d38f6fa2776c0079317.jpeg","width":"228pt"},{"@type":"ImageObject","caption":"Impervious  Built-Up  (IBU)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-ca136bf4871b00e90f346ee4a808bc5b.jpeg","width":"222pt"},{"@type":"ImageObject","caption":"Confidence  Layer  for  Impervious  Built-Up  (IBUCL)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-279dd073aa3ce0cee9d78633d97691fa.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Share  of  Built-Up  (SBU)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-382f50602547b9172631123ae85f54ed.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Impervious  Built-Up  Change  (IBUC)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-807b3e852ce2280e6c23d66e8a87f320.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Impervious  Built-Up  Change  Support  (IBUCS)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-67206cebeb095c34d1044f936921888d.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Share  of  Built-Up  Change  Classified  (SBCC)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-4e6dad0810ed4e99d8f0930d0afc16ad.jpeg","width":"222pt"},{"@type":"ImageObject","caption":"Share  of  Built-Up  Change  Classified  Support  layer  (SBCCS)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-1950727a2fd7e19f26bffcba2bf4a260.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Share  of  Built-Up  Change  (SBUC)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-a40204bab6498f85d3640c519a1fa970.jpeg","width":"223pt"},{"@type":"ImageObject","caption":"Share  of  Built-Up  Change  Support  layer  (SBUCS)","url":"High_Resolution_Layer_2021_PUM_v1-media/img-472511ad5692a4db1d45bf259d43b37f.jpeg","width":"223pt"}]}
+</script>
+<section id="executive-summary" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Executive Summary</h1>
+<p>Copernicus is the Earth Observation component of the European Union’s Space Programme. It offers space-based Earth observation and in situ (non-space) data as well as thematic data products. Copernicus data and products are freely and openly accessible to its users and six thematic Copernicus services (atmosphere monitoring, marine environment monitoring, land monitoring, climate change, emergency management and security) offer various operational thematic data products and services.</p>
+<p>The Copernicus Land Monitoring Service (CLMS) provides geographical information on land cover and its changes, land use, vegetation state, water cycle and earth surface energy variables to a broad range of users in Europe and across the world for various domains and applications. CLMS is jointly implemented by the European Environment Agency (EEA) and the European Commission’s Directorate-General Joint Research Centre (JRC).</p>
+<p>The High-Resolution Layer (HRL) Imperviousness is part of the pan-European CLMS portfolio that currently covers the EEA38+UK countries. It consists of two products: Imperviousness and Impervious Built-Up, along with their derived and supporting layers.</p>
+<p>All layers contained here are derived from high-resolution optical satellite image time series (Sentinel-2) via automatic image processing methods and provide dedicated information on Impervious and Built-Up surfaces during the reference year 2021 (i.e.&nbsp;status) and detected dynamics between 2018 and 2021 (i.e.&nbsp;change). The aim of these layers is to provide reliable status and updates on artificial sealing characteristics across Europe to facilitate environmental monitoring applications, regional and transnational analyses and, generally, to support decision-making that is based on spatial evidence.</p>
+<p>This Algorithm Theoretical Basis Document (ATBD) describes and justifies the algorithms used to generate the HRL Imperviousness 2021 by describing each element of the processing, allowing users to understand the details of the products.</p>
+</section>
+<section id="background-of-the-document" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Background of the document</h1>
+<section id="scope" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="scope"><span class="header-section-number">2.1</span> Scope</h2>
+<p>The Product User Manual (PUM) is designed to serve a broad audience of users who seek to understand and utilize the product effectively. It is intended primarily for end-users who require an overview of the product’s features, quality, and usage guidelines without needing deep technical expertise.</p>
+<p>The PUM provides essential information on product characteristics and concepts, intended usage and application areas, as well as other information relevant to the use of the products (e.g.&nbsp;lineage, terms of use, and available technical support). However, it is not intended as a technical document. Users in need of in-depth technical insights and the methodologies used for production, such as data scientists, developers, and researchers, are advised to consult the Algorithm Theoretical Basis Document (ATBD).</p>
+</section>
+<section id="content-and-structure" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="content-and-structure"><span class="header-section-number">2.2</span> Content and structure</h2>
+<p>The document is structured as follows:</p>
+<ul>
+<li>Chapter 3 summarizes the evolution of the product portfolio over time</li>
+<li>Chapter 4 recalls the user requirements</li>
+<li>Chapter 5 presents potential application areas and/or example use cases</li>
+<li>Chapter 6 presents the product description (product file naming convention and format(s), product content and characteristics)</li>
+<li>Chapter 7 provides information about terms of use as well as the technical product support</li>
+<li>Chapter 8 lists references to the cited literature</li>
+<li>Chapter 9 provides annexes</li>
+</ul>
+</section>
+</section>
+<section id="lineage" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Lineage</h1>
+<p>The evolution of the HRL Imperviousness reflects advancements in satellite technology, data processing, and environmental policy. Since its initial release in 2006 starting from lower-resolution imagery, it has transformed into a high-resolution, regularly updated product that provides critical insights into urban expansion, impervious surface dynamics, and their environmental impacts. It now serves as an essential resource for sustainable urban planning, monitoring of sealed areas and climate resilience efforts across Europe.</p>
+<p>Over the time, the key improvements included increased spatial resolution, integration of full Sentinel-2 image time series, introduction of Impervious Built-Up layers and advanced data processing techniques. This evolution is further elaborated in the following chapters.</p>
+<section id="initial-release-in-2006" class="level3" data-number="3.0.1">
+<h3 data-number="3.0.1" class="anchored" data-anchor-id="initial-release-in-2006"><span class="header-section-number">3.0.1</span> Initial Release in 2006</h3>
+<p>The first HRL Imperviousness (back then named: Soil Sealing) product was launched in 2006 with a focus on detecting impervious surfaces to support land cover and land use analyses across Europe, especially for the monitoring of urban expansion. Although a 20m-resolution intermediate layer was produced for the 2006 reference year, the first release was published with a spatial resolution of 100m. This decision stemmed from the fact that the available input satellite data (see Table 1) only allowed for lower accuracy mappings at 20m resolution.</p>
+<p>The product was limited in detail due to its lower resolution, providing a broad but pioneering overview of impervious surfaces across 38 EEA member and cooperating countries, i.e.&nbsp;27 EU Member States at the time, as well as Iceland, Liechtenstein, Norway, Switzerland, Türkiye and the Western Balkan countries at the time (Albania, Bosnia-Herzegovina, Croatia, Former Yugoslavian Republic of Macedonia, Montenegro and Serbia). The coverage was in line with the EU’s initial efforts to monitor urbanization and land cover changes to support regional policy goals as well as cooperation efforts within the European Environment Information and Observation Network (Eionet).</p>
+</section>
+<section id="product-update-2009---enhanced-methodology-and-expanded-coverage" class="level3" data-number="3.0.2">
+<h3 data-number="3.0.2" class="anchored" data-anchor-id="product-update-2009---enhanced-methodology-and-expanded-coverage"><span class="header-section-number">3.0.2</span> Product update 2009 - Enhanced Methodology and Expanded Coverage</h3>
+<p>The 2009 update introduced improvements in the methodology for detecting imperviousness, aiming to reduce errors and increase accuracy.</p>
+<p>This product update maintained the 100m resolution but applied enhanced classification techniques to better distinguish impervious surfaces from other land cover types. It also laid the groundwork for more detailed future releases by refining algorithms.</p>
+</section>
+<section id="product-update-2012" class="level3" data-number="3.0.3">
+<h3 data-number="3.0.3" class="anchored" data-anchor-id="product-update-2012"><span class="header-section-number">3.0.3</span> Product update 2012</h3>
+<p>The 2012 product update included primarily detailed change mapping, making it possible to track and quantify changes in impervious surfaces over time.</p>
+</section>
+<section id="product-update-2015---sentinel-data-integration-and-20-meter-update" class="level3" data-number="3.0.4">
+<h3 data-number="3.0.4" class="anchored" data-anchor-id="product-update-2015---sentinel-data-integration-and-20-meter-update"><span class="header-section-number">3.0.4</span> Product update 2015 - Sentinel Data Integration and 20-Meter Update</h3>
+<p>The 2015 update was the first to incorporate Sentinel-2 satellite imagery, which introduced a new era of higher spatial and radiometric detail as well as more frequent input imagery.</p>
+<p>The product maintained a 20-meter resolution, but the use of Sentinel-2 data improved consistency, reliability, and data continuity across the region. The 2015 update offered more refined change detection capabilities, supporting more detailed trend analysis in urban growth and impervious surface dynamics.</p>
+</section>
+<section id="product-update-2018---resolution-upgrade-with-full-eea38uk-coverage" class="level3" data-number="3.0.5">
+<h3 data-number="3.0.5" class="anchored" data-anchor-id="product-update-2018---resolution-upgrade-with-full-eea38uk-coverage"><span class="header-section-number">3.0.5</span> Product update 2018 - Resolution Upgrade with Full EEA38+UK Coverage</h3>
+<p>In 2018-update, a new thematic layer was introduced into the portfolio - the Impervious Built-up. It was developed to differentiate built-up areas (those with physical structures such as larger buildings) from other impervious surfaces (e.g., paved surfaces or roads).</p>
+<p>In 2018, the HRL Imperviousness product was upgraded to a 10-meter resolution for the first time due to the now full availability of Sentinel-2 time-series, enhancing detail and detection of smaller impervious features more accurately, such as narrow roads and scattered buildings. The product retained full EEA38+UK coverage, with high-resolution data available consistently across Europe, improving cross-border analysis capabilities.</p>
+</section>
+<section id="product-update-2021---continued-10-meter-resolution" class="level3" data-number="3.0.6">
+<h3 data-number="3.0.6" class="anchored" data-anchor-id="product-update-2021---continued-10-meter-resolution"><span class="header-section-number">3.0.6</span> Product update 2021 - Continued 10-Meter Resolution</h3>
+<p>The 2021 release continued at 10-meter resolution, further enhancing detail and enabling fine-scale environmental assessments. This product update also incorporated advanced machine learning techniques, further improving classification accuracy.</p>
+<div class="tbl-caption">
+<p>Table 1: Main parameters of historical and current products</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 36%">
+<col style="width: 34%">
+<col style="width: 19%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Ref. year</td>
+<td>Main input data source</td>
+<td>Temporal coverage of input data</td>
+<td>Product Res.</td>
+</tr>
+<tr class="even">
+<td>2006</td>
+<td>IRS-P6/Resourcesat-2 LISS-III, SPOT 5,</td>
+<td>Mono-/bi-temporal from</td>
+<td>20m/100m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Landsat-8</td>
+<td>2005 to 2007</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2009</td>
+<td>IRS-P6/Resourcesat-2 LISS-III, SPOT 5,</td>
+<td>Mono-/bi-temporal from</td>
+<td>20m/100m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Landsat-8</td>
+<td>2008 to 2010</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2012</td>
+<td>IRS-P6/Resourcesat-2 LISS-III, SPOT 5,</td>
+<td>Mono-/multi-temporal</td>
+<td>20m/100m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Landsat-8</td>
+<td>from 2011 to 2013</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2015</td>
+<td>IRS-P6/Resourcesat-2 LISS-III, SPOT 5,</td>
+<td>Mono-/multi-temporal</td>
+<td>20m/100m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Landsat-8, Sentinel 2</td>
+<td>from 2011 to 2013</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>2018</td>
+<td>Sentinel 2</td>
+<td>Multi temporal coverage</td>
+<td>10m/20m/100m</td>
+</tr>
+<tr class="odd">
+<td>2021</td>
+<td>Sentinel 2</td>
+<td>Multi temporal coverage</td>
+<td>10m/20m/100m</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="review-of-user-requirements" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Review of user requirements</h1>
+<p>The CLMS High Resolution Layers (HRLs) provide harmonized and consistent spatial information based on operational Earth observation data and can support a wide range of policies that address e.g.&nbsp;environment, climate, agriculture, regional development, transport or energy. In this context, frequently updated and reliable data about land cover, its characteristics and the dynamics across Europe and other spatial levels are often the basis for so-called geospatial indicators.</p>
+<p>Based on the European Commission’s Staff Working Document 2019, its underlying NextSpace 2018 Database, the ECoLaSS survey [1][2][3] as well as a continuous exchange with key users, the following general user requirements for HRLs and HRL Imperviousness, as well as the specific user requirements associated with the derivation of established geospatial indicators guide the production and evolution of HRL Imperviousness and its contained layers:</p>
+<section id="general-and-thematic-requirements" class="level3" data-number="4.0.1">
+<h3 data-number="4.0.1" class="anchored" data-anchor-id="general-and-thematic-requirements"><span class="header-section-number">4.0.1</span> General and Thematic Requirements</h3>
+<ul>
+<li><strong>Improved Frequency and Timeliness:</strong> HRLs should be updated more frequently and provided with better timeliness than currently available, ideally enhancing their utility for near-real-time monitoring.</li>
+<li><strong>EU-wide Continuity and Consistency:</strong> products should ensure continuity in EU coverage, maintaining thematic content and detail consistently across the EU. This uniformity helps with pan-European analysis and supports European policy needs.</li>
+<li><strong>Enhanced HRL Specifications:</strong> Clearer and more consistent specifications are required for HRL, ensuring that they meet accuracy standards and are delivered on time. This includes better accuracy assessments and transparent change detection methodologies.</li>
+<li><strong>High-Resolution for Urban and Spatial Planning:</strong> Large cities’ spatial planning requires a detailed understanding of land cover and land-use patterns at a high spatial resolution (suggested &lt;20m). This level of detail aids in ensuring good-quality living conditions by monitoring urban expansion, land-use changes, and spatial patterns.</li>
+<li><strong>Application in Urban Sprawl and Tourism Impact:</strong> Improved HRL imperviousness degree data is needed for areas with dispersed settlements. More detailed classes in imperviousness (e.g., distinguishing built-up areas, new driveways, parking spaces) would improve urban sprawl estimation and environmental impact monitoring. Tourism impact, particularly in heavily visited areas, is also a priority for tracking built-up area changes and vegetation impacts.</li>
+</ul>
+</section>
+<section id="specific-requirements-for-change-mapping" class="level3" data-number="4.0.2">
+<h3 data-number="4.0.2" class="anchored" data-anchor-id="specific-requirements-for-change-mapping"><span class="header-section-number">4.0.2</span> Specific Requirements for Change Mapping</h3>
+<ul>
+<li><strong>Meaningful Change Products:</strong> Change products must be meaningful, which implies a need for consistent change layers that accurately reflect real-world changes in land cover and land use.</li>
+<li><strong>Consistent Time-Series Data:</strong> Time-series data should be calibrated consistently, maintaining the same areal extents and methodologies over time. This consistency allows for effective comparisons across different time periods, enhancing the ability to track trends and changes accurately. For example, the relationship status (n0) + change (n0-1) = status (n1) should hold true across datasets.</li>
+<li><strong>Balanced Error Metrics:</strong> The datasets should exhibit a balance of omission and commission errors. In change detection, omission errors (missed changes) and commission errors (false changes) should be minimized and balanced, enhancing the reliability of detected changes.</li>
+</ul>
+</section>
+<section id="general-requirements-for-indicator-development" class="level3" data-number="4.0.3">
+<h3 data-number="4.0.3" class="anchored" data-anchor-id="general-requirements-for-indicator-development"><span class="header-section-number">4.0.3</span> General Requirements for Indicator Development</h3>
+<ul>
+<li><strong>Areal Statistics Applicability:</strong> Indicators should be designed with a focus on areal (or spatial) statistics, thereby emphasizing change mapping. This implies that the data should provide insights into geographic areas rather than point data, supporting comprehensive regional or spatial assessments.</li>
+<li><strong>Continuity and Timeliness:</strong> Data should be updated frequently, ideally available within one year after the end of the reference year. This ensures the indicators remain relevant for ongoing monitoring and decision-making processes.</li>
+<li><strong>Transparency:</strong> Full transparency in methodology, workflow, and documentation is required. Users need to understand how data is processed and validated, promoting reproducibility and trust in the indicators.</li>
+<li><strong>Accuracy and Reliability:</strong> High accuracy and reliability are critical, especially for datasets intended to support decision-making in environmental and spatial planning.</li>
+</ul>
+</section>
+<section id="indicator-facilitation-and-integration-with-other-data-sources" class="level3" data-number="4.0.4">
+<h3 data-number="4.0.4" class="anchored" data-anchor-id="indicator-facilitation-and-integration-with-other-data-sources"><span class="header-section-number">4.0.4</span> Indicator Facilitation and Integration with Other Data Sources</h3>
+<ul>
+<li><strong>Enhanced Land Take Indicators:</strong> Indicators for land take (e.g., conversion of natural land to built-up areas) should be refined. These indicators should also integrate with demographic and socio-economic data (e.g., land consumption rate relative to population growth) to provide a more comprehensive understanding of urbanization pressures.</li>
+<li><strong>Biodiversity and Sealed Surface Indicators:</strong> Indicators for biodiversity applications should focus on area-based statistics, especially those related to sealed surfaces (i.e., areas covered by impervious materials). These indicators help assess the impact of land sealing on ecosystems and biodiversity, crucial for biodiversity conservation efforts.</li>
+</ul>
+<p>It is the strength of the HRL products and HRL Imperviousness that a diverse range of requirements are considered for their implementation. Production continuously strives to ensure full compliance with user needs. As such, methodologies, accuracy and thematic extent are improved with every production.</p>
+</section>
+</section>
+<section id="product-application-areas-and-exemplary-use-cases" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Product application areas and exemplary use cases</h1>
+<p>HRL Imperviousness provides detailed information on a land cover that is often also indicative of a predominant land use and, as such, supporting various thematic analyses and applications. It offers a long and consistent time series that is updated every three years since 2006 and thus enabling the monitoring of land cover change. The product is particularly valuable for understanding the extent, spatial patterns, and dynamics of sealed surfaces, which are crucial for numerous domains.</p>
+<p>Artificially sealed surfaces, such as sealed urban areas and roads, impact natural processes and functions, including hydrological cycles, soil functions, habitats, and biodiversity. Soil sealing also affects urban climate. HRL Imperviousness indicates the spatial patterns and development of these sealed areas which are essential for urban planning, environmental monitoring, and policy support, helping to mitigate the adverse effects of land cover changes.</p>
+<section id="use-case-geospatial-indicators-for-european-policy-information" class="level3" data-number="5.0.1">
+<h3 data-number="5.0.1" class="anchored" data-anchor-id="use-case-geospatial-indicators-for-european-policy-information"><span class="header-section-number">5.0.1</span> Use case: Geospatial indicators for European policy information</h3>
+<p>Quality-controlled, Earth Observation-based data on built-up and sealed areas and their changes over time are crucial inputs for statistical applications and indicator frameworks supporting various environmental policies from national to global levels. These data are essential for reporting under frameworks such as the United Nations’s Sustainable Development Goals (UN SDGs).</p>
+<p>HRL Imperviousness supports SDG 11 (Sustainable Cities and Communities) by contributing to the European ‘Soil Sealing Index’ (SDG 11.3.1), which is based on HRL Imperviousness data [4].</p>
+<p>The EEA’s geospatial indicator ‘Imperviousness and imperviousness change’ provides harmonized and comparable data on the extent, degree, and trends of surface sealing across the EU, supporting spatial planning, environmental monitoring, and climate adaptation strategies. [5]</p>
+</section>
+<section id="use-case-geospatial-indicators-for-national-policy-information" class="level3" data-number="5.0.2">
+<h3 data-number="5.0.2" class="anchored" data-anchor-id="use-case-geospatial-indicators-for-national-policy-information"><span class="header-section-number">5.0.2</span> Use Case: Geospatial indicators for national policy information</h3>
+<p>EU Member States use and benefit from HRL Imperviousness to support national (and regional) indicators, specifically in countries where no or only outdated data is available.</p>
+<p>For example, in Austria, monitoring and managing land take requires a multifaceted approach, integrating data from diverse sectors such as agriculture, settlement development, traffic, mobility, and forestry. A central component of this approach is the use of datasets provided by HRL Imperviousness, which offers precise, high-resolution information on the extent and intensity of surface sealing. This data is crucial for Austria’s Soil Strategy for Austria [6] a national initiative aimed at minimizing land consumption by settlements and transportation infrastructure, as well as reducing soil sealing to preserve natural landscapes and arable land.</p>
+<p>The Imperviousness Density (IMD) data allows Austria to quantify and map out where land take is most intense and how quickly it is progressing. This insight is invaluable for identifying hotspots of urban sprawl, assessing infrastructure impacts, and setting measurable targets for reducing impervious surfaces. This use case illustrates how IMD can serve as a core dataset in a comprehensive land monitoring system, enabling policymakers to address land use changes with data-driven strategies and policies.</p>
+<p>Other countries could benefit from adopting comparable approaches, using IMD data alongside sector-specific datasets to develop targeted policies that balance urban development with ecological preservation. By applying high-resolution IMD data, countries can implement tailored soil protection measures, optimize land use, and foster sustainable urban planning practices that align with broader SDG goals.</p>
+</section>
+<section id="use-case-urban-flood-management" class="level3" data-number="5.0.3">
+<h3 data-number="5.0.3" class="anchored" data-anchor-id="use-case-urban-flood-management"><span class="header-section-number">5.0.3</span> Use case: Urban flood management</h3>
+<p>Predicting urban floods is crucial for authorities and emergency management as these events are often sudden, brief, and highly damaging. Flood modelling is a key tool for assessing flood extent, depth, duration, and frequency, supporting effective preparation and response.</p>
+<p>Urban flooding typically results from inadequate drainage relative to rainfall intensity, river overflows, rising groundwater, or coastal surges. Drainage depends on both man-made systems and natural soil absorption. Climate change is amplifying heavy rainfall events, and with urban populations in Europe projected to grow by 6.8% by 2050, flood risks are likely to intensify [7].</p>
+<p>Developing accurate, local-scale flood models is particularly challenging in cities, where dense impervious surfaces and high population densities increase flood susceptibility. Detailed understanding of these surfaces is essential for calculating runoff and modelling flood impacts accurately.</p>
+<p>In urban flood management, understanding Imperviousness Density (IMD) and Impervious Built-Up (IBU) datasets is critical as sealed areas significantly influence flood dynamics within urban environments. Find below a summary of how sealed areas influence key processes and how IMD and IBU data can contribute to flood management:</p>
+<ul>
+<li><p><strong>Reduced Infiltration and Higher/Faster Runoff:</strong> IMD provides data on the extent of impervious surfaces (e.g., roads, pavements, parking lots) within a given area. High IMD values indicate that a large portion of the surface is unable to absorb water, leading to reduced infiltration into the soil. As a result, areas with high IMD values experience faster and more intense surface runoff during rainfall events, contributing to a greater risk of flooding. Flood simulation models use IMD data to estimate how much rainfall converts into runoff, helping simulate both the volume and speed of water flow, which are critical for understanding flood dynamics in densely built urban zones.</p></li>
+<li><p><strong>Buildings as Blocking Features:</strong> IBU data provides information on the physical footprint of buildings, enabling flood models to account for buildings as obstacles in water flow pathways. Buildings act as barriers, altering the natural runoff paths and potentially creating water flow bottlenecks or redirection points. Knowing the specific location and density of buildings through IBU data is essential for accurately simulating water flow routes and understanding areas at higher risk of water accumulation. In flood-prone areas, buildings can exacerbate flood conditions by channelling water in unintended directions, which is vital for designing effective flood response strategies.</p></li>
+<li><p><strong>Susceptibility Monitoring and Simulation:</strong> Both IMD and IBU datasets are essential inputs for susceptibility analysis and flood simulations. High IMD levels correlate with greater flood susceptibility due to increased runoff, while IBU data helps identify specific locations where water could back up or create high-pressure areas due to buildings. Using these metrics allows urban planners and flood management authorities to pinpoint areas of high flood risk and prioritize those that may need infrastructural adjustments, such as adding permeable surfaces or enhancing drainage networks.</p></li>
+</ul>
+</section>
+<section id="use-case-biodiversity-and-ecosystems" class="level3" data-number="5.0.4">
+<h3 data-number="5.0.4" class="anchored" data-anchor-id="use-case-biodiversity-and-ecosystems"><span class="header-section-number">5.0.4</span> Use Case: Biodiversity and Ecosystems</h3>
+<p>The issue of land take, the process of converting natural land into urban or developed space, is a growing concern across Europe, particularly in relation to its impact on biodiversity and ecosystem services. As urban areas expand to accommodate increasing populations and economic growth, natural landscapes are increasingly fragmented, with critical habitats for wildlife and green spaces for human recreation being lost or isolated. This fragmentation disrupts the flow of ecosystem services, such as pollination, water filtration, and carbon sequestration, which are essential for both human and environmental health.</p>
+<p>In response to these challenges, European Union and national policies, including directives on Biodiversity and Habitats, have emphasized the need for maintaining ecological connectivity and minimizing the impact of land take on the environment. Strategies such as the EU Green Infrastructure Strategy, which aims to integrate natural systems into urban development, and the Alpine Convention, which focuses on preserving biodiversity in mountainous regions, call for more strategic planning to protect and enhance ecological corridors. These corridors serve as vital pathways that connect fragmented habitats, allowing for wildlife movement and preserving ecosystem functions across larger landscapes.</p>
+<p>Furthermore, the Natura 2000 network, Europe’s largest coordinated network of protected areas, plays a crucial role in safeguarding biodiversity. However, even within these protected sites, the effects of land take, urban sprawl, and infrastructure development can pose significant risks [8].</p>
+<p>In the context of Natura 2000 areas and addressing landscape fragmentation, the integration of IBU and IMD layers play an essential role in understanding the spatial dynamics of urbanization and its impact on ecological connectivity. Both IMD and IBU, provide essential information that allows urban planners, conservationists, and policymakers to more accurately assess how land take and infrastructure development affect biodiversity and the functionality of ecological corridors. Here’s how these datasets can be leveraged in this use case:</p>
+<ul>
+<li><p><strong>Assessing Landscape Fragmentation:</strong> IMD data helps identify the extent of impervious surfaces within a given area, such as roads, pavements, and buildings. High IMD values indicate areas where a significant portion of the land is covered by impermeable surfaces, which are major contributors to habitat fragmentation. By mapping IMD across regions, particularly in proximity to Natura 2000 areas, it is possible to assess how fragmented the surrounding landscape is and identify critical areas where natural habitats are being disrupted. IBU data is especially useful for highlighting specific infrastructures (e.g.&nbsp;urban developments or industrial zones) that encroach upon natural habitats. This data provides more granular insights into how built environments disrupt the flow of ecological corridors and the movement of wildlife. IBU helps to identify not only where urban development is occurring but also the specific structures that are contributing to the isolation of protected areas.</p></li>
+<li><p><strong>Identifying Critical Zones for Ecological Corridors:</strong> The identification of ecological corridors is one of the most effective ways to mitigate the impacts of fragmentation. IMD data can be used to map areas of increased sealing that pose the greatest threat to the establishment of functional ecological corridors. For example, an area with high IMD values near a Natura 2000 site may indicate a need for creating green infrastructure solutions, such as wildlife bridges, restored wetlands, permeable pavements, or green roofs, to reconnect fragmented habitats and facilitate wildlife movement. IBU data can further refine these assessments by identifying clusters of buildings or infrastructure that pose additional barriers to connectivity. For instance, transport networks like highways or railways can act as physical obstacles for wildlife migration. By analysing IBU in conjunction with IMD, planners can determine where these infrastructure elements intersect with potential ecological corridors and prioritize areas for mitigation or restoration efforts.</p></li>
+<li><p><strong>Monitoring and Managing Habitat Connectivity Over Time:</strong> IMD and IBU data can be used not only to identify current threats to habitat connectivity but also to monitor changes over time. Urbanization and infrastructure development are dynamic processes, and high-resolution spatial data allows for ongoing monitoring of how these affect the landscape. Being provided with regular updated IMD and IBU and corresponding change datasets, conservationists can assess whether urban expansion is increasing impervious surfaces and reducing connectivity in critical areas. This enables proactive management of ecological corridors, such as by proposing modifications to urban planning policies or implementing land-use restrictions to preserve or enhance connectivity. [9] For example, IMD data showing a significant increase in impervious surfaces around a Natura 2000 site could stimulate a re-evaluation of the area’s management plan, leading to the creation of new green corridors or the expansion of existing ones. Similarly, IBU data can help to track the growth of urban areas and the potential need for new mitigation measures.</p></li>
+<li><p><strong>Guiding Habitat Restoration and Mitigation Measures:</strong> When dealing with land take, IMD and IBU data are critical for identifying areas where habitat restoration efforts should be prioritized. If IMD data indicates a significant presence of impervious surfaces in an area, planners can target these regions for habitat restoration, focusing on the removal or reduction of impervious materials and introducing more permeable surfaces (e.g., green roofs, permeable pavements, or the restoration of wetlands). This process would not only reduce the area’s impermeability but also improve its suitability for biodiversity by enhancing soil infiltration, reducing runoff, and restoring local water cycles. IBU data helps planners identify locations where dense built-up environments obstruct wildlife movement. If a particular area with high IBU values cuts across an important habitat or corridor, strategies such as green bridges, wildlife tunnels, or overpasses can be designed to ensure species can safely cross urban barriers. The IBU dataset’s spatial precision allows for the identification of optimal locations for such interventions, ensuring that they are effective in reconnecting fragmented habitats.</p></li>
+</ul>
+</section>
+<section id="use-case-spatial-urban-planning-for-climate-change-adaptation" class="level3" data-number="5.0.5">
+<h3 data-number="5.0.5" class="anchored" data-anchor-id="use-case-spatial-urban-planning-for-climate-change-adaptation"><span class="header-section-number">5.0.5</span> Use Case: Spatial / Urban planning for climate change adaptation</h3>
+<p>Responding to global warming and adapting to climate change effects such as heat waves and droughts are key priorities in European and national Climate Change Adaptation strategies. [10] Regional and urban governments aim to prevent heat-related health issues and stress on both humans and animals through measures like establishing green and blue infrastructure. In this context, IMD and IBU can be a significant support to better understand and address the challenges imposed by climate change, particularly with combating the Urban Heat Island (UHI) effect and generally enhancing urban resilience. The following indicate the relevance of HRL Imperviousness for key processes in this use case:</p>
+<ul>
+<li><p><strong>Urban Heat Island Effect and Temperature Regulation:</strong> IMD data indicates the extent of impervious surfaces (such as concrete, asphalt, and other building materials) within an urban area. High IMD values are directly linked to the Urban Heat Island (UHI) effect because impervious surfaces absorb and retain heat, leading to higher land surface and near-surface temperatures, especially during heat waves. These surfaces contribute to increased daytime temperatures and slower night-time cooling. Flood and heat stress models use IMD data to identify areas with high heat retention, guiding the implementation of climate adaptation strategies such as increasing greenery or improving cooling infrastructure in areas with a high density of impervious surfaces.</p></li>
+<li><p><strong>Buildings and Heat Accumulation:</strong> IBU data provides insights into the physical layout and density of buildings within an urban area. Buildings, along with other impervious surfaces, can trap heat and block airflow, exacerbating the UHI effect. High IBU values indicate areas with a high potential of limited green space, reducing opportunities for natural cooling. Integrating IBU data into climate models helps identify heat-prone areas where interventions like urban greening (e.g., installing green roofs or creating green spaces) can significantly reduce local temperatures and improve urban climate resilience.</p></li>
+<li><p><strong>Identifying Vulnerable Areas and Adaptation Planning:</strong> The combination of IMD, IBU, and other environmental datasets, such as vegetation cover and water surfaces, is essential for identifying areas most susceptible to heat stress. Urban planners can use this information to prioritize areas for interventions like creating green corridors, increasing tree cover, and improving access to cooling spaces like ponds or canals, which can mitigate the impacts of heat waves and droughts. IMD and IBU data also helps pinpoint areas where infrastructure changes are needed to reduce heat vulnerability, contributing to more effective urban planning and climate change adaptation strategies.</p></li>
+</ul>
+</section>
+</section>
+<section id="product-description" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Product Description</h1>
+<p>The HRL Imperviousness comprises spatial datasets of entire Europe (i.e.&nbsp;38 EEA member and cooperating countries as well as the United Kingdom) that currently address artificial sealed and built-up land surfaces at spatial resolutions of 10m, 20m and 100m. This release of HRL Imperviousness is compliant with the established specifications of previous productions and updates, extends, and complements these with additional products for the reference year 2021. HRL Imperviousness is part of a Non-Vegetated Land Cover Characteristics (NVLCC) product suite that intends to offer dedicated products for the entire complex of non-vegetated surfaces. Currently, NVLCC offers the two main products contained by HRL Imperviousness that address major aspects of man-made sealed surfaces:</p>
+<ul>
+<li>the Imperviousness product including change and auxiliary layers, and</li>
+<li>the Impervious Built-Up product, which is a harmonized sub-class of Imperviousness, including change and auxiliary layers.</li>
+</ul>
+<p>HRL Imperviousness 2021 is generated using state-of-the-art automated image processing methods that are applied to systematically acquired, high-resolution satellite image time series from the Copernicus space segment (i.e.&nbsp;Sentinel-2). The products aim at providing a continental perspective and frequent updates on artificially sealed land cover characteristics (status and change). HRL Imperviousness focuses on impervious areas that are characterized by the substitution of the original (semi-) natural cover or water surface with an artificial, often impervious cover. These artificial surfaces are usually characterized by long cover duration, with serious implications for soil degradation, biodiversity, and flooding risk - among others. Other non-vegetated land covers, such as non-sealed artificial or bare surfaces of natural origin are currently not covered within HRL Imperviousness.</p>
+<p>Since 2018, HRL Imperviousness includes the Impervious Built-Up (IBU) product which is fully harmonized with the Imperviousness product and aligned with the EAGLE data model. Built-up areas are a sub-class of impervious areas and generally cover above-ground building constructions without the ‘flat’ impervious areas such as roads or parking lots. In contrast to the Imperviousness Density (IMD) product that is characterized by a continuous range of density values [1-100%], IBU is expressed as either built-up or non-built-up [0;1].</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-cd52ca353d2f617cc060fe0505a8fbd8.jpeg" class="img-fluid figure-img" style="width:433pt" alt="Product hierarchy tree diagram illustrating the structure of the High Resolution Layer (HRL) Imperviousness 2021 product suite. The suite branches into three main categories: Primary layers, Change layers, and Auxiliary layers. 1. Primary layers branch contains three components: - IMD Imperviousness Density - IBU Impervious Built-Up - SBU Share of Built-Up 2. Change layers branch contains five components: - IMDC Imperviousness Change - IMCC Imperviousness Change Classified - IBUC Impervious Built-Up Change - SBUC Share of Built-Up Change - SBCC Share of Built-Up Change Classified 3. Auxiliary layers branch contains eight components: - IMDCS Imperviousness Change Support layer - IMCCS Imperviousness Change Classified Support layer - IMDCL Confidence layer for IMD - IBUCS Impervious Built-Up Change Support layer - SBUCS Share of Built-Up Change Support layer - SBCCS Share of Built-Up Change Classified Support layer - IBUCL Confidence layer for IBU"></p>
+<figcaption>Figure 1: Overview of the HRL Imperviousness 2021 and contained layers</figcaption>
+</figure>
+</div>
+<section id="product-overview" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="product-overview"><span class="header-section-number">6.1</span> Product overview</h2>
+<p>All products and layers are provided in 100km tiles that are aligned with the EEA reference grid and Lambert Azimuthal Equal Area (LAEA, EPSG: 3035) projection as shown in Figure 3. The five contained French Oversea Territories (DOM; i.e.&nbsp;Martinique, Guadeloupe, French Guiana, Reunion Island, Mayotte) are provided in UTM projection with the layout of the respective territory. Each tile is available as raster file, i.e.&nbsp;Cloud-Optimized GeoTIFF (COG), and accompanied by a Persistent Auxiliary metadata (PAM) XML and an INSPIRE XML.</p>
+</section>
+<section id="imperviousness-product" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="imperviousness-product"><span class="header-section-number">6.2</span> Imperviousness product</h2>
+<p>The Imperviousness Density (IMD) comprises the product’s main layer and gives the mapped percentage of artificial sealing per pixel at 10m and 100m resolutions for the reference year 2021. The IMD 2021 is comparable and consistent with the previous IMD 2018 layer.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-a010a437cccd4ef351c8e220aa2dfc16.jpeg" class="img-fluid figure-img" style="width:427pt" alt="Geographic map displaying Imperviousness Density (IMD) from the Copernicus Land Monitoring Service High Resolution Layer (HRL) Natural and Semi-Natural Land Cover (NVLCC) product, reference year 2021 (S2021). The geographic extent covers the EEA38 area plus the United Kingdom, structured within a 100 km EEA reference grid. The legend indicates a continuous colour scale ranging from white and light grey (0% all non-impervious areas), through gradations of pink and red (1% to 50% impervious value), up to dark red (100% impervious value). A scale bar at the bottom right spans 0 to 2,000 km with a 1,000 km intermediate marker, alongside a north arrow. The spatial pattern shows high concentrations of impervious surfaces (darker red pixels) corresponding to major urban agglomerations, industrial centres, and transport networks distributed across the European continent, while rural, alpine, and northern taiga/tundra regions remain dominated by non-impervious areas (white/light grid cells)."></p>
+<figcaption>Figure 2: The EEA tiling grid overlaying the IMD dataset (10m)</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-663ddae7d2b26bcc518556abcf984e94.jpeg" class="img-fluid figure-img" style="width:433pt" alt="High Resolution Layer (HRL) Imperviousness 2021 product structure diagram organized into three main categories. The root entity is 'HRL Imperviousness 2021 Imperviousness product', which branches into three distinct groups: Primary layers, Change layers, and Auxiliary layers. 1. Primary layers category contains one component: IMD Imperviousness Density. 2. Change layers category contains two components: IMDC Imperviousness Change and IMCC Imperviousness Change Classified. 3. Auxiliary layers category contains three components: IMDCS Imperviousness Change Support layer, IMCCS Imperviousness Change Classified Support layer, and IMDCL Confidence layer for IMD."></p>
+<figcaption>Figure 3: The Imperviousness product and contained layers</figcaption>
+</figure>
+</div>
+<p>Impervious surfaces are considered here respect to their impermeability by water from above and are mapped from an Earth observation approach. Therefore, the concept followed, i.e.&nbsp;the surfaces and thematic elements considered, clearly relate to the extent and detectability of such properties and features “from above”. For instance, the concept considers larger solar parks and permanent greenhouses as sealed, whereas certain soil functionalities could still be maintained for such areas (e.g.&nbsp;grass and crops could grow underneath). Table 2 and Table 3 show the elements that are in-/excluded for the mapping of IMD and attempts to link these to the EAGLE nomenclature [11].</p>
+<div class="tbl-caption">
+<p>Table 2: Elements to be included in the Imperviousness Density (IMD) and derived layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 54%">
+<col style="width: 45%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Included elements</td>
+<td>Corresponding EAGLE codes</td>
+</tr>
+<tr class="even">
+<td>Housing areas (even with scattered houses)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-5_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Built-up traffic areas (airports, harbours, railway yards)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="odd">
+<td>Non-built-up, sealed traffic areas (airport runways, non-built-up harbour areas, railway</td>
+<td>LCC-1_1_1_3</td>
+</tr>
+<tr class="even">
+<td>yards, parking lots)</td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="odd">
+<td>Sealed roads</td>
+<td>LCC-1_1_1_3</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-4_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Railway tracks associated with other impervious surfaces (i.e. inside built-up areas)</td>
+<td>LCC-1_1_2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="even">
+<td>Industrial, commercial areas, factories, energy production and distribution facilities</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-3</td>
+</tr>
+<tr class="even">
+<td>Non-built-up sealed surfaces, which are part of categories, such as e.g. allotment</td>
+<td>LCC-1_1_1_1_2</td>
+</tr>
+<tr class="odd">
+<td>gardens, cemeteries, sport and recreation areas, camp sites, excluding green areas</td>
+<td>LUA-3</td>
+</tr>
+<tr class="even">
+<td>associated with them</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Artificial grass-covered sport pitches</td>
+<td>LCC-1_1_2_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-3_4_3</td>
+</tr>
+<tr class="odd">
+<td>Construction sites with discernible evolving built-up structures</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-6_1</td>
+</tr>
+<tr class="odd">
+<td>Single (farm) houses (where possible to identify from satellite imagery)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="odd">
+<td>Paved borders of water edges</td>
+<td>LCC-1_1_1_3</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="odd">
+<td>Permanent greenhouses covered through the year (including foil tunnels)</td>
+<td>LCC-1_1_1_1_2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="odd">
+<td>Solar panel parks</td>
+<td>LCC-1_1_1_2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-2_2_4_2</td>
+</tr>
+<tr class="odd">
+<td>Green roofs</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LCH-1_5_7</td>
+</tr>
+</tbody>
+</table>
+<div class="tbl-caption">
+<p>Table 3: Elements to be excluded from the Imperviousness Density (IMD) and derived layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 54%">
+<col style="width: 45%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Excluded elements</td>
+<td>Corresponding EAGLE codes</td>
+</tr>
+<tr class="even">
+<td>Railway tracks not associated with other impervious surfaces (i.e. outside built-up areas)</td>
+<td>LCC-1_1_2_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="even">
+<td>Construction sites without discernible evolving built-up structures</td>
+<td>LCC: LCC-1_1_1_3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-6_1</td>
+</tr>
+<tr class="even">
+<td>Non-permanent greenhouses (temporal plastic coverage)</td>
+<td>LCC-1_1_1_1_2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="even">
+<td>Mines, quarries, peat extraction areas</td>
+<td>LCC-1_1_2_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-1_3</td>
+</tr>
+<tr class="even">
+<td>Sand, sand pits</td>
+<td>LCC-1_2_2_1_3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-6_3</td>
+</tr>
+</tbody>
+</table>
+<section id="imperviousness-change-layers" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="imperviousness-change-layers"><span class="header-section-number">6.2.1</span> Imperviousness Change layers</h3>
+<p>Imperviousness change layers for the reference period 2018-2021 include the Imperviousness Change (IMDC), the Imperviousness Change Classified (IMCC), the Imperviousness Change Support (IMDCS) and the Imperviousness Change Classified Support (IMCCS) in 20m resolution. The change layers depict imperviousness changes between the reference years on a continuous range -100% to +100% as well as thematically classified (new/loss of sealed cover, in-/decreased imperviousness density, unchanged areas). All layers are provided at 20m and 100m resolution to ensure consistency with the previous time series.</p>
+<p>IMDCS and IMCCS provide decreased and increased imperviousness density between the reference years 2018 and 2021 due to technical change (as opposed to real change given by IMDC and IMCC). Technical change results from methodological advancements between the previous and the status layer, such as the transition from a Random Forest classifier to a Convolutional Neural Network (U-Net architecture), which allows for more accurate spatial pattern recognition. Additionally, the training data has been enhanced by incorporating information from the CLCplus Backbone 2018, which provides a more robust foundation for model calibration and improves classification consistency across diverse landscapes. The differentiation between technical and real change is done with an interim change-indication layer, which describes the probability of change occurrence on a continuous scale. In brief, the pixel values outlined by this interim change-indication layer indicate the amount real change between 2018 and 2021. Please refer to Chapter 7.2 for interpretation and to the ATBD for technical details of the change support layers.</p>
+<p>To obtain meaningful change results at 20m level, the coarser resolution of 20m for both time periods is used for the change layers. Therefore, the IMD 2021 product will be aggregated from 10m spatial resolution to 20m in a first step to an intermediate aggregated 20m status layer. This aggregated layer is then combined with an independently derived change indicator, also at 20 m resolution and filtered to reduce noise, to distinguish between technical and real changes (See ATBD, chapter 4.5.1 - Generation of continuous change layers). The derived continuous change layer (IMDC) is finally converted into the classified change layer (IMCC). For this purpose, the continuous change values are thematically aggregated into the categorical classes and to the rulesets given in Table 4.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 59%">
+<col style="width: 40%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Dump sites</td>
+<td>LCC-1_1_2_2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-4_3_3_1</td>
+</tr>
+<tr class="odd">
+<td>Natural, artificial, and cultivated vegetated areas</td>
+<td>LCC-2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-6_3</td>
+</tr>
+<tr class="odd">
+<td>Unvegetated or sparsely vegetated areas</td>
+<td>LCC-1_2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-6_3</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Unvegetated agricultural fields, arable land</td>
+<td>LCC-1_2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Vineyards, fruit plantations</td>
+<td>LCC-2_1</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Grass surfaces used for sports of any kind</td>
+<td>LCC-2_2_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-3_4_3</td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Glaciers, snow, water</td>
+<td>LCC-3</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>LUA-6_3</td>
+</tr>
+</tbody>
+</table>
+<div class="tbl-caption">
+<p>Table 4: Rule base to create the Imperviousness Change Classified (IMCC), Impervious Built-Up Change (IBUC) and Share of Built-Bp Change Classified (SBCC) layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 15%">
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #0055a5">Code</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #0055a5">Class name</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #0055a5">IMCC</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #0055a5">IBUC</th>
+<th data-quarto-table-cell-role="th" style="font-weight: bold; color: #0055a5">SBCC</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td rowspan="2">0</td>
+<td rowspan="2">Unchanged areas</td>
+<td>Unchanged non-impervious areas</td>
+<td>Unchanged non-built-up areas</td>
+<td>Unchanged non-built-up areas</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) = 0, IMD(n) = 0</td>
+<td>IBU(n-1) = 0, IBU(n) = 0</td>
+<td>SBU(n-1) = 0, SBU(n) = 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">1</td>
+<td rowspan="2">New cover</td>
+<td>Increased imperviousness density, no imperviousness at first reference date</td>
+<td>Increased built-up density, no built-up at first reference date</td>
+<td>Increased built-up density, no share of built-up at first reference date</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) = 0, IMD(n) &gt; 0</td>
+<td>IBU(n-1) = 0, IBU(n) &gt; 0</td>
+<td>SBU(n-1) = 0, SBU(n) &gt; 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">2</td>
+<td rowspan="2">Loss of cover</td>
+<td>Decreasing imperviousness density, no imperviousness at second reference date</td>
+<td>Decreased built-up density, no built-up at second reference date</td>
+<td>Decreased built-up density, no share of built-up at second reference date</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) = 0</td>
+<td>IBU(n-1) &gt; 0, IBU(n) = 0</td>
+<td>SBU(n-1) &gt; 0, SBU(n) = 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">10</td>
+<td rowspan="2">Unchanged cover</td>
+<td>Unchanged impervious areas, imperviousness &gt; 0 at both reference dates</td>
+<td>Unchanged built-up area, built-up &gt; 0 at both reference dates</td>
+<td>Unchanged built-up areas, share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">11</td>
+<td rowspan="2">Increased cover</td>
+<td>Increased imperviousness density, imperviousness &gt; 0 at both reference dates</td>
+<td>Increased built-up density, built-up &gt; 0 at both reference dates</td>
+<td>Increased share of built-up share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &gt; IMD(n-1)</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &gt; IBU(n-1)</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &gt; SBU(n-1)</td>
+</tr>
+<tr class="odd">
+<td rowspan="2">12</td>
+<td rowspan="2">Decreased cover</td>
+<td>Decreased imperviousness density, imperviousness &gt; 0 at both reference dates</td>
+<td>Decreased built-up density, built-up &gt; 0 at both reference dates</td>
+<td>Decreased share of built-up, share of built-up &gt; 0 at both reference dates</td>
+</tr>
+<tr class="even">
+<td>IMD(n-1) &gt; 0, IMD(n) &gt; 0 &amp; IMD(n) &lt; IMD(n-1)</td>
+<td>IBU(n-1) &gt; 0, IBU(n) &gt; 0 &amp; IBU(n) &lt; IBU(n-1)</td>
+<td>SBU(n-1) &gt; 0, SBU(n) &gt; 0 &amp; SBU(n) &lt; SBU(n-1)</td>
+</tr>
+<tr class="odd">
+<td>255</td>
+<td>Outside area</td>
+<td colspan="3"></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="download-content-file-naming-convention-and-file-formats" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="download-content-file-naming-convention-and-file-formats"><span class="header-section-number">6.2.2</span> Download content, file naming convention and file format(s)</h3>
+<div class="tbl-caption">
+<p>Table 5: Download content, file naming convention and file format(s) for Imperviousness Density layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 11%">
+<col style="width: 27%">
+<col style="width: 21%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Name of layer</th>
+<th data-quarto-table-cell-role="th">Acronym</th>
+<th data-quarto-table-cell-role="th">Abbreviation</th>
+<th data-quarto-table-cell-role="th">Delivery format</th>
+<th data-quarto-table-cell-role="th">Metadata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td>IMD_S2021_R10m</td>
+<td rowspan="8">Tiles of Cloud-Optimized GeoTIFF aligned with the 100km LAEA grid and with embedded colormaps</td>
+<td rowspan="8">XML metadata files according to INSPIRE metadata standards and GDAL-style Permanent Auxiliary Metadata (PAM)\*.aux.xml including statistics and Raster Attribute Table</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td>IMD_S2021_R100m</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td>IMDC_C2018-2021_R20m</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td>IMDC_C2018-2021_R100m</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Classified</td>
+<td>IMCC</td>
+<td>IMCC_C2018-2021_R20m</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+<td>IMDCS_C2018-2021_R20m</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+<td>IMDCS_ 2018-2021_R100m</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Classified Support layer</td>
+<td>IMCCS</td>
+<td>IMCCS_ 2018-2021_R20m</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 12%">
+<col style="width: 25%">
+<col style="width: 16%">
+<col style="width: 14%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td><strong>Name of layer</strong></td>
+<td><strong>Acronym</strong></td>
+<td><strong>Abbreviation</strong></td>
+<td><strong>Delivery format</strong></td>
+<td><strong>Metadata</strong></td>
+</tr>
+<tr class="even">
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+<td>IMDCL_S2021_R10m</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="projection-and-spatial-coverage" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="projection-and-spatial-coverage"><span class="header-section-number">6.2.3</span> Projection and spatial coverage</h3>
+<div class="tbl-caption">
+<p>Table 6: Projection and spatial coverage for Imperviousness layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 34%">
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 25%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Name of layer</td>
+<td>Acrony</td>
+<td>Spatial</td>
+<td>Coordinate reference</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>m</td>
+<td>coverage</td>
+<td>system</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Classified Imperviousness Change Support layer Imperviousness Change Classified Support layer</td>
+<td>IMCC IMDCS IMCCS</td>
+<td>6.002.167 km² (covering the full EEA38+UK)</td>
+<td>European ETRS89 LAEA projection / for French DOMs WGS84 and the respective UTM zone</td>
+</tr>
+<tr class="even">
+<td>Confidence layer for Imperviousness Density</td>
+<td>IMDCL</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(10m)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spatial-resolution" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="spatial-resolution"><span class="header-section-number">6.2.4</span> Spatial resolution</h3>
+<p>Table 7: Spatial resolution for Imperviousness layers</p>
+<div class="tbl-caption">
+<p>Table 7: Spatial resolution for Imperviousness layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 61%">
+<col style="width: 20%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of layer</th>
+<th>Acronym</th>
+<th>Pixel size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td>10m</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>IMD</td>
+<td>100m</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td>20m</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>IMDC</td>
+<td>100m</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Classified</td>
+<td>IMCC</td>
+<td>20m</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+<td>20m</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>IMDCS</td>
+<td>100m</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Classified Support layer</td>
+<td>IMCCS</td>
+<td>20m</td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+<td>10m</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="temporal-information" class="level3" data-number="6.2.5">
+<h3 data-number="6.2.5" class="anchored" data-anchor-id="temporal-information"><span class="header-section-number">6.2.5</span> Temporal information</h3>
+<p>Table 8: Temporal information for Imperviousness layers</p>
+<div class="tbl-caption">
+<p>Table 8: Temporal information for Imperviousness layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 17%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of layer</th>
+<th>Acronym</th>
+<th>Reference year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td>2021</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td>2018-2021</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Classified</td>
+<td>IMCC</td>
+<td>2018-2021</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+<td>2018-2021</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Classified Support layer</td>
+<td>IMCCS</td>
+<td>2018-2021</td>
+</tr>
+<tr class="even">
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+<td>2021</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="product-characteristics" class="level3" data-number="6.2.6">
+<h3 data-number="6.2.6" class="anchored" data-anchor-id="product-characteristics"><span class="header-section-number">6.2.6</span> Product characteristics</h3>
+<p>Table 9: Characteristics of Imperviousness layers</p>
+<div class="tbl-caption">
+<p>Table 9: Characteristics of Imperviousness layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 11%">
+<col style="width: 26%">
+<col style="width: 25%">
+<col style="width: 16%">
+</colgroup>
+<tbody>
+<tr class="odd" style="background-color:#1f4e78;color:#ffffff">
+<td><strong>Name of layer</strong></td>
+<td><strong>Acronym</strong></td>
+<td><strong>Classified feature</strong></td>
+<td><strong>Class coding</strong></td>
+<td><strong>Target Accuracy</strong></td>
+</tr>
+<tr class="even">
+<td>Imperviousness Density</td>
+<td>IMD</td>
+<td>Degree of imperviousness density 1-100%</td>
+<td>0: All non-impervious areas<br>
+1-100: 1-100% imperviousness<br>
+255: Outside area</td>
+<td>90% user's accuracy<br>
+90% producer's accuracy</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change</td>
+<td>IMDC</td>
+<td>Degree of imperviousness change (decrease of degree of imperviousness: 0 to 99%, increase of degree of imperviousness: 101-200%)</td>
+<td>0 to 99: 0-100% imperviousness decrease<br>
+100: Unchanged impervious areas<br>
+101-200: 0-100% imperviousness increase<br>
+201: Unchanged non-impervious areas<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Classified</td>
+<td>IMCC</td>
+<td>Degree of imperviousness classified change (i.e. new/removal of imperviousness density, increased/decreased imperviousness density)</td>
+<td>0: Unchanged non-impervious areas<br>
+1: New cover<br>
+2: Loss of cover<br>
+10: Unchanged impervious areas<br>
+11: Increased imperviousness density<br>
+12: Decreased imperviousness density<br>
+255: Outside area</td>
+<td>90% user's accuracy<br>
+90% producer's accuracy</td>
+</tr>
+<tr class="odd">
+<td>Imperviousness Change Support layer</td>
+<td>IMDCS</td>
+<td>Shows decreased and increased imperviousness density due to technical change (as opposed to real change)</td>
+<td>0 to 99: 0-100% imperviousness decrease<br>
+100: Unchanged impervious areas<br>
+101-200: 0-100% imperviousness increase<br>
+201: Unchanged non-impervious areas<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>Imperviousness Change Classified Support layer</td>
+<td>IMCCS</td>
+<td>Shows classified degree of imperviousness change due to technical change (as opposed to real change)</td>
+<td>0: Unchanged non-impervious areas<br>
+1: New cover<br>
+2: Loss of cover<br>
+10: Unchanged impervious areas<br>
+11: Increased imperviousness density<br>
+12: Decreased imperviousness density<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Imperviousness Density (10m)</td>
+<td>IMDCL</td>
+<td>Measure of confidence for Imperviousness Density (10m)</td>
+<td>0-100: 0-100% confidence<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="impervious-built-up-product" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="impervious-built-up-product"><span class="header-section-number">6.3</span> Impervious Built-Up product</h2>
+<p>The Impervious Built-up (IBU) layers as well as their aggregated Share of Built-up (SBU) layers were first included in the production of 2018 and hence change layers are introduced with the current 2021 reference year. All layers are fully harmonized with the Imperviousness product-meaning that they are conceptually and spatially a sub-class of Imperviousness.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-f4d3f151f2df15f6b082806d18aa0c9d.jpeg" class="img-fluid figure-img" style="width:435pt" alt="Product structure diagram for the High Resolution Layer Imperviousness 2021 Impervious Built-Up product, organized into three main categories of spatial data layers: Primary layers, Change layers, and Auxiliary layers. 1. Primary layers branch into: (a) IBU Impervious Built-Up, and (b) SBU Share of Built-Up. 2. Change layers branch into: (a) IBUC Impervious Built-Up Change, (b) SBUC Share of Built-Up Change, and (c) SBCC Share of Built-Up Change Classified. 3. Auxiliary layers branch into: (a) IBUCS Impervious Built-Up Change Support layer, (b) SBUCS Share of Built-Up Change Support layer, (c) SBCCS Share of Built-Up Change Classified Support layer, and (d) IBUCL Confidence layer for IBU."></p>
+<figcaption>Figure 4: The Impervious Built-Up product and contained layers</figcaption>
+</figure>
+</div>
+<p>The IBU maps built-up areas at high-resolution across Europe. It distinguishes between built-up (impervious) and natural (permeable) surfaces, accurately reflecting the extent of human development. IBU visualizes built-up patterns and urban sprawl, offering valuable insights into the distribution and intensity of human-modified landscapes across the region. The detailed summary of which elements are considered as built-up, and which not, can be found in the Table 10 and Table 11 together with their corresponding EAGLE nomenclature codes [11].</p>
+<div class="tbl-caption">
+<p>Table 10: Elements to be included in the Impervious Built-up (IBU) layer and derived layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 52%">
+<col style="width: 47%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Included elements</td>
+<td>Corresponding EAGLE codes</td>
+</tr>
+<tr class="even">
+<td>Housing areas (even with scattered houses)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-5_1</td>
+</tr>
+<tr class="even">
+<td>Built-up traffic areas (airports, harbours, railway yards)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-4_1</td>
+</tr>
+<tr class="even">
+<td>Industrial, commercial areas, factories, energy production and distribution facilities</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-3</td>
+</tr>
+<tr class="even">
+<td>Construction sites with discernible evolving built-up structures</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-6_1</td>
+</tr>
+<tr class="even">
+<td>Single (farm) houses (where possible to identify from satellite imagery)</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="even">
+<td>Permanent greenhouses covered through the year (including foil tunnels)</td>
+<td>LCC-1_1_1_1_2</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LUA-1_1_2</td>
+</tr>
+<tr class="even">
+<td>Green roofs</td>
+<td>LCC-1_1_1_1_1</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>LCH-1_5_7</td>
+</tr>
+</tbody>
+</table>
+<div class="tbl-caption">
+<p>Table 11: Elements to be excluded from the Impervious Built-up (IBU) layer and derived layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 64%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Excluded elements</th>
+<th>Corresponding EAGLE codes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Non-built-up traffic areas (e.g.&nbsp;airport runways, non-built-up harbor areas, rail yards, open parking lots)</td>
+<td>LCC-1_1_1_3<br>LUA-4_1</td>
+</tr>
+<tr class="even">
+<td>Railway tracks associated with other impervious surfaces (i.e.&nbsp;inside built-up areas)</td>
+<td>LCC-1_1_2<br>LUA-4_1</td>
+</tr>
+<tr class="odd">
+<td>Non-built-up (sealed or unsealed) surfaces associated with diverse and often small-scale thematic elements, e.g.&nbsp;allotment gardens, sport and recreation areas, camp sites or similar</td>
+<td>LCC-1_1_2_1<br>LUA-3_4</td>
+</tr>
+<tr class="even">
+<td>Artificial grass-covered sport pitches</td>
+<td>LCC-1_1_2_1<br>LUA-3_4_3</td>
+</tr>
+<tr class="odd">
+<td>Paved borders of water edges</td>
+<td>LCC-1_1_1_3<br>LUA-4_1</td>
+</tr>
+<tr class="even">
+<td>Solar panel parks</td>
+<td>LCC-1_1_1_2<br>LUA-2_2_4_2</td>
+</tr>
+</tbody>
+</table>
+<section id="impervious-built-up-change-layers" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="impervious-built-up-change-layers"><span class="header-section-number">6.3.1</span> Impervious Built-up Change layers</h3>
+<p>The Impervious Built-up change (IBUC) layer in 20m resolution as well as a layer indicating the changes of the Share of Built-Up (SBU) in 100m resolution are provided for the first time, indicating increases and decreases of built-up (and share of built-up) as well as stable (unchanged) built-up and non-built-up area.</p>
+<p>The IBUC including the Impervious Built-Up Change Support (IBUCS) are also produced in 20m resolution. Therefore, firstly the IBU 10m is aggregated to 20m resolution by using a touching rule, i.e., every pixel containing at least one 10m IBU pixel is classified as built-up in the 20m aggregated layer. This rule is in line with the definition of the IBU described in the 2018 key technical specification document. After aggregation, the IBUC is created in a similar manner as the IMCC with the difference that no increase/decrease classes are provided due to the binary inputs (i.e.&nbsp;IBU 2018 and IBU 2021). The distinction of “real changes” vs.&nbsp;“technical changes” requires an additional source of information that enables the detection of changes between 2018 and 2021 from the underlying satellite-based image time series. The integration applied here uses the Root Mean Squared Deviation (RMSD) which is calculated from the parametrized Normalized Difference Vegetation Index (NDVI) time series of both involved years. If RMSD exceeds a certain threshold, the corresponding pixels are marked as change candidates and are further analysed using both status layers (see ATBD, 4.2.5 - Intermediate layer: Change mask (CHM)). Only if a pixel has both, a classification change between 2018 and 2021 (i.e.&nbsp;non-built-up to built-up or vice versa) and a high RMSD in the NDVI signal, it is considered a “real change”. For the Share of Built-Up Change, two layers are provided: a Share Built-Up Change Classified (SBCC) and a Share of Built-Up Continuous (SBUC) also including the accompanying change support layers (SBCCS, SBUCS).</p>
+</section>
+<section id="download-content-file-naming-convention-and-file-formats-1" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="download-content-file-naming-convention-and-file-formats-1"><span class="header-section-number">6.3.2</span> Download content, file naming convention and file format(s)</h3>
+<div class="tbl-caption">
+<p>Table 12: Download content, file naming convention and file format(s) for Impervious Built-Up layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 11%">
+<col style="width: 26%">
+<col style="width: 23%">
+<col style="width: 22%">
+</colgroup>
+<tbody>
+<tr class="odd" style="background-color:#1f4e78;color:#ffffff">
+<td><strong>Name of layer</strong></td>
+<td><strong>Acronym</strong></td>
+<td><strong>Abbreviation</strong></td>
+<td><strong>Delivery format</strong></td>
+<td><strong>Metadata</strong></td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td>IBU_S2021_R10m</td>
+<td rowspan="2">Tiles of Cloud-Optimized</td>
+<td rowspan="2">XML metadata files according to</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td>SBU_S2021_R100m</td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td>IBUC_C2018-2021_R20m</td>
+<td>GeoTIFF aligned</td>
+<td>INSPIRE</td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+<td>IBUCS_C2018- 2021_R20m</td>
+<td>with the 100km LAEA grid and with embedded</td>
+<td>metadata standards and GDAL-style</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+<td>SBUC_C2018-</td>
+<td>colormaps</td>
+<td>Permanent</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td>2021_R100m</td>
+<td></td>
+<td>Auxiliary</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+<td>SBUCS_C2018- 2021_R100m</td>
+<td></td>
+<td>Metadata (PAM)\*.aux.xml including</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change</td>
+<td>SBCC</td>
+<td>SBCC_C2018-</td>
+<td></td>
+<td>statistics and</td>
+</tr>
+<tr class="even">
+<td>Classified</td>
+<td></td>
+<td>2021_R100m</td>
+<td></td>
+<td>Raster Attribute</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change</td>
+<td>SBCCS</td>
+<td>SBCCS_C2018-</td>
+<td></td>
+<td>Table</td>
+</tr>
+<tr class="even">
+<td>Classified Support layer</td>
+<td></td>
+<td>2021_R100m</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for</td>
+<td>IBUCL</td>
+<td>IBUCL_S2021_R10m</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up (10m)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="projection-and-spatial-coverage-1" class="level3" data-number="6.3.3">
+<h3 data-number="6.3.3" class="anchored" data-anchor-id="projection-and-spatial-coverage-1"><span class="header-section-number">6.3.3</span> Projection and spatial coverage</h3>
+<div class="tbl-caption">
+<p>Table 13: Projection and spatial coverage for Impervious Built-Up layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 17%">
+<col style="width: 25%">
+<col style="width: 28%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Name of layer</td>
+<td>Acrony</td>
+<td>Spatial</td>
+<td>Coordinate reference</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>m</td>
+<td>coverage</td>
+<td>system</td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up Change Support layer Share of Built-Up Change Share of Built-Up Change Support layer</td>
+<td>IBUCS SBUC SBUCS</td>
+<td>6.002.167 km² (covering the full EEA38+UK)</td>
+<td>European ETRS89 LAEA projection / for French DOMs WGS84 and the respective UTM zone</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change Classified</td>
+<td>SBCC</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>SBCCS</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+<td>IBUCL</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="spatial-resolution-1" class="level3" data-number="6.3.4">
+<h3 data-number="6.3.4" class="anchored" data-anchor-id="spatial-resolution-1"><span class="header-section-number">6.3.4</span> Spatial resolution</h3>
+<p>Table 14: Spatial resolution for Impervious Built-Up layers</p>
+<div class="tbl-caption">
+<p>Table 14: Spatial resolution for Impervious Built-Up layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 63%">
+<col style="width: 19%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of layer</th>
+<th>Acronym</th>
+<th>Pixel size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td>10m</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td>100m</td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td>20m</td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+<td>20m</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+<td>100m</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+<td>100m</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change Classified</td>
+<td>SBCC</td>
+<td>100m</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>SBCCS</td>
+<td>100m</td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+<td>IBUCL</td>
+<td>10m</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="temporal-information-1" class="level3" data-number="6.3.5">
+<h3 data-number="6.3.5" class="anchored" data-anchor-id="temporal-information-1"><span class="header-section-number">6.3.5</span> Temporal information</h3>
+<p>Table 15: Temporal information for Impervious Built-Up layers</p>
+<div class="tbl-caption">
+<p>Table 15: Temporal information for Impervious Built-Up layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 56%">
+<col style="width: 17%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of layer</th>
+<th>Acronym</th>
+<th>Reference year</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td>2021</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td>2021</td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td>2018-2021</td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+<td>2018-2021</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+<td>2018-2021</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+<td>2018-2021</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change Classified</td>
+<td>SBCC</td>
+<td>2018-2021</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>SBCCS</td>
+<td>2018-2021</td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+<td>IBUCL</td>
+<td>2021</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="product-characteristics-1" class="level3" data-number="6.3.6">
+<h3 data-number="6.3.6" class="anchored" data-anchor-id="product-characteristics-1"><span class="header-section-number">6.3.6</span> Product characteristics</h3>
+<div class="tbl-caption">
+<p>Table 16: Characteristics of Impervious Built-Up layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 10%">
+<col style="width: 18%">
+<col style="width: 32%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Name of layer</th>
+<th>Acronym</th>
+<th>Classified feature</th>
+<th>Class coding</th>
+<th>Target Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Impervious Built-Up</td>
+<td>IBU</td>
+<td>Binary impervious built-up presence</td>
+<td>0: Non-built-up<br>1: Built-up<br>255: Outside area</td>
+<td>90% user’s accuracy<br>90% producer’s accuracy</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up</td>
+<td>SBU</td>
+<td>Share of built-up areas 1-100%</td>
+<td>0: All non-built-up areas<br>1-100: 1-100% built-up<br>255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="odd">
+<td>Impervious Built-Up Change</td>
+<td>IBUC</td>
+<td>Impervious built-up change (i.e.&nbsp;new/removal of impervious built-up)</td>
+<td>0: Unchanged non-built-up areas<br>1: New cover<br>2: Loss of cover<br>10: Unchanged built-up areas<br>11: Increased built-up density<br>12: Decreased built-up density<br>255: Outside area</td>
+<td>90% user’s accuracy<br>90% producer’s accuracy</td>
+</tr>
+<tr class="even">
+<td>Impervious Built-Up Change Support layer</td>
+<td>IBUCS</td>
+<td>Shows loss and gain of impervious built-up due to technical change (as opposed to real change)</td>
+<td>0: Unchanged non-built-up area<br>1: New cover<br>2: Loss of cover<br>10: Unchanged built-up areas<br>11: Increased built-up density<br>12: Decreased built-up density<br>255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change</td>
+<td>SBUC</td>
+<td>Share of built-up change (i.e.&nbsp;negative change 0 to 99%, positive change 101-200%)</td>
+<td>0 to 99: 1-100% built-up decrease<br>100: Unchanged built-up areas<br>101-200: 1-100% built-up increase<br>201: Unchanged non-built-up areas<br>255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Support layer</td>
+<td>SBUCS</td>
+<td>Shows loss and gain of share of built-up due to technical change (as opposed to real change)</td>
+<td>0 to 99: 1-100% built-up decrease<br>100: Unchanged built-up areas<br>101-200: 1-100% built-up increase</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 11%">
+<col style="width: 32%">
+<col style="width: 24%">
+<col style="width: 13%">
+</colgroup>
+<tbody>
+<tr class="odd" style="background-color:#1f4e78;color:#ffffff">
+<td><strong>Name of layer</strong></td>
+<td><strong>Acronym</strong></td>
+<td><strong>Classified feature</strong></td>
+<td><strong>Class coding</strong></td>
+<td><strong>Target Accuracy</strong></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td>201: Unchanged non-built-up areas<br>
+255: Outside area</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Share of Built-Up Change Classified</td>
+<td>SBCC</td>
+<td>Classified share of built-up change (i.e. new/removal of share of built-up, increased/decreased share of built-up)</td>
+<td>0: Unchanged non-built-up area<br>
+1: New cover<br>
+2: Loss of cover<br>
+10: Unchanged built-up areas<br>
+11: Increased built-up density<br>
+12: Decreased built-up density<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="even">
+<td>Share of Built-Up Change Classified Support layer</td>
+<td>SBCCS</td>
+<td>Shows loss and gain of classified share of built-up due to technical change (as opposed to real change)</td>
+<td>0: Unchanged non-built-up area<br>
+1: New cover<br>
+2: Loss of cover<br>
+10: Unchanged built-up areas<br>
+11: Increased built-up density<br>
+12: Decreased built-up density<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+<tr class="odd">
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+<td>IBUCL</td>
+<td>Measure of confidence for Impervious Built-Up (10m)</td>
+<td>0-100: 0-100% confidence<br>
+255: Outside area</td>
+<td>n/a</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="interpretation-of-auxiliary-layers" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Interpretation of auxiliary layers</h1>
+<section id="confidence-layers-imdcl-ibucl" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="confidence-layers-imdcl-ibucl"><span class="header-section-number">7.1</span> Confidence layers (IMDCL, IBUCL)</h2>
+<p>The confidence layers provide a nuanced view of the classification results, offering insights into the probability of correct prediction and helping to ensure that decisions based on IMD and IBU products are well-informed and reliable.</p>
+<p>The confidence values range from 0 to 100. However, only values from 50 to 100 are practically used, as a value below 50 would indicate higher confidence in the opposite class. In a theoretical example, if a pixel in the IMD layer has a confidence value of 40, this suggests a higher likelihood that the pixel is not impervious, corresponding to a confidence of 60 for the non-impervious class. Conversely, a confidence value of 90 would indicate strong certainty that the pixel is indeed impervious.</p>
+<p>The confidence layers shall be interpreted in the following way:</p>
+<ul>
+<li><strong>High Confidence (75-100):</strong> Pixels with confidence values in this range are considered highly reliable. The model has a strong agreement across different runs, indicating that the classification is very likely to be accurate.</li>
+<li><strong>Moderate Confidence (50-75):</strong> Pixels in this range are less certain, suggesting some variability in the model predictions. These areas might require further inspection or could be areas of transitional land cover where classification is naturally more challenging.</li>
+<li><strong>Low Confidence (&lt;50):</strong> As mentioned, these values suggest higher confidence for the opposite class and are therefore not used in this context. Values below 50 are only theoretical and do not occur in the confidence layers.</li>
+</ul>
+<p>Additional considerations and recommended usage:</p>
+<ul>
+<li><strong>Interpretation in Analysis:</strong> Confidence layers can be critical in post-processing and analysis, allowing users to focus on areas with high confidence for more accurate assessments. Conversely, regions with lower confidence can be flagged for further investigation or excluded from certain analyses.</li>
+<li><strong>Data Quality Improvement:</strong> By examining areas with lower confidence, it might be possible to identify specific regions where the model struggles, potentially guiding efforts to improve the training data or model parameters.</li>
+<li><strong>Integration with Other Layers:</strong> Confidence layers can be used alongside the main classification outputs to refine decision-making processes, such as prioritizing areas for ground truth validation or tailoring intervention strategies based on the reliability of the data.</li>
+</ul>
+</section>
+<section id="change-support-layers-imdcs-imccs-ibucs-sbucs-sbccs" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="change-support-layers-imdcs-imccs-ibucs-sbucs-sbccs"><span class="header-section-number">7.2</span> Change support layers (IMDCS, IMCCS, IBUCS, SBUCS, SBCCS)</h2>
+<p>The status layers represent the landscape at a given point in time, such as in 2018 (year1) or 2021 (year2). The change layers capture the differences between two status layers, calculated as: Status (Year 2) - Status (Year 1) = Total Change</p>
+<p>The total change consists of two components that needs to be understood, to use the change layers and change support layers effectively. Those are:</p>
+<ul>
+<li><strong>Technical Changes:</strong> These arise from differences in the classification process between the two years and are captured in the support layers. Since classification methods are continually refined, the technical changes are often improvements over earlier productions. However, these changes do not reflect actual landscape modifications but rather adjustments to better match reality. Examples of technical changes include minor percentage shifts (due to heterogeneity/noise in the EO data, atmospheric effects, meteorological conditions etc.), calibration differences, adjustments in the classification scheme and corrections of omission/commission errors in the previous production.</li>
+<li><strong>Real Changes:</strong> these correspond to actual modifications in the landscape and are captured in the change layers. Unlike technical changes, real changes represent genuine dynamics between the two status years. Examples of real changes include, for example, new construction sites.</li>
+</ul>
+<p>The relationship between these components can be summarized by the following formula:</p>
+<p><span class="math display">\[\text{IMD18} + \text{IMDC18-21} + \text{IMDCS18-21} = \text{IMD21}\]</span></p>
+<p>This formula shows that the 2021 status (IMD21) is built by combining the 2018 status layer (IMD18), the detected real changes (IMDC18-21), and the accounted technical adjustments (IMDCS18-21). The formula can be applied in a similar way to the other change products. However, it is only mathematically accurate for continuous change layers that use mean aggregation (IMDC, SBUC). For the IBUC layers and the classified versions of the change, the formula should be understood as a conceptual illustration rather than a strict calculation.</p>
+<p>Table 17 summarizes the concept of change and change support layers. Examples of important combinations of change categories in the two different layers are further explained together with illustrations.</p>
+<div class="tbl-caption">
+<p>Table 17: Concept of change and change support layers</p>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 19%">
+<col style="width: 66%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td>Change</td>
+<td>Change support</td>
+<td>Description</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td style="background-color: #FF0000; color: #000000">Gain</td>
+<td>Incorrect classification in 2018: The pixel was not detected in 2018 (i.e.</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td style="background-color: #FF0000"></td>
+<td>IMD=0; IBU=0) but is detected in 2021 status layers (i.e. IMD&gt;0; IBU=1) and</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="background-color: #FF0000"></td>
+<td>there is no indication* for real change between 2018 and 2021</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td style="background-color: #00B050; color: #000000">Loss</td>
+<td>Incorrect classification in 2018: The pixel was not detected in 2021 (i.e.</td>
+</tr>
+<tr class="even">
+<td></td>
+<td style="background-color: #00B050"></td>
+<td>IMD=0; IBU=0) but is detected in 2018 status layers (i.e. IMD&gt;0; IBU=1) and</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td style="background-color: #00B050"></td>
+<td>there is no indication* for real change between 2018 and 2021.</td>
+</tr>
+<tr class="even">
+<td style="background-color: #00B050; color: #000000">Loss</td>
+<td>0</td>
+<td>A real change: Both the 2018 and 2021 status layers are correct and indicate* a loss of imperviousness/built-up.</td>
+</tr>
+<tr class="odd">
+<td style="background-color: #FF0000; color: #000000">Gain</td>
+<td>0</td>
+<td>A real change: Both the 2018 and 2021 status layers are correct and indicate* an imperviousness/built-up gain.</td>
+</tr>
+</tbody>
+</table>
+<p>*as indicated by the change detection, see ATBD chapter 4.2.5 for details.</p>
+<p>Partial gains and losses, as well as partial increases and decreases, are inherent features of the change and change support layers. This means a pixel may appear “active” in both layers. This behaviour is intentional and reflects the nature of the data: improvements in calibration typically introduce technical changes, while real-world changes overlay these adjustments. As a result, both technical and real changes can occur within the same pixel, capturing the complexity of transitions in the data.</p>
+<p>Figure 5 below shows an example of both a technical gain and loss between 2018 and 2021 in an example from an area close to Munich, Germany (48.165N, 11.694E). The Google satellite images on the right-hand side show that no change was present between 2018 and 2021. Both areas are incorrectly detected in IMD 2018. The classification was fixed in the IMD 2021 and as such, the areas are correctly marked as technical change in the IMDC and IMDCS 2018-2021 layers. Please note that most areas are classified as “unchanged non-impervious” (class 201 in IMDC). This follows the rule that an area is only marked as “unchanged impervious” if it shows a value greater than 0 in both the 2018 and 2021 status layers.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-8964d8d9e5d118e04d82950e1af21638.jpeg" class="img-fluid figure-img" style="width:433pt" alt="A multi-panel comparison showing Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) Imperviousness Density (IMD) change products alongside reference Google Earth satellite imagery near Munich, Germany, for the 2018–2021 monitoring period. The layout consists of a 2x3 grid of images: - Top-left panel labelled 'IMD C': Imperviousness Change layer showing scattered grey and small yellow pixels on a light grey background. - Middle-left panel labelled 'IMD CS': Imperviousness Change Support layer showing green, yellow, and red clusters, indicating technical and real-world transitions. A prominent red circular cluster appears on the right side of this panel. - Top-middle panel labelled 'IMD 18': Status layer for 2018 showing a large dark red contiguous polygon of impervious surface on the left and smaller fragments. - Bottom-middle panel labelled 'IMD 21': Status layer for 2021 showing the impervious surface polygon shifted and reconfigured, with a distinct dark red circular feature on the right corresponding to the red cluster in the IMD CS panel. - Top-right panel labelled 'Google 2018': High-resolution optical aerial reference imagery from 2018 showing an industrial or quarry site with bare soil, water bodies, and a green polygon outline marking a specific feature of interest with a yellow pushpin marker. - Bottom-right panel labelled 'Google 2021': High-resolution optical aerial reference imagery from 2021 of the same location, showing environmental changes and surface modifications within and around the site. The panels collectively demonstrate how technical calibration adjustments (visible in IMD C and IMD CS layers) overlay with real-world land cover changes (gains and losses in imperviousness/built-up areas) between 2018 and 2021."></p>
+<figcaption>Figure 5: Example of a technical change between 2018 and 2021</figcaption>
+</figure>
+</div>
+<p>In contrast, real changes should appear in the corresponding change layers (e.g.&nbsp;IMDC, IBUC). An example of increased IMD between 2018 and 2021 (area close to Munich, 48.190N, 11.863E) is shown in Figure 6 below, the change support layer (IMDCS) shows slight changes in the calibration of densities (shadings of green/yellow) but no significant imperviousness gain in the change support layer.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-ddb40d09824949055c4a281940c9c12c.jpeg" class="img-fluid figure-img" style="width:433pt" alt="A multi-panel comparison showing Copernicus High Resolution Layer Imperviousness Density (IMD) products and Google satellite imagery for a site near Munich, Germany (48.165N, 11.694E) for the reference years 2018 and 2021. The layout consists of a 2x3 grid of raster and photographic images. Top row, left to right: (1) Imperviousness Density Change (IMDC) layer showing change detection with a central cluster of red, yellow, and orange pixels on a grey background; (2) Imperviousness Density 2018 (IMD 18) raster layer in brown-scale and white showing built-up and impervious structures; (3) Google satellite image from 2018 showing a sports field with a running track and a yellow marker pin in the centre. Bottom row, left to right: (1) Imperviousness Density Change Support (IMDCS) layer showing a textured grid in green, yellow, and red; (2) Imperviousness Density 2021 (IMD 21) raster layer in brown-scale and white showing built-up and impervious structures; (3) Google satellite image from 2021 showing that the sports field has been replaced by a newly constructed building complex, with a yellow marker pin in the centre. The imagery illustrates both technical adjustments and real-world urban land cover changes (gain of impervious surface) captured by the Copernicus Land Monitoring Service High Resolution Layers."></p>
+<figcaption>Figure 6: Example of a real change of IMD between 2018 and 2021</figcaption>
+</figure>
+</div>
+<p>Additional Considerations:</p>
+<ul>
+<li>For analyzing the changes, the continuous change layers should be used instead of the classified versions, if available (i.e.&nbsp;IMDC, SBUC). These continuous change layers provide percentage-based differences, which are crucial for capturing nuanced variations in imperviousness or other attributes. Classified versions, on the other hand, only indicate broad categories of change and do not differentiate between subtle differences in percentages, which can lead to less precise interpretations.</li>
+<li>Direct subtraction of status layers (e.g.&nbsp;IMD 2021 - IMD 2018) is not recommended. This calculation aggregates both technical and real changes, leading to a total, that does not differentiate between methodological refinements and actual environmental modifications. Consequently, it can obscure meaningful insights and produce misleading results.</li>
+</ul>
+</section>
+</section>
+<section id="terms-of-use-and-product-technical-support" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Terms of use and product technical support</h1>
+<section id="terms-of-use" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="terms-of-use"><span class="header-section-number">8.1</span> Terms of use</h2>
+<p>The Terms of Use for the product(s) described in this document, acknowledge that:</p>
+<p>“Free, full and open access to the products and services of the Copernicus Land Monitoring Service is made on the conditions that:</p>
+<ol type="1">
+<li>When distributing or communicating Copernicus Land Monitoring Service products and services (data, software scripts, web services, user and methodological documentation and similar) to the public, users shall inform the public of the source of these products and services and shall acknowledge that the Copernicus Land Monitoring Service products and services were produced “with funding by the European Union”.</li>
+<li>Where the Copernicus Land Monitoring Service products and services have been adapted or modified by the user, the user shall clearly state this.</li>
+</ol>
+<p>Users shall make sure not to convey the impression to the public that the user’s activities are officially endorsed by the European Union.</p>
+<p>The user has all intellectual property rights to the products he/she has created based on the Copernicus Land Monitoring Service products and services.”</p>
+</section>
+<section id="citation" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="citation"><span class="header-section-number">8.2</span> Citation</h2>
+<p>When planning to publish a publication (scientific, commercial, etc.), it shall explicitly mention:</p>
+<p>“This publication has been prepared using European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;” [12]</p>
+<p>When developing a product or service using the products or services of the Copernicus Land Monitoring Service, it shall explicitly mention:</p>
+<p>“Generated using European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;”</p>
+<p>When redistributing a part of the Copernicus Land Monitoring Service (product, dataset, documentation, picture, web service, etc.), it shall explicitly mention:</p>
+<p>“European Union’s Copernicus Land Monitoring Service information; &lt;insert all relevant DOI links here, if applicable&gt;” [12]</p>
+</section>
+<section id="product-technical-support" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="product-technical-support"><span class="header-section-number">8.3</span> Product technical support</h2>
+<p>Product technical support is provided by the product custodian through Copernicus Land Monitoring Service desk [13]. Product technical support does not include software specific user support or general GIS or remote sensing support.</p>
+<p>More information on the products can be found on the Copernicus Land Monitoring Service website [14].</p>
+</section>
+</section>
+<section id="list-of-abbreviations-acronyms" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> List of abbreviations &amp; acronyms</h1>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 74%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Abbreviation</th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AD</td>
+<td>Applicable Document</td>
+</tr>
+<tr class="even">
+<td>ATBD</td>
+<td>Algorithm Theoretical Basis Document</td>
+</tr>
+<tr class="odd">
+<td>CLMS</td>
+<td>Copernicus Land Monitoring Service</td>
+</tr>
+<tr class="even">
+<td>CNN</td>
+<td>Convolutional Neural Network</td>
+</tr>
+<tr class="odd">
+<td>CHM</td>
+<td>Change mask</td>
+</tr>
+<tr class="even">
+<td>COG</td>
+<td>Cloud-Optimized GeoTIFFs</td>
+</tr>
+<tr class="odd">
+<td>DOMs</td>
+<td>Overseas Departments and Regions of France</td>
+</tr>
+<tr class="even">
+<td>EEA38</td>
+<td>The 32 member and 6 cooperating countries of the EEA</td>
+</tr>
+<tr class="odd">
+<td>EEA38+UK</td>
+<td>The 32 member and 6 cooperating countries of the EEA, and UK</td>
+</tr>
+<tr class="even">
+<td>EAGLE</td>
+<td>Action Group on Land monitoring in Europe</td>
+</tr>
+<tr class="odd">
+<td>EU</td>
+<td>European Union</td>
+</tr>
+<tr class="even">
+<td>FWC</td>
+<td>Framework Contract</td>
+</tr>
+<tr class="odd">
+<td>GDAL</td>
+<td>Geospatial Data Abstraction Library</td>
+</tr>
+<tr class="even">
+<td>HRL</td>
+<td>High Resolution Layer</td>
+</tr>
+<tr class="odd">
+<td>IBU</td>
+<td>Impervious Built-Up</td>
+</tr>
+<tr class="even">
+<td>IBUC</td>
+<td>Impervious Built-Up Change</td>
+</tr>
+<tr class="odd">
+<td>IBUCL</td>
+<td>Confidence layer for Impervious Built-Up (10m)</td>
+</tr>
+<tr class="even">
+<td>IBUCS</td>
+<td>Impervious Built-Up Change Support layer</td>
+</tr>
+<tr class="odd">
+<td>IBUMD</td>
+<td>Metadata information on input satellite imagery and training data for Impervious Built-Up (10m)</td>
+</tr>
+<tr class="even">
+<td>IMCC</td>
+<td>Imperviousness Change Classified</td>
+</tr>
+<tr class="odd">
+<td>IMCS</td>
+<td>Imperviousness Change Support layer</td>
+</tr>
+<tr class="even">
+<td>IMCCS</td>
+<td>Imperviousness Change Classified Support layer</td>
+</tr>
+<tr class="odd">
+<td>IMD</td>
+<td>Imperviousness Density</td>
+</tr>
+<tr class="even">
+<td>IMDC</td>
+<td>Imperviousness Change</td>
+</tr>
+<tr class="odd">
+<td>IMDCL</td>
+<td>Confidence layer for Imperviousness Density (10m)</td>
+</tr>
+<tr class="even">
+<td>IMDCS</td>
+<td>Imperviousness Change Support layer</td>
+</tr>
+<tr class="odd">
+<td>IMDMD</td>
+<td>Metadata information on input satellite imagery and training data for Imperviousness Density (10m)</td>
+</tr>
+<tr class="even">
+<td>INSPIRE</td>
+<td>Infrastructure for Spatial Information in Europe</td>
+</tr>
+<tr class="odd">
+<td>JRC</td>
+<td>Joint Research Centre</td>
+</tr>
+<tr class="even">
+<td>LAEA</td>
+<td>Lambert azimuthal equal area</td>
+</tr>
+<tr class="odd">
+<td>NDVI</td>
+<td>Normalized Difference Vegetation Index</td>
+</tr>
+<tr class="even">
+<td>NVLCC</td>
+<td>Non-Vegetated Land Cover Characteristics</td>
+</tr>
+<tr class="odd">
+<td>PAM</td>
+<td>Persistent Auxiliary metadata</td>
+</tr>
+<tr class="even">
+<td>PUM</td>
+<td>Product User Manual</td>
+</tr>
+<tr class="odd">
+<td>RMSD</td>
+<td>Root Mean Squared Deviation</td>
+</tr>
+<tr class="even">
+<td>SBCC</td>
+<td>Share of Built-Up Change Classified</td>
+</tr>
+<tr class="odd">
+<td>SBCCS</td>
+<td>Share of Built-Up Change Classified Support layer</td>
+</tr>
+<tr class="even">
+<td>SBU</td>
+<td>Share of Built-Up</td>
+</tr>
+<tr class="odd">
+<td>SBUC</td>
+<td>Share of Built-Up Change</td>
+</tr>
+<tr class="even">
+<td>SBUCS</td>
+<td>Share of Built-Up Change Support layer</td>
+</tr>
+<tr class="odd">
+<td>SDG</td>
+<td>Sustainable Development Goals</td>
+</tr>
+<tr class="even">
+<td>TIFF</td>
+<td>Tagged Image File Format</td>
+</tr>
+<tr class="odd">
+<td>UHI</td>
+<td>Urban Heat Island</td>
+</tr>
+<tr class="even">
+<td>UN</td>
+<td>United Nations</td>
+</tr>
+<tr class="odd">
+<td>UTM</td>
+<td>Universal Transverse Mercator</td>
+</tr>
+<tr class="even">
+<td>VLCC</td>
+<td>Vegetated Land Cover Characteristics</td>
+</tr>
+<tr class="odd">
+<td>XML</td>
+<td>Extensible Markup Language</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> References</h1>
+<p>[1] European Commission. Staff Working Document: Expression of User Needs for the Copernicus Programme. Copernicus Programme (2019). <a href="https://www.copernicus.eu/sites/default/files/2019-10/STAFF_WORKING_PAPER_2019-394-Expression_of_User_Needs_for_the_Copernicus_Programme.pdf">https://www.copernicus.eu/sites/default/files/2019-10/STAFF_WORKING_PAPER_2019-394-Expression_of_User_Needs_for_the_Copernicus_Programme.pdf</a></p>
+<p>[2] ECoLaSS. Deliverable D3.2 - Service Evolution Requirements Report Vol. 2. ECoLaSS Project (2019). ResearchGate. <a href="https://www.researchgate.net/publication/359196489_D32_D211b_Service_Evolution_Requiements_Report_Issue_2_Horizon_2020_ECoLaSS">https://www.researchgate.net/publication/359196489_D32_D211b_Service_Evolution_Requiements_Report_Issue_2_Horizon_2020_ECoLaSS</a></p>
+<p>[3] Nextspace. Work Performed by the Nextspace Consortium - Observation Requirements. Copernicus Programme (2018). <a href="https://www.copernicus.eu/en/documentation/technical-documents/technical-documents">https://www.copernicus.eu/en/documentation/technical-documents/technical-documents</a></p>
+<p>[4] Eurostat. Sustainable Development in the European Union: SDG Indicator 11.32 – Public Open Space in Cities (2023). <a href="https://ec.europa.eu/eurostat/databrowser/view/sdg_11_32/default/table?lang=en&amp;category=sdg.sdg_11">https://ec.europa.eu/eurostat/databrowser/view/sdg_11_32/default/table?lang=en&amp;category=sdg.sdg_11</a></p>
+<p>[5] European Environment Agency (EEA). Imperviousness and Imperviousness Change in Europe: Analysis and Indicators (2023). <a href="https://www.eea.europa.eu/en/analysis/indicators/imperviousness-and-imperviousness-change-in-europe">https://www.eea.europa.eu/en/analysis/indicators/imperviousness-and-imperviousness-change-in-europe</a></p>
+<p>[6] Österreichische Raumordnungskonferenz (ÖROK). Bodenstrategie für Österreich. Austrian Spatial Development Strategy (2023). <a href="https://www.oerok.gv.at/bodenstrategie">https://www.oerok.gv.at/bodenstrategie</a></p>
+<p>[7] Alberti, V. et al.&nbsp;The Future of Cities - Opportunities, Challenges and the Way Forward. JRC Technical Report No.&nbsp;JRC116711 (2019). <a href="https://publications.jrc.ec.europa.eu/repository/handle/JRC116711">https://publications.jrc.ec.europa.eu/repository/handle/JRC116711</a></p>
+<p>[8] European Environment Agency (EEA). Landscape Fragmentation Pressure in Europe: Indicators and Trends (2023). <a href="https://www.eea.europa.eu/ims/landscape-fragmentation-pressure-in-europe">https://www.eea.europa.eu/ims/landscape-fragmentation-pressure-in-europe</a></p>
+<p>[9] European Commission’s Staff Working Document (2019) Copernicus Land Monitoring Service. Assessing Habitat Vulnerability to Soil Sealing with High-Resolution Imperviousness Data (2023). <a href="https://land.copernicus.eu/en/use-cases/assessing-habitat-vulnerability-to-soil-sealing-with-high-resolution-imperviousness-data/">https://land.copernicus.eu/en/use-cases/assessing-habitat-vulnerability-to-soil-sealing-with-high-resolution-imperviousness-data/</a></p>
+<p>[10] European Commission. EU Adaptation Strategy: Adapting to Climate Change in the European Union (2023). <a href="https://climate.ec.europa.eu/eu-action/adaptation-climate-change/eu-adaptation-strategy_en">https://climate.ec.europa.eu/eu-action/adaptation-climate-change/eu-adaptation-strategy_en</a></p>
+<p>[11] Copernicus Land Monitoring Service. (CLMS). EAGLE - Action Group on Land Monitoring in Europe (2025). <a href="https://land.copernicus.eu/en/eagle?tab=introduction_and_context">https://land.copernicus.eu/en/eagle?tab=introduction_and_context</a></p>
+<p>[12] Copernicus Land Monitoring Service. Data Policy (2025). <a href="https://land.copernicus.eu/en/data-policy">https://land.copernicus.eu/en/data-policy</a></p>
+<p>[13] Copernicus Land Monitoring Service (CLMS). Contact Service Helpdesk (2025) <a href="https://land.copernicus.eu/en/contact-service-helpdesk">https://land.copernicus.eu/en/contact-service-helpdesk</a></p>
+<p>[14] Copernicus Land Monitoring Service. Homepage (2025). <a href="https://land.copernicus.eu/">https://land.copernicus.eu/</a></p>
+</section>
+<section id="annex-1---product-examples" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Annex 1 - Product examples</h1>
+<section id="imperviousness-density-imd" class="level3" data-number="11.0.1">
+<h3 data-number="11.0.1" class="anchored" data-anchor-id="imperviousness-density-imd"><span class="header-section-number">11.0.1</span> Imperviousness Density (IMD)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-afbbfaa4f0919db0857de671025cb521.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Spatial distribution map showing impervious surfaces and built-up areas overlaid in bright red on top of a high-resolution satellite or aerial background image of an urban and surrounding landscape, characteristic of Copernicus Land Monitoring Service High Resolution Layer Imperviousness Density (IMD) products. The geographic area covers a major European urban centre featuring a large meandering river running diagonally from the southwest, an extensive port and industrial dock network in the upper-left quadrant, dense historical city centre cores, and sprawling suburban residential and transport networks spreading eastward and southward. Dark red polygon layers highlight sealed surfaces, buildings, and artificial infrastructure, while unsealed green spaces, forests, and agricultural parcels remain visible beneath the semi-transparent or vector overlay. The spatial pattern illustrates the concentration of artificial surfaces along transport corridors and port infrastructure alongside the dense core, contrasting with fragmented suburban sprawl and surrounding vegetated areas."></p>
+<figcaption>Imperviousness Density (IMD)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>All non-impervious areas</li>
+<li>1% imperviousness</li>
+<li>2% to 49% imperviousness (colour shades in between)</li>
+<li>50% imperviousness</li>
+<li>51% to 99% imperviousness (colour shades in between)</li>
+<li>100% imperviousness</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="imperviousness-change-imdc" class="level3" data-number="11.0.2">
+<h3 data-number="11.0.2" class="anchored" data-anchor-id="imperviousness-change-imdc"><span class="header-section-number">11.0.2</span> Imperviousness Change (IMDC)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-e27c609e67010700f6255c05afad0d77.jpeg" class="img-fluid figure-img" style="width:224pt" alt="High-resolution spatial data map showing Imperviousness Density (IMD) from the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) product suite, displayed over an urban and peri-urban landscape. The map uses a continuous raster or classified grid overlay representing soil sealing and built-up areas. Light grey to white tones indicate low-to-moderate imperviousness (such as residential housing, sparse urban fabric, and rural settlements), while high-density impervious surfaces (such as dense city centres, industrial areas, large transport infrastructure, and port facilities visible on the upper left) are rendered in brighter tones, reds, yellows, and greens denoting percentage thresholds of artificial cover or change detection depending on the specific product configuration. Natural features such as water bodies (a major river winding through the centre-left) and forested patches remain unsealed or retain background satellite imagery visibility. The geographic extent covers an unspecified European urban-rural fringe, illustrating soil sealing patterns, transport networks, and land use fragmentation. Data source: Copernicus Land Monitoring Service High Resolution Layers Imperviousness."></p>
+<figcaption>Imperviousness Change (IMDC)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>100% imperviousness decrease</li>
+<li>51-99% imperviousness decrease (colour shades in between)</li>
+<li>50% imperviousness decrease</li>
+<li>2-49% imperviousness decrease (colour shades in between)</li>
+<li>1% imperviousness decrease</li>
+<li>Unchanged impervious areas</li>
+<li>1% imperviousness increase</li>
+<li>2-49% imperviousness increase (colour shades in between)</li>
+<li>50% imperviousness increase</li>
+<li>51-99% imperviousness increase (colour shades in between)</li>
+<li>100% imperviousness increase</li>
+<li>Unchanged non-impervious areas</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="imperviousness-change-support-imdcs" class="level3" data-number="11.0.3">
+<h3 data-number="11.0.3" class="anchored" data-anchor-id="imperviousness-change-support-imdcs"><span class="header-section-number">11.0.3</span> Imperviousness Change Support (IMDCS)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-b3d750635ffab37057caa945e33dc7e5.jpeg" class="img-fluid figure-img" style="width:224pt" alt="Geographic map depicting the Copernicus Land Monitoring Service High Resolution Layer Imperviousness Change (IMDC) product. The map displays spatial distribution of soil sealing changes over an urban and surrounding peri-urban landscape, featuring a major river channel winding through the left portion, dense urban cores, and a network of transportation infrastructure. Colour coding represents change intensity: bright green and yellow hues indicate various levels of imperviousness increase (ranging from 1% to 100% increase), dark areas represent unchanged non-impervious surfaces, grey areas represent unchanged impervious or developed areas, and red or orange markers indicate imperviousness decreases. The spatial pattern highlights urban expansion, new infrastructure development, and localized greening or demolition within the monitored area."></p>
+<figcaption>Imperviousness Change Support (IMDCS)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>100% imperviousness decrease</li>
+<li>51-99% imperviousness decrease (colour shades in between)</li>
+<li>50% imperviousness decrease</li>
+<li>2-49% imperviousness decrease (colour shades in between)</li>
+<li>1% imperviousness decrease</li>
+<li>Unchanged impervious areas</li>
+<li>1% imperviousness increase</li>
+<li>2-49% imperviousness increase (colour shades in between)</li>
+<li>50% imperviousness increase</li>
+<li>51-99% imperviousness increase (colour shades in between)</li>
+<li>100% imperviousness increase</li>
+<li>Unchanged non-impervious areas</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="imperviousness-change-classified-imcc" class="level3" data-number="11.0.4">
+<h3 data-number="11.0.4" class="anchored" data-anchor-id="imperviousness-change-classified-imcc"><span class="header-section-number">11.0.4</span> Imperviousness Change Classified (IMCC)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-5d430083fe94d06e2e7ec623db35902b.jpeg" class="img-fluid figure-img" style="width:226pt" alt="Spatial raster map representing the Imperviousness Change Support (IMDCS) layer from the Copernicus Land Monitoring Service High Resolution Layer. The map displays land cover changes associated with artificial surfaces and soil sealing over a geographic area featuring roads, waterways, urban footprints, and agricultural land. Colour coding indicates the magnitude and direction of imperviousness change: grey/neutral areas represent unchanged non-impervious or unchanged impervious surfaces, while coloured pixels highlight changes ranging from 100% imperviousness decrease to 100% imperviousness increase, including intermediate percentage shades. Red and orange highlights indicate increases in imperviousness density (such as new construction or urban expansion), whereas blue or contrasting tones represent decreases in imperviousness density (such as vegetation recovery or demolition). The underlying optical satellite imagery is partially visible beneath the classification overlay, showing rivers, infrastructure networks, and vegetation patterns."></p>
+<figcaption>Imperviousness Change Classified (IMCC)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-impervious areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged impervious areas</li>
+<li>Increased imperviousness density</li>
+<li>Decreased imperviousness density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="imperviousness-change-classified-support-layer-imccs" class="level3" data-number="11.0.5">
+<h3 data-number="11.0.5" class="anchored" data-anchor-id="imperviousness-change-classified-support-layer-imccs"><span class="header-section-number">11.0.5</span> Imperviousness Change Classified Support layer (IMCCS)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-8f21da96e80f3edc96326e406ec0ee77.jpeg" class="img-fluid figure-img" style="width:224pt" alt="Spatial data map illustrating the Imperviousness Change Classified (IMCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban and peri-urban land cover changes overlaid on a raster grid. Colour coding represents different trajectories of soil sealing and artificial surface dynamics: green shades indicate unchanged non-impervious areas or vegetation; grey areas represent unchanged impervious surfaces or infrastructure; yellow, orange, and red pixels indicate increased imperviousness density, new sealing, or loss of cover; dark tones and other gradations represent decreased imperviousness density or specific change intensities. The spatial pattern reveals dynamic urban expansion, new transport infrastructure development, and localized changes in imperviousness around a major European urban center and river network."></p>
+<figcaption>Imperviousness Change Classified Support layer (IMCCS)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-impervious areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged impervious areas</li>
+<li>Increased imperviousness density</li>
+<li>Decreased imperviousness density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="confidence-layer-for-imperviousness-density-imdcl" class="level3" data-number="11.0.6">
+<h3 data-number="11.0.6" class="anchored" data-anchor-id="confidence-layer-for-imperviousness-density-imdcl"><span class="header-section-number">11.0.6</span> Confidence Layer for Imperviousness Density (IMDCL)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-9a1f8029dfb49d38f6fa2776c0079317.jpeg" class="img-fluid figure-img" style="width:228pt" alt="Spatial map displaying the Imperviousness Change Classified (IMCC) layer from the Copernicus Land Monitoring Service High Resolution Layers. The geographic extent shows an urban and surrounding peri-urban landscape featuring a dense network of roads, built-up areas, industrial zones, and a major meandering river. The colour coding classifies land cover change dynamics into distinct categories: unchanged non-impervious areas (dark green), new cover (bright yellow), loss of cover, unchanged impervious areas, increased imperviousness density, decreased imperviousness density, and outside area (black/dark tones). The spatial distribution reveals new impervious surfaces and development radiating outward along transportation corridors from the urban core, contrasted against stable non-impervious rural and vegetated matrices."></p>
+<figcaption>Confidence Layer for Imperviousness Density (IMDCL)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>0% confidence</li>
+<li>1-49% confidence (colour shades in between)</li>
+<li>50% confidence</li>
+<li>51-99% confidence (colour shades in between)</li>
+<li>100% confidence</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="impervious-built-up-ibu" class="level3" data-number="11.0.7">
+<h3 data-number="11.0.7" class="anchored" data-anchor-id="impervious-built-up-ibu"><span class="header-section-number">11.0.7</span> Impervious Built-Up (IBU)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-ca136bf4871b00e90f346ee4a808bc5b.jpeg" class="img-fluid figure-img" style="width:222pt" alt="Geographic map excerpt from the Copernicus Land Monitoring Service High Resolution Layer showing the Impervious Built-Up (IBU) product class overlay. The visual displays an urban and port environment crossed by a major river estuary and transport networks, set against a dark satellite imagery background. Solid yellow shading marks areas classified as 'Built-up' (impervious surfaces), while unshaded areas represent 'Non-built-up' land cover such as vegetation, bare soil, and water bodies (including the wide river channel running from the upper left to the lower left and branching water features). Dense yellow clusters delineate the historical city centre, surrounding residential and industrial suburbs, and extensive port infrastructure with dock basins located in the upper left quadrant."></p>
+<figcaption>Impervious Built-Up (IBU)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Non-built-up</li>
+<li>Built-up</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="confidence-layer-for-impervious-built-up-ibucl" class="level3" data-number="11.0.8">
+<h3 data-number="11.0.8" class="anchored" data-anchor-id="confidence-layer-for-impervious-built-up-ibucl"><span class="header-section-number">11.0.8</span> Confidence Layer for Impervious Built-Up (IBUCL)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-279dd073aa3ce0cee9d78633d97691fa.jpeg" class="img-fluid figure-img" style="width:223pt" alt="A spatial data sample map representing the Confidence Layer for Imperviousness Density (IMDCL) within the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) portfolio. The geographic extent shows an urban and peri-urban landscape with complex street networks, industrial areas, and surrounding green spaces. The colour coding corresponds to a classification confidence scale ranging from 0% to 100% confidence per pixel or object: dark green tones indicate lower confidence or non-impervious/outside areas, while bright yellow and light green shades represent high confidence (approaching 100%) in the detected Imperviousness Density (IMD) values, particularly over dense urban fabric and artificial surfaces."></p>
+<figcaption>Confidence Layer for Impervious Built-Up (IBUCL)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>0% confidence</li>
+<li>1-49% confidence (colour shades in between)</li>
+<li>50% confidence</li>
+<li>51-99% confidence (colour shades in between)</li>
+<li>100% confidence</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="share-of-built-up-sbu" class="level3" data-number="11.0.9">
+<h3 data-number="11.0.9" class="anchored" data-anchor-id="share-of-built-up-sbu"><span class="header-section-number">11.0.9</span> Share of Built-Up (SBU)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-382f50602547b9172631123ae85f54ed.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Raster spatial map showing the Share of Built-Up (SBU) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a continuous gradient of built-up density overlaid on a landscape featuring a winding river, water bodies, and vegetation. The colour scale ranges from yellow representing low built-up percentages (1% built-up) through orange shades for moderate densities (2% to 29%, 30%, 31% to 69%, 70%, 71% to 99%) to dark orange or red for complete coverage (100% built-up), with non-built-up areas appearing dark or transparent showing underlying features. The spatial pattern highlights dense urban cores, industrial/port infrastructure along the water channel, and scattered rural or suburban settlements radiating outwards."></p>
+<figcaption>Share of Built-Up (SBU)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>All non-built-up areas</li>
+<li>1% built-up</li>
+<li>2% to 29% built-up (colour shades in between)</li>
+<li>30% built-up</li>
+<li>31-69% built-up (colour shades in between)</li>
+<li>70% built-up</li>
+<li>71-99% built-up (colour shades in between)</li>
+<li>100% built-up</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="impervious-built-up-change-ibuc" class="level3" data-number="11.0.10">
+<h3 data-number="11.0.10" class="anchored" data-anchor-id="impervious-built-up-change-ibuc"><span class="header-section-number">11.0.10</span> Impervious Built-Up Change (IBUC)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-807b3e852ce2280e6c23d66e8a87f320.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Spatial data extract illustrating the Impervious Built-Up Change (IBUC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map depicts an urban and peri-urban landscape featuring a major river channel, port infrastructure, ring roads, and surrounding agricultural and forested areas. Colour-coded classifications represent land cover dynamics over the monitoring period: unchanged non-built-up areas appear in natural tones, new built-up cover is highlighted in distinct marker colours (such as red), loss of cover is indicated separately, unchanged built-up areas and density variations (increased or decreased built-up density) are mapped across the grey urban core and peripheral settlements, and areas outside the assessment boundary are masked."></p>
+<figcaption>Impervious Built-Up Change (IBUC)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-built-up areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged built-up areas</li>
+<li>Increased built-up density</li>
+<li>Decreased built-up density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="impervious-built-up-change-support-ibucs" class="level3" data-number="11.0.11">
+<h3 data-number="11.0.11" class="anchored" data-anchor-id="impervious-built-up-change-support-ibucs"><span class="header-section-number">11.0.11</span> Impervious Built-Up Change Support (IBUCS)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-67206cebeb095c34d1044f936921888d.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Spatial distribution map showing Impervious Built-Up Change (IBUC) from the Copernicus Land Monitoring Service High Resolution Layer. The map displays urban land cover change categories over an aerial/satellite backdrop across an urban and peri-urban landscape featuring a major river channel, port or industrial basins, and surrounding agricultural and forested areas. The colour-coded legend categories comprise: unchanged non-built-up areas, new cover (red), loss of cover (green), unchanged built-up areas (grey), increased built-up density, decreased built-up density, and outside area. Spatially, new impervious cover (red) is concentrated in peripheral residential and industrial expansion zones, while loss of cover (green) appears in scattered patches near water bodies and industrial areas. Unchanged built-up areas (grey) dominate the core urban and transportation network grid."></p>
+<figcaption>Impervious Built-Up Change Support (IBUCS)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-built-up areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged built-up areas</li>
+<li>Increased built-up density</li>
+<li>Decreased built-up density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="share-of-built-up-change-classified-sbcc" class="level3" data-number="11.0.12">
+<h3 data-number="11.0.12" class="anchored" data-anchor-id="share-of-built-up-change-classified-sbcc"><span class="header-section-number">11.0.12</span> Share of Built-Up Change Classified (SBCC)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-4e6dad0810ed4e99d8f0930d0afc16ad.jpeg" class="img-fluid figure-img" style="width:222pt" alt="Spatial raster map representing the Impervious Built-Up Change (IBUC) classification product from the Copernicus Land Monitoring Service High Resolution Layer. The geographic extent shows an urban and peri-urban landscape with a major river estuary visible on the left side. The colour-coded grid cells represent seven distinct change categories: grey indicates unchanged non-built-up areas or background; dark green indicates unchanged built-up areas; bright green indicates increased built-up density; yellow indicates new cover or increased density indicators; red and orange indicate loss of cover or decreased built-up density; dark grey/black areas indicate outside area boundaries. The spatial pattern highlights scattered urban development, localized densification along transport corridors, and specific patches of new built-up cover dispersed across agricultural and natural land cover matrixes."></p>
+<figcaption>Share of Built-Up Change Classified (SBCC)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-built-up areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged built-up areas</li>
+<li>Increased built-up density</li>
+<li>Decreased built-up density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="share-of-built-up-change-classified-support-layer-sbccs" class="level3" data-number="11.0.13">
+<h3 data-number="11.0.13" class="anchored" data-anchor-id="share-of-built-up-change-classified-support-layer-sbccs"><span class="header-section-number">11.0.13</span> Share of Built-Up Change Classified Support layer (SBCCS)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-1950727a2fd7e19f26bffcba2bf4a260.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Raster spatial dataset map representing the Impervious Built-Up Change Support (IBUCS) product within the Copernicus Land Monitoring Service High Resolution Layer framework. The map displays categorized land cover and built-up dynamics over a landscape featuring a major winding river channel on the left and mixed urban-agricultural-forested matrices. The colour coding corresponds to specific built-up change classes: unchanged non-built-up areas appear as dark green/vegetated background; unchanged built-up areas and stable surfaces appear in yellow; new cover and increased built-up density appear in red; loss of cover and decreased built-up density appear in green or grey pixels interspersed across the grid cells. The spatial pattern highlights dense urban cores and expanding built-up fringes delineated against surrounding agricultural and natural land covers."></p>
+<figcaption>Share of Built-Up Change Classified Support layer (SBCCS)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>Unchanged non-built-up areas</li>
+<li>New cover</li>
+<li>Loss of cover</li>
+<li>Unchanged built-up areas</li>
+<li>Increased built-up density</li>
+<li>Decreased built-up density</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="share-of-built-up-change-sbuc" class="level3" data-number="11.0.14">
+<h3 data-number="11.0.14" class="anchored" data-anchor-id="share-of-built-up-change-sbuc"><span class="header-section-number">11.0.14</span> Share of Built-Up Change (SBUC)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-a40204bab6498f85d3640c519a1fa970.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Spatial data sample showing the Share of Built-Up Change Classified (SBCC) product from the Copernicus Land Monitoring Service High Resolution Layer. The map displays a raster grid overlaid on a satellite image background, illustrating urban land cover and change dynamics. The colour coding represents specific land use and land cover change classes: grey indicates unchanged non-built-up areas or unchanged built-up areas depending on the context, bright yellow and green pixels indicate new cover, loss of cover, or changes in built-up density, and dark linear features on the left trace water bodies. The spatial pattern reveals dispersed minor built-up changes and pixel-level density fluctuations across a mixed agricultural, natural, and semi-urban landscape."></p>
+<figcaption>Share of Built-Up Change (SBUC)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>100% built-up decrease</li>
+<li>51-99% built-up decrease (colour shades in between)</li>
+<li>50% built-up decrease</li>
+<li>2-49% built-up decrease (colour shades in between)</li>
+<li>1% built-up decrease</li>
+<li>Unchanged built-up areas</li>
+<li>1% built-up increase</li>
+<li>2-49% built-up increase (colour shades in between)</li>
+<li>50% built-up increase</li>
+<li>51-99% built-up increase (colour shades in between)</li>
+<li>100% built-up increase</li>
+<li>Unchanged non-built-up areas</li>
+<li>Outside area</li>
+</ul>
+</section>
+<section id="share-of-built-up-change-support-layer-sbucs" class="level3" data-number="11.0.15">
+<h3 data-number="11.0.15" class="anchored" data-anchor-id="share-of-built-up-change-support-layer-sbucs"><span class="header-section-number">11.0.15</span> Share of Built-Up Change Support layer (SBUCS)</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="High_Resolution_Layer_2021_PUM_v1-media/img-472511ad5692a4db1d45bf259d43b37f.jpeg" class="img-fluid figure-img" style="width:223pt" alt="Spatial data visualization map showing the Share of Built-Up Change (SBUC) and Share of Built-Up Change Support layer (SBUCS) from the Copernicus Land Monitoring Service (CLMS). The map displays a raster-based spatial grid overlaid on an aerial or satellite imagery background, capturing built-up area dynamics. Colour coding indicates the intensity and direction of built-up change: bright yellow represents built-up increases (ranging from 1% to 100% increase across shades), grey/neutral tones represent unchanged built-up areas, green shades indicate various levels of built-up decrease (from 1% to 100% decrease), and dark or uncoloured pixels represent unchanged non-built-up areas or outside areas. A winding river or water body feature runs through the western portion of the frame, alongside transport infrastructure and patchy vegetation cover. The spatial pattern reveals concentrated zones of urban expansion (yellow) interspersed with areas of stable or decreasing built-up density (green and grey pixels)."></p>
+<figcaption>Share of Built-Up Change Support layer (SBUCS)</figcaption>
+</figure>
+</div>
+<p>Legend:</p>
+<ul>
+<li>100% built-up decrease</li>
+<li>51-99% built-up decrease (colour shades in between)</li>
+<li>50% built-up decrease</li>
+<li>2-49% built-up decrease (colour shades in between)</li>
+<li>1% built-up decrease</li>
+<li>Unchanged built-up areas</li>
+<li>1% built-up increase</li>
+<li>2-49% built-up increase (colour shades in between)</li>
+<li>50% built-up increase</li>
+<li>51-99% built-up increase (colour shades in between)</li>
+<li>100% built-up increase</li>
+<li>Unchanged non-built-up areas</li>
+<li>Outside area</li>
+</ul>
+
+
+</section>
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a><div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" id="quarto-reuse"><h2 class="anchored quarto-appendix-heading">Reuse</h2><div class="quarto-appendix-contents"><div><a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></div></section></div></main> <!-- /main -->
+<!-- Mobile-only "Contents" button that reveals the section TOC, which the
+     full-width HTML layout hides on small screens. Styling is in
+     theme/styles.css (.toc-mobile-btn / body.toc-mobile-open). -->
+<script>
+(function () {
+  var toc = document.getElementById('TOC');
+  if (!toc) return; // no section TOC on this page (e.g. listings) -> no button
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'toc-mobile-btn';
+  btn.setAttribute('aria-label', 'Toggle table of contents');
+  btn.innerHTML = '☰ Contents';
+  btn.addEventListener('click', function () {
+    document.body.classList.toggle('toc-mobile-open');
+  });
+  document.body.appendChild(btn);
+
+  // Tapping a TOC link closes the panel.
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a')) document.body.classList.remove('toc-mobile-open');
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/library\.land\.copernicus\.eu");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>2026 EEA. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
