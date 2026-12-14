@@ -311,7 +311,7 @@ The aim of this HRL Imperviousness 2024 production is the update and continuity 
 
 The technical aspects of the data processing and algorithmic methodologies used in this project are discussed in detail in the following chapters. These sections provide comprehensive insights into the scientific foundations, the computational steps involved, and the measures taken to maintain robustness of the production of the 2024 reference year.
 
-![Figure 1: High-level overview of the input data and final products and layers of HRL Imperviousness 2024.](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-1a35fafc5f5b8881d7b4cf8fd536a010.jpeg){width=439pt}
+![Figure 1: High-level overview of the input data and final products and layers of HRL Imperviousness 2024.](2024_ATBD_v1-media/img-1a35fafc5f5b8881d7b4cf8fd536a010.jpeg){width=439pt}
 
 For abbreviations, value ranges, and product descriptions, please refer to the corresponding chapters.
 
@@ -319,7 +319,7 @@ For abbreviations, value ranges, and product descriptions, please refer to the c
 
 This chapter describes the applied approaches to derive the HRL Imperviousness 2024 products in detail. The production of HRL Imperviousness 2024 combines state-of-the-art image and time-series analysis techniques to leverage the full potential of the dense Sentinel-2 time series. While the overall generic production workflow is based on the process applied in 2018, notable methodological improvements have been introduced to produce the 2021 dataset and have been applied to the production of 2024 in a similar manner. These enhancements include a refined approach to classify sealing outlines and built-up areas, distinguishing this production from the previous HRL Imperviousness 2018 workflow. Figure 2 below provides a schematic representation of the workflow, which is further detailed in the subsequent chapters. It effectively illustrates the full dependency tree of the project. Each component of the workflow has been carefully designed to maximize the accuracy and reliability of the derived layers while maintaining a clear topological order of all processing steps. Subgraphs for target products are provided and explained in the respective chapters of this document. All abbreviations used in Figure 2 are described in Table 1 below.
 
-![Figure 2: The HRL Imperviousness 2024 processing graph includes all interim and final layers created during the processing. Note that the process remained the same as in the 2021 production](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-50f7259b4db84894586adcecdeddd2d5.png)
+![Figure 2: The HRL Imperviousness 2024 processing graph includes all interim and final layers created during the processing. Note that the process remained the same as in the 2021 production](2024_ATBD_v1-media/img-50f7259b4db84894586adcecdeddd2d5.png)
 
 ::: {.tbl-caption}
 ```{=typst}
@@ -896,7 +896,7 @@ Pre-processing of a specific year includes the following parametrizations (Table
 
 As part of the pre-processing, quantiles are calculated in a weighted manner using a specific band from all available scenes, with weights based on the Sentinel-2 L2A Scene Classification Layer (SCL) mask (see Table 7 in Annex 1).
 
-![Figure 3: Simplified workflow for the calculation of quantiles](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-6adc9623e3bd5decce60845d70670bdb.jpeg){width=207pt}
+![Figure 3: Simplified workflow for the calculation of quantiles](2024_ATBD_v1-media/img-6adc9623e3bd5decce60845d70670bdb.jpeg){width=207pt}
 
 The process involves using a time series of a specific band or index, along with the corresponding cloud masks (SCL). This method ensures that only relevant data points, unaffected by clouds, contribute to the quantile calculation. The quantile number, N, indicates the specific quantile being calculated. For example, if N is set to 20%, the resulting output layer is labeled as "Q20". This layer represents the 20th percentile of the data, providing a clear representation of the distribution of the values within the selected band (see Figure 3).
 
@@ -908,7 +908,7 @@ $$f(t) = p_0 + \sum_{k=0}^{N} a_k \sin(k\omega t + \phi_k)$$
 
 This fitting process can be applied to any input band; in the context of HRL Imperviousness 2024, it is specifically applied to the NDVI time series. The coefficients are subsequently used for various operations in the process. The calculation requires input like those needed for quantile calculation. In this context, the number N represents the order of the harmonic series, with a default value of N=3. The model coefficients serve to approximate the full time series of a certain band or index. These coefficients are calculated using a weighted ordinary least squares approach. The output consists of a set of 3N+1 coefficients, which includes coefficients for the amplitude and phase of each mode, plus a constant term. This set of coefficients is abbreviated as "CA$\phi$" (Constant, Amplitude, Phase) (see Figure 4).
 
-![Figure 4: Simplified workflow for the calculation of harmonic coefficients](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-684316b1256e22e2203dd28082660b29.jpeg){width=219pt}
+![Figure 4: Simplified workflow for the calculation of harmonic coefficients](2024_ATBD_v1-media/img-684316b1256e22e2203dd28082660b29.jpeg){width=219pt}
 
 ### Root mean squared deviation
 
@@ -916,7 +916,7 @@ The first derived interim layer is obtained by calculating the Root Mean Squared
 
 Figure 5 below shows the dependencies for the RMSD calculation from the pre-processed data: The pre-processed data of 2021 and 2024 (PP21 and PP24) is used to derive the RMSD of the NDVI time series of two years.
 
-![Figure 5: Subgraph showing the dependencies for the Root Mean Squared Deviation (RMSD) calculation from the pre-processed data](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-db77caa47e6442b9b0f759ccf0bc5edf.jpeg){width=126pt}
+![Figure 5: Subgraph showing the dependencies for the Root Mean Squared Deviation (RMSD) calculation from the pre-processed data](2024_ATBD_v1-media/img-db77caa47e6442b9b0f759ccf0bc5edf.jpeg){width=126pt}
 
 For identifying changes in built-up and impervious areas, the NDVI time series is particularly sensitive and effective.
 
@@ -926,7 +926,7 @@ $$\text{RMSD}^2 = \frac{1}{T} \int_{0}^{T} (f_1(t) - f_2(t))^2 dt \propto \sum_{
 
 By using the harmonic model coefficients ($C_k$) as input, this calculation simplifies determining the Euclidean distance between the coefficients of the two years. This simplification allows for a fast and efficient computation of an independent change indicator (see Figure 6).
 
-![Figure 6: Calculation of the Root Mean Squared Deviation (RMSD) from the harmonic coefficients](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-802b4d46564f80af0a926122333e8e16.jpeg){width=193pt}
+![Figure 6: Calculation of the Root Mean Squared Deviation (RMSD) from the harmonic coefficients](2024_ATBD_v1-media/img-802b4d46564f80af0a926122333e8e16.jpeg){width=193pt}
 
 ### Deep learning
 
@@ -945,7 +945,7 @@ All models are trained exclusively with information from Sentinel-2 satellite im
 
 #### Input Features
 
-![Figure 7: Overview of the inputs used for the U-Net prediction](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-a5af3d241119ee8dd2f739415837f376.jpeg){width=240pt}
+![Figure 7: Overview of the inputs used for the U-Net prediction](2024_ATBD_v1-media/img-a5af3d241119ee8dd2f739415837f376.jpeg){width=240pt}
 
 All inputs are generated using data that has been pre-processed by the Quantiles or Harmonics approach. An overview of these inputs is shown in Figure 7 and the according methodology for these calculations is outlined in the previous section (Chapter 4.2.1).
 
@@ -979,7 +979,7 @@ The following methods are used for specific steps in the production process wher
 
 Denoted as "**aggregate_mean**" in the processing graph (Figure 2). This type of aggregation calculates the mean value of all valid pixels contributing to a lower resolution pixel and is implemented in the following way:
 
-![Figure 8: General approach for the mean status aggregation to lower resolutions (R)](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-89d4012ea496193477fe00d2eb720907.jpeg){width=429pt}
+![Figure 8: General approach for the mean status aggregation to lower resolutions (R)](2024_ATBD_v1-media/img-89d4012ea496193477fe00d2eb720907.jpeg){width=429pt}
 
 Note that the mean value is only calculated using valid pixels. Valid pixels are all values other than the no data value (see Figure 8).
 
@@ -993,19 +993,19 @@ In principle, change layers can be aggregated using the mean aggregation on vali
 *   Then, the mean aggregation is applied
 *   Afterwards, aggregated pixels which had a 201 in all contributing 10m pixels are re-set to 201
 
-![Figure 9: General approach for the aggregation of changes to lower resolutions (R)](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-bfcee52388e8d9bd36399d2af19b3b41.jpeg){width=435pt}
+![Figure 9: General approach for the aggregation of changes to lower resolutions (R)](2024_ATBD_v1-media/img-bfcee52388e8d9bd36399d2af19b3b41.jpeg){width=435pt}
 
 #### Maximum status aggregation
 
 Denoted as "**aggregate_max**" in the processing graph (Figure 2). This type of aggregation is required to implement the "touching rule" for binary layers (e.g., IBU), i.e., a pixel that contains at least one true value results in a true output at lower resolution. Maximum aggregation is available as a resampling method in the Geospatial Data Abstraction Library (GDAL). A slight modification is needed to ensure that only valid pixels are considered (see Figure 10).
 
-![Figure 10: General approach for the maximum aggregation to a lower resolution (R)](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-022fbb34b1ba6dd3c0401b9cc279c112.jpeg){width=409pt}
+![Figure 10: General approach for the maximum aggregation to a lower resolution (R)](2024_ATBD_v1-media/img-022fbb34b1ba6dd3c0401b9cc279c112.jpeg){width=409pt}
 
 ### Intermediate layer: Change mask (CHM)
 
 A general indicator of potential changes between the two production years is needed to distinguish between real and technical changes. This indicator is derived from the RMSD by applying a thresholding approach. The subgraph of the processing workflow (Figure 2), which leads to the final change mask, is shown in Figure 11.
 
-![Figure 11: Creation of a unified change mask (CHM). This mask is derived from the RMSD calculation by applying a thresholding approach followed by a sieving](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-8bb39544d8dbfdd9c26e2dad2e28260e.png){width=431pt}
+![Figure 11: Creation of a unified change mask (CHM). This mask is derived from the RMSD calculation by applying a thresholding approach followed by a sieving](2024_ATBD_v1-media/img-8bb39544d8dbfdd9c26e2dad2e28260e.png){width=431pt}
 
 To derive this CHM, two types of thresholds are defined:
 
@@ -1014,7 +1014,7 @@ To derive this CHM, two types of thresholds are defined:
 
 The resulting binary mask is then filtered using a sieving approach to enhance change reliability for small patches, which have a higher probability to reflect noise inherent to EO time series. The sieving size S is set to 8 pixels in the full 10m resolution (i.e., equivalent to 2 pixels in 20m resolution).
 
-![Figure 12: Creation of the change mask using a thresholding approach and sieving](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-3c245544ddde363b1552cc1b064bd70f.jpeg){width=433pt}
+![Figure 12: Creation of the change mask using a thresholding approach and sieving](2024_ATBD_v1-media/img-3c245544ddde363b1552cc1b064bd70f.jpeg){width=433pt}
 
 The main algorithm used for this process is OpenCV’s “connected components” [4], which identifies all spatially connected pixel patches in a binary layer and assigns a unique label (or component ID) to each group of connected pixels. This allows each contiguous feature to be individually referenced and processed in subsequent steps (see Figure 12).
 
@@ -1041,7 +1041,7 @@ The production steps to derive the IMD layer contain three main steps:
 
 (3) the harmonization with the previous production using the change analysis.
 
-![Figure 13: Processing graph for the IMD 2024 – New density calibration](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-1cc4f5a9a5e22b860b09046b357df507.png){width=433pt}
+![Figure 13: Processing graph for the IMD 2024 – New density calibration](2024_ATBD_v1-media/img-1cc4f5a9a5e22b860b09046b357df507.png){width=433pt}
 
 The processing graph to calculate the IMD densities of the current production is shown in Figure 13 above. The first essential step is the collection of relevant input data (i.e., EO data, auxiliary geospatial dataset) for training and verification input. These datasets are then prepared for the following data analytics and processing steps:
 
@@ -1082,7 +1082,7 @@ The following sections provide a comprehensive technical breakdown of these proc
 
 The first step in the calibration process is the creation of a binary sealing mask. This is needed for the production year 2021 to be able to calibrate only on values that are part of the sealed areas. Therefore, class 1 (Sealed areas) from CLCplus Backbone 2021 is combined with the sealing outline of the IMD 2021 layer to create the sealing mask for 2021 (IMD_MSK_21) (see Figure 14).
 
-![Figure 14: Derivation of a sealing mask based on a combination of IMD and CLCplus Backbone](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-8c270e9e50f2ae6bacc75dba2d52a629.jpeg){width=267pt}
+![Figure 14: Derivation of a sealing mask based on a combination of IMD and CLCplus Backbone](2024_ATBD_v1-media/img-8c270e9e50f2ae6bacc75dba2d52a629.jpeg){width=267pt}
 
 The same procedure is used to obtain a sealing mask for 2024, using the Raw imperviousness prediction of 2024 (RIMD) and the CLCplus Backbone 2023 layer. This is used for the final step in producing the IMD 2024 layer.
 
@@ -1115,7 +1115,7 @@ The calibration procedure is divided into multiple steps that are described in t
 
 The sealing mask (Figure 14) is used to extract density values from the IMD 2021 layer and calculate regression coefficients. For this, a linear regression model is used which maps Normalize Difference Vegetation Index (NDVI) values linearly to IMD. This mapping is performed on a densely sampled grid with a resolution of 60 meters. The output of this operation is the regression coefficient vector R (Figure 15).
 
-![Figure 15: Retrieval of regression coefficients to calibrate the imperviousness outline on the mean NDVI values (NDVI p_0)](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-a773a9d63af0851e2b89fe55a0e76e61.jpeg){width=246pt}
+![Figure 15: Retrieval of regression coefficients to calibrate the imperviousness outline on the mean NDVI values (NDVI p_0)](2024_ATBD_v1-media/img-a773a9d63af0851e2b89fe55a0e76e61.jpeg){width=246pt}
 
 #### High-density sealing areas
 
@@ -1123,19 +1123,19 @@ In some regions, particularly in northern cities, large impervious areas such as
 
 To enhance high-density sealed surfaces, the IBU 2021 is used to sample from the IMD 2021 and estimate the maximum value of predicted densities based on known areas of 100% density (see Figure 16). This value is then used as a subsequent optimization step for automatic re-scaling of the prediction.
 
-![Figure 16: The Impervious Built-Up (IBU) 2021 layer is used as a mask to find the mean predicted sealing density of these high-density sealing areas](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-cf281acb0f0371aa6e7fa1c715c61813.jpeg){width=271pt}
+![Figure 16: The Impervious Built-Up (IBU) 2021 layer is used as a mask to find the mean predicted sealing density of these high-density sealing areas](2024_ATBD_v1-media/img-cf281acb0f0371aa6e7fa1c715c61813.jpeg){width=271pt}
 
 #### Automatic density re-scaling
 
 This step uses an optimization algorithm to find a new minimum IMD value, ensuring that rescaling the predicted values does not change the average imperviousness density in that area. In simple terms, this step adjusts a threshold in a feedback loop to find a lower threshold on imperviousness densities for re-scaling, making sure the average density of all impervious pixels stays close to the values obtained in 2021 (see Figure 17).
 
-![Figure 17: An optimization algorithm used to find a new minimum value for rescaling such that the mean predicted density of 2024 remains consistent with the values from 2021](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-8e93aec6c734cf54d002059c64e98431.jpeg){width=402pt}
+![Figure 17: An optimization algorithm used to find a new minimum value for rescaling such that the mean predicted density of 2024 remains consistent with the values from 2021](2024_ATBD_v1-media/img-8e93aec6c734cf54d002059c64e98431.jpeg){width=402pt}
 
 #### Application to produce the IMD 2024 layer
 
 The regression coefficients and re-scaling values obtained in the previous steps (R, min, max) are applied to data from 2024 to produce the IMD 2024 layer. For lower resolutions (e.g., IMD 100 m), mean aggregation is applied (see Figure 18). The parameters retrieved in the previous steps, i.e., the calibration coefficients (R) and the rescaling values (min, max), are used in the final steps to create IMD 2024.
 
-![Figure 18: Algorithm used for producing the IMD 2024 layer](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-38aa76492b3957ee8c9a923f55326dfd.jpeg){width=352pt}
+![Figure 18: Algorithm used for producing the IMD 2024 layer](2024_ATBD_v1-media/img-38aa76492b3957ee8c9a923f55326dfd.jpeg){width=352pt}
 
 #### Calibration refinement of the IMD 2024 layer
 
@@ -1172,7 +1172,7 @@ This section describes the approach to map Impervious Built-Up (IBU), which allo
 
 The processing graph of the production is shown in Figure 19, and the necessary steps for production are described in more detail in the following chapters.
 
-![Figure 19: The processing graph to produce the IBU layer](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-fd0069ff389526923301da98413c3994.png){width=433pt}
+![Figure 19: The processing graph to produce the IBU layer](2024_ATBD_v1-media/img-fd0069ff389526923301da98413c3994.png){width=433pt}
 
 The processing follows a methodology very similar to that used to produce IMD. For IBU, no re-calibration is necessary, as superior training data, derived from high-quality ground-truth sources (i.e. OSM, MSB, and Google Open Buildings), is available. Additionally, the final output of IBU is a binary mask in which pixels representing buildings and other above-ground constructions are assigned a value of 1. It is important to note that a continuous layer (IBUD 24) is generated as an intermediate step to ensure consistency in the processing scheme across both IMD and IBU prediction workflows.
 
@@ -1184,13 +1184,13 @@ From visual comparisons, training based on GHSL (Global Human Settlement Layer) 
 
 Analysis of the test phase products, as well as the final production, confirmed that a consistent classification based on high-quality training data can be performed for the entire EEA38 region. It has been observed through both visual inspection and technical analysis that the classifier generalizes well. The results consistently demonstrate that the prediction quality remains high even when training is performed using data from areas surrounding the target area, typically covering larger regions with similar characteristics. This ensures reliable performance across different spatial contexts. Furthermore, the available training datasets cover large portions of the European continent and span across a large variety of different biogeographical regions.
 
-![Figure 20: Examples of built-up prediction in a test area around Poiniers, France. From left to right: (1) The previous IBU product (2018), (2) a prediction carried out with a model trained on GHSL, (3) a prediction carried out with a model trained on OSM, (4) the ground truth, based on a rasterized version of OSM building footprints](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-78b7ec5238e0e75b0b8013df73a6ad47.jpeg){width=433pt}
+![Figure 20: Examples of built-up prediction in a test area around Poiniers, France. From left to right: (1) The previous IBU product (2018), (2) a prediction carried out with a model trained on GHSL, (3) a prediction carried out with a model trained on OSM, (4) the ground truth, based on a rasterized version of OSM building footprints](2024_ATBD_v1-media/img-78b7ec5238e0e75b0b8013df73a6ad47.jpeg){width=433pt}
 
 ### Post-processing
 
 The prediction output of the classification consists of built-up densities for each pixel (such as the IMD layer). Since the IBU product is binary, a simple threshold of 10% is applied to the predicted built-up densities. This is well seen in Figure 21 where the IBU 2024 is created using a threshold on the Raw Imperviousness Built-up (RIBUD) layer. Lower resolutions can be retrieved by applying maximum aggregation. This aligns with the definition that a pixel should be marked as built-up, if it contains a building.
 
-![Figure 21: IBU 2024 created using a threshold on the Raw Imperviousness Built-up (RIBUD) layer](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-86d5f1c4bc60e5b9dab9f48339814771.jpeg){width=277pt}
+![Figure 21: IBU 2024 created using a threshold on the Raw Imperviousness Built-up (RIBUD) layer](2024_ATBD_v1-media/img-86d5f1c4bc60e5b9dab9f48339814771.jpeg){width=277pt}
 
 A 10% threshold has been selected as it offers a balanced trade-off between maintaining classification accuracy and minimizing false positives. Lower thresholds, such as values just above 0%, tend to overestimate built-up areas due to inherent numerical limitations, making 10% a practical and robust choice.
 
@@ -1204,7 +1204,7 @@ This section describes the approach to generating the change layer between the 2
 
 This generalized approach is denoted as “**change_continuous**” and “**change_continuous support**” in the processing graphs. The continuous change is derived from two status products (IMD, IBU) by applying the change mask (see Chapter 4.2.5), followed by an averaging operation (see Figure 22). The change support layer is then generated by subtraction, ensuring that the total change (e.g., IMD 2024 - IMD 2021) is given by the sum of real and technical changes.
 
-![Figure 22: General workflow to compute change and change support layers for adjustable resolutions. In this case, the two status layer inputs are the IMD/IBU layers of the years 2024 and 2021, respectively](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-acfd722c40f36c958ed8aa94090bf8a1.jpeg){width=389pt}
+![Figure 22: General workflow to compute change and change support layers for adjustable resolutions. In this case, the two status layer inputs are the IMD/IBU layers of the years 2024 and 2021, respectively](2024_ATBD_v1-media/img-acfd722c40f36c958ed8aa94090bf8a1.jpeg){width=389pt}
 
 The creation of the change and change support layers is done in two steps: Step 1 aggregates the differences of both status layers from 10 to 20 m spatial resolution by applying a mean aggregation method. Step 2 involves filtering the result for real and technical changes. This is achieved by intersection with the change mask.
 
@@ -1338,7 +1338,7 @@ The layers representing the change in imperviousness between 2021 and 2024 conti
 </table>
 ```
 
-![Figure 23: Full processing graph to obtain IMDC and IMCC products along with their support layers (IMDCS and IMCCS). The resampling resolution is set to R = 20m.](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg){width=368pt}
+![Figure 23: Full processing graph to obtain IMDC and IMCC products along with their support layers (IMDCS and IMCCS). The resampling resolution is set to R = 20m.](2024_ATBD_v1-media/img-88c860bc075436cf8b99ccc82c4f2ab1.jpeg){width=368pt}
 
 The change and corresponding support layers are derived from the aggregated versions of the IMD 2021 and IMD 2024 with the help of the change mask (see 4.2.5). This is done in a consistent manner to ensure that the total change of each pixel value (i.e., IMD 2024 - IMD 2021) is equal to the sum of real changes (IMDC) and technical changes (IMDCS).
 
@@ -1346,7 +1346,7 @@ The change and corresponding support layers are derived from the aggregated vers
 
 The IBUC is derived using a similar generalized workflow to that employed in the creation of the IMDC and IMCC layers (Figure 24).
 
-![Figure 24: Full processing graph to obtain IBUC along with the support layer (IBUCS). The resampling resolution is set to R = 20m](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-f12f21dc32789ada20f945f7ce6e8cd2.png){width=274pt}
+![Figure 24: Full processing graph to obtain IBUC along with the support layer (IBUCS). The resampling resolution is set to R = 20m](2024_ATBD_v1-media/img-f12f21dc32789ada20f945f7ce6e8cd2.png){width=274pt}
 
 This approach ensures consistency between the two products and allows for the unified implementation of the necessary methods. Additionally, the use of 20 m mean aggregation (see 4.2.4) supports a consistent definition of classified changes by considering the full 10 m resolution for detecting changes. This means that both classes, increase and decrease, are accessible and clearly defined.
 
@@ -1358,11 +1358,11 @@ This section describes the production of the aggregated layers IMD 2024, IMDC 21
 
 The 100m aggregated layers are generated using the mean aggregation method described in Chapter 4.2.4. The IMD 2024 100m dataset uses the mean aggregation method on the 10m IMD 2024 product (Figure 25).
 
-![Figure 25: Processing graph of the 100m aggregated IMD 24 layer. The target resolution is set to R = 100m.](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-7641bcb48272604c24e9b9248cf37539.png){width=343pt}
+![Figure 25: Processing graph of the 100m aggregated IMD 24 layer. The target resolution is set to R = 100m.](2024_ATBD_v1-media/img-7641bcb48272604c24e9b9248cf37539.png){width=343pt}
 
 Similarly, the SBU is derived from a mean aggregation to 100m from the binary IBU 2024 layer (see Figure 26).
 
-![Figure 26: Processing graph for the creation of the SBU layer as 100m mean aggregation from the the 10m IBU layer](algorithm-theoretical-basis-document-high-resolution-layer-imperviousness-2024-media/img-4d08304fbee11a023f5ca11b829d64df.jpeg){width=433pt}
+![Figure 26: Processing graph for the creation of the SBU layer as 100m mean aggregation from the the 10m IBU layer](2024_ATBD_v1-media/img-4d08304fbee11a023f5ca11b829d64df.jpeg){width=433pt}
 
 ### Generation of 100m change layers (IMDC 2124, SBUC 2124)
 
