@@ -2,9 +2,10 @@
 
 # Documentation
 
-| Title                                  |
-|----------------------------------------|
-| [Guidelines](guidelines/index.llms.md) |
-| [Products](products/index.llms.md)     |
+| Title                                        |
+|----------------------------------------------|
+| [Guidelines](guidelines/index.llms.md)       |
+| [Products](products/index.llms.md)           |
+| [Uncategorized](uncategorized/index.llms.md) |
 
 Back to top

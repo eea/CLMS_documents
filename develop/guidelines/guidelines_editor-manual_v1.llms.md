@@ -165,7 +165,9 @@ Note that `---` renders as a horizontal rule, not a page break.
 
 ## 5.3 Captions
 
-Add **table captions** inside a `.tbl-caption` block container above the table:
+### 5.3.1 Table captions
+
+Add a **table caption** inside a `.tbl-caption` block container above the table:
 
 ``` markdown
 ::: {.tbl-caption}
@@ -176,6 +178,37 @@ Table 1: Applicable project documents
 |------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
 | AD01     | 1.0     |
 ```
+
+### 5.3.2 Figure captions
+
+Add a **figure caption** in `![]`, followed by the image path in `()`, and the cross-reference label in `{}`.
+
+``` markdown
+Figure caption syntax:
+![caption](folder/image.png){#cross-reference}
+
+Example:
+![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png){#fig-processing-workflow}
+```
+
+Quarto adds the “Figure N:” prefix only to figures that have a cross-reference label; a figure without one keeps the caption exactly as written.
+
+### 5.3.3 Cross-referencing
+
+Label a figure with `#fig-` followed by a short description of what it shows, and refer to it with `@`:
+
+``` markdown
+The processing workflow runs in three main steps (see @fig-processing-workflow).
+
+![Processing workflow](CLMS_HRL-Forest_PUM_v2-media/workflow.png){#fig-processing-workflow}
+```
+
+The `fig-` prefix marks the image as a figure, so Quarto numbers it (“Figure 1”) and resolves any `@` reference to it. The rest of the label never appears in the output.
+
+- Describe the content, not the position: `#fig-processing-workflow`, not `#fig-figure1`. A number is meaningless as soon as a figure is inserted or reordered.
+- Use lowercase letters, digits and hyphens only.
+- Keep the label unique within the document.
+- When you rename a label, update every `@` reference to it.
 
 ## 5.4 Complex table layouts
 

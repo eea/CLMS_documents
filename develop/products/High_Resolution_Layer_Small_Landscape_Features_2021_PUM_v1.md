@@ -423,12 +423,12 @@ assess the area covered by landscape features in the agricultural land.
 The Copernicus Small Woody Features products are proposed as one of the
 information sources for the creation of the CAP I.21 indicator on
 landscape features
-(<a href="#fig-figure1" class="quarto-xref">Figure 1</a>). The
-agricultural area is derived with the help of Corine Land Cover (CLC)
-data which is spatially refined with Copernicus High Resolution Layers
-(HRL).
+(<a href="#fig-aa-woody-features-nuts" class="quarto-xref">Figure 1</a>).
+The agricultural area is derived with the help of Corine Land Cover
+(CLC) data which is spatially refined with Copernicus High Resolution
+Layers (HRL).
 
-<div id="fig-figure1">
+<div id="fig-aa-woody-features-nuts">
 
 <img
 src="High_Resolution_Layer_Small_Landscape_Features_2021_PUM_v1-media/img-3a19d0780acfafe464786f6a2f981693595afb0d.jpg"
@@ -518,10 +518,16 @@ Furthermore, other ancillary data and reference data are provided:
 
 - Reference data used for internal quality control
 
+<div id="fig-hrl-slf-2021-product-suite">
+
 <img
 src="High_Resolution_Layer_Small_Landscape_Features_2021_PUM_v1-media/img-5d37127d1ef51bc6f9ef04c1e338203de056620f.png"
 data-fig-alt="This diagram illustrates the hierarchical structure of the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) Small Linear Features (SLF) 2021 product suite. The suite is organised into four main categories: Status Layer, Change Layer, Auxiliary Layers, and Reference Data. The Status Layer contains five components: Woody Vegetation Layer (WVL) at 5m spatial resolution, Small Woody Features (SWF) at 5m spatial resolution (raster), Small Woody Features (SWF) in vector format, Street Tree Layer in vector format, and SWF Density at 100m spatial resolution (raster). The Change Layer includes one component: Small Woody Features (SWF) Change, covering the 2018-2021 period at 100m spatial resolution. The Auxiliary Layers category comprises four components: Parent Scene Identification Layer (PSIL) in vector format, Woody Vegetation Layer (WVL) Confidence Layer at 5m spatial resolution, Forest Mask 2021 at 5m spatial resolution, and Crop Mask 2021 at 5m spatial resolution. The Reference Data category contains two components: Training Data and Validation Data."
-alt="Figure 2: HRL SLF 2021 product suite" />
+alt="This diagram illustrates the hierarchical structure of the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) Small Linear Features (SLF) 2021 product suite. The suite is organised into four main categories: Status Layer, Change Layer, Auxiliary Layers, and Reference Data. The Status Layer contains five components: Woody Vegetation Layer (WVL) at 5m spatial resolution, Small Woody Features (SWF) at 5m spatial resolution (raster), Small Woody Features (SWF) in vector format, Street Tree Layer in vector format, and SWF Density at 100m spatial resolution (raster). The Change Layer includes one component: Small Woody Features (SWF) Change, covering the 2018-2021 period at 100m spatial resolution. The Auxiliary Layers category comprises four components: Parent Scene Identification Layer (PSIL) in vector format, Woody Vegetation Layer (WVL) Confidence Layer at 5m spatial resolution, Forest Mask 2021 at 5m spatial resolution, and Crop Mask 2021 at 5m spatial resolution. The Reference Data category contains two components: Training Data and Validation Data." />
+
+Figure 2: HRL SLF 2021 product suite
+
+</div>
 
 This diagram illustrates the hierarchical structure of the Copernicus
 Land Monitoring Service (CLMS) High Resolution Layer (HRL) Small Linear
