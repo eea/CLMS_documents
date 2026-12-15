@@ -1,0 +1,372 @@
+---
+title: CLMS Raster and Vector Data - Design Principles
+subtitle: Copernicus Land Monitoring Service
+category: guidelines
+date: '2026-12-13'
+---
+
+# CLMS Raster and Vector Data - Design Principles
+
+---
+
+## Purpose and Scope
+
+These principles govern the **data payload** and the **colour** of all new CLMS raster and vector deliveries - new products, reprocessings, and new versions of existing products. They describe the target convention.
+
+The aim is twofold. First, every CLMS file is internally aligned: its data type, value encoding, nodata value and units follow one rule and are readable from the file itself. Second, the same variable carries the same legend in every product and every version.
+
+**Governed here:** data type, band structure, value encoding, scale, offset, units, nodata, quality and uncertainty layers, raster container format, vector container format, vector attribute types and geometry, legends, breakpoints, and style sidecars.
+
+**Not governed here:** filenaming, coordinate reference system and pixel size. These are governed by the *CLMS Product Filenaming - Design Principles* ([Principle 9](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p9){target="_blank"} for resolution, [Principle 10](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p10){target="_blank"} for spatial extent, [Principle 11](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p11){target="_blank"} for the EPSG code) and are referenced, not repeated.
+
+The raster principles are written against GeoTIFF: delivery is as Cloud-Optimized GeoTIFF, converted and validated with the `clms2cdse` tooling (Principle 14).
+
+---
+
+## Principle 1 - Data Type: the smallest sufficient type from a closed set
+
+**Rule:** A raster layer MUST use one of `uint8`, `uint16`, `int16` or `float32`, and MUST use the smallest of these that holds the encoded valid range of the variable plus the nodata value of Principle 5. A signed type MUST be used only when encoded values can be negative. Any other data type requires a justification recorded in the legend registry (Principle 8).
+
+**Rationale:** The set of data types is closed. A type larger than the data needs wastes storage and invites legends stretched over empty capacity (Principle 11).
+
+**Compliant:** a class-code layer with 60 classes delivered as `uint8`, nodata 255.
+
+**Non-compliant:** a class-code layer with 60 or fewer classes delivered as `int16`; a layer delivered as `float32` when a scaled integer holds its range and precision.
+
+---
+
+## Principle 2 - Band Structure: one band, one variable per layer
+
+**Rule:** A raster file MUST contain exactly one band, and that band MUST carry exactly one variable, with pixel interpretation `Area`. Quality, uncertainty, observation counts and any other companion information MUST be delivered as separate files, named according to filenaming [Principle 16](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p16){target="_blank"}. A value band MUST NOT reserve digital numbers for special conditions; such conditions belong in the quality layer.
+
+**Rationale:** A band that mixes measurements with flag codes cannot be described by one scale, one unit and one legend. One band, one variable keeps the file describable by the rules that follow.
+
+**Compliant:**
+
+```
+<VARIABLE>_<date>_<resolution>_<tile>_<version>.tif        <- value
+<VARIABLE>-QFLAG_<date>_<resolution>_<tile>_<version>.tif  <- quality
+```
+
+**Non-compliant:** a two-band file with the value in band 1 and its quality flag in band 2; a layer with nodata 251 whose values 252-255 are left looking like valid data.
+
+---
+
+## Principle 3 - Value Encoding: class codes, scaled integer or float - exactly one
+
+**Rule:** Every raster layer MUST use exactly one of three encodings, and the choice follows from the variable, not from the producer.
+
+::: {.tbl-caption}
+Table 1: The three permitted value encodings and when each applies
+:::
+
+| Encoding       | Allowed when                                                                                      | Meaning of the stored value                 |
+|----------------|---------------------------------------------------------------------------------------------------|---------------------------------------------|
+| Class codes    | The variable is categorical                                                                       | A code of the registered domain; no arithmetic meaning |
+| Scaled integer | The variable is a continuous or counted physical quantity. This is the default for such variables | `physical = DN x scale + offset`            |
+| Float          | The range and precision of the variable cannot be held in a 16-bit scaled integer                 | The physical value itself; scale 1, offset 0 |
+
+Class-code layers MUST use an unsigned integer type. Float encoding is the exception and MUST be justified in the legend registry. The same variable SHOULD use the same data type, scale and offset in every product that carries it.
+
+**Rationale:** The three encodings cover every variable a CLMS product carries; the rule names them and ties each to a condition.
+
+**Compliant:** a vegetation-index layer as scaled integer in `uint8`; a land cover layer as class codes.
+
+**Non-compliant:** class codes stored as `float32`; one variable stored as scaled integer in one version and as float in the next without a registered reason.
+
+---
+
+## Principle 4 - Self-describing Files: scale, offset, units and nodata in the file
+
+**Rule:** Scale, offset, units and nodata MUST be written into the band metadata of every raster file, so that a standard reader (for example `gdalinfo`) returns them without any other document. Class-code layers MUST declare scale 1 and offset 0; their meaning comes from the registered domain. Dimensionless variables MUST declare the unit `1`. Unit strings MUST be those registered for the variable in the legend registry. The Product User Manual documents these values; it MUST NOT be the only place they exist.
+
+**Rationale:** Without scale, offset and units in the file, the raw digital number is meaningless outside the manual, and no software can convert it, label it or check a legend against it.
+
+**Compliant:** a continuous layer whose band metadata declares scale 0.004, offset 0, unit `1` and nodata 255.
+
+**Non-compliant:** a land surface temperature layer whose digital numbers run from -4913 to 6569, with a CLR covering 240-330 and nothing in the file declaring the scale.
+
+---
+
+## Principle 5 - Nodata: one value per data type, declared, never 0
+
+**Rule:** Every raster file MUST declare a nodata value in its metadata, even when it contains no missing pixels. The value is fixed by the data type:
+
+::: {.tbl-caption}
+Table 2: Nodata value by data type
+:::
+
+| Data type | Nodata  |
+|-----------|---------|
+| `uint8`   | 255     |
+| `uint16`  | 65535   |
+| `int16`   | -32768  |
+| `float32` | NaN     |
+
+Nodata MUST NOT be 0. It MUST lie outside the valid range of the variable, and it MUST NOT be a value that can occur as a real measurement. The encoded valid range MUST therefore leave the nodata value free: a `uint8` layer has at most the values 0-254 available. A variable that needs the full capacity of a type moves to the next larger type (Principle 1).
+
+**Rationale:** The value is the extreme of the data type, so it can never be a real measurement; 0 is a real measurement in some variables and cannot double as the marker. A declared nodata also lets a reader mask the layer even when the file contains no missing pixels.
+
+**Compliant:** a `uint8` layer, valid 0-250, nodata 255, declared.
+
+**Non-compliant:** nodata 0; nodata -1 directly below a valid range that starts at 18; nodata 251 on a `uint8` layer whose values reach 252; no declared nodata; a sentinel chosen per product (-9999, -100000, -8000).
+
+---
+
+## Principle 6 - Companion Layers: quality and uncertainty share data type and nodata with the value layer
+
+**Rule:** A quality (`-QFLAG`), uncertainty or other companion layer MUST use the same data type and the same nodata value as the value layer it accompanies. An uncertainty layer expressed in the unit of the value layer SHOULD also use the same scale, so that one digital number step means the same physical step in both. If a companion cannot be represented in the data type of the value layer, the value layer and all its companions MUST move to the wider type together. A layer family MUST NOT be split across data types or nodata values.
+
+**Rationale:** A value layer and its companions are read together, pixel by pixel. If they share type and nodata, one mask applies to all of them and no per-layer special case is needed.
+
+**Compliant:** a value layer and its observation-count companion, both `uint8`, both nodata 255.
+
+**Non-compliant:** an uncertainty layer in `int16` with nodata -1 beside a value layer in `uint8` with nodata 255.
+
+---
+
+## Principle 7 - One Variable, One Legend
+
+**Rule:** Each variable MUST have exactly one registered legend. Every product, version, resolution and sub-layer that carries that variable MUST use that legend, unchanged. A variable is either a physical quantity with its unit (a vegetation index, land surface temperature) or a class nomenclature (an attribute domain). A companion quantity - an uncertainty, an observation count - is a variable of its own and has its own single legend.
+
+**Rationale:** A user who compares two versions, two resolutions or two products of the same variable must see the same colour for the same value. If the legend changes with the product generation, a colour difference between two maps may mean nothing at all.
+
+**Compliant:** three versions of one variable, all rendered with the one registered legend.
+
+**Non-compliant:** the same three versions delivered with three different colour tables.
+
+---
+
+## Principle 8 - Legend Registry: the single source of truth
+
+**Rule:** All legends MUST be held in the CLMS legend registry. For each variable the registry records: the variable identifier, the unit string, the physical valid range, the legend type (classes or ramp), and the ordered legend entries with value or class code, colour and label. A layer MUST NOT be delivered before its variable has a registry entry. A legend is changed only in the registry; the change then applies to every layer bound to that variable and is recorded as a new legend version.
+
+**Rationale:** A legend defined only as sidecars in product folders belongs to that folder and drifts from every other copy. The registry does for legends what the product code registry and the parsEO schema do for filenames (filenaming [Principle 7](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p7){target="_blank"} and [Principle 17](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p17){target="_blank"}).
+
+**Compliant:** two layers that carry the same variable, both bound to the same registry entry for it.
+
+**Non-compliant:** a layer whose colour is defined only by a QML or CLR file in its product folder, with no SLD ColorMap.
+
+---
+
+## Principle 9 - Breakpoints: registered in physical units, converted to DN by rule
+
+**Rule:** The breakpoints of a ramp legend MUST be registered in the physical unit of the variable. The digital numbers written into a sidecar MUST be computed from them with the scale and offset declared in the file (Principle 4):
+
+```
+DN = round((value - offset) / scale)
+```
+
+Breakpoints MUST NOT be typed in as digital numbers by hand. Float layers use the registered values directly. Class legends are registered by class code and need no conversion.
+
+**Rationale:** A legend defined in digital numbers is tied to one encoding. A legend defined in physical units survives a change of data type or scale and gives the same colour at the same physical value in every product.
+
+**Compliant:** a registered breakpoint of 0.5 converted for a layer with scale 0.004 and offset 0 to DN 125, and for a layer with scale 0.0001 and offset 0 to DN 5000 - the same colour at the same value (illustrative figures).
+
+**Non-compliant:** a CLR written for 240-330 beside a file whose digital numbers run from -4913 to 6569, with no declared rule linking the two.
+
+---
+
+## Principle 10 - Breakpoints Never Include Nodata
+
+**Rule:** No legend entry may equal the nodata value, and the legend range MUST NOT span it. Nodata is rendered transparent and is never a legend class. Generation of a sidecar MUST fail if a converted breakpoint equals the nodata value of the target layer.
+
+**Rationale:** Nothing forces a sidecar to exclude nodata; the convention holds per product only. Principle 5 places nodata at the extreme of the data type and outside the valid range, which makes the rule checkable by machine.
+
+**Compliant:** a `uint8` ramp legend whose entries lie within DN 0-250, with 255 transparent.
+
+**Non-compliant:** a legend that starts at -1 for a layer whose nodata is -1, which gives nodata a colour class; a `uint8` ramp whose last entry is 255.
+
+---
+
+## Principle 11 - Legend Range: sized to the physical range, not to the data type
+
+**Rule:** The first and last entries of a legend MUST correspond to the registered physical valid range of the variable. The range MUST NOT be set to the capacity of the data type, and MUST NOT be derived from observed minimum and maximum values or from statistics tags in a file.
+
+**Rationale:** A ramp stretched over the full capacity of the data type compresses the real data into a fraction of the colours. Observed statistics are no substitute: a tile that is mostly invalid, or a sample window of one date, describes that tile and not the variable.
+
+**Compliant:** a `uint8` layer whose variable ranges from 0 to 100, with a legend that runs from 0 to 100.
+
+**Non-compliant:** the same layer with a ramp from 0 to 255; a legend rebuilt per tile from the minimum and maximum of that tile.
+
+---
+
+## Principle 12 - Sidecar Formats: SLD is the reference, the registry is authoritative
+
+**Rule:** Every raster and vector layer MUST be delivered with an SLD sidecar. For raster layers it MUST contain a ColorMap. QML, CLR and LYRX sidecars MAY be delivered in addition. The registry is authoritative: a sidecar that disagrees with the registry is defective, whatever its format. Among the sidecars, SLD is the reference against which conformance is tested. A sidecar delivered with a data file MUST carry the stem of that file and differ only in the extension. A palette embedded in a file is a generated copy like any sidecar and has no authority of its own.
+
+**Rationale:** SLD is an open OGC standard and serves raster and vector alike. One reference format makes conformance testable, while optional formats serve the tools producers use. Without a naming rule, a sidecar cannot be tied to the file it styles.
+
+**Compliant:**
+
+```
+<VARIABLE>_<date>_<resolution>_<tile>_<version>.tif
+<VARIABLE>_<date>_<resolution>_<tile>_<version>.sld
+<VARIABLE>_<date>_<resolution>_<tile>_<version>.qml
+```
+
+**Non-compliant:** a layer delivered with a QML and a CLR but no SLD ColorMap; a sidecar named after the product folder instead of the data file.
+
+---
+
+## Principle 13 - Sidecars Are Generated, Never Authored
+
+**Rule:** Every sidecar, in every format, MUST be generated from the registry entry of the variable and the metadata of the target layer. Sidecars MUST NOT be written or edited by hand, per product or per version. All sidecars of one layer MUST therefore contain the same entries, with the same values, colours and labels.
+
+**Rationale:** Two hand-made files drift apart; two files generated from one source cannot.
+
+**Compliant:** the SLD, QML and CLR of one layer produced in one run from one registry entry, with identical entry counts.
+
+**Non-compliant:** a CLR and an SLD of the same layer with different numbers of entries; a QML adjusted by hand in a desktop GIS and delivered.
+
+---
+
+## Principle 14 - Raster Container: validated Cloud-Optimized GeoTIFF
+
+**Rule:** Every raster layer MUST be delivered as a Cloud-Optimized GeoTIFF - `LAYOUT=COG`, tiled, with overviews and compression. Producers MUST produce it with the `clms2cdse` tooling published by the CLMS GitHub organisation (https://github.com/copernicus-land/clms2cdse), which wraps `gdal_translate` in the COG driver, rather than writing the GeoTIFF directly. The validation built into `convert_to_cog.py` MUST NOT be disabled: the `gdalinfo` check that reports dimensions, `LAYOUT`, overviews and file size MUST pass before delivery. Block size MUST be a power of two and MUST match the product's published block size where one exists.
+
+**Rationale:** The payload rules say nothing about the container, and a GeoTIFF that is not a valid COG looks identical in a desktop GIS while failing tile-by-tile reads over HTTP - which is how CDSE and the STAC catalogue serve it. One shared tool makes the check repeatable and comparable across producers, and it validates the output rather than the producer's intent.
+
+**Compliant:** a 10-daily tile produced by `convert_to_cog.py`, its own `gdalinfo` check reporting `LAYOUT=COG`, overviews and the expected block size.
+
+**Non-compliant:** a striped GeoTIFF with no overviews; a COG whose block size was set by hand per delivery; a COG converted with the validation switched off and delivered unverified.
+
+---
+
+## Principle 15 - Vector Attributes: one type per column, typed by content
+
+**Rule:** Every attribute column MUST have one declared type, and every value in it MUST be of that type. Class codes MUST be stored as integers. Areas, lengths and other measured quantities MUST be stored as real numbers, in a unit registered for the attribute. Free text MUST NOT be used for values that belong to a domain. Numbers MUST NOT be stored as text.
+
+**Rationale:** A class code stored as text in one product and as an integer in another cannot be joined, compared or styled by the same rule. This is the vector counterpart of Principles 1 and 3.
+
+**Compliant:** in a vector layer, an integer class-code column and a real-valued area column (for example `area_ha`; attribute names here are illustrative).
+
+**Non-compliant:** a class-code column of type text; an area column holding `12.5` in one row and `12,5 ha` in another; one column holding both codes and labels.
+
+---
+
+## Principle 16 - Vector Nodata: NULL, not a sentinel
+
+**Rule:** A missing attribute value MUST be stored as NULL. Sentinel values - 0, -9999, an empty string, `N/A` - MUST NOT be used. A class such as "unclassified" that is part of a nomenclature is a real class code registered in its domain; it is not nodata. Where a delivery format cannot store NULL in a numeric column, the sentinel MUST be registered and MUST follow the logic of Principle 5: never 0, outside the valid range.
+
+**Rationale:** Unregulated sentinels produce zeros that are data in one product and absence in another. Vector formats offer NULL, which removes the problem at source.
+
+**Compliant:** NULL in the area column of a feature whose area was not computed.
+
+**Non-compliant:** 0 in that column; -9999 in an integer class-code column; an empty string in a numeric column stored as text.
+
+---
+
+## Principle 17 - Geometry: one type per layer, valid
+
+**Rule:** A vector layer MUST contain exactly one geometry type, declared in the layer definition. Every geometry MUST be valid according to the OGC Simple Features rules, and MUST NOT be empty or NULL. Single and multi-part variants MUST NOT be mixed within a layer.
+
+**Rationale:** A layer of one valid geometry type can be read, styled and processed by one rule. Mixed or invalid geometries fail silently in some tools and loudly in others, and the result differs per user.
+
+**Compliant:** a vector layer holding line geometries only, all valid.
+
+**Non-compliant:** a layer mixing polygons and lines; a polygon layer with self-intersecting rings; features with empty geometry kept as placeholders.
+
+---
+
+## Principle 18 - Attribute Domains: one legend per domain, styles from the same registry
+
+**Rule:** Every class-code attribute MUST be bound to a domain registered in the legend registry, and every domain has exactly one legend (Principle 7). A raster layer and a vector layer that use the same domain MUST use the same codes, labels and colours. Vector style sidecars MUST be generated from the registry under Principles 12 and 13. The binding is to the domain, not to the filename token: where two products share a variable token but define different nomenclatures, each nomenclature is a domain of its own with its own legend.
+
+**Rationale:** A class has one meaning and therefore one colour, whether it is a pixel value or a polygon attribute. Without the rule, the raster and vector editions of one nomenclature drift apart.
+
+**Compliant:** a land cover class shown in the same colour in a raster layer and in a vector layer of the same nomenclature, both styled from one registry entry.
+
+**Non-compliant:** a vector style authored per city or per delivery unit; a code that carries one label in the vector edition and another in the raster edition.
+
+---
+
+## Principle 19 - Vector Container: one FlatGeobuf file per layer
+
+**Rule:** Every vector layer MUST be delivered as a single FlatGeobuf file (`.fgb`) holding exactly one layer. Multi-layer containers - GeoPackage, ESRI file geodatabase, shapefile sets - MUST NOT be used for new vector deliveries. Geometry type and attribute types MUST be declared in the file header (Principles 15 and 17). Styling MUST NOT travel inside the data file; it is the SLD sidecar of Principle 12.
+
+**Rationale:** FlatGeobuf is a single-file, self-describing container with a packed spatial index: a layer can be streamed, subset and read without extra index files or a database, and there is no "which layer in this file?" step - the ambiguity that forces layer-name selection at ingestion. The cost is tooling reach: GDAL and QGIS handle it natively, ESRI support is younger and MUST be confirmed before a delivery is planned around it.
+
+**Compliant:** a FlatGeobuf file holding line geometries only, all valid, with its SLD beside it. Attribute types and geometry type are declared in the file header.
+
+**Non-compliant:** a `.gpkg` holding three status layers; a shapefile set (`.shp`/`.dbf`/`.shx`); a `.gdb`; a `.fgb` carrying a second layer.
+
+---
+
+## Worked Example - one variable and its companions
+
+A variable is delivered as a value layer with two companions, an observation count and an uncertainty. Names, values and colours below are illustrative.
+
+The registry holds one entry per variable, in physical units. The variable's valid range and its legend are fixed there, once:
+
+```yaml
+variable: <variable>
+units: "<unit>"
+valid_range: [<min>, <max>]      # physical units
+legend:
+  type: ramp
+  entries:                       # registered once, in physical units
+    - {value:  0 , colour: " 1 ", label: " 2 "}
+    - {value:  0 , colour: " 1 ", label: " 2 "}
+nodata: transparent
+```
+
+::: {.tbl-caption}
+Table 3: A layer family mapped to its registry entries
+:::
+
+| Layers                        | Registry entry                    | Data type, nodata | What the principles require                                                      |
+|-------------------------------|-----------------------------------|-------------------|-----------------------------------------------------------------------------------|
+| value layer                   | `<variable>`                      | uint8, 255        | Scale, offset and unit declared in the file; sidecars generated from the registered legend |
+| observation count             | `<variable>` observation count    | uint8, 255        | Own registered legend, shared by every product that carries an observation count  |
+| uncertainty                   | `<variable>` uncertainty          | uint8, 255        | Own registered legend; data type and nodata aligned with the value layer (Principle 6) |
+
+Every sidecar is then generated from the one entry: the registered breakpoints are converted with `DN = round((value - offset) / scale)` using the scale and offset declared in each file (Principle 9), so the SLD, QML and CLR of every layer in the family contain the same entries. Because the legend is registered in the physical unit of the variable, a later product with another data type or scale receives the same colours without anyone redrawing the ramp.
+
+The companions follow the value layer. An uncertainty that cannot be represented in the data type of the value layer does not get a type of its own: the value layer and all its companions move to the wider type together, and the family is never split across data types or nodata values (Principle 6). A companion quantity is a variable of its own and holds its own registry entry (Principle 7).
+
+---
+
+## What Cannot Be Standardised
+
+Some aspects genuinely differ between products and are not forced into a single mould:
+
+1. **Algorithms** - retrieval, classification and gap-filling methods belong to the producer. These principles fix how a result is encoded and coloured, not how it is computed.
+2. **Temporal compositing** - the compositing window and the compositing rule are product design. The filename expresses the period (filenaming [Principle 8](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p8){target="_blank"}); the payload rules are the same for a 10-daily, a monthly and an annual layer.
+3. **Valid-range clipping that depends on physics** - the physical valid range, and with it the scale and offset, is a property of each variable and of how it is measured. It is registered per variable; no single range, scale or offset can serve the whole programme.
+4. **Spatial resolution** - one variable may be delivered at several resolutions. Resolution is governed by filenaming [Principle 9](https://library.land.copernicus.eu/guidelines/filenaming_clms-filenaming_design-principles_v1.html#sec-filenaming-p9){target="_blank"}; the legend is independent of it.
+5. **Class nomenclatures and the number of legend entries** - which classes a nomenclature has, and how many breakpoints a ramp needs, is decided per variable in the registry. The standard requires that the decision be taken once, not what it must be.
+
+---
+
+## Principles Summary
+
+::: {.tbl-caption}
+Table 4: The nineteen principles
+:::
+
+| #  | Principle            | Rule                                                                                                   |
+|----|----------------------|--------------------------------------------------------------------------------------------------------|
+| 1  | Data type            | Smallest sufficient of `uint8`, `uint16`, `int16`, `float32`; signed only for negative values          |
+| 2  | Band structure       | One band, one variable, `Area`; companions in separate files; no special codes in a value band         |
+| 3  | Value encoding       | Class codes, scaled integer or float - exactly one, chosen by the nature of the variable               |
+| 4  | Self-describing file | Scale, offset, units and nodata written in the band metadata, not only in the manual                   |
+| 5  | Nodata               | Declared always; 255, 65535, -32768 or NaN by data type; never 0, never inside the valid range         |
+| 6  | Companion layers     | Quality and uncertainty share data type and nodata with the value layer; the family is never split     |
+| 7  | One legend           | Exactly one legend per variable, for every product, version, resolution and sub-layer                  |
+| 8  | Legend registry      | Single source of truth; registered before first delivery; changed only there                           |
+| 9  | Breakpoints          | Registered in physical units; `DN = round((value - offset) / scale)`; never typed by hand              |
+| 10 | Nodata in legends    | No legend entry equals or spans the nodata value; nodata is transparent                                |
+| 11 | Legend range         | Sized to the registered physical range, not to data type capacity or observed statistics               |
+| 12 | Sidecar formats      | SLD mandatory and the reference format; QML, CLR, LYRX optional; registry authoritative; stem of the data file |
+| 13 | Generated sidecars   | All sidecars generated from the registry; none authored or edited by hand                              |
+| 14 | Raster container     | Cloud-Optimized GeoTIFF; converted and validated with the `clms2cdse` tooling; validation never skipped |
+| 15 | Vector attributes    | One type per column; integer class codes; real numbers for measured quantities                         |
+| 16 | Vector nodata        | NULL for missing values; no sentinels                                                                  |
+| 17 | Geometry             | One geometry type per layer; valid; no empty geometries                                                |
+| 18 | Attribute domains    | One legend per domain, shared by raster and vector; styles generated from the same registry            |
+| 19 | Vector container     | One FlatGeobuf file per layer; no multi-layer containers; styles only in the SLD sidecar                |
+
+---
+
+*Document status: Draft for review. Companion to the CLMS Product Filenaming - Design Principles.*
