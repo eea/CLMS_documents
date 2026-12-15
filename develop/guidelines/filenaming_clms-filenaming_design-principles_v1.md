@@ -7,56 +7,50 @@
   - [<span class="toc-section-number">1.1</span> Purpose and
     Scope](#purpose-and-scope)
   - [<span class="toc-section-number">1.2</span> Principle 1 - Filename
-    Structure: fields, delimiter,
-    extension](#principle-1---filename-structure-fields-delimiter-extension)
+    Structure: fields, delimiter, extension](#sec-filenaming-p1)
   - [<span class="toc-section-number">1.3</span> Principle 2 - Allowed
     Characters: uppercase, digits, underscore,
-    hyphen](#principle-2---allowed-characters-uppercase-digits-underscore-hyphen)
+    hyphen](#sec-filenaming-p2)
   - [<span class="toc-section-number">1.4</span> Principle 3 - Maximum
-    Filename Length](#principle-3---maximum-filename-length)
+    Filename Length](#sec-filenaming-p3)
   - [<span class="toc-section-number">1.5</span> Principle 4 -
     Delimiter: Underscore `_` between fields, hyphen `-` within
-    fields](#principle-4---delimiter-underscore-_-between-fields-hyphen---within-fields)
+    fields](#sec-filenaming-p4)
   - [<span class="toc-section-number">1.6</span> Principle 5 - Field
     Order: Variable hyphen-appended to the product code, token count
-    invariant](#principle-5---field-order-variable-hyphen-appended-to-the-product-code-token-count-invariant)
+    invariant](#sec-filenaming-p5)
   - [<span class="toc-section-number">1.7</span> Principle 6 - Programme
-    Prefix: `CLMS_` mandatory, no
-    exceptions](#principle-6---programme-prefix-clms_-mandatory-no-exceptions)
+    Prefix: `CLMS_` mandatory, no exceptions](#sec-filenaming-p6)
   - [<span class="toc-section-number">1.8</span> Principle 7 - Product
-    Code: Short, uppercase,
-    registered](#principle-7---product-code-short-uppercase-registered)
+    Code: Short, uppercase, registered](#sec-filenaming-p7)
   - [<span class="toc-section-number">1.9</span> Principle 8 - Temporal
-    Coverage: Format matches product
-    type](#principle-8---temporal-coverage-format-matches-product-type)
+    Coverage: Format matches product type](#sec-filenaming-p8)
   - [<span class="toc-section-number">1.10</span> Principle 9 -
     Resolution: `R{value}[unit]` for raster, `V{value}[unit]` for vector
-    and point
-    grid](#principle-9---resolution-rvalueunit-for-raster-vvalueunit-for-vector-and-point-grid)
+    and point grid](#sec-filenaming-p9)
   - [<span class="toc-section-number">1.11</span> Principle 10 - Spatial
     Extent: Identifies the area covered by this specific
-    file](#principle-10---spatial-extent-identifies-the-area-covered-by-this-specific-file)
+    file](#sec-filenaming-p10)
   - [<span class="toc-section-number">1.12</span> Principle 11 - EPSG
     Code: Bare code, required for projected CRS, omit when CRS is
-    implicit](#principle-11---epsg-code-bare-code-required-for-projected-crs-omit-when-crs-is-implicit)
+    implicit](#sec-filenaming-p11)
   - [<span class="toc-section-number">1.13</span> Principle 12 -
-    Version: `V{XX}-R{YY}` single hyphenated
-    field](#principle-12---version-vxx-ryy-single-hyphenated-field)
+    Version: `V{XX}-R{YY}` single hyphenated field](#sec-filenaming-p12)
   - [<span class="toc-section-number">1.14</span> Principle 13 -
     Variable: Hyphenated composite appended to the product
-    code](#principle-13---variable-hyphenated-composite-appended-to-the-product-code)
+    code](#sec-filenaming-p13)
   - [<span class="toc-section-number">1.15</span> Principle 14 -
     Production Date: Metadata-only unless operationally
-    required](#principle-14---production-date-metadata-only-unless-operationally-required)
+    required](#sec-filenaming-p14)
   - [<span class="toc-section-number">1.16</span> Principle 15 - Sensor
     Token: Omit unless multi-sensor discrimination is
-    required](#principle-15---sensor-token-omit-unless-multi-sensor-discrimination-is-required)
+    required](#sec-filenaming-p15)
   - [<span class="toc-section-number">1.17</span> Principle 16 - Quality
     Layers: Separate file, hierarchical `-QFLAG`
-    suffix](#principle-16---quality-layers-separate-file-hierarchical--qflag-suffix)
+    suffix](#sec-filenaming-p16)
   - [<span class="toc-section-number">1.18</span> Principle 17 - Schema
     Registration: parsEO schema BEFORE CDSE
-    onboarding](#principle-17---schema-registration-parseo-schema-before-cdse-onboarding)
+    onboarding](#sec-filenaming-p17)
   - [<span class="toc-section-number">1.19</span> What Cannot Be
     Standardised](#what-cannot-be-standardised)
   - [<span class="toc-section-number">1.20</span> Principles
