@@ -65,10 +65,10 @@ that are being standardised, new legend files, and legends prepared for
 publication or reuse.
 
 One rule governs the rest: the folder is named with the OData
-`datasetAlias` alone, and the filename carries the additional
-information needed to identify the legend it belongs to - coverage,
-resolution, frequency, version, and the optional variant and reference
-year.
+`datasetAlias` alone — the same identifier as the STAC `collection ID` —
+and the filename carries the additional information needed to identify
+the legend it belongs to — coverage, resolution, frequency, version, and
+the optional variant and reference year.
 
 ## GitHub repository requirement
 
@@ -205,7 +205,10 @@ Do not add the format to the basename.
 
 ### DatasetAlias
 
-The filename must begin with the exact OData `datasetAlias`.
+The filename must begin with the exact OData `datasetAlias`. The OData
+`datasetAlias` is the same identifier as the STAC collection ID — they
+refer to the same dataset and are interchangeable for legend naming
+purposes.
 
 For example:
 
