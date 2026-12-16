@@ -36,10 +36,9 @@ jobs:
       - name: Validate workflow YAML syntax
         run: |
           echo "🔍 Validating workflow files..."
-          docker run --rm -v "$PWD:/repo" -w /repo \
-            rhysd/actionlint:1.7.12 \
-            -color \
-            .github/workflows/*.yml
+          curl -sSfL https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+            | tar -xz -C "$RUNNER_TEMP" actionlint
+          "$RUNNER_TEMP/actionlint" -color .github/workflows/*.yml
           echo "✅ All workflow files have valid syntax"
 
       - name: Validate Python syntax
