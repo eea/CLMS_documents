@@ -17,7 +17,7 @@ These principles govern the filenaming of **all new CLMS product deliveries** - 
 
 ---
 
-## Principle 1 - Filename Structure: fields, delimiter, extension
+## Principle 1 - Filename Structure: fields, delimiter, extension {#sec-filenaming-p1}
 
 **Rule:** A CLMS filename consists of a stem (base name) and if required (e.g. not folder names) an extension, separated by a period `.`:
 
@@ -41,7 +41,7 @@ Fields may not be empty. A field delimiter may not appear at the beginning or en
 
 ---
 
-## Principle 2 - Allowed Characters: uppercase, digits, underscore, hyphen
+## Principle 2 - Allowed Characters: uppercase, digits, underscore, hyphen {#sec-filenaming-p2}
 
 **Rule:** Filenames MUST use only the following ASCII characters:
 
@@ -62,7 +62,7 @@ The period `.` (ASCII 46) is reserved exclusively for the file extension separat
 
 ---
 
-## Principle 3 - Maximum Filename Length
+## Principle 3 - Maximum Filename Length {#sec-filenaming-p3}
 
 **Rule:** The complete filename (stem + extension) MUST NOT exceed 255 characters. The fully qualified file name (including path) SHOULD NOT exceed 260 characters.
 
@@ -72,7 +72,7 @@ The period `.` (ASCII 46) is reserved exclusively for the file extension separat
 
 ---
 
-## Principle 4 - Delimiter: Underscore `_` between fields, hyphen `-` within fields
+## Principle 4 - Delimiter: Underscore `_` between fields, hyphen `-` within fields {#sec-filenaming-p4}
 
 **Rule:** Use `_` to separate all top-level fields. The hyphen `-` is the **within-field separator**: it joins the variable (and sub-variables) to the product code (`VLCC-GRA`, `WSI-SP-SCD`), joins version to revision (`V01-R00`), and appears where a notation itself requires it (e.g., `054-0154-IW1` for IW burst tile identifiers, `C2018-2021` for change periods). It is never a cross-field delimiter.
 
@@ -88,7 +88,7 @@ The period `.` (ASCII 46) is reserved exclusively for the file extension separat
 
 ---
 
-## Principle 5 - Field Order: Variable hyphen-appended to the product code, token count invariant
+## Principle 5 - Field Order: Variable hyphen-appended to the product code, token count invariant {#sec-filenaming-p5}
 
 **Rule:** Fields appear in a fixed order per product family. The variable is **not a standalone field**: it is hyphen-appended to the product code in position 2 (`{CODE}-{VARIABLE}[-{SUBVARIABLE}]`). Underscore-separated token count is invariant across a product family - a sub-product identifier is never a separate positional field; it is encoded within the code-variable compound:
 
@@ -110,7 +110,7 @@ Sub-products within a family (e.g., SP, SWS, WDS within WSI) extend the compound
 
 ---
 
-## Principle 6 - Programme Prefix: `CLMS_` mandatory, no exceptions
+## Principle 6 - Programme Prefix: `CLMS_` mandatory, no exceptions {#sec-filenaming-p6}
 
 **Rule:** Every CLMS product filename MUST begin with `CLMS_`. No exceptions. No product is exempt. This applies to all new deliveries, reprocessings, and new product versions across the entire CLMS portfolio (EEA, JRC, contractors).
 
@@ -127,7 +127,7 @@ Sub-products within a family (e.g., SP, SWS, WDS within WSI) extend the compound
 
 ---
 
-## Principle 7 - Product Code: Short, uppercase, registered
+## Principle 7 - Product Code: Short, uppercase, registered {#sec-filenaming-p7}
 
 **Rule:** Product codes must be registered in the CLMS product code registry before schema authoring. Uppercase alphanumeric only. Prefer 4–7 characters. Retain the `HR` prefix only when it is part of the established acronym.
 
@@ -137,7 +137,7 @@ Sub-products within a family (e.g., SP, SWS, WDS within WSI) extend the compound
 
 ---
 
-## Principle 8 - Temporal Coverage: Format matches product type
+## Principle 8 - Temporal Coverage: Format matches product type {#sec-filenaming-p8}
 
 **Rule:** Every product except a change product uses one of the first two forms below - the sensing instant or the period. No other temporal form is permitted. Change products use the third form.
 
@@ -161,7 +161,7 @@ Sub-products within a family (e.g., SP, SWS, WDS within WSI) extend the compound
 
 ---
 
-## Principle 9 - Resolution: `R{value}[unit]` for raster, `V{value}[unit]` for vector and point grid
+## Principle 9 - Resolution: `R{value}[unit]` for raster, `V{value}[unit]` for vector and point grid {#sec-filenaming-p9}
 
 **Rule:** Raster and gridded products use `R{value}[unit]` with no zero-padding: `R10m`, `R1km`, `R100m`. The value is the integer pixel/grid spacing in metres. Irregular grid spacings join both values with a hyphen within the field: `R20-5m` (e.g., EGMS L2 20×5 m posting).
 
@@ -178,7 +178,7 @@ Only `R` and `V` exist - there is no separate point-grid prefix.
 
 ---
 
-## Principle 10 - Spatial Extent: Identifies the area covered by this specific file
+## Principle 10 - Spatial Extent: Identifies the area covered by this specific file {#sec-filenaming-p10}
 
 **Rule:** This field identifies the spatial extent of the individual file - not the overall product coverage. It can be a grid tile, a satellite scene, an administrative boundary, or a continental code:
 
@@ -210,7 +210,7 @@ Spatial extent identifiers are `_`-separated from adjacent tokens. Never fuse th
 
 ---
 
-## Principle 11 - EPSG Code: Bare code, required for projected CRS, omit when CRS is implicit
+## Principle 11 - EPSG Code: Bare code, required for projected CRS, omit when CRS is implicit {#sec-filenaming-p11}
 
 **Rule:** Standalone `_`-separated token containing the bare EPSG code with **no zero-padding** (`3035`). Required for products with a projected CRS (e.g., LAEA 100km extents). Omit when the CRS is implicit in the spatial extent system (e.g., MGRS tiles imply UTM, so EPSG is redundant). Also omit for CRS-independent files (metadata XML, archive containers).
 
@@ -226,7 +226,7 @@ Spatial extent identifiers are `_`-separated from adjacent tokens. Never fuse th
 
 ---
 
-## Principle 12 - Version: `V{XX}-R{YY}` single hyphenated field
+## Principle 12 - Version: `V{XX}-R{YY}` single hyphenated field {#sec-filenaming-p12}
 
 **Rule:** A single compound token: `V{XX}` (major, 2-digit zero-padded), hyphen, `R{YY}` (revision, 2-digit zero-padded). Never use packed `V{XXX}`.
 
@@ -234,7 +234,7 @@ Spatial extent identifiers are `_`-separated from adjacent tokens. Never fuse th
 
 ---
 
-## Principle 13 - Variable: Hyphenated composite appended to the product code
+## Principle 13 - Variable: Hyphenated composite appended to the product code {#sec-filenaming-p13}
 
 **Rule:** The variable identifies the measured or mapped quantity. It is hyphen-appended to the product code at position 2, forming the product identity compound:
 
@@ -261,7 +261,7 @@ UA-LCU / CLC-LCU / CLCPLUS-LCU
 
 ---
 
-## Principle 14 - Production Date: Metadata-only unless operationally required
+## Principle 14 - Production Date: Metadata-only unless operationally required {#sec-filenaming-p14}
 
 **Rule:** Omit production date from filenames. Include it only when multiple production runs for the same temporal period coexist in the same distribution channel. When present: `{YYYYMMDD}` as the last token before the extension.
 
@@ -269,7 +269,7 @@ UA-LCU / CLC-LCU / CLCPLUS-LCU
 
 ---
 
-## Principle 15 - Sensor Token: Omit unless multi-sensor discrimination is required
+## Principle 15 - Sensor Token: Omit unless multi-sensor discrimination is required {#sec-filenaming-p15}
 
 **Rule:** No standalone sensor token in the filename. The sensor is implicit in the product code. Include a sensor token only when the product supports multiple sensor sources distinguishable at file level (e.g., SAR platform identity `_S1B_`).
 
@@ -280,7 +280,7 @@ UA-LCU / CLC-LCU / CLCPLUS-LCU
 
 ---
 
-## Principle 16 - Quality Layers: Separate file, hierarchical `-QFLAG` suffix
+## Principle 16 - Quality Layers: Separate file, hierarchical `-QFLAG` suffix {#sec-filenaming-p16}
 
 **Rule:** Quality layers are separate files. Same stem as the data layer, with `-QFLAG` appended to the appropriate hierarchical level of the code-variable compound. No other field may differ between a data file and its quality file.
 
@@ -299,7 +299,7 @@ CLMS_VPP2-ST-PPI-QFLAG_20240101P10D_R10m_T33UVS_V01-R00.tif ← quality
 
 ---
 
-## Principle 17 - Schema Registration: parsEO schema BEFORE CDSE onboarding
+## Principle 17 - Schema Registration: parsEO schema BEFORE CDSE onboarding {#sec-filenaming-p17}
 
 **Rule:** Every new CLMS product must have a registered product code, a parsEO schema with `status: current`, and a naming crosswalk before the first CDSE delivery. The schema defines the filename; CDSE filenames are not reverse-engineered into schemas after the fact.
 
