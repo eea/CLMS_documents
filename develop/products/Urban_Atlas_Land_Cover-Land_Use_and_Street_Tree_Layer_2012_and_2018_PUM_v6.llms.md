@@ -1,4 +1,4 @@
-# Urban Atlas Land Cover/Land Use and Street Tree Layer 2012 and 2018 - Product User Manual
+# Urban Atlas Land Cover/Land Use and Street Tree Layer 2012 and 2018 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

@@ -1,4 +1,4 @@
-# D1.12 HRL TREE COVER & FORESTS - PRODUCT USER MANUAL
+# D1.12 HRL Tree Cover & Forests – Product User Manual (PUM)
 
 2026-10-08
 

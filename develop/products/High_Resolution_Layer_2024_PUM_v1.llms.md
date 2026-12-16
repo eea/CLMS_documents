@@ -1,4 +1,4 @@
-# High Resolution Layer Imperviousness 2024 - Product User Manual
+# High Resolution Layer Imperviousness 2024 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

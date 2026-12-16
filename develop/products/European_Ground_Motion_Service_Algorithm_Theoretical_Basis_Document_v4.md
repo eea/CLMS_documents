@@ -1,4 +1,4 @@
-# European Ground Motion Service (EGMS) - Algorithm Theoretical Basis Document
+# European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)
 
 2025-08-07
 

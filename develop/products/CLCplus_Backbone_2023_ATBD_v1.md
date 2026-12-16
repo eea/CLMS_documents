@@ -1,4 +1,4 @@
-# CLCplus Backbone 2023 - Algorithm Theoretical Basis Document
+# CLCplus Backbone 2023 – Algorithm Theoretical Basis Document (ATBD)
 
 2025-04-01
 

@@ -1,4 +1,4 @@
-# CLCplus Backbone 2021 - Product User Manual
+# CLCplus Backbone 2021 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

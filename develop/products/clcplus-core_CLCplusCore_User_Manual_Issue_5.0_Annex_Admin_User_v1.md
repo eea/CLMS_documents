@@ -1,4 +1,4 @@
-# CLCplus Core User Manual Annex
+# CLCplus Core – Product User Manual (PUM) — Annex: Admin User
 
 2026-09-28
 

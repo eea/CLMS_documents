@@ -1,4 +1,4 @@
-# Urban Atlas 2021 – Algorithm Theoretical Basis Document
+# Urban Atlas 2021 – Algorithm Theoretical Basis Document (ATBD)
 
 2026-02-05
 

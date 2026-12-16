@@ -1,4 +1,4 @@
-# High Resolution Layer Grasslands - Product User Manual
+# High Resolution Layer Grasslands – Product User Manual (PUM)
 
 2026-10-08
 

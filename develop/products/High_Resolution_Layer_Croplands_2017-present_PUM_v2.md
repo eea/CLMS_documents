@@ -1,4 +1,4 @@
-# High Resolution Layer Croplands 2017-present - Product User Manual
+# High Resolution Layer Croplands 2017-present – Product User Manual (PUM)
 
 2025-11-03
 

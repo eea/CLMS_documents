@@ -1,4 +1,4 @@
-# High Resolution Layer Vegetated Land Cover Characteristics - Algorithm Theoretical Basis Document
+# High Resolution Layer Vegetated Land Cover Characteristics – Algorithm Theoretical Basis Document (ATBD)
 
 2025-06-27
 

@@ -1,4 +1,4 @@
-# High Resolution Layer Small Landscape Features 2021 – Algorithm Theoretical Basis Document
+# High Resolution Layer Small Landscape Features 2021 – Algorithm Theoretical Basis Document (ATBD)
 
 Copernicus Land Monitoring Service
 

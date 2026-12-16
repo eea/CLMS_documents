@@ -1,4 +1,4 @@
-# High Resolution Layer Imperviousness 2021 - Product User Manual
+# High Resolution Layer Imperviousness 2021 – Product User Manual (PUM)
 
 2026-03-16
 

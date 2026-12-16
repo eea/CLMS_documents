@@ -1,4 +1,4 @@
-# CLCplus Core User Manual
+# CLCplus Core – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

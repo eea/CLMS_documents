@@ -1,4 +1,4 @@
-# Protected Areas 2021 - Product User Manual
+# Protected Areas 2021 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

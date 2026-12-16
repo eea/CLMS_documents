@@ -1,4 +1,4 @@
-# Protected Areas 2021 - Algorithm Theoretical Basis Document
+# Protected Areas 2021 – Algorithm Theoretical Basis Document (ATBD)
 
 2026-09-17
 

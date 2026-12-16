@@ -1,4 +1,4 @@
-# High Resolution Layer Imperviousness 2024 - Algorithm Theoretical Basis Document
+# High Resolution Layer Imperviousness 2024 – Algorithm Theoretical Basis Document (ATBD)
 
 2026-05-08
 

@@ -1,4 +1,4 @@
-# Urban Atlas 2021 – Product User Manual
+# Urban Atlas 2021 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

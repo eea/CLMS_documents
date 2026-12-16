@@ -1,4 +1,4 @@
-# CLCplus Backbone 2023 – Product User Manual
+# CLCplus Backbone 2023 – Product User Manual (PUM)
 
 2025-04-01
 

@@ -1,4 +1,4 @@
-# CLCplus Core User Manual
+# CLCplus Core – Product User Manual (PUM)
 
 2026-09-28
 

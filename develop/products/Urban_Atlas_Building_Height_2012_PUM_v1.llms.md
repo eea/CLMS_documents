@@ -1,4 +1,4 @@
-# Urban Atlas Building Block Height Model 2012 - Product User Manual
+# Urban Atlas Building Block Height Model 2012 – Product User Manual (PUM)
 
 Copernicus Land Monitoring Service
 

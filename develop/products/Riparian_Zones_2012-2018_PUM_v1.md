@@ -1,4 +1,4 @@
-# Riparian Zones LC/LU and change 2012-2018 - Product User Manual
+# Riparian Zones LC/LU and change 2012-2018 – Product User Manual (PUM)
 
 2023-08-01
 

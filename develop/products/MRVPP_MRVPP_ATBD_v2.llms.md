@@ -1,4 +1,4 @@
-# Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Algorithm Theoretical Basis Document
+# Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Algorithm Theoretical Basis Document (ATBD)
 
 Copernicus Land Monitoring Service
 

@@ -1,4 +1,4 @@
-# Urban Atlas Building Block Height Model 2012 - Product User Manual
+# Urban Atlas Building Block Height Model 2012 – Product User Manual (PUM)
 
 2022-08-01
 

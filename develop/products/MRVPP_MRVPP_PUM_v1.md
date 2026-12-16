@@ -1,4 +1,4 @@
-# Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Product User Manual
+# Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Product User Manual (PUM)
 
 2026-06-18
 

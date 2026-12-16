@@ -1,4 +1,4 @@
-# Urban Atlas 2021 – Product User Manual
+# Urban Atlas 2021 – Product User Manual (PUM)
 
 2026-02-05
 
