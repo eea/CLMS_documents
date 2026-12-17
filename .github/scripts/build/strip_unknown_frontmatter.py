@@ -6,7 +6,8 @@ Source files under origin_DOCS/ are not touched — we clean only the build copy
 so Quarto sees a tidy frontmatter no matter what authors leave in source.
 
 Allowlist (matches the PR-time validator in validate_qmd_files.py):
-  - author-controlled: title, subtitle, category, date, description, author
+  - author-controlled: title, subtitle, category, date, description, author,
+    contact (eea/jrc/shared/false — which contact block to render)
   - tool-managed: version (set by ai/update_versions_and_changelogs.py),
     keywords (set by ai/tasks/generate_intros.py), original-filename (set by
     the technical-library scripts)
@@ -39,6 +40,10 @@ ALLOWLIST = {
     "version",
     "keywords",
     "original-filename",
+    # Per-document contact selection (eea/jrc/shared/false): honoured by
+    # filters/inject_contact_info.lua (html) and passed to the Typst template
+    # via _meta/theme/typst/typst-show.typ (pdf).
+    "contact",
     # Kept (not stripped) so fill_version / inject_changelog / strip_llms can
     # read it downstream.
     "type",
@@ -99,7 +104,7 @@ def apply_doc_type(fm: dict, name: str = "") -> None:
         fm["number-sections"] = False
     if els["code"] is False:
         fm["echo"] = False  # hides code source; Quarto tags the cell .hidden
-    if els["contact"] is False:
+    if els["contact"] is False and "contact" not in fm:
         fm["contact"] = False  # honoured by filters/inject_contact_info.lua
     if els["keywords"] is False:
         fm.pop("keywords", None)  # no project-level keywords default to leak now

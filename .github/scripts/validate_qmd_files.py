@@ -112,6 +112,13 @@ def validate_qmd(file_path: Path) -> List[str]:
     if docx is not None and not isinstance(docx, bool):
         issues.append(f"docx, if present, must be true or false, got {docx!r}")
 
+    contact_v = metadata.get("contact")
+    if contact_v is not None and contact_v is not False:
+        if str(contact_v).strip().lower() not in {"eea", "jrc", "shared", "false"}:
+            issues.append(
+                f"invalid contact {contact_v!r}; allowed: eea, jrc, shared, false"
+            )
+
     date_v = metadata.get("date")
     if date_v is not None:
         if isinstance(date_v, _dt.date):
