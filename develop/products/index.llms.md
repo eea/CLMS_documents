@@ -12,6 +12,7 @@
 | [Coastal Zones Monitoring 2012-2018 - Nomenclature Guideline](../products/Coastal_Zones_2012-2018_Nomenclature_Guideline_v1.llms.md) | 1.2.2 | Feb 15, 2021 |
 | [European Ground Motion Service (EGMS) - GNSS calibration data](../products/European_Ground_Motion_Service_GNSS_Calibration_Data_v1.llms.md) | 1.0.1 | Apr 15, 2023 |
 | [European Ground Motion Service (EGMS) - Product Description and Format Specification](../products/European_Ground_Motion_Service_Product_Description_v3.llms.md) | 3.0.1 | Aug 7, 2025 |
+| [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v5.llms.md) | 5.0.0 | Oct 8, 2026 |
 | [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v4.llms.md) | 4.0.1 | Aug 7, 2025 |
 | [High Resolution Layer Croplands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Croplands_2017-present_PUM_v2.llms.md) | 2.3.2 | Nov 3, 2025 |
 | [High Resolution Layer Grasslands – Product User Manual (PUM)](../products/High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA.llms.md) | 1.0.0 | Oct 8, 2026 |
