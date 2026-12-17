@@ -20,6 +20,10 @@ $endif$
 $if(version)$
   version: [$version$],
 $endif$
+  // Per-document contact selection: eea (default) / jrc / shared / false.
+  // Always passed as a string so a boolean `contact: false` reaches the
+  // template as "false"; empty string means the default ("eea").
+  contact: "$contact$",
 $if(abstract)$
   abstract: [$abstract$],
 $endif$

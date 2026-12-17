@@ -28,6 +28,7 @@
   authors: none,
   date: none,
   version: none,
+  contact: "eea",
   abstract: none,
   abstract-title: none,
   toc: false,
@@ -66,6 +67,35 @@
 
   set text(lang: lang, region: region, font: font, size: fontsize)
   set par(justify: true, leading: 0.65em)
+
+  // ---- contact block (rendered in the front-page footer) --------------------
+  // `contact` selects the block: "eea" (default), "jrc", "shared" (EEA + JRC),
+  // or "false"/"none" to omit it. Keep the addresses in sync with
+  // .github/templates/contact_*.md (the HTML output reads those files).
+  let contact-key = if contact == none or contact == "" { "eea" } else { contact }
+  let contact-content(key) = {
+    let eea = [
+      *Contact:*
+
+      European Environment Agency (EEA) \
+      Kongens Nytorv 6 \
+      1050 Copenhagen K \
+      Denmark \
+      #link("https://land.copernicus.eu/")[*#"https://land.copernicus.eu/"*]
+    ]
+    let jrc = [
+      *Contact:*
+
+      European Commission – Joint Research Centre (JRC) \
+      Via Enrico Fermi 2749 \
+      21027 Ispra (VA) \
+      Italy \
+      #link("https://joint-research-centre.ec.europa.eu/")[*#"https://joint-research-centre.ec.europa.eu/"*]
+    ]
+    if key == "jrc" { jrc }
+    else if key == "shared" { [#eea #v(0.8em) #jrc] }
+    else { eea }
+  }
 
   // ---- headings -------------------------------------------------------------
   show heading: set text(font: sans-family, weight: "bold")
@@ -197,24 +227,42 @@
       ]
     },
     footer: context {
-      // Footer only renders on body pages; title page and TOC stay clean.
-      if not state("body-started", false).get() { return none }
-      // Page counter is reset to 1 at the start of the body, so this matches
-      // the user-visible "Page 1, 2, …" numbering.
-      let n = counter(page).at(here()).first()
-      pad(x: -2.54cm, y: 0pt)[
-        #block(
-          width: 100%,
-          inset: (left: 2.54cm, right: 2.54cm),
-          {
-            set text(font: body-family, size: 7pt, fill: footer-grey)
-            align(right)[
-              #if title != none [#title \ ]
-              Page #n
-            ]
-          },
-        )
-      ]
+      if state("body-started", false).get() {
+        // Body pages: document title + page number, right aligned. The counter
+        // is reset to 1 at the start of the body, so this matches the
+        // user-visible "Page 1, 2, …" numbering.
+        let n = counter(page).at(here()).first()
+        pad(x: -2.54cm, y: 0pt)[
+          #block(
+            width: 100%,
+            inset: (left: 2.54cm, right: 2.54cm),
+            {
+              set text(font: body-family, size: 7pt, fill: footer-grey)
+              align(right)[
+                #if title != none [#title \ ]
+                Page #n
+              ]
+            },
+          )
+        ]
+      } else if counter(page).at(here()).first() == 1 and contact-key != "false" and contact-key != "none" {
+        // Front page only: contact block at the bottom right. The counter is
+        // reset to 1 at the body start, so the `body-started` branch above
+        // keeps this off the body pages.
+        pad(x: -2.54cm, y: 0pt)[
+          #block(
+            width: 100%,
+            inset: (left: 2.54cm, right: 2.54cm),
+            {
+              set text(font: body-family, size: 7pt, fill: footer-grey)
+              align(right)[#contact-content(contact-key)]
+            },
+          )
+        ]
+      } else {
+        // TOC / abstract pages stay clean.
+        none
+      }
     },
   )
 
@@ -287,26 +335,12 @@
     v(1em)
   }
 
-  // ---- standard contact block (front matter, directly after the TOC) --------
-  // For HTML this is injected by inject_contact_info.lua; for Typst it is
-  // rendered here instead so it sits in the front matter — unnumbered, no
-  // header/footer — right after the TOC, with the body starting on the next
-  // page. Keep the address in sync with .github/templates/contact_template.md.
-  v(2em)
-  block[
-    *Contact:*
-
-    European Environment Agency (EEA) \
-    Kongens Nytorv 6 \
-    1050 Copenhagen K \
-    Denmark \
-    #link("https://land.copernicus.eu/")[*#"https://land.copernicus.eu/"*]
-  ]
-  pagebreak()
-
   // ---- document body --------------------------------------------------------
-  // Front matter (title page, TOC, contact) is unnumbered; restart page
-  // counter so the body begins at "Page 1".
+  // The contact block is not rendered in the flow: for HTML it is injected by
+  // inject_contact_info.lua; for Typst it lives in the front-page footer (see
+  // the footer rule above). Front matter (title page, TOC, abstract) is
+  // unnumbered; restart the page counter so the body begins at "Page 1".
+  if toc or abstract != none { pagebreak() }
   state("body-started", false).update(true)
   counter(page).update(1)
   doc
