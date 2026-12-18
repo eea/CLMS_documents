@@ -1,0 +1,1504 @@
+---
+title: "European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)"
+subtitle: "Copernicus Land Monitoring Service"
+category: products
+date: "2026-10-08"
+---
+
+```{=html}
+<style>
+#quarto-document-content table {
+  display: table;
+  width: 100%;
+}
+#processing table tbody td:first-child {
+  font-weight: bold;
+  text-align: center;
+  vertical-align: middle;
+}
+</style>
+```
+
+# Executive summary
+
+This document provides a comprehensive overview of the theoretical foundations, algorithmic design, and practical production workflows behind the European Ground Motion Service (EGMS), an operational component of the Copernicus Land Monitoring Service (CLMS). EGMS delivers standardized, high-precision, millimeter-level ground displacement measurements across continental Europe using radar interferometry derived from the Copernicus Sentinel-1 satellite constellation.
+
+The primary objective of this Algorithm Theoretical Basis Document (ATBD) is to summarize product specifications and detail the underlying scientific and technical methodologies governing EGMS production. This encompasses the end-to-end processing pipeline: from fundamental Synthetic Aperture Radar (SAR) and Interferometric SAR (InSAR) principles to advanced multi-interferogram techniques, continental-scale Wide Area Processing (WAP), Global Navigation Satellite System (GNSS) calibration, 2D vector decomposition, and annual update mechanisms.
+
+The document provides information about:
+
+- **Background of the document**: Outlines the scope and objectives, as well as the content and structure of the Algorithm Theoretical Basis document.
+- **Methodology and Workflow**: Details the general thematic content and product descriptions, including the fundamental principles of Synthetic Aperture Radar (SAR) and Interferometric SAR (InSAR), amplitude and phase concepts, ascending and descending orbits, and the overall methodology and workflow of InSAR processing.
+- **A Generic Multi-Interferogram InSAR Processor**: Details the core algorithmic building blocks of Wide Area Processing (WAP), covering primary reference selection, image/burst coregistration, differential interferogram formation, Persistent Scatterer (PS) and Distributed Scatterer (DS) candidate selection, atmospheric phase screen (APS) modelling, and geocoding.
+- **Source data**: Summarizes primary input datasets—specifically Sentinel-1 Single Look Complex (SLC) images in Interferometric Wide (IW) TOPS mode and precise orbit state vectors—alongside ancillary data sources, including the Copernicus European DEM (COP-DEM GLO-30), Copernicus Snow Cover Extent (SCE) maps, CORINE Land Cover (CLC) layers, and USGS earthquake catalogs.
+- **Processing Chains & Entity Integration**: Reviews the specific algorithmic implementations operated by the four consortium partners (e-GEOS, TRE ALTAMIRA, NORCE, and GAF/DLR), highlighting harmonization strategies and Root Mean Square Error (RMSE) thresholding used to achieve consistent Measurement Point (MP) densities.
+- **Peculiarities Associated with Wide Area Processing**: Examines continental-scale processing challenges, including massive computational and storage footprints, parallelized cloud computing architectures, single-burst versus multi-burst mosaicking strategies, and boundary edge-matching validation.
+- **Output Products**: Explains the technical definitions, processing logic, and mathematical formulations for the three hierarchical EGMS product levels:
+  - *Basic Products (Level 2a)*: Uncalibrated Line-of-Sight (LOS) displacement time series and velocity maps relative to local spatial references.
+  - *Calibrated Products (Level 2b)*: Absolute LOS displacement data anchored to the European Terrestrial Reference Frame 2020 (ETRF2020) using the A-EPND GNSS velocity model (before the 2020-2025 update data were anchored to ETRF2000).
+  - *Ortho Products (Level 3)*: 2D spatial decomposition of calibrated LOS observations into vertical and East–West ground motion components mapped onto a standardized 100 m grid.
+- **Product Updates Policy**: Details the operational 5-year sliding temporal window applied during annual updates to optimize sensitivity to recent deformation transients while maintaining long-term continuity and unique persistent point identification.
+- **Recognized Technical Issues & Lessons Learned**: Documents systemic challenges and operational vulnerabilities encountered during the first four years of continental production, emphasizing pipeline stability, low-probability defects, and automated quality control.
+- **Terms of Use, Support, and Reference Materials**: Outlines open data access terms, citation guidelines, product technical support channels, a list of abbreviations and acronyms, a technical glossary, and key bibliographic references.
+
+In conclusion, this document serves as an essential technical reference for scientific users, application developers, and institutional stakeholders seeking a rigorous understanding of the methodologies, data sources, calibration schemes, and quality assurance protocols underpinning the European Ground Motion Service.
+
+# Background of the document
+
+## Scope and objectives
+
+This Algorithm Theoretical Basis Document summarizes the product characteristics and describes the theoretical and practical bases for EGMS production. The document recalls the main aspects from Basic Synthetic Aperture Radar (SAR) interferometric theory to the specifics of EGMS product generation. These include the Basic (L2a), Calibrated (L2b) and Ortho (L3) InSAR products, plus the model for the positioning satellite framework used for the calibration of the latter two.
+
+This section continues with a list of associated EGMS references that may be of use to the reader, followed by a glossary of terms that are used throughout the document. Subsections 3.1 and 3.2 describe the Basics of InSAR and generic multi-interferogram processors. Subsections 3.3 through 3.5 detail input data, IPE processing chains, and wide-area processing, while Subsection 3.6 covers product generation (Basic, Calibrated, and Ortho) and updates.
+
+It should be noted that, despite the contribution of four independent InSAR processing chains for generating the deliverables, EGMS results are characterized by a very high level of consistency and homogeneity. In fact, before starting any production activity, all processing chains have been carefully tuned to meet all project requirements and provide similar products, independently of the actual processing algorithms adopted by the different operators. The availability of different processing chains has allowed the providers, during the Operational Readiness Review phase, to run internal cross-check procedures which have improved the final quality of the measurements.
+
+## Content and structure
+
+- Chapter 1 provides an executive summary of the project along with general information on the European Union's Earth Observation Programme and the Copernicus Land Monitoring Service (CLMS).
+- Chapter 2 outlines the scope, objectives, content, and structure of this document.
+- Chapter 3 details the theoretical basis, processing workflows, input data, wide-area processing challenges, output product descriptions (Basic, Calibrated, and Ortho), and update policies.
+- Chapter 4 outlines the quality control (QC) protocols and verification procedures.
+- Chapter 5 discusses recognized technical issues and operational challenges encountered during production.
+- Chapter 6 presents the terms of use, citation guidelines, and technical support procedures.
+- Supplementary Sections include the List of Abbreviations & Acronyms, Glossary of Terms, and References, providing supporting definitions and bibliographic citations.
+
+
+# Methodology
+
+The use of online maps based on satellite data has revolutionized how we access, visualize and search for geographic information. These data are commonly acquired by optical sensors, i.e., cameras acquiring images in the optical domain (visible wavelengths range from approximately 0.3 to about 0.7 micrometres) or in neighbouring bands, such as infrared and ultraviolet.
+
+A radar (Radio Detection and Ranging) system operates in the microwave domain where the wavelengths are of a few centimetres, 100,000 times longer than those of the visible spectrum. Different radar sensors operate at different frequencies where, the longer the wavelength, the more effective the ability to penetrate compatible materials. Therefore, unlike an optical sensor, a radar can ‘see’ through clouds, fog, and dust, making it a unique tool for a number of remote sensing applications (@fig-1).
+
+A radar is what is known as an active system and uses pulses of microwave energy to measure the distance and character of objects by recording the time-delay and strength of returning, echoed signals. A radar provides its own illumination and so can be used independently of sun illumination. In monostatic systems, such as Sentinel-1, the same radar antenna acts as both the transmitter and the receiver, switching from one mode to another thousands of times a second.
+
+Modern satellite radars are coherent systems; that is, the sensor records not only the amplitude of returning echoes, but also their phase, which is related to the sensor-to-target distance. It is the measurement of possible variations of the phase values in a series of radar images acquired over the same area on ground at different times, that is fundamental to SAR interferometry and the European Ground Motion Service (EGMS).
+
+@fig-1 shows a comparison between a SAR and an optical image acquired over the same area. The optical image is derived from a ‘passive’ system that records reflected solar radiation in discrete wavebands. These data are mapped to the RGB colour channels of a monitor to display colour images. The SAR image is derived from an ‘active’ system that emits its own targeted radiation as a pulse and then records the amplitude and delay of the backscattered signal, pixel by pixel. The resulting SAR image is simply grey scale with pixel digital numbers dominated by surface roughness (with contributions from orientation and material conductivity). The sea appears dark as its calm surface mirrors the radar signal away from the satellite. Rocky outcrops, and buildings can appear bright as large proportions of the incident radar signal is reflected back to the sensor. Geometric distortions are present in areas of significant topography due to the ‘ranging’ characteristics of the active imaging system. Significantly, there are no clouds as these are penetrated by the radar signal, a distinct advantage for reliable and timely acquisitions.
+
+![Comparison of two images from a radar and optical sensor acquired over the same area. Radar can penetrate cloud and acquire data independently of sun illumination. Radar images, however, are usually more difficult to interpret to non-specialists. On the left, an amplitude SAR image, where pixel brightness depends on the amount of electromagnetic energy backscattered towards the radar by the elementary scatterers present in each resolution cell.](Algorithm_Theoretical_Basis_Document_v5-media/img-c3552e3ebba251784a016db478953cae.jpeg){#fig-1}
+
+A close examination of a radar image shows that, even for a single surface type, grey level variations may occur between adjacent resolution cells. These variations can create a grainy texture that is characteristic of radar images and is called 'speckle'. Speckle occurs because each resolution cell associated with an extended target contains several scattering centres, and these sub-cell returns, by positive and negative interference, cause light or dark results. This creates the characteristic "salt and pepper" appearance. Speckle is a system phenomenon and is not the result of spatial variation of average reflectivity of the radar illuminated surface.
+
+A close examination of a radar image shows that, even for a single surface type, grey level variations may occur between adjacent resolution cells. These variations can create a grainy texture that is characteristic of radar images and is called 'speckle'. Speckle occurs because each resolution cell associated with an extended target contains several scattering centres, and these sub-cell returns, by positive and negative interference, cause light or dark results. This creates the characteristic "salt and pepper" appearance. Speckle is a system phenomenon and is not the result of spatial variation of average reflectivity of the radar illuminated surface.
+
+![An example of speckle, Tiber Valley, Italy (courtesy ESA)](Algorithm_Theoretical_Basis_Document_v5-media/img-c692f3ca61d8ecfbecc987a38b2942b1.jpeg){#fig-2 width=292pt}
+
+The effect of speckle is typically reduced by either filtering or multi-look processing. In both cases, speckle is reduced at the expense of spatial resolution.
+
+The effect of speckle is typically reduced by either filtering or multi-look processing. In both cases, speckle is reduced at the expense of spatial resolution.
+
+### Amplitude and phase
+
+In general, a sensor is ‘coherent’ if it can generate an electromagnetic field exhibiting a fixed (non-random) phase relationship between the field values at different locations and times. If a laser beam could be ‘frozen’ in time, the values of the electric (and magnetic) field would appear regularly arranged in space, approximating a sinusoidal pattern. Although radar systems operate at different frequencies compared to laser devices, they can generate an illuminating beam that can be thought of as a pure sinusoidal wave with known amplitude and phase. Amplitude values are associated with the amount of electromagnetic energy backscattered towards the sensor by any object on ground, while phase values are related to the sensor-to-target distance.
+
+The sensor-to-target distance can be expressed as an integer number of wavelengths, plus any fraction of a wavelength remaining, if the distance is not an exact multiple of the wavelength. The phase recorded by the radar signal is either zero (exact integer) or just this fraction of a cycle, ranging from 0 to $2\pi$ (phase values, are known modulo-$2\pi$). In fact, the two-way travel path of the radar pulse needs to be accounted for, and so the ‘effective wavelength’ of the system is $\lambda/2$, since the ‘phase signature’ of a point-wise object does not change if its distance from the radar is changed by multiples of $\lambda/2$.
+
+### Synthetic Aperture Radar
+
+Satellite sensors are mounted on their platforms with the direction of transmission orthogonal to the flight direction. The inclination of the radar antenna with respect to the nadir (i.e., the direction pointing directly below the sensor) is referred to as the off-nadir, or look, angle ($\theta$).
+
+For most satellite SAR systems available today, the off-nadir angle can be selected among a set of values ranging from about 20 to 50 degrees. It should be noted that, due to the curvature of the Earth’s surface, the incidence angle of the radiation ($\alpha$) on flat horizontal terrain is actually larger than the off-nadir angle (@fig-3).
+
+![Geometry of a typical spaceborne SAR system, defining range, ground range and azimuth directions (from Ferretti, 2014).](Algorithm_Theoretical_Basis_Document_v5-media/img-c437b44bda0c641c990b9cdce69e9ed8.jpeg){#fig-3 width=352pt}
+
+The direction along the sensor line-of-sight (LoS) is usually called the slant-range (or simply range) direction. The off-nadir angle is never zero, since the radar would receive the echoes from the imaged objects at nearly the same time, making it impossible to create an image.
+
+The spatial resolution in azimuth (orthogonal to range) of a radar is directly proportional to the sensor wavelength ($\lambda$) and to the distance of the target ($R_0$), but inversely proportional to the size of the radar antenna ($D$):
+
+$$L \approx \frac{R_0 \lambda}{D}$$
+
+![Synthetic Aperture geometric representation.](Algorithm_Theoretical_Basis_Document_v5-media/img-9a9b737c89d009d467a029cb8ed8b8e0.png){#fig-4 width=334pt}
+
+For example, a C-band radar satellite (5.5 cm wavelength) orbiting at an altitude of 900 km with a 10 m physical antenna would yield a real-aperture azimuth resolution of approximately 4,500 m—a value far too coarse for practical Earth observation applications. A Synthetic Aperture Radar is a side-looking, imaging radar system that uses the motion of the sensor, in our case an orbiting satellite, to synthesize a much larger aperture, and hence improve azimuth resolution to a useful degree. A SAR sensor records a sequence of echoes from a given target as the satellite advances along its flight path ($\Delta t$), subsequent signal processing coherently combines these pulses to synthesize an antenna much larger than the physical aperture. The amplitudes of the multiple acquisitions slowly vary while the phases of the signal can be adjusted according to geometric considerations, and the various contributions coherently summed. Following the approach, azimuth resolution in the order of a few metres can be easily reached (synthetizing an antenna of roughly thousands of metres), at the cost of additional processing efforts after the image’s acquisition.
+
+Across-track (range) resolution is determined by the bandwidth of the system, i.e., the bandwidth and length of the radar pulse used to illuminate the ground.
+
+Usually, the pulse repetition frequency ranges from a few hundred to a few thousand Hertz for airborne and spaceborne systems, respectively. The pulse transmitted by the SAR interacts with the Earth's surface and only a portion of it is backscattered to the receiving antenna, which can be the same as the transmit antenna (for a monostatic radar) or a different one (for bi- or multi-static radar systems). The amplitude and the phase of the backscattered signal depend on the physical (i.e., geometry, roughness) and electrical (i.e., permittivity) properties of the imaged object, the characteristic of the radar sensor, as well as the propagation media. The width of the acquired swath from spaceborne SAR systems varies typically from 5 to 500 km. The spatial resolution of satellite SAR images depends on several parameters. The interested reader should refer to one of the many tutorials now available on SAR systems (see references).
+
+Sentinel-1 images, used in EGMS, have a spatial resolution of about 20 m x 5 m in azimuth and ground-range. @fig-5 shows an example of an amplitude image acquired by the Sentinel-1 system. The image is in SAR coordinates (range and azimuth).
+
+![Example of a radar (amplitude) image. To limit the inherent ‘speckle’ noise found in radar images, the amplitude values from 30 Sentinel-1 images acquired over the area of interest have been averaged.](Algorithm_Theoretical_Basis_Document_v5-media/img-d5da0b60c24c65d83c7b8b8b95d34d55.jpeg){#fig-5 width=432pt}
+
+### Revisiting time
+
+Each spaceborne SAR system has a well-defined revisiting time, i.e. the interval between acquisitions of the same area with the same geometric acquisition configuration (and hence the same electromagnetic properties). The revisiting time, which varies from a few days to a few weeks, is a function of the satellite mission's overall design and objectives. As an illustration, Sentinel-1C has a revisit frequency of 12 days. The inclusion of the identical Sentinel-1D in a diametrically opposite orbit, positioned 180 degrees apart, allows for a combined revisit time of 6 days over Europe.
+
+Coupled with revisiting times are the concepts of a) the relative position of the SAR instrument between acquisitions (baseline), b) the absolute position of the SAR sensor at time of acquisition (orbit state vectors), and c), the precision of the sensor trajectory through space (orbital tube). Further information on these topics is given in sections 3.3.
+
+### Polarisation
+
+Imaging radar systems typically transmit a polarised radar pulse, i.e., the electric field associated with each radar pulse oscillates in a specific plane (usually vertical or horizontal with reference to the ground). This has clear implications for the signal-to-target interaction depending on the relative size and orientation of both. Depending on the structure of a target, different backscattering can occur when it is hit by signals of different orientation (a crop for example). SAR ‘polarimetry’ is therefore employed to learn more about a target and to aid with classification. The polarisation mode generally employed by the Sentinel-1 SAR instrument is vertical. The system can, however, record both vertical and horizontal polarised signals. In general, SAR data can be: HH (horizontal transmit, horizontal receive), VV, HV, or VH. Sentinel-1 data are VV and VH. It should be noted that in EGMS only single-polarisation, co-polarized, data (VV), acquired by Sentinel-1 sensors are used.
+
+![Example of electromagnetic wave polarization applied to remote sensing. From https://www.eorc.jaxa.jp/ALOS/en/img_up/pal_polarization.htm](Algorithm_Theoretical_Basis_Document_v5-media/img-95b44dd68d1b33296e9dcc70d576f230.jpeg){#fig-6 width=395pt}
+
+### Geometrical distortion
+
+A set of points evenly sampled in range direction, for an undulating topography, can correspond to an irregular set of points in ground range. The area associated to each pixel of a radar image is not constant and depends on the local slope. Terrain slopes facing the sensor are ‘compressed’ into a few samples, while a much higher data sampling is obtained along the opposite slope (assuming the area is not in shadow, i.e., has not been reached by a radar signal and so does not generate any radar return).
+
+Since image pixels can correspond to terrain patches with different extents, the amplitude of the radar return can vary accordingly. Slopes facing the sensor are said to be affected by foreshortening and typically correspond to very bright pixels. This is because the resolution cell can be hundreds of meters in ground range, and more power can be backscattered towards the radar compared to flat terrain. On the contrary, slopes facing the opposite direction appear dark, local incidence angles are high, and spatial sampling is better than that over flat terrain as the resolution cell now shrinks to a few meters.
+
+Another effect visible in mountainous areas or in urban areas where tall buildings are present is called layover. This occurs when the radar beam reaches the top of a mountain or a tall feature before it reaches the base - the return signal from the top is received by the sensor before the signal from the bottom. As a result, the top of the mountain is displaced towards the radar from its true position on the ground, and ‘lays over’ the base.
+
+All these effects of geometric distortion are visible in @fig-7.
+
+![SAR amplitude image acquired over the Vesuvius volcano. Studying a range line passing through the caldera (section A-A’) shows pixels affected by foreshortening, layover, and shadowing, as well as areas characterised by good spatial sampling (although with low reflectivity values) along the slides facing away from the sensor (adapted from Ferretti, 2014).](Algorithm_Theoretical_Basis_Document_v5-media/img-86874678d7b38fced977faff562c4e8c.jpeg){#fig-7 width=366pt}
+
+### Ascending and descending orbits
+
+All satellites equipped with SAR sensors circumnavigate the Earth in a near-polar orbit at an altitude ranging from 500 to 800 km above the Earth’s surface, depending on the satellite platform hosting the SAR sensor (@fig-8 (a)). The angle between true north-south and the satellite’s orbit varies slightly, depending on the mission, but in general lies in the range of ten degrees. By combining the rotation of the Earth and the orbital paths of the satellites, the entire surface of the Earth is illuminated by two different satellite geometries. When the satellite travels in a descending orbit, meaning that it travels from north to south, it views a target area looking westward (in right-looking mode), while during its ascending orbit, that is, when it moves from south back to the north, it views the same target area looking eastward.
+
+By acquiring data in both geometries over an area of interest that is characterised by rough topography, it is possible to achieve a more effective spatial sampling since areas affected by foreshortening or layover in one acquisition geometry will correspond (if not in shadow) to slopes well sampled by the other acquisition geometry.
+
+The possibility of collecting data in two opposite acquisition geometries over any area of interest is a key feature that can be exploited successfully to recover two components of the displacement field affecting the area of interest from multiple InSAR observations (@fig-8 (b)).
+
+![All modern satellite SAR sensors orbit the Earth in a near-polar orbit. When the satellite travels in a descending orbit (from north to south), it views a target area looking westward (in right-looking mode), while during its ascending orbit, that is, when it moves from south back to the north, it views the same target area looking eastward.](Algorithm_Theoretical_Basis_Document_v5-media/img-fbf68d67f06c4ef0a30d6db55494e978.jpeg){#fig-8 width=402pt}
+
+## Methodology and workflow {#sec-methodology-and-workflow}
+
+SAR Interferometry (InSAR) involves the use of two satellite SAR images acquired over the same area at different times and/or from slightly different acquisition geometries to make an interferogram, where the phase of each corresponding pixel is differenced to highlight any possible changes. Phase variations can be generated by changes in the acquisition geometry of the sensor, changes in the ‘radar signature’ of the object on ground, different atmospheric conditions at the time of acquisition (propagation effects), or changes in the sensor-to-target distance. Technically, a differential interferogram is a SAR interferogram compensated for possible phase changes due to different acquisition geometries. In general, differential InSAR analysis aims at measuring surface deformation phenomena by tracking changes in the sensor-to-target distance after removing possible effects due to any other factors. This technology is at the core of EGMS.
+
+### SAR phase components
+
+InSAR technology is based on SAR signal phase. The signal-angle, or phase, at the sensor for each pixel of a SAR image is determined by two main contributions:
+
+- The delay between transmission and reception of the radar pulse.
+- The interaction between the incident electromagnetic waves and the scatterers within a ground resolution cell.
+
+Due to the physical differences between resolution cells and the random distribution of the elementary scatterers corresponding to each pixel, each having a certain distance from the sensor, phase values, even from neighbouring pixels within a single SAR image, are unrelated, random, and of no practical use. It is only when corresponding pixels from two SAR images of the same place acquired at different times (and/or from slightly different angles) are compared that the phase values can provide useful information.
+
+InSAR is therefore a technique that exploits the difference in backscattered phase between two different satellite images of the same place acquired at different times or from different angles, the result being an interferogram. In fact, whenever the ‘radar signature’ of the radar target does not change between two SAR acquisitions (i.e. the interaction between the radar signal and the object is almost identical), the resulting interferometric fringes can be exploited to measure possible variations in the optical path of the signal: InSAR can then be used either to recover the local topography of the area of interest (by changing the location of the radar antenna) or to measure possible variations in the positioning of the object in the satellite’s line of sight, i.e. movement.
+
+![Formation of an interferogram.](Algorithm_Theoretical_Basis_Document_v5-media/img-96a954c968afae3b90e54673f3b6cba6.jpeg){#fig-9}
+
+### Interferometric phase components {#sec-interferometric-phase-components}
+
+There are several factors that contribute to the phase, $\phi$, of a pixel P of a SAR image, namely:
+
+$$\phi(P) = \psi + \frac{2\pi}{\lambda} 2r + \varphi_a + \nu$$ {#eq-1}
+
+where $\psi$ is the phase component associated with the interaction between the radar signal and the elementary scatterers within the resolution cell (dependent on the material and the location of the scatterers), $2r$ is the 2-way travel path (i.e., $r$ is the sensor-to-target distance measured along the satellite line of sight), $\lambda$ is the system wavelength, $\varphi_a$ is the phase component induced by propagation effects and $\nu$ is the noise.
+
+Whenever an interferogram is generated, by computing the difference of the phase values of homologous pixels belonging to two satellite SAR images acquired at different times over the same area of interest, the interferometric phase $\varphi_i$, i.e., the phase of each pixel of the interferogram, is then the sum of the following (main) components:
+
+$$\varphi_i = \varphi_d + \varphi_a + \varphi_t + \nu$$ {#eq-2}
+
+- **$\varphi_d$ − Displacement component:** Due to any difference in the position of the target between the two SAR images, measured in the line of sight of the satellite. The displacement component is normally the part of interest that algorithms aim to identify. This is the case for EGMS.
+- **$\varphi_a$ − Atmospheric component:** Due to atmospheric perturbation of the electromagnetic waves emitted by the SAR system. In fact, the speed of propagation of the radar signal, directly impacting on the phase values of the detected image, depends on many factors, such as the amount of tropospheric moisture, temperature and pressure of the different atmospheric layers, the total electron content in the ionosphere, etc. The atmospheric component is normally considered a disturbance, and its reliable determination is one of the main challenges in InSAR data processing.
+- **$\varphi_t$ − Topographic component:** Induced by different acquisition geometries at the time of the acquisition. This phase component can be strongly reduced by taking advantage of prior information about the local topography (e.g., using a Digital Elevation Model – DEM - of the area of interest) and accurate satellite orbit state vectors describing the acquisition geometries. In multi-interferogram processing (such as that used in EGMS), DEM accuracy requirements are relatively relaxed—a vertical accuracy of ~10 m is sufficient—because residual topographic errors can be estimated and removed during time-series analysis.
+- **$\nu$ - Noise:** This term is the sum of two contributions: one due to variations in acquisition geometry that will affect the whole image (geometric decorrelation), and the other due to any temporal decorrelation of features within the image, such as changing vegetation, ploughed fields, demolition/construction of buildings (temporal decorrelation). As these types of noise become more pronounced, InSAR analysis becomes more challenging.
+
+An example of a SAR interferogram is shown in @fig-10. The displacement field (corresponding to the component $\varphi_d$ in eq. 2) generated by the $M_w$ 6.3 L’Aquila earthquake (6th April 2009) is clearly visible in the interferogram. The acquisition geometries of the two SAR images used to generate the interferogram were similar, strongly limiting the topographic contribution ($\varphi_t$). However, large areas are affected by phase noise (decorrelation) and almost no useful information can be extracted from these areas. Moreover, even in areas where noise contributions are low, atmospheric disturbances create low frequency phase components ($\varphi_a$) that hinder the analysis of the co-seismic displacement field.
+
+Usually, not all pixels in a SAR interferogram contain useful information. In fact, even if the phase of all pixels is composed of the components shown in the eq. 1, whenever the noise component is significant and overwhelming, no useful estimation can be obtained. Pixels or patches of pixels which contain useful information are known as coherent, and the indicator normally used to identify these points and zones is called interferometric coherence. Additional details about the interferometric coherence will be given in later sections.
+
+![Example of a SAR differential interferogram (after removal of topographic components). Interferometric fringes are generated by the co-seismic deformation pattern caused by the L’Aquila earthquake in Italy (April 2009). Images acquired by C-band SAR with approximate 5.5 cm wavelength, meaning each interferometric fringe represents approximately 28 mm displacement in the satellite line of sight. SAR data acquired by ESA’s Envisat mission.](Algorithm_Theoretical_Basis_Document_v5-media/img-363f6fab4900086cb8a76cd57445e78b.jpeg){#fig-10 width=341pt}
+
+All interferograms can be categorised using two main parameters: the temporal baseline ($B_t$), and the normal baseline ($B_n$), more precisely:
+
+- $B_t$ is the time that separates the acquisition of the two images used to generate an interferogram. Intuitively, the shorter the period of separation, the higher the signal-to-noise ratio of the interferogram, and the better the phase coherence (i.e., $\Delta\psi \sim 0$). In areas only slightly affected by temporal decorrelation (e.g., rock deserts, urban environments), even long periods of separation (high values of temporal baseline) do not necessarily affect signal quality. Those are the kind of radar targets most suitable for multi-temporal InSAR analysis.
+- $B_n$ is the difference in position of the sensor between the two acquisitions, directly proportional to the change in incidence angle of the radar beam. The larger the normal baseline, the more sensitive the system to local topography, although the quality of the interferometric phase decreases. There is in fact a practical limit to the normal baseline, called critical baseline, where the differing view angles become so large that the phase signal becomes decorrelated and no useful information can be extracted. The critical baseline depends on the acquisition geometry and the bandwidth of the radar and, in the case of Sentinel-1, is around 8,000 m, much larger than the ‘orbital tube’ defined for the Sentinel-1 mission, which is less than 100 m (i.e., given any two acquisitions over a certain area the probability that the distance between the two orbital paths is more than 100 m is extremely low).
+
+Every interferometric fringe in the interferogram corresponds to displacement along the satellite line-of-sight of $\lambda/2$ (due to the two-way travel path). Provided the displacement field is spatially correlated, the fringe pattern would resemble a set of contour lines, and the actual deformation would then be computed after a phase unwrapping procedure, adding the proper number of phase cycles to each pixel of the image, starting from a reference point $P_0$. Because InSAR measurements are relative, displacement values are calculated with respect to a reference point within the SAR scene that is assumed to be motionless or to have known motion.
+
+Almost all phase unwrapping algorithms assume that the true unwrapped phase field is ‘smooth’ and varies ‘slowly’ in space. More precisely, neighbouring phase values are supposed to be within one-half cycle ($\pi$ radians) of one another. Similar hypotheses are used to unwrap along the time direction whenever displacement data are estimated from a long temporal series of SAR images acquired over the same area of interest at different times. Phase unwrapping is one of the most difficult steps in InSAR data processing for which only sub-optimal solutions can often be identified, especially when using only two SAR images (i.e. one interferogram). Ground movements that cause unwrapping difficulties include abrupt, discontinuous, or rapid displacements.
+
+Apart from the processing difficulties presented by phase ambiguity, the need for phase unwrapping implies that all InSAR measurements are relative to a reference point and are not ‘absolute’. That is the reason why EGMS uses GNSS data to calibrate all InSAR data, making it (almost) independent of the selection of the reference point used in the processing.
+
+### Multi-interferogram techniques
+
+As discussed in the previous sections, the interferometric technique involves a phase comparison of SAR images, gathered at different times with slightly different looking angles. The technology has the potential to detect millimetre range variations, although, apart from cycle ambiguity problems, practical limitations are found in temporal and geometrical decorrelation and atmospheric artefacts.
+
+Atmospheric components show a strong spatial correlation within every single SAR acquisition, but they are uncorrelated in time. Conversely, target motion is usually strongly correlated in time and can exhibit different degrees of spatial correlation depending on the phenomenon at hand.
+
+To improve the accuracy of InSAR measurements, compared to conventional analyses and to filter-out atmospheric effects, it is useful to work on a set of SAR acquisitions, rather than just two images, thus adopting a multi-interferogram approach. If the number of phase contributions to be dealt with is to be limited, the analysis should focus on coherent scatterers only (@fig-11), i.e., radar targets only slightly affected by temporal and geometrical decorrelation and that exhibit stable reflectivity values, known as either Permanent or Persistent Scatterers (PS). In Persistent Scatterer Interferometry (PSI), preserving the information associated with point-wise coherent scatterers (the PS) that might be surrounded by noisy pixels, means no spatial filtering is performed on the interferograms.
+
+To keep the mathematical framework simple, all interferograms are generated using a single primary image and displacement values are estimated selecting a single reference point, common to all interferograms.
+
+The concepts expressed in the previous paragraphs are the Basic ingredients of any PSI technique, where the final goal is the estimation of the elevation and possible displacement for each PS identified within an area of interest, jointly exploiting all SAR scenes of the interferometric data-stack.
+
+![A) multi-interferogram techniques aim at identifying coherent radar targets (referred to as persistent scatterers) that are only slightly affected by phase decorrelation. b) Given a data stack of multi-temporal SAR acquisitions, the analysis is carried out on a sparse PS grid, rather than on all image pixels. c) After PS identification and reference point selection, atmospheric effects are estimated and removed taking advantage of their statistical behaviour. The APS superimposed on each SAR image is almost uncorrelated in time, but is correlated spatially, while displacement phase components are usually correlated in time. (Adapted from Ferretti, 2014).](Algorithm_Theoretical_Basis_Document_v5-media/img-c0b9fed7d5478e77e62ce5a285cdae9d.jpeg){#fig-11 width=440pt}
+
+There are several multi-interferogram processing techniques that differ mainly in the rules used to choose the image-pairs processed that make the individual interferograms which are then processed collectively. Any two SAR images of the same place can be processed to obtain an interferogram, but only those conforming to specific parameters will yield useful data.
+
+The SAR images that make up an interferometric pair can be defined in terms of their temporal and normal baselines that, for some techniques, must both fulfil certain thresholds and limits.
+
+As mentioned, the various multi-interferogram techniques differ mainly in the set of rules used to establish which image pairs shall be interferometrically processed. Many tutorials are available. The interested readers should refer to the bibliographic references at the end of the document.
+
+Three established methods are outlined below:
+
+- **Persistent Scatterer Interferometry (PSI):** In a set of $N$ SAR images, one is selected as a reference, normally in the temporal centre of the dataset to minimize the dispersion of the temporal baseline values. $N-1$ interferometric pairs are established between the reference image and the remaining $N-1$, resulting in the generation of $N-1$ interferograms. All the interferograms are used in the processing (except those showing strong decorrelation effects over large portions of the image due, for instance, to snow coverage).
+- **Advanced Methods based on both PS and DS:** In a set of $N$ images all possible interferograms are generated, by computing the coherence matrix of each image pixel. An optimum set of $N$ phase values is then extracted from each matrix. After the estimation of the optimum phase values, the processing follows the steps used by most PSI algorithms. An example of these algorithms is SqueeSAR® (Ferretti et al., 2011).
+- **Small Baseline Subset (SBAS):** Thresholds for the normal and temporal baselines are established and then all image-pairs according to these thresholds are processed. Consequently, there is no single primary scene. The SBAS approach reduces issues caused by temporal decorrelation because of the shorter spatial and temporal thresholds imposed. However, as not all interferometric pairs are used in the processing, results can suffer more from fading signals affecting DS, at least whenever the number of interferograms is kept to a minimum (Ansari et al., 2021).
+
+Another differentiator between different multi-interferogram techniques is their focus on different families of radar targets, which will be the subject of the next section.
+
+### Pointwise and Distributed Scatterers
+
+There are two main families of persistent scatterer that can be identified in a SAR image; ‘Pointwise’ and ‘Distributed’ (@fig-12). Both are part of EGMS products.
+
+- **Pointwise scatterers (PS):** These are ground features creating a dominant scattering centre within the resolution cell they belong to, strongly limiting any phase decorrelation effects due to different acquisition geometries. In fact, whenever there is a strong, dominant, scatterer within a resolution cell the interference effects between different scatterers almost disappear. Point scatterers are usually characterised by high reflectivity values and stable phase values. Objects that make good radar targets are varied and can be natural or man-made. Among the natural forms are rock outcrops, hard un-vegetated earth surfaces, boulders, etc. Among the artificial objects are buildings, streetlights, transmission towers, bridge parapets, above-ground pipelines, features on dams and roof structures, and any rectilinear structure that can create a dihedral that reflects the radar signal back to the satellite (Perissin and Ferretti, 2007). PS density depends heavily on terrain cover: vegetated areas exhibit a low density of radar targets suitable for InSAR measurements, while urban areas are favourable for PS analyses. No measurement points are identified over water and in general where radar reflectivity changes with time.
+- **Distributed scatterers (DS):** These are ground features that individually do not show strong amplitude, nor a very stable phase, yet, when combined via averaging, their spatial and electromagnetic homogeneity allows specific algorithms to amplify their radar response. Although many PS can be identified in urban areas, DS are much more common in natural environments and, even although often affected by geometrical decorrelation, can exhibit good coherence levels even in interferograms with temporal baselines of many years, provided that normal baselines values are kept low. To enhance signal-to-noise ratios (SNR), interferograms should be filtered spatially, and only pixels exhibiting good coherence in many interferograms should be considered for analysis.
+
+![Point scatterers (PS) vs distributed scatterers (DS).](Algorithm_Theoretical_Basis_Document_v5-media/img-0cbd02e0a203253a452adde73c0adfe3.jpeg){#fig-12}
+
+Multi-interferogram techniques based on the SBAS approach focus on DS, while PSI algorithms aim to detect and exploit (mostly) PS. Lately, a growing number of InSAR processing algorithms (such as SqueeSAR®) try to extract information from both families of radar targets.
+
+The utilisation of both pointwise and distributed scatterers allows multi-interferogram techniques to effectively retrieve data over varying landcover types (@fig-12). The most advanced techniques process the two families of scatterers jointly, in a single process.
+
+While point scatterers are relatively simple to handle, distributed scatterers, by nature of their spatially distributed nature, must be consciously managed. In fact, any spatial averaging should be carried out only on pixels exhibiting similar reflectivity values (and possibly affected by the same displacement), which should be identified using specific statistical approaches. Moreover, as pointed out in recent publications (Ansari et al., 2021), DS can be affected by “fading signals” that can bias the estimation of ground motion.
+
+## A Generic Multi-Interferogram InSAR Processor
+
+EGMS products are being made by a consortium comprising four different InSAR Processing Entities (IPE). Consequently, there are differences in the processing algorithms implemented in the different processing chains, although the end products have the same attributes, and all meet the project’s requirements in terms of quality, consistency and homogeneity. This section describes the main components that are common to all, i.e., the processing steps of a generic multi-interferogram InSAR processor for wide area processing.
+
+InSAR techniques based on Persistent Scatterer Interferometry (PSI), at the core of the EGMS service, are based on a 2-step processing strategy: first all interferograms are unwrapped on a sparse grid of PS Candidates (PSC), then, after estimation and removal of the atmospheric components, all points providing useful information are identified and the final results are generated (@fig-13). Due to the high spatial correlation of atmospheric phase components, even a sparse grid of measurements may allow proper sampling of the atmospheric effects: their phase components can be estimated on a sparse grid of coherent scatterers and then interpolated all over the image, obtaining an estimation of the atmospheric phase screen on each interferogram. After estimation and removal of the atmospheric effects (or, at least, after a strong reduction of their impact on the data), it is possible to operate a pixel-by-pixel analysis that can further improve the results by increasing the spatial density of measurement points (MP). Both elevation and displacement data can be estimated for all MP by jointly using all SAR images, compensated for atmospheric disturbances.
+
+![Representation of a generic InSAR processing chain.](Algorithm_Theoretical_Basis_Document_v5-media/img-c9f07d5659728effa01890c4be1ac3ea.png){#fig-13 width=435pt}
+
+In the following sections, we will describe the most important processing steps, namely:
+
+- Reference image selection, coregistration and interferogram generation
+- Selection of “MP candidates”
+- Multi-interferogram phase unwrapping
+- Estimation of the atmospheric phase screen
+- Identification of all MP and generation of the results
+
+### Reference image selection
+
+Given $N$ SAR images of the area of interest characterized by the same acquisition geometry, data are first co-registered on a unique primary, carefully selected in order to minimize the dispersion of temporal and geometrical baseline values (@fig-14) and maximize the average coherence, i.e., the expected SNR of all interferograms:
+
+$$\max_i \left\{ \sum_{j=1}^{N} \left(1 - \frac{\lvert B_n^{ij} \rvert}{B_c}\right) \cdot e^{-\lvert B_t^{ij} \rvert / \tau} \right\}$$
+
+where $B_n^{ij}$ and $B_t^{ij}$ are the geometrical (normal) and temporal baseline of the interferogram between image $i$ and $j$, $B_c$ is the critical baseline of the system (dependent on the radar bandwidth, wavelength, and acquisition geometry) and $\tau$ is a decorrelation constant, usually set to 30 days.
+
+![Example of baseline plot where each acquisition corresponds to a point having a specific geometrical and temporal baseline with respect to a reference (primary) orbit.](Algorithm_Theoretical_Basis_Document_v5-media/img-60f2303c7fd3348191ca6a6707053e0a.jpeg){#fig-14 width=379pt}
+
+Sub-optimal selection of a primary image can have a significant impact on the quality of InSAR measurements, as all interferograms are generated using that image as the reference one. That is the reason why SAR operators usually carry out a visual inspection of this SAR image before starting the InSAR analysis, checking whether the data suffered from any loss of SNR (due, for instance, to severe weather conditions at the time of the acquisition) or exhibit any processing artefacts introduced during the data focusing phase.
+
+Furthermore, to maintain high-quality results, the reference image may be changed when updating an analysis on a previously processed area, if it drifts too far from the dataset’s temporal barycentre or falls outside the designated temporal span of the analysis.
+
+### Image Co-registration
+
+Co-registration involves the resampling of all secondary images onto the grid of the primary one, to ensure pixel-to-pixel alignment. Accurate co-registration is fundamental to InSAR processing, as it ensures individual targets on the ground contribute to the same pixel in all images of the dataset.
+
+![Co-registration workflow.](Algorithm_Theoretical_Basis_Document_v5-media/img-9017511dc7f45eac75cefc903c3221fb.png){#fig-15 width=338pt}
+
+Co-registration must compensate for several factors including:
+
+- Different acquisition geometries originating from non-identical orbital paths.
+- Different sensor parameters (e.g., sampling rates, PRF, velocities), although these effects are minimised in EGMS, as all SAR data are acquired by twin satellites.
+
+The first step in co-registration is the 2D resampling of the secondary image based on the satellite state vectors of the two images (primary and secondary) and a digital elevation model of the area of interest. The estimation of (re)sampling parameters is then refined via local cross-correlation analyses over small image patches, recovering possible errors introduced by orbital errors, timing errors, etc. The precision of satellite state vectors provided by ESA for the Copernicus missions is extremely high and, in some processing chains, the resampling is carried out based on the orbital data only, without any cross-correlation step.
+
+As already mentioned, SAR data used for EGMS is acquired by Sentinel-1 in Interferometric Wide (IW) Swath mode that implements a new type of ScanSAR mode called ‘Terrain Observation with Progressive Scan’ (TOPS). TOPS mode aims to achieve the same coverage and resolution as ScanSAR, but with a nearly uniform signal-to-noise ratio and therefore better image quality.
+
+Sentinel-1 IW acquisitions, although extremely effective for covering wide areas, have very tight requirements for InSAR applications. In fact, due to the TOPS acquisition mode, even a small error in the azimuth co-registration would cause artificial phase ramps within each burst (Prats et al., 2012).
+
+![Prats et al., 2012 - Example of along-track linear phase ramps in a TOPS interferogram due to an artificially induced azimuth constant registration error (middle). Interferogram coherence (left). The same interferogram without azimuth registration error (right).](Algorithm_Theoretical_Basis_Document_v5-media/img-5c6bd5e52c1bf1ad84550204d52ae6ea.jpeg){#fig-16 width=386pt}
+
+Typically, to avoid phase artifacts between bursts, an azimuth co-registration accuracy better than 0.001 pixels is necessary. The established method to achieve the necessary azimuth co-registration accuracy is based on Enhanced Spectral Diversity (Scheiber, 2000; Prats, 2012), which is at the core of all co-registration algorithms used in Sentinel-1 InSAR applications. This resampling technique is applied as a second step (after the first resampling based on DEM and satellite state vectors) whenever a multi-burst approach is adopted for data processing.
+
+### Generation of differential interferograms
+
+InSAR is based on the measurement of phase changes. Operationally, an interferogram is made by multiplying the complex values of one SAR image by the complex conjugate of another one, after they have been properly resampled (co-registered) on the same grid:
+
+$$I = z_P z_S^* = A_P A_S e^{j(\varphi_P - \varphi_S)} = A_i e^{j\varphi_i}$$ {#eq-3}
+
+The first image is conventionally called the ‘primary’ image, while the second is the ‘secondary’ one (hence the subscript $P$ and $S$ to the complex values $z$, the amplitude values ($A$) and the phase components ($\varphi$)). For each pixel $P$, the differences of the phase components can be expressed by @eq-2 introduced in @sec-interferometric-phase-components that we report here for convenience:
+
+$$\varphi_i = \varphi_d + \varphi_a + \varphi_t + \nu$$
+
+where $\varphi_d = \frac{4\pi}{\lambda} d$ is the phase shift introduced by the target displacement $d$ between the two acquisitions, $\varphi_a$ is a phase contribution induced by different atmospheric conditions at the time of the acquisitions, $\varphi_t$ is a component due to the changes in the acquisition geometry (i.e., non-zero geometrical baseline), strongly dependent on the local topography, and $\nu$ is the noise (not only thermal, but including also temporal and geometrical decorrelation phenomena impacting on the phase value of the pixel).
+
+Any multi-interferogram technique aiming at detecting and monitoring ground deformation must perform three main tasks:
+
+1. Identify pixels characterized by high SNR (low noise, $\nu$).
+2. Estimate and remove atmospheric effects ($\varphi_a$).
+3. Estimate local displacements compensating for possible topographic effects ($\varphi_t$).
+
+The process is not trivial since phase values are known modulo-$2\pi$ and the proper number of phase cycles has to be estimated by means of a phase unwrapping algorithm. However, one should consider any InSAR processing chain as a process starting from a set of interferograms - where phase values are a blend of different signal components – and aiming at separating the different phase contributions (@fig-17).
+
+![Multi-interferogram algorithms aim at exploiting multi-temporal InSAR data stacks for separating different phase components: target displacement, topography dependent components and atmospheric effects.](Algorithm_Theoretical_Basis_Document_v5-media/img-ff221fd165bec1061063aecaba32452f.jpeg){#fig-17}
+
+This problem can be made more tractable by using: (a) an estimate of the local topography; (b) a statistical description of the signals to be estimated or removed and (c) a model of the variation of the interferometric phase in the neighborhood of a generic pixel $P_0$, namely:
+
+$$\phi(P) - \phi(P_0) \approx \frac{4\pi}{\lambda} d + C_z \cdot \varepsilon_z + \varphi_a + \text{noise}$$ {#eq-4}
+
+where $C_z$ is a constant proportional to the normal baseline ($B_n$) of the interferogram, $\varepsilon_z$ is error in the DEM used to compensate the topographic component and $d$ is target displacement to be estimated.
+
+In fact, an estimation of the local topography is always available (as a minimum, one could consider the Earth ellipsoid as an a priori model) and the “raw” interferograms can be compensated for the phase contribution expected from this topography. The process is sketched in @fig-18, where the “synthetic interferogram” obtained from the DEM and the satellite state vectors, is subtracted from the original interferogram obtaining a differential interferogram, where atmospheric contributions and possible phase components due to surface deformation become visible. A differential interferogram is then an interferogram where baseline-related phase components have been estimated and (mostly) removed using an a priori DEM.
+
+![Differential interferogram generation (adapted from Ferretti, 2014). In the original and the synthetic interferogram phase components related to the “flat Earth” model have been removed for visualization purposes.](Algorithm_Theoretical_Basis_Document_v5-media/img-c464be76ca6f46d551e577fabd03594f.jpeg){#fig-18 width=441pt}
+
+From @eq-4 it is clear that SAR interferometry can be used to optimize the DEM of an area of interest (from baseline-related phase components) and to detect surface deformation phenomena. The sensitivity, however, is quite different. Local topography can be estimated with an accuracy of a few meters, while displacement fields can be detected with an accuracy of a few millimetres (ESA Manual, 2007).
+
+Limitations of conventional InSAR analysis, based on just two SAR images, are due to atmospheric effects and phase decorrelation related to variations of the phase reflectivity due to the acquisition geometry or the nature and the locations of elementary scatterers within the resolution cell. Moreover, as already stressed, phase values are only known modulo-$2\pi$ and the proper number of phase cycles has to be estimated (for each pixel) by means of a phase unwrapping algorithm.
+
+### Selection of measurement points
+
+Once all differential interferograms are ready, EGMS processing chains identify a set of measurement points candidates (MPC). Proper identification of high coherence scatterers is paramount in estimating and compensating for the atmospheric disturbances. In fact, the better the selection, the higher the probability of a reliable phase unwrapping and an effective estimation of the atmospheric components.
+
+For MPCs selection, there are two main categories of estimators:
+
+- Amplitude-based algorithms.
+- Phase-based algorithms.
+
+#### Amplitude Data – Dispersion Index and Signal-To-Clutter Ratio
+
+Estimators belonging to this class are based on the idea that points exhibiting high and consistent amplitude values of their radar return in time, do also show a good phase stability over the same period. In other words, the stability of the radar cross section of the target is used as a proxy for phase stability. The idea can be easily illustrated with a graphical approach (Ferretti et al., 2001).
+
+![Model behind the use of the amplitude dispersion index (DA) as a proxy for phase stability.](Algorithm_Theoretical_Basis_Document_v5-media/img-fca4b3737a3f4ebeea92f11863150fe8.jpeg){#fig-19 width=432pt}
+
+If the power of the complex circular Gaussian noise affecting the radar signal is much lower than the power of the signal, we do not expect strong variations of the signal phase. Introducing the temporal coherence $\gamma_t$, we can write (again, for additive circular Gaussian noise affecting the data):
+
+$$\gamma_t \triangleq \frac{1}{N} \sum_{j=1}^{N} e^{i\varphi_j} \implies E[\gamma_t] = e^{-\frac{\sigma_\varphi^2}{2}} \implies E[\gamma_t] \approx e^{-\frac{1}{2}\left(\frac{\sigma_A}{\mu_A}\right)^2} = e^{-\frac{1}{2} D_A^2} \implies D_A = \sqrt{-2\log \gamma_t}$$
+
+Therefore, low values of the amplitude dispersion index, that is the ratio between the mean and the standard deviation of the amplitude values of the SAR images, computed on a pixel-by-pixel basis (with no spatial smoothing), can allow one to identify pointwise, coherent scatterers within the SAR scene. Typically, more than 20 scenes should be available to get reliable estimates of this index: this hypothesis is always met in EGMS. The pixels with $D_A$ values lower than 0.25 are considered good MPC.
+
+A second methodology is based on the signal-to-clutter ratio (SCR). This approach is based on the same signal model used for developing the Dispersion Index method described above. This time the noise (clutter) power is estimated from neighbouring pixels (@fig-20). The original approach was developed to check the phase stability of corner reflectors (CEOS, 1993). Whenever a temporal series of SAR images is available over the area, the figure of interest is the average value of the SCR in all SAR data.
+
+![Computation of the signal-to-clutter ratio (SCR).](Algorithm_Theoretical_Basis_Document_v5-media/img-cf2b0d3a6c2687b2ccdd231e0ce93742.jpeg){#fig-20}
+
+Since the signal model is the same as for the detection based on the dispersion index (Adam et al. 2005, Ferretti et al., 2001):
+
+$$\sigma_\phi \approx D_A = \frac{\sigma_A}{\mu_A} = \frac{1}{\sqrt{2 \cdot \text{SCR}}}$$
+
+It should be noted that, while the dispersion index does not imply any spatial averaging of the data, for the SCR method the presence of other strong scatterers in the neighbourhood of the pixel under study can bias the estimation. The detection, however, can be effective even for data stacks of a few SAR images.
+
+#### Phase-based estimators
+
+The second family of algorithms for MPC selection is based on phase values. The easiest approach is the computation of the spatial coherence map of each differential interferogram, defined as:
+
+$$\hat{\gamma}_s(P) = \left| \frac{\sum_{P_i \in W} z_M(P_i) z_S^*(P_i)}{\sqrt{\sum_{P_i \in W} |z_M(P_i)|^2 \sum_{P_i \in W} |z_S(P_i)|^2}} \right|$$ {#eq-5}
+
+where the summation is extended to a suitable 2D window $W$ centred on pixel $P$. The footers $M$ and $S$ to the complex values $z$ represent the pixels belonging to the ‘primary’ and the ‘secondary’ images respectively.
+
+Rather than computing the coherence maps of all possible interferograms usually the analysis is limited to pairs of successive acquisitions (or those characterized by low $B_n$ values, like in SBAS). Coherence maps are then averaged and those pixels exceeding a certain threshold are selected as MPC. The problem with @eq-5 is that the spatial averaging does not allow one to operate on a pixel-by-pixel basis (i.e., single-look). It is therefore difficult to detect pointwise targets surrounded by clutter. To improve the spatial resolution of the estimation a different approach is implemented. Rather than working on the average spatial coherence $\hat{\gamma}_s$, MPC are selected based on the modulus of the temporal coherence:
+
+$$\gamma_t(P) = \left| \frac{1}{N} \sum_{i=0}^{N} e^{j\varphi_i(P)} \right|$$ {#eq-6}
+
+where $P$ represents the single pixel that the evaluation is performed upon, $N$ is the number of images, and $\varphi_i$ the different pixel phase values in the images. Since the selection of MP must be carried before the estimation and removal of atmospheric components, one can check for the phase stability of pixel $P$ vs. the mean value of the interferometric phase $\bar{\varphi}_i$, estimated over a suitable (local) window centred on $P$, where atmospheric components should be very similar:
+
+$$\hat{\gamma}_t(P) = \left| \frac{1}{N} \sum_{i=0}^{N} e^{j(\varphi_i(P) - \bar{\varphi}_i)} \right|$$ {#eq-7}
+
+More advanced multi-interferogram techniques generate, for each pixel, a coherence matrix containing all possible interferograms that can be generated from the SAR data stack. The temporal coherence is then estimated as a measure of consistency of the different phase variations (Ferretti et al., 2011).
+
+#### PS and DS
+
+Persistent (pointwise) Scatterers (PS) are dominant ground targets (such as man-made structures or bare rock) that maintain stable electromagnetic backscattering over extended observation periods. Most PS derive from built structures or rocky outcrops. Urban environments provide for dense arrays of PS. Because of these characteristics, PS are not found in more rural, vegetated environments. To help overcome this limitation of InSAR, new algorithms were developed to exploit ‘Distributed Scatterers’ (DS).
+
+Distributed Scatterers (DS): Many non-urban landcover types exhibit a fairly good amount of phase coherence in some interferograms, but not enough on a pixel-by-pixel basis to scatter sufficient signal back to the radar sensor to reliably overcome the noise. By combining the radar signal of pixels that are contiguous into one, larger ‘distributed scatterer’, the SNR level can be improved, and the dispersion of the phase values strongly reduced.
+
+![PS (blue) and 3 families of DSs (orange, green, and grey).](Algorithm_Theoretical_Basis_Document_v5-media/img-8154039ffccd15b819b0361010a22e23.jpeg){#fig-21 width=239pt}
+
+DS processing can be summarized by the following steps:
+
+- Identification of the various DS families in the area of interest: Analyze and group together contiguous points showing the same statistical behavior (usually referred to as Statistically Homogeneous Pixels – SHP).
+- Radar returns of all points in the same family are averaged.
+- All points belonging to a DS are then processed as if they were a PS.
+
+It should be noted that the signal associated with a DS is always a combination of radar returns from many pixels exhibiting similar radar returns. Therefore, while in PSI analyses there is no loss of spatial resolution, whenever DS are considered, the final results refer to a “patch of terrain” rather than a single resolution cell.
+
+EGMS data and processing algorithms (with the exception of SqueeSAR® which naturally deals with both families of scatterers) are based primarily on PSI algorithms and InSAR techniques based on DS are introduced only for complementing PS results in areas where the density of pointwise scatterers does not meet the project’s requirements.
+
+Measurement points belonging to the DS family are characterized by a non-zero value of a processing parameter called “Effective Area”, corresponding to a rough estimation - without considering the local topography - of the extent of the DS in $\text{m}^2$ (usually corresponding to >20 pixels). For more information about DS the reader should refer to (Ferretti et al., 2011).
+
+#### Sidelobes
+
+The sidelobes of the Impulse Response Function (IRF) of a SAR (Synthetic Aperture Radar) system are artifacts or attenuated replicas of a point target that appear in the SAR image adjacent to the target's main response (main lobe).
+
+- **Impulse Response (IRF):** The IRF of a SAR system describes how the radar "sees" an ideal point object (an isolated and infinitesimally small reflector). In an ideal system, the IRF would be a narrow, well-defined peak, indicating the precise location of the target.
+- **Main Lobe:** The main lobe is the central and most intense peak of the IRF. It represents the actual position and strongest response of the target.
+- **Sidelobes:** Due to the physical limitations of the SAR antenna (finite size of the synthetic aperture) and signal processing techniques (such as weighting windows applied to data in the frequency domain to control sidelobes), the real IRF is not an ideal peak. Instead, it exhibits additional peaks of lower intensity extending laterally from the main lobe in both the range (distance from the sensor) and azimuth (sensor's flight direction) directions. These peaks are the sidelobes.
+
+![IRF representation as a sinc function. Main lobe is centred on the 0 direction, while secondary lobes are clearly visible at its ends.](Algorithm_Theoretical_Basis_Document_v5-media/img-66937a8a22bbb33d63c90e4957311940.jpeg){#fig-22 width=322pt}
+
+Why sidelobes are important:
+
+- **Image Artifacts:** Sidelobes can create "ghosts" or false images of real targets. A very bright target can generate sidelobes strong enough to be interpreted as weaker targets nearby. This can lead to misinterpretations of the SAR image.
+- **Masking of Weak Targets:** The sidelobes of bright targets can overlap and mask the main response of weaker targets located nearby, making their detection and analysis difficult.
+- **Image Quality:** A high level of sidelobes is generally undesirable as it degrades the overall quality of the SAR image, reducing contrast and introducing ambiguity.
+- **Resolution:** Techniques used to suppress sidelobes often involve a slight broadening of the main lobe, which can reduce the spatial resolution of the SAR image. There is therefore a trade-off between sidelobe suppression and maintaining high resolution.
+
+![An example of strong target in a SAR image which shows numerous side lobes both in range and in azimuth direction.](Algorithm_Theoretical_Basis_Document_v5-media/img-0f10c270a9fc037cefb7f46d76385d4b.jpeg){#fig-23 width=219pt}
+
+![The result of a target showing numerous sidelobes during a DInSAR processing.](Algorithm_Theoretical_Basis_Document_v5-media/img-9ec98a1834612899a3e84aae743ac7e9.jpeg){#fig-24 width=369pt}
+
+#### Sidelobe reduction techniques
+
+Since PS usually correspond to strong, dominant scatterers, any PSI algorithm cannot overlook the potential impact of their radar response on nearby pixels and the problem related to the impulse response function (IRF) of the system. In fact, SAR signals are usually oversampled both in range and azimuth and the contribution of a single PS extends over more than one pixel. The IRF of the radar system must be taken into account while running MPC selection algorithms. For this reason, a cluster of pixels rather than just the pixel position corresponding to the exact location of the target will be detected.
+
+![The radar signature of a dominant scatterer resembles the impulse response function of the system. Depending on the SCR value, one single PS (the red triangle) can create many other measurement points (orange triangles).](Algorithm_Theoretical_Basis_Document_v5-media/img-eee7e1fb11837aaa350549e30327eab0.jpeg){#fig-25 width=273pt}
+
+Different algorithms can be adopted to suppress these “replicas” of the true PS (Perissin and Rocca, 2006; Iglesias and Mallorqui, 2013). The tuning of their processing parameters is extremely challenging since, working on real SAR images, ground truth is almost never available. The possibility to work jointly on a long temporal series of SAR data, however, increases the reliability of this kind of algorithms, strongly reducing the presence of “false PS”, without losing the high density of PS usually available in urban areas (Perissin and Rocca, 2006).
+
+An important take away of this section is that the number of MP identified by a processing chain for PSI analysis cannot be considered the most important metric for evaluating its quality. A different tuning of the sidelobe suppression algorithm (or simply the absence of it) can dramatically change the density of MP, in particular over urban areas.
+
+### Phase unwrapping
+
+In the PS technique, differential interferograms are unwrapped on the sparse grid of PS candidates (PSC) using a procedure that effectively takes into account all available information (i.e., all available images). Usually, a constant velocity model is applied on phase variations between neighbouring pixels, where the impact of atmospheric components is assumed to be very similar and so cancels out in the difference. Therefore, the phase model can be written as follows:
+
+$$\varphi_i(P) - \varphi_i(P_c) \approx \frac{4\pi}{\lambda} B_{t,i} \cdot v + C_{z,i} \cdot \varepsilon_z = \Delta \hat{\varphi}_i \qquad i = 1 \cdots N$$
+
+Since phase values are wrapped, DEM error ($\varepsilon_z$) and the displacement rate ($v$) are estimated by maximizing the temporal coherence:
+
+$$\max_{v,\varepsilon_z} \left| \frac{1}{N} \sum_{i=0}^{N} e^{j(\Delta \varphi_i - \Delta \hat{\varphi}_i)} \right|$$
+
+Phase differences are then unwrapped taking advantage of the estimated values of relative velocity and relative elevation of each pair of high coherent scatterers (the MPC), for all arcs of a network connecting all MPC.
+
+![A graph of MPC. Links represent phase differences between the points. Each arc is weighted with temporal coherence.](Algorithm_Theoretical_Basis_Document_v5-media/img-1023bac7eaefc1d98da4db58907604bf.png){#fig-26 width=407pt}
+
+It should be noted that this approach can cope with non-uniform target motion, as long as the non-linear component of the displacement does not impact on the actual number of phase cycles to be added to the wrapped phase values (@fig-27). In other words: phase unwrapping procedures based on the linear model can still allow one to correctly estimate the number of phase cycles for some points affected by non-linear behaviour.
+
+EGMS is based on a linear phase unwrapping approach.
+
+![Example showing a phase unwrapping procedure based on a linear model for target motion. In (a) the true motion of the target (black samples) in not perfectly linear, but phase unwrapping based on the linear model can still provide the correct number of phase cycles, while in (b) the model (dashed red line) leads to underestimation of target motion and wrong estimation of phase cycles for several interferograms (red samples).](Algorithm_Theoretical_Basis_Document_v5-media/img-d4c11618e5d59eff7a513e5b4f659ba7.jpeg){#fig-27 width=439pt}
+
+Once the unwrapped values of the phase variations between nearby MPC have been estimated, phase data are then integrated. Since the result of the global optimization process at the core of any phase unwrapping algorithm is restricted to be a set of integers, many of the procedures used for matrix inversion or integration of local differences do not provide the best results or they simply provide the wrong answer. In fact, one should rely on algorithms based on integer programming, region growing techniques, iterative $L_p$-norm optimization, graph theory or network flow (Costantini, 1998; Chen, 2001; Ferretti et al., 2007).
+
+In EGMS two families of algorithms are used to unwrap the interferograms:
+
+- Algorithms based on network flow (Costantini, 1998; Chen, 2001).
+- Algorithms based on iterative $L_p$-norm optimizations (Ghiglia and Pritt, 1998).
+
+Phase unwrapping represents the most computationally and conceptually challenging step in InSAR processing. In fact, in general, if no a priori constraints are applied to the phase values, phase unwrapping represents an ill-posed inverse problem (Ferretti, 2007). Therefore an infinite number of different solutions can be found, all honouring the data (a solution is said to honour the data if its modulo-$2\pi$ version is identical to the original interferogram).
+
+It should be noted, however, that the joint use of many interferograms can be extremely beneficial for estimating the correct number of phase cycles in each of them. In fact, almost all phase unwrapping algorithms assume that the true unwrapped phase field is “smooth” and varies “slowly”. If only one interferogram is available, neighbouring phase values are supposed to be within one-half cycle ($\pi$ radians) of one another. The joint analysis based on an InSAR data-stack can allow one to relax this hypothesis and correctly perform the phase unwrapping also in areas affected by strong, local, phase variations, provided that the model estimated from the images available can describe the phase variations with an error always less than half a cycle.
+
+### Atmospheric denoising and discrimination of displacement information
+
+The propagation of the radar signal is affected by different phenomena taking place both in the ionosphere and the troposphere, generating an “extra-delay”. Consequently, the analysis of the phase values of SAR interferogram must consider the Atmospheric Phase Screen (APS) associated with every SAR acquisition.
+
+![(a) Example of propagation anomalies generated by atmospheric stratification. The area of interest is the Etna volcano in Sicily. Interferometric fringes resemble the contour lines of the volcano. (b) Amplitude data and differential interferogram over the Po valley in Italy. Fringes are generated by tropospheric effects.](Algorithm_Theoretical_Basis_Document_v5-media/img-622f4c667660c4411b62583a114ed3ed.jpeg){#fig-28 width=367pt}
+
+The main contributions of the APS are the following (Adam, 2019; Hanssen, 2001):
+
+- **Ionospheric effects** - These effects can be quite important for low frequency radar sensors (operating at frequency lower than Sentinel-1), especially for regional mapping, but have a limited impact in InSAR analyses based on X-band or C-band sensors, at least at mid-latitudes. Variations of the free electron density usually give rise to phase artefacts well modelled by low-order polynomials (even over areas of thousands of square kilometres), which can be dealt with quite easily.
+- **Atmospheric turbulence (wet delay)** - Variations in water vapor density can create measurable changes in signal propagation velocity, generating phase artefacts in multi-temporal SAR analyses (@fig-28 (b)). The spatial correlation of this kind of phenomena can be described, in geostatistics, by a specific variogram (Wackernagel, 2003). The correlation length of turbulence phenomena can vary from 1 to 10 km but, in general, is much shorter than that associated with ionospheric effects.
+- **Atmospheric stratification (dry delay)** - Apart from turbulence phenomena, vertical stratification of the atmosphere into layers of different propagation velocities (i.e., different indexes of refraction at different elevations) causes additional atmospheric delays in mountainous regions, strongly correlated to the local topography (@fig-28 (a)).
+
+In multi-interferogram techniques, once phase data are unwrapped, it is possible to estimate and (partially) remove the atmospheric components superimposed on each interferogram, taking advantage of their statistical description, and considering a proper model to describe the motion of the radar targets.
+
+If no prior information is available, the motion of each MPC is modelled (in time) as a low order polynomial plus a seasonal component. Both DEM error and polynomial coefficients are then estimated for each PSC by solving a linear system of equations:
+
+$$\phi_i(P) - \phi_i(P_0) = C_{t0} + C_{t1} B_{ti} + \cdots + C_{tq} B_{ti}^q + S_s \sin(2\pi B_{ti}) + S_c \cos(2\pi B_{ti}) + C_{zi} \varepsilon_{zi} \qquad i = 1 \cdots N$$
+
+where $q$ is the order of the polynomial, temporal baseline values are expressed in years and $C_{t0}, \dots, S_c$ are coefficients to be estimated. In EGMS, the availability of hundreds of Sentinel-1 acquisitions all over Europe makes it possible to avoid any major problem with overfitting.
+
+After solving the linear system above for each measurement point where phase values have been unwrapped, phase residues with respect to the model are interpolated and low-pass filtered in space and high-pass filtered in time. Low-frequency components of the phase residues (in time) can be related to unmodeled displacement components and should not be considered as atmospheric effects.
+
+This filtering procedure takes into account our knowledge about atmospheric phase components: they are expected to be spatially correlated, but uncorrelated in time. In fact, atmospheric conditions change quickly with time; therefore, given the typical temporal baseline of satellite InSAR measurements, propagation effects are considered uncorrelated in time.
+
+After filtering, estimated atmospheric components are interpolated on the regular image grid, taking into account their variograms (spatial correlation) and the local topography. In fact, based on the previous discussion, considering both ionospheric and tropospheric effects, we can model the extra path generated by atmospheric effects as follows (Ferretti et al., 2005; Even et al., 2010):
+
+$$d_\alpha(r, x) = \tau(r, x) + C_h h(r, x) + C_r r + C_x x + C_0$$
+
+where $r$ and $x$ are the range and the azimuth coordinate, $\tau$ is the component of the extra path length due to turbulence phenomena, $h$ is the elevation of pixel $P(r, x)$ and $C_h, C_r, C_x$ and $C_0$ are four constants regressed from the data during the processing.
+
+Key methodological considerations include:
+
+- Since all interferograms have a common primary scene and the atmospheric phase screen (APS) of each interferogram is actually the difference between the APS of primary and that of the secondary image, the mean of all APS is an estimate of the APS of the primary image.
+- The APS estimated by the PS approach is actually the sum of tropospheric effects (turbulence phenomena and atmospheric stratification effects), as well as ionospheric effects.
+- An optimum filtering of the atmospheric components would be possible if we could characterize the spectrum (or the variogram) of the displacement field affecting the area of interest. This is rarely the case and that is the reason why APS estimation procedures focus on a simple model for the displacement signal and a statistical analysis of the atmospheric components.
+- In WAP analyses, Inverse Distance Weighting – IDW (Zimmerman, 1999) is frequently adopted over kriging (Wackernagel, 2003) to reduce computational complexity without noticeably degrading the quality of atmospheric screen interpolation.
+
+#### Numerical Weather Models
+
+The procedure outlined above does not rely on any prior information. Over the last decade, though, there has been a growing level of interest in the use of Numerical Weather Models (NWM) for estimating the APS of multi-temporal SAR data stacks. Since NWM data are usually characterized by a spatial resolution of 3 km (or less) and a temporal sampling of 6 hours (Adam, 2019), the use of this information source can help remove low wavenumber atmospheric components from SAR interferograms but have limited impact on local effects caused by wet delay. Today, the best results are obtained by computationally intensive algorithms, which run hindcast procedures, taking into account wind speed and direction, as well as all other meteorological parameters, and aim to estimate the APS at the time of the acquisition in the best possible way. These algorithms, however, are not always compatible with WAP analyses.
+
+Since APS estimation from NWM will become in the future a product associated with Sentinel-1 imagery, provided by ESA, EGMS may benefit from this information source as soon as it will become available. It should be pointed out, however, that for now, EGMS products are not using NWM and are derived from a data-driven approach.
+
+### Generation of displacement time series for each MP
+
+Once the interferograms have been compensated for atmospheric disturbances the algorithm proceeds with a pixel-by-pixel analysis. The problem is to select all points where reliable displacement information can be extracted from the available SAR scenes, correcting for spurious phase components due to DEM errors.
+
+A PS is then an image pixel where the dispersion of the phase values, after estimation of its precise elevation, is low with respect to the suitable displacement model. It should be noted that interferograms are not unwrapped, since phase unwrapping is carried out on a sparse PS grid only; therefore, phase unwrapping should be performed as well, in order to generate the final results.
+
+Since the introduction of the PS technique, different procedures have been developed to identify PS or, in general, measurement points. The interested reader can find a detailed analysis concerning the constant velocity model and for signals exhibiting a seasonal behaviour in Colesanti et al. 2003. In general, pixel $P$ is identified as PS whenever its temporal coherence exceeds a certain threshold (Ferretti, 2001):
+
+$$\gamma_t(P) = \max_{\mathbf{p}} \left| \frac{1}{N} \sum_{i=1}^{N} e^{j\phi_{ci}(P)} e^{-j m_i(\mathbf{p})} \right|$$ {#eq-8}
+
+where data ($\phi_{ci}$) are interferometric phases compensated for atmospheric effects and model $m$ is described by a suitable parameter vector ($\mathbf{p}$), including the precise scatterer elevation (or DEM error). The threshold is set based on a Monte Carlo simulation, after fixing a false alarm rate (typically lower than $10^{-5}$): in other words, we want the probability of erroneously labelling a pixel corresponding to pure noise as an “MP” to be less than a certain threshold.
+
+Lately there has been growing attention on non-parametric models, where the only constraint on the time series of displacement data corresponding to a measurement point is the temporal correlation of its samples. With or without a parametric model, phase data must be unwrapped, and, for all PS, their geographic coordinates are estimated taking into account their SAR coordinates and the estimated precise elevations.
+
+It is important to remember that deformation phenomena with very rapid evolution, may induce a problem of ambiguity in the measurement, which can complicate the interpretation of EGMS results. In fact, on a single isolated radar target, any InSAR technique not relying on prior information about target motion only allows one to correctly measure movements of less than $\lambda/4$ (about 14mm for Sentinel-1) between two subsequent acquisitions: any movement exceeding $\lambda/4$ would be “aliased”. At the extreme, if the target moves exactly half a wavelength between two successive acquisitions, it would not be possible to detect any change compared to the case of a stable target, since no change in interferometric phase would be measured. That is the reason why it is of utmost importance, in particular for areas where just a few isolated MP are available, to run the InSAR analysis on more than one InSAR data stack. In EGMS, for all areas of interest, all the available data stacks are systematically processed.
+
+#### More about the reference time and the reference point
+
+As for many geodetic techniques (e.g., levelling, GNSS), InSAR measurements are relative to a reference point in space (RP) - usually referred to as $P_0$ - and a reference date in time (RT).
+
+##### Temporal Reference
+
+Once data have been unwrapped, it is easy to change the temporal reference of the dataset from the primary scene used for the interferometric analysis to the first available acquisition, or indeed, to any “virtual” reference (setting a virtual temporal reference is only a matter of adding an offset to a time series and has no effect on the relative displacement over an interval).
+
+![Temporal reference point. (a) The time series is referred to the primary image (circled in green). (b) The time series is referred to the first image in the dataset (circled in green). (c) The time series is referred to a particular noisy image (circled in green). (d) The time series is referred to the origin of the fitted model (the red line).](Algorithm_Theoretical_Basis_Document_v5-media/img-531d79b9217608097910f8191a8e535c.png){#fig-29}
+
+@fig-29 shows a time series where the temporal reference has been set to four different epochs. In (a) the time series is referred to the time when the image used as the primary was acquired. In (b) the very same time series is referred to the first acquisition of the dataset. It should be noted that any changes of the reference time do not affect the shape of the time series, apart from a mere shift. Of course, the noise component affecting the image acquired at the date used as reference create a constant shift of the time series. This effect is highlighted in @fig-29 (c), in which the time series is referenced to a noisy image.
+
+In order to mitigate the possible impact of unfavorable selections of the reference image and – more generally – to limit the impact of noise components (or any atmospheric leakage) superimposed on the data, the approach followed in EGMS is to refer all time series to the origin of a regression model used for coherence estimation, as shown in @fig-29 (d) where the regression model is linear.
+
+In EGMS the model used to estimate the temporal coherence of the MP and for computing the RMS error of each displacement time series is a third order polynomial, plus a seasonal component:
+
+$$d(t) = c_0 + c_1 t + c_2 t^2 + c_3 t^3 + A \cos(2\pi t + \varphi)$$
+
+where the unit of time is 1 year.
+
+After the regression, each time series is added a constant value so that $d(t_0) = 0$, where $t_0$ is the acquisition time of the first sample of the time series.
+
+This approach allows one to limit the impact of noise components superimposed on the reference scene. In fact, even if the model is not the right one to describe the displacement of the point, this approach would simply introduce a constant shift to the time series with no major impact on the measurements.
+
+##### Spatial Reference
+
+Similarly to the construction of a “virtual temporal reference”, it is possible to adopt a similar approach for overcoming the problems related to the selection of a spatial reference point, $P_0$.
+
+In fact, the radar benchmark used as local reference should be characterized by high phase coherence values and very stable radar return. Moreover, it should not be affected by any local displacement phenomena, since its “signature” (i.e. motion) would impact on all timeseries of the dataset.
+
+To optimize the SNR, the reference point is usually selected as the point exhibiting the lowest value of the amplitude dispersion index ($D_A$) among the PS available in the centre of the AOI. To check for a possible displacement of the reference point, one can compute the average of all timeseries in the dataset. In fact, whenever correlated in time and non-negligible, this “common mode” is due to the motion of the local benchmark. Usually, InSAR providers select the reference point as the PS minimizing the “common mode” of the dataset.
+
+In EGMS, however, a different approach was chosen, which follows the rationale behind the selection of a virtual reference time described in the previous section. In fact, rather than selecting a physical point within the measurement points identified in the AOI, the estimated “signature” of the reference point is simply subtracted from all timeseries. In other words, displacement data are referred to their mean value in the dataset, without requiring the selection of a single physical benchmark point.
+
+The adoption of a virtual reference point can strongly limit the impact of both displacement and noise components affecting $P_0$ allowing the generation of a set of timeseries which, on average, exhibit higher values of the SNR.
+
+@fig-30 represents the look and feel of the same data following a standard reference approach (a) and the EGMS reference approach (b). Data in panel (b) shows higher SNR level.
+
+![Look and feel of the same data (a) following a standard reference approach and (b) the EGMS reference approach.](Algorithm_Theoretical_Basis_Document_v5-media/img-4d81335a4a857b975fc100c011d13235.jpeg){#fig-30}
+
+It should be noted that the selection of a reference point is necessary only for Basic (L2a) products. The Calibrated (L2b) and Ortho (L3) products are anchored to the reference GNSS network, and hence the reference point motion signature is almost completely compensated, whatever its magnitude. Therefore, Calibrated and Ortho data are much less affected by the motion of the reference point.
+
+### Geocoding
+
+Geocoding, in the context of SAR data processing, refers to the transformation of image pixels from the inherent radar coordinate system (slant range, azimuth time/Doppler) to a standard geographic coordinate system (latitude, longitude, height) referenced to a specific map projection and datum. The process assigns real-world coordinates to each image pixel, enabling its integration with other geospatial information like maps, optical imagery, or GIS layers.
+
+The geolocation procedure applied to EGMS data involves the estimation of the geographical coordinates of all MPs, that is, for all image pixels exceeding the threshold set on temporal coherence. Basically, all geocoding algorithms for estimating the 3d location of radar targets use the same set of equations reported in Ferretti et al., 2007 – Section 3.4. The input data of this processing step are the following:
+
+- Orbital data of the primary image.
+- Range and azimuth coordinates of each MP.
+- Elevation of each MP (including the height correction estimated during the analysis).
+- \[Optional\]: PS range and azimuth sub-pixel position.
+- \[Optional\]: prior information about the location of a radar target visible in the SAR image.
+
+While the output for the procedures used in EGMS are:
+
+- Geographic coordinates of each MP.
+- Easting, Northing and Height using any projection.
+- Ellipsoidal and orthometric height of each MP.
+
+#### Range-Doppler
+
+The Range-Doppler (RD) method provides the fundamental mathematical framework for relating SAR image coordinates (range, azimuth time/Doppler) to geographic coordinates (latitude, longitude, height or X, Y, Z in an Earth-centred system). It is a rigorous physical model based on the precise geometry of SAR image formation. The core idea is that the location of a target on the Earth's surface is uniquely determined by the intersection of three surfaces defined by the radar measurements and the sensor's position, which can be achieved by the simultaneous solution of the following three equations:
+
+1. **Range equation:** Defined by the measured slant range ($R$) from the known sensor position. The target must lie on the surface of a sphere centred at the sensor with radius $R$.
+2. **Doppler equation:** Defined by the measured Doppler centroid frequency. All points yielding the same Doppler frequency relative to the sensor's velocity lie on the surface of a cone with its axis aligned with the velocity vector. For zero-Doppler processing, this simplifies to a plane perpendicular to the relative velocity vector.
+3. **Earth model equation:** Defined by a mathematical model of the Earth's shape, typically a reference ellipsoid (like WGS84), augmented by the terrain height ($h$) obtained from a Digital Elevation Model (DEM), and possibly corrected with the height estimated in the analysis.
+
+#### Inaccuracies
+
+The geometric accuracy of the final geocoded Sentinel-1 product is influenced by several factors, ranging from the precision of input data, passing through the inherent characteristics of the SAR imaging geometry, to the processing choices.
+
+Main defects can be grouped in two main classes:
+
+1. Common shifts to many MPs, usually introduced by not optimally compensated atmospheric phase screen.
+2. Individual errors for each MP depending on the uncertainty of the elevation of the target, as well as the spatial resolution of the sensor.
+
+- **Digital Elevation Model (DEM) Quality:** The DEM is a fundamental input to the process, providing the crucial terrain height information needed to solve the Earth model equation and correct for topographic distortions. DEM inaccuracies are identified as the major source of geocoding inaccuracies. Errors or inaccuracies in the DEM directly translate into errors in the East-West positioning of geocoded MPs. The propagation of vertical DEM errors into horizontal geocoding errors is strongly dependent on the local radar incidence angle, following the relationship:
+
+$$\Delta p \approx \frac{\Delta h}{\tan \theta_{inc}}$$
+
+The relationship shows that the same vertical DEM error causes a larger horizontal positioning error at steeper incidence angles, typically in the near range of the swath, compared to shallower incidence angles in the far range.
+
+![The propagation of vertical DEM errors into horizontal geocoding errors as a function of the DEM uncertainty, for different incidence angles.](Algorithm_Theoretical_Basis_Document_v5-media/img-4220efde315c2fec40379eac506e2d55.png){#fig-31 width=356pt}
+
+The absolute vertical accuracy of the elevation values is the primary determinant of the DEM's contribution to geocoding error.
+
+- **Orbit Accuracy:** The accuracy of the satellite's position and velocity vectors, provided by the orbit files, is a critical factor. Errors in these state vectors propagate directly through the Range-Doppler equations used for geocoding, resulting in systematic shifts or distortions in the calculated ground coordinates of the pixels, which can be accountable for meter-level inaccuracies. Sentinel-1 benefits from high-quality orbit determination provided by the Copernicus Precise Orbit Determination (POD) service.
+- **Geometric Distortions:** The nature of SAR leads to geometric distortions in the resulting imagery, particularly in areas with significant terrain relief. These distortions are not errors in the sensor measurement itself, but rather geometric effects that have profound impacts on geocoding accuracy:
+  - *Foreshortening:* Slopes tilted towards the radar sensor appear compressed in the slant range dimension of the image compared to their actual extent on the ground.
+  - *Layover:* Extremely steep slopes facing the radar can cause points at higher elevations to be mapped to the same or even nearer slant range than points at lower elevations, resulting in a reversal of the terrain features in the image.
+- **Atmospheric Propagation Delays:** As the SAR signal travels through the Earth's atmosphere, its propagation speed and path are altered by the troposphere (the lower, neutral part) and the ionosphere (the upper, ionized part). These atmospheric effects cause delays and shifts that can impact SAR measurements, even if they are generally considered a secondary error source compared to DEM and orbit errors for many applications.
+
+It should be noted that while state vector accuracy is extremely high for Sentinel-1 platforms (Small, 2019) and systematic errors can usually be kept below 2-3 m, random errors dependent on the specific MP are usually between +/- 8 m horizontally. For instance, in specific areas, the accuracy of the geolocation of EGMS data is below 7m.
+
+For strong, dominant, scatterers, it is possible to apply specific algorithms to estimate the sub-pixel location of the scatterer within the resolution cell (Eineder, 2010). These procedures, however, being computationally intensive, are not applied in EGMS.
+
+## Source data
+
+### Input data
+
+The Sentinel-1 mission provides the fundamental SAR data that underpins EGMS. However, to make the Basic EGMS interferometric products, other, ancillary data are also needed. This section describes the data required to make the Basic product from which the other two EGMS products are derived.
+
+#### Copernicus Sentinel-1 Mission
+
+The Sentinel-1 satellites each carry a Synthetic Aperture Radar operating at C-band, i.e., a wavelength of around 5.5 cm (5.405 GHz). In the Interferometric Wide (IW) swath mode, which is the main acquisition mode over land on which EGMS is based, data is acquired at a spatial resolution of 20 m in azimuth and 5 m in range (single look). IW mode acquires three sub-swaths per image, with each sub-swath composed of a series of 9 bursts stacked in the azimuth direction. Each burst is approximately 80 Km (range) per 20 Km (azimuth), resulting in an overall 250 Km by 180 km image.
+
+![Sentinel-1, IW acquisition mode. Each image is composed of 3 main swaths, each one being a collection of 9 bursts.[^s1-iw]](Algorithm_Theoretical_Basis_Document_v5-media/img-793b26bdd69315607c5085e114b0ca2e.jpeg){#fig-32 width=385pt}
+
+Given the satellite-earth relative motion, each image belongs to a specific relative orbit, that the satellites repeat every 6 days.
+
+![Sentinel-1 constellation acquisition by relative orbit. https://sentiwiki.copernicus.eu/web/s1-mission](Algorithm_Theoretical_Basis_Document_v5-media/img-ff291ebc6760fc3217499f796756ba6e.jpeg){#fig-33 width=205pt}
+
+Different levels of Sentinel-1 image data are available to the public:
+
+- **Level-0 (RAW):** Intended only for very specific users as the data package contains the flow of information as obtained from the sensor, compressed, and without any post-processing. Users need to perform the same processing applied by the Payload Data Ground Segment (PDGS). [See here for further information](https://sentiwiki.copernicus.eu/web/s1-products#S1-Products-Level-0-Products).
+- **Level-1 (Single Look Complex):** Main input to EGMS (and most other InSAR) processing chains. Level-1 products are obtained by application of algorithms and calibration data to Level-0 products. [See here for further information](https://sentiwiki.copernicus.eu/web/s1-processing#S1-Processing-L1-Algorithms).
+- **Level-2 (GRD):** Comprises geo-located geophysical products derived from Level-1. [See here for further information](https://sentiwiki.copernicus.eu/web/s1-processing#S1-Processing-L2-Algorithms).
+
+For EGMS just Level-1 SLC products are considered.
+
+An intentional swath overlap between adjacent satellite tracks is built into the acquisition geometry to guarantee seamless continental coverage. These image overlaps can be useful in InSAR processing for a) inter-track validation of detected movements and b) to increase measurement point density as two different look angles are utilised.
+
+#### Satellite state vectors
+
+Because of the geometrically controlled characteristics of InSAR, Sentinel-1 requires stringent orbit control. Satellite positioning along the orbital path must be accurate with strict pointing and timing synchronisation between interferometric pairs. Orbit positioning is defined using an Earth-relative ‘tube’ with a radius of 50 m (RMS). The satellites are kept within this tube for most of their lifetime.
+
+![Representation of Sentinel-1 orbital tube.](Algorithm_Theoretical_Basis_Document_v5-media/img-90b55c755600582aadeca6cd5166b16a.jpeg){#fig-34 width=237pt}
+
+Some nominal characteristics of Sentinel-1’s orbit follow in the table below:
+
+::: {.tbl-caption}
+Table 1 Sentinel-1 orbit characteristics
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width: 16.67%;">
+    <col style="width: 16.67%;">
+    <col style="width: 16.67%;">
+    <col style="width: 16.67%;">
+    <col style="width: 16.67%;">
+    <col style="width: 16.67%;">
+  </colgroup>
+  <thead>
+    <tr><th>Altitude</th><th>Inclination</th><th>Period</th><th>Cycle</th><th>Tube deviation (90%)</th><th>Local time at ascending node</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>693 km</td><td>98.18 deg</td><td>98.6 min.</td><td>12 days</td><td>±100 m</td><td>18:00 hours</td></tr>
+  </tbody>
+</table>
+```
+
+##### Precise orbit determination
+
+Knowledge of satellite positioning is required for InSAR processing, and files relating to precise orbital data for the Sentinel-1 constellation can be downloaded from the Sentinel Precise Orbit Determination (POD) Service in two main formats:
+
+- **Restituted orbit:** The position accuracy is 10 cm 2D 1-$\sigma$ RMS, 2D referring to the along- and across-track directions. The file is generated within 45 min with a goal of 30 min from the reception of the necessary GNSS data and covers one satellite orbit (plus a small extension).
+- **Precise orbit:** The position accuracy is 5 cm 3D 1-$\sigma$ RMS. The file is made available 20 days after GNSS data acquisition and covers 26 hours, one GPS day plus one hour before the start and after the end of the day.
+
+#### DEM
+
+In EGMS, the Copernicus European DEM (COP DEM GLO-30)[^cop-dem] is used for this purpose. This product is available in Geotiff 32-bit format as a continuous dataset divided into 1000 x 1000 km tiles at 25 m post-spacing with a vertical accuracy of ±7 m RMSE.
+
+Against intuition, a relatively coarse DEM can be used to synthesise an interferogram from which millimetric change can be derived. As mentioned above, the orbital positioning of Sentinel-1 is tightly controlled, and consequently the normal baseline between interferometric pairs almost never varies beyond 150 m. For this reason, the impact of possible DEM errors is always well below one phase cycle in any differential interferogram.
+
+#### Data for the identification of snow-covered images
+
+InSAR relies on targets remaining coherent between satellite image acquisitions. Any significant change in the spectral characteristics of a target will reduce coherence to an extent that no reliable measurement can be made. Snow-cover can compromise the quality of InSAR results in C-band radar (~5.5 cm wavelength). A proportion of EGMS coverage lies in mountainous and northern regions where snow-cover can be significant either seasonally or quasi-permanently, e.g. the Alps, parts of Scandinavia, etc. To maintain measurement reliability in alpine and high-latitude regions, prior information—such as the Copernicus Snow Cover Extent (SCE) product—is used to identify and filter out snow-affected acquisitions.
+
+The SCE product has been made primarily for meteorological, flood-hazard and climate-change purposes. However, it provides a useful database by which Sentinel-1 acquisitions can be assessed for inclusion in InSAR processing. SCE is mapped daily in near-real time over continental Europe at a resolution of 500 x 500 m. Data is based on optical satellite acquisitions from Calibrated (L2b) radiances collected by NASA’s Terra MODIS (Moderate Resolution Imaging Spectrometer) mission. More information on the SCE product can be found on the Copernicus Land Monitoring Service website[^sce].
+
+#### CORINE land cover maps
+
+CORINE is a program run by the EEA that provides European maps of land-cover. Following four previous surveys in 1990, 2000, 2006 and 2012, the fifth and most recent CORINE Land Cover (CLC) inventory was made in 2018. CLC data is collected by optical satellites and provides information on the biophysical characteristics of the Earth's surface in 44 classes at a resolution of 25 Ha. Despite limitations in spatial resolution, CLC has become the primary spatial data source on land cover at European level. It is widely used for indicator development, environmental modelling and land cover/land use change analysis.
+
+In EGMS, the different land-cover classes presented by the CORINE database are used to check and compare for consistency the InSAR measurement point densities resulting from the different processing chains of the four different InSAR Processing Entities (IPE) over differing land cover types. For example, urbanized classes yield higher measurement point densities than rural areas, but the relative densities across the four IPE processing chains must remain consistent (see @fig-35 below).
+
+![InSAR measurement point density vs CORINE landcover classes: Left panel: Distribution of CORINE landcover classes for landmasses in Europe. Right panel: Measurement point density vs CORINE landcover class for a number of representative tracks for a temporal coherence threshold of 0.7. Black dots: Norway, Red dots: Netherlands and Belgium, Magenta dots: Poland and Denmark.](Algorithm_Theoretical_Basis_Document_v5-media/img-31dd356ad177d674e2a00d5967330f2d.jpeg){#fig-35 width=432pt}
+
+For more information on the CORINE program and resulting land-cover databases that are freely available, please visit the Copernicus Land Monitoring Service website[^clc2018].
+
+#### Earthquake Catalogue
+
+There are limits to the rates of motion that InSAR can reliably measure. The limits are based on the wavelength of the radar signal and the notion of phase ambiguity, i.e., InSAR can only measure the angular phase shift between corresponding signals, and not the number of phase cycles from target to sensor, i.e., the absolute signal path length. For this reason, any rapid or abrupt movements of the Earth’s surface, such as those caused by earthquakes, can cause discontinuities in InSAR measurement. Knowledge as to the spatial and temporal characteristics of such events is therefore useful for accurate InSAR mapping.
+
+The availability of a catalogue of European earthquakes enables the selection of appropriate processing strategies to account for the anomalies associated with strong seismic events. In particular, processing and quality-control parameters can be adapted in areas affected by significant earthquakes to accommodate larger ground displacements and stronger non-linear deformation patterns. In the areas most severely affected by an earthquake, where buildings and infrastructure may have collapsed, a reduction in the number of reliable measurement points may occur due to the loss of temporal coherence. This expected reduction in measurement density will be taken into account in the internal quality-control procedures.
+
+An example of earthquake catalogue is the one provided by the United States Geological Survey (USGS)[^usgs-eq]. To be useful, various threshold parameters need to be set such as magnitude and depth beneath which a quake may not have ruptured the surface or left any residual displacement.
+
+2 shows a listing of some of the earthquake events that have occurred during the epochs chosen for processing covering February 2015 to November 2025. A map of these events and sample table is shown in @fig-36.
+
+::: {.tbl-caption #tbl-2}
+Table 2 Listing of the earthquake events reported by the United States Geological Survey (USGS) earthquake catalogue (in magnitude order). Threshold: M5.5
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width: 28%;">
+    <col style="width: 14%;">
+    <col style="width: 14%;">
+    <col style="width: 44%;">
+  </colgroup>
+  <thead>
+    <tr><th>Time</th><th>Depth [km]</th><th>Magnitude</th><th>Place</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2015-04-16T18:07:43.610Z</td><td>20</td><td>6</td><td>26 km SSW of Fry, Greece</td></tr>
+    <tr><td>2015-11-17T07:10:07.300Z</td><td>11</td><td>6.5</td><td>19 km SSW of Lefkada, Greece</td></tr>
+    <tr><td>2016-08-24T01:36:32.870Z</td><td>4</td><td>6.2</td><td>5 km WNW of Accumoli, Italy</td></tr>
+    <tr><td>2016-08-24T02:33:29.450Z</td><td>3</td><td>5.6</td><td>5 km S of Castelsantangelo sul Nera, Italy</td></tr>
+    <tr><td>2016-10-15T20:14:49.730Z</td><td>22</td><td>5.5</td><td>7 km WSW of Asprangeloi, Greece</td></tr>
+    <tr><td>2016-10-26T17:10:37.210Z</td><td>6</td><td>5.5</td><td>2 km SSE of Preci, Italy</td></tr>
+    <tr><td>2016-10-26T19:18:08.430Z</td><td>10</td><td>6.1</td><td>2 km NNW of Visso, Italy</td></tr>
+    <tr><td>2016-10-30T06:40:18.670Z</td><td>8</td><td>6.6</td><td>5 km ESE of Preci, Italy</td></tr>
+    <tr><td>2017-01-18T10:14:10.980Z</td><td>7</td><td>5.7</td><td>5 km ESE of Cittareale, Italy</td></tr>
+    <tr><td>2017-01-18T10:25:25.490Z</td><td>10</td><td>5.6</td><td>4 km SE of Cittareale, Italy</td></tr>
+    <tr><td>2017-06-12T12:28:39.150Z</td><td>12</td><td>6.3</td><td>5 km S of Plomari, Greece</td></tr>
+    <tr><td>2017-07-20T22:31:11.260Z</td><td>7</td><td>6.6</td><td>11 km ENE of Kos, Greece</td></tr>
+    <tr><td>2018-06-25T05:14:44.990Z</td><td>10</td><td>5.5</td><td>37 km WSW of Methani, Greece</td></tr>
+    <tr><td>2018-10-25T22:54:52.630Z</td><td>14</td><td>6.8</td><td>32 km SW of Lithakia, Greece</td></tr>
+    <tr><td>2018-10-30T15:12:00.610Z</td><td>11</td><td>5.7</td><td>36 km SW of Lithakia, Greece</td></tr>
+    <tr><td>2020-03-21T00:49:51.370Z</td><td>10</td><td>5.7</td><td>14 km NNE of Kanalaki, Greece</td></tr>
+    <tr><td>2020-05-02T12:51:05.561Z</td><td>10</td><td>6.5</td><td>91 km S of Nea Anchialos, Greece</td></tr>
+    <tr><td>2020-05-18T23:22:35.162Z</td><td>10</td><td>5.7</td><td>92 km S of Nea Anchialos, Greece</td></tr>
+    <tr><td>2020-05-20T23:43:16.920Z</td><td>13</td><td>5.7</td><td>224 km SW of Methoni, Greece</td></tr>
+    <tr><td>2020-06-20T19:26:21.398Z</td><td>10</td><td>5.7</td><td>15 km N of Siglufjörður, Iceland</td></tr>
+    <tr><td>2020-06-21T19:07:54.833Z</td><td>10</td><td>6</td><td>27 km NNE of Siglufjörður, Iceland</td></tr>
+    <tr><td>2020-10-30T11:51:27.348Z</td><td>21</td><td>7</td><td>13 km NNE of Néon Karlovásion, Greece</td></tr>
+    <tr><td>2021-02-17T03:36:07.058Z</td><td>5</td><td>5.5</td><td>11 km N of Kamari, Greece</td></tr>
+    <tr><td>2021-03-03T10:16:09.755Z</td><td>8</td><td>6.3</td><td>9 km W of Tyrnavos, Greece</td></tr>
+    <tr><td>2021-03-04T18:38:19.386Z</td><td>10</td><td>5.8</td><td>11 km E of Verdikoussa, Greece</td></tr>
+    <tr><td>2021-03-04T19:23:51.987Z</td><td>10</td><td>5.5</td><td>7 km S of Elassona, Greece</td></tr>
+    <tr><td>2021-03-12T12:57:50.879Z</td><td>7</td><td>5.6</td><td>8 km W of Elassona, Greece</td></tr>
+    <tr><td>2021-03-27T13:47:55.267Z</td><td>7</td><td>5.5</td><td>55 km N of Peschici, Italy</td></tr>
+    <tr><td>2021-06-21T22:14:13.556Z</td><td>9</td><td>5.5</td><td>20 km SSW of Mandraki, Greece</td></tr>
+    <tr><td>2021-08-01T04:31:26.956Z</td><td>10</td><td>5.6</td><td>26 km SSW of Mandraki, Greece</td></tr>
+    <tr><td>2021-09-27T06:17:21.478Z</td><td>6</td><td>6</td><td>6 km N of Thrapsano, Greece</td></tr>
+    <tr><td>2021-10-12T09:24:05.099Z</td><td>20</td><td>6.4</td><td>4 km SW of Palekastro, Greece</td></tr>
+    <tr><td>2021-12-26T18:59:02.711Z</td><td>10</td><td>5.6</td><td>25 km S of Fry, Greece</td></tr>
+    <tr><td>2022-01-09T21:43:47.201Z</td><td>13</td><td>5.5</td><td>5 km NNW of Florina, Greece</td></tr>
+    <tr><td>2022-01-16T11:48:05.261Z</td><td>7</td><td>5.5</td><td>25 km SSE of Karyes, Greece</td></tr>
+    <tr><td>2022-05-20T12:35:49.576Z</td><td>10</td><td>5.5</td><td>Strait of Gibraltar</td></tr>
+    <tr><td>2022-09-08T07:36:23.175Z</td><td>10</td><td>5.5</td><td>45 km SW of Lixouri, Greece</td></tr>
+    <tr><td>2022-11-09T06:07:26.657Z</td><td>8</td><td>5.6</td><td>central Italy</td></tr>
+    <tr><td>2023-02-14T13:16:50.827Z</td><td>10</td><td>5.6</td><td>0 km ESE of Lelesti, Romania</td></tr>
+    <tr><td>2023-04-21T22:19:48.676Z</td><td>14</td><td>5.5</td><td>108 km SE of Birzebbuga, Malta</td></tr>
+    <tr><td>2025-07-25T01:29:02.957Z</td><td>10</td><td>5.5</td><td>Azores-Cape St. Vincent Ridge</td></tr>
+  </tbody>
+</table>
+```
+
+![Map of European earthquake >M=5.5 occurring between Feb 2015 and Nov 2025](Algorithm_Theoretical_Basis_Document_v5-media/img-4f4969b6e2d1ce40ac6085319ac91425.jpeg){#fig-36 width=134pt}
+
+## Processing {#sec-processing}
+
+In EGMS four different processing entities contribute to the generation of the InSAR database, using four different processing chains. The delivered results are comparable in terms of quality and densities because the four IPEs were engaged in a harmonization effort that lasted several weeks. During this period, the four IPEs implemented new solutions and fine-tuned several parameters, which enabled all chains to achieve compliance with the project's quality requirements (please refer to the Quality Assurance and Control report for details).
+
+The most delicate parameter to be adjusted was the spatial density of MPs. A high level of agreement was achieved thanks to the tuning of the threshold on the maximum root mean square error allowed for each TS, and some adjustments on the algorithms used for selecting the MP candidates. The RMSE threshold is different for each IPE and the defined values respect and reflect the differences between the 4 processing chains.
+
+The following tables report the main peculiarities of the different processing chain.
+
+### e-GEOS
+
+::: {.tbl-caption}
+Table 3 Characteristics of E-Geos processing chain.
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width:32%;">
+    <col style="width:68%;">
+  </colgroup>
+  <thead>
+    <tr><th colspan="2">e-GEOS</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Name of the algorithm</td><td>PSP-IFSAR</td></tr>
+    <tr><td>WAP strategy</td><td>Multiple bursts and multiple sub-swaths merged at interferogram formation phase</td></tr>
+    <tr><td>Coregistration algorithm</td><td>A geometric coregistration approach similar to [1], and a version of the original ESD algorithm [2] optimized for exploitation of long S1 data takes.</td></tr>
+    <tr><td>Redundancy (sidelobe) Reduction</td><td>Analysis of complex signal in order to discover side-lobes in each co-registered image. Exploitation of the whole stack in order to improve the discrimination capability. Exploitation of topographic phase corrections, estimated through PSP-IFSAR, exhibiting specific patters in case of side-lobes. Exploitation of amplitude information in order to select the strongest signal.</td></tr>
+    <tr><td>Selection of the MP candidates</td><td>The used approach, named persistent scatterer pair (PSP) [3], [7], [8] allows to identify PSs in series of full-resolution SAR images. PSs are generally intended as scatterers that exhibit interferometric coherence for the time period and baseline span of the acquisitions, including both point-like and distributed scatterers. The PSP method overcomes the problems due to the presence in the phase of atmospheric and orbital artefacts (and, in general, disturbances slowly varying with the position in the scene) by relying, for both identification and analysis of PSs, only on the relative signal in pairs of points (hence the name PSP) close enough to be affected by the same disturbance. Therefore, the PSP technique is intrinsically robust to spatially correlated disturbances and does not need a preliminary processing aimed at compensating atmosphere and other spatially correlated contributions to the signal. Moreover, deviations from the models of displacement evolution typically used in PS techniques (e.g., due to strong nonlinear evolutions) are mitigated in the PSP approach, because close points likely have similar deviations.</td></tr>
+    <tr><td>Phase Unwrapping – Signal Model</td><td>3<sup>rd</sup> order polynomial model + seasonal pattern between pair of points [3].</td></tr>
+    <tr><td>Phase Unwrapping – Algorithm</td><td>Phase unwrapping technique described in [4] and [5].</td></tr>
+    <tr><td>Atmospheric Estimation – Removal of linear phase component (planes)</td><td>Removal of polynomial functions + stratified components after phase unwrapping</td></tr>
+    <tr><td>Atmospheric Estimation Algorithm</td><td>Inverse distance weighting for turbulent components.</td></tr>
+    <tr><td>Exploitation of DS</td><td>The PSP method does not require explicitly the identification of DS, as demonstrated in [3], [7], [8]. In fact, the PSP technique is capable of extracting the coherent information even from low-intensity SAR signals, even when strongly scattering structures are not present and the sensed signal is low and the scattering distributed, as in the case of rather smooth surfaces or natural terrains (provided they do not change with time, due to cultivation works or dense vegetation). To this purpose, the PSP algorithm does not rely on filtering that involve loss of resolution as in the case of distributed scatterer techniques but exploits the redundancy of the pair-of-point connections and keeps the full resolution of the original SAR images.</td></tr>
+    <tr><td>Use of Numerical Weather Models</td><td>Not applied. Will be utilized if NWP are systematically available in the future, e.g., ETAD layers [6].</td></tr>
+    <tr><td>Use of CORINE maps</td><td>Water body masks used. Some CLC18 classes will be used during the post-processing phase, and quality control.</td></tr>
+    <tr><td>Use of Snow Cover Extent Products</td><td>Average snow free season estimated from Copernicus SCE products. This is used to eliminate scenes with snow cover, on a burst-by-burst basis on the North Europe areas. For Centre / South Europe all available scenes will be used for the processing. The measurements points in mountainous areas (for examples Alps, Apennine, etc.) typically corresponds to manmade structures, rocks and so on, that are visible also in case of snow coverage. The use of all the available scenes allows to have displacement information also in the winter period with an insignificant loss of MPs.</td></tr>
+    <tr><td>Peculiarities</td><td>Algorithms work with phase differences among nearby points in all phases (from points selection to model estimation and phase unwrapping), making it robust and effective to spatially correlated artefacts and applicable to all geographic contests and all types of deformation phenomena.</td></tr>
+  </tbody>
+</table>
+```
+
+### TRE ALTAMIRA
+
+::: {.tbl-caption}
+Table 4 Characteristics of TRE ALTAMIRA processing chain.
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width:32%;">
+    <col style="width:68%;">
+  </colgroup>
+  <thead>
+    <tr><th colspan="2">TRE ALTAMIRA</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Name of the algorithm</td><td>SqueeSAR®</td></tr>
+    <tr><td>WAP strategy</td><td>Multi-Burst analysis.</td></tr>
+    <tr><td>Coregistration algorithm</td><td>Based on satellite state vectors + DEM, cross-correlation analysis, and a modified version of ESD for InSAR data-stacks</td></tr>
+    <tr><td>Redundancy (sidelobe) Reduction</td><td>Carried out using the whole data-stack (not on single SAR images). Evaluation of phase variations between nearby pixels of all SAR images of the data-stack (after resampling).</td></tr>
+    <tr><td>Selection of the MP candidates</td><td>Based on Amplitude Dispersion Index (PS) + Coherence analysis (DS)</td></tr>
+    <tr><td>Phase Unwrapping – Signal Model</td><td>Piecewise Linear – Time variant (not imposing a constant velocity model for the displacement)</td></tr>
+    <tr><td>Phase Unwrapping – Algorithm</td><td>L<sup>p</sup>-norm inversion of the connectivity matrix describing pixels pairs where phase variations could be properly estimated.</td></tr>
+    <tr><td>Atmospheric Estimation – Removal of linear phase component (planes)</td><td>Removal of linear components + stratified components after phase unwrapping.</td></tr>
+    <tr><td>Atmospheric Estimation – Algorithm</td><td>Multi-burst analysis to limit edge effects. Low pass filter and interpolation of the phase residues starting from the sparse grid of pixels where phase unwrapping has been carried out. Motion components are estimated via polynomial models using a model order selection (MOS) algorithm.</td></tr>
+    <tr><td>Exploitation of DS</td><td>The algorithm jointly estimates both PS and DS. Final MPs can correspond to both families of radar targets.</td></tr>
+    <tr><td>Use of Numerical Weather Models</td><td>Not applied. It will be utilized when NWP will be available, e.g., ETAD layers.</td></tr>
+    <tr><td>Use of CORINE maps</td><td>Not in the processing chain. They are used during the post-processing and quality check phases.</td></tr>
+    <tr><td>Use of Snow Cover Extent Products</td><td>All the available images are used in the processing. In case of severe difficulties to meet the project’s requirements in terms of MPs density over mountainous areas, average snow free seasons are estimated from Copernicus SCE products.</td></tr>
+    <tr><td>Peculiarities</td><td>Optimization of the phase values of all DS via computation of the coherence matrix based on Statistically Homogeneous Pixels (SHP) and estimation of the vector of “optimum phase values”. After phase optimization, coherent DS are treated as PS. Automatic Quality Checks for highlighting: (a) anomalies in data registration, (b) low-quality data; (c) anomalies in MP distribution.</td></tr>
+  </tbody>
+</table>
+```
+
+### NORCE
+
+::: {.tbl-caption}
+Table 5 Characteristics of NORCE processing chain.
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width:32%;">
+    <col style="width:68%;">
+  </colgroup>
+  <thead>
+    <tr><th colspan="2">NORCE</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>WAP strategy</td><td>Hybrid strategy with multiburst APS estimation, and single burst per reference point after APS removal.</td></tr>
+    <tr><td>Coregistration algorithm</td><td>Geometric coregistration [1], and a version of the original ESD algorithm [2] optimized for exploitation of long S1 data takes.</td></tr>
+    <tr><td>Redundancy (sidelobe) Reduction</td><td>Performed on average amplitude over the whole stack. Signal-to-Clutter Ratio (SCR) to detect strong point like targets. Analysis of phase variations between detected main peak and detected Measurement Points in nearby pixels where sidelobes are expected.</td></tr>
+    <tr><td>Selection of the MP candidates</td><td>Initial preselection: All pixels are analyzed and tested, excluding spatially significant water bodies, layover, shadow, and very low mean amplitude (close to Noise Equivalent Sigma Zero.) Final selection: MP selection based on thresholding achieved RMS deviation from a fitted polynomial + seasonal model according to the specification, followed by redundancy reduction.</td></tr>
+    <tr><td>Phase Unwrapping – Signal Model</td><td>Piecewise linear strategy, based on [4].</td></tr>
+    <tr><td>Phase Unwrapping – Algorithm</td><td>L1-norm inversion of the identified spatial primary network [5].</td></tr>
+    <tr><td>Atmospheric Estimation – Removal of linear phase component (planes)</td><td>Not performed for Basic. Calibration of linear components executed when generating the Calibrated product.</td></tr>
+    <tr><td>Atmospheric Estimation – Algorithm</td><td>Kriging of the phase residuals of the identified primary network.</td></tr>
+    <tr><td>Exploitation of DS</td><td>Mainly PS in urban or semi-urban areas. DS exploited where necessary: criteria are assessed based on masking of identified point like MP, as well as in areas with low spatial coherence and in land cover classes where an interpretable DS signal is not expected (wetlands/agriculture/forest). If there are still significant areas present in a given processing unit after masking, DS analysis will be carried out.</td></tr>
+    <tr><td>Use of Numerical Weather Models</td><td>Not applied. Will be utilized when / if easily accessible NWM based products are systematically available in the future, e.g., ETAD layers [6].</td></tr>
+    <tr><td>Use of CORINE maps</td><td>Water body masks. Other classes will be considered during the post-processing phase and quality control; to identify and mask out MP where nuisance phase components not due to ground motion are likely to occur, e.g., wetlands and agriculture.</td></tr>
+    <tr><td>Use of Snow Cover Extent Products</td><td>Average snow free season estimated from Copernicus SCE products. Where necessary (more than 1-2 months of seasonal snow cover), this is used to eliminate scenes with snow cover, on a burst-by-burst basis.</td></tr>
+    <tr><td>Peculiarities</td><td>Algorithm tuned to handle challenges in Scandinavia, for the <a href="https://insar.ngu.no">InSAR Norway</a> service. See also [3].</td></tr>
+  </tbody>
+</table>
+```
+
+### GAF/DLR
+
+::: {.tbl-caption}
+Table 6 Characteristics of GAF/DLR processing chain.
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width:32%;">
+    <col style="width:68%;">
+  </colgroup>
+  <thead>
+    <tr><th colspan="2">GAF/DLR</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Name of algorithm</td><td>PSI (Persistent Scatterer Interferometry), performed with IWAP (Integrated Wide Area Processor).</td></tr>
+    <tr><td>WAP strategy</td><td>Multi-Burst</td></tr>
+    <tr><td>Coregistration algorithm</td><td>Based on satellite state vectors and a DEM, cross-correlation analysis and ESD.</td></tr>
+    <tr><td>Redundancy (sidelobe) Reduction</td><td>Carried out using an amplitude-based analysis of the stack.</td></tr>
+    <tr><td>Selection of the MP candidates</td><td>Based on SCR (Signal-to-Clutter Ratio) and ADI (Amplitude Dispersion Index) at native Sentinel-1 resolution.</td></tr>
+    <tr><td>Phase Unwrapping – Signal Model</td><td>Linear plus seasonal over short arcs of the reference network.</td></tr>
+    <tr><td>Phase Unwrapping – Algorithm</td><td>Unwrapping over short arcs of the reference network using the LAMBDA estimator, followed by L1 outlier rejection and L2 inversion for integration of the signal model parameters including consistency checks over closed cycles.</td></tr>
+    <tr><td>Atmospheric Estimation</td><td>Yes, both a priori using an external numerical weather model (ECMWF ERA5 3 months latency) and a posteriori on the data after inversion of the reference network.</td></tr>
+    <tr><td>Atmospheric Estimation – Algorithm</td><td>Adaptive from an estimate of the atmospheric variogram based on phase unwrapping of the reference network.</td></tr>
+    <tr><td>Exploitation of DS</td><td>A sufficient number of PSs is achieved over the areas of interest. DS will be exploited where and when necessary.</td></tr>
+    <tr><td>Use of CORINE maps</td><td>Not during processing. They are used during the post-processing and quality check phases.</td></tr>
+    <tr><td>Peculiarities</td><td>Multiple checks of the coregistration using cross-correlation and ESD. Correction of interferograms and PSs for: Tropospheric path delay using ERA5 data from ECMWF; Ionospheric path delay using CODE data from Uni. Bern; Solid Earth Tides using model parameters from the NASA NAIF database. Adaptive data-driven rejection of poor-quality acquisitions (e.g. due to snow-cover) during PSI. Although ionosphere and SET corrections effects may be on the centimetres scale, they are very long spatial wavelength effects (ionosphere model has a resolution of 500km, the full amplitude of SETs is only seen over 1000-10000’s of km) and so do not have a large impact on the relative nature of InSAR over 100km.</td></tr>
+  </tbody>
+</table>
+```
+
+### Computational load and data storage
+
+EGMS calls for the InSAR processing over very large areas (usually referred to in the literature as Wide Area Processing - WAP). Multi-interferogram processing is already computationally intense without undertaking the processing for an entire continent. Consequently, a key challenge for EGMS is the inherent computational load. Each Sentinel-1 image, covering about 250x250 $\text{km}^2$, is around 4 GB, and EGMS baseline production involving all data from 2015 to 2020 means the processing of up to 300 images, resulting in 1.2 TB of data just as input before any processing starts.
+
+During processing, which comprises several intermediary steps, a processing chain must store and move around an additional amount of data that is at least four times the size of the input data. In WAP, the parallelisation of the algorithms used by the processing chain is a key requirement. In fact, only the use of several hundred CPUs can speed up the computational burden and limit the need for local storage and memory resources. Cloud computing solutions and processing centres hosting clusters of CPUs are used in EGMS. The exact way in which parallelisation is performed depends heavily on the individual algorithms and on the specific hardware architecture at hand. Quite often the idea is to work at a burst block level, balancing the processing time with the data transfer time.
+
+### Single burst vs multi-burst approaches: Data mosaicking {#sec-data-mosaicking}
+
+Sentinel-1 InSAR products over wide areas are usually made by mosaicking results from smaller areas. The inherent format of a Sentinel-1 image acquired in IW mode is a set of satellite bursts. In terms of efficiency, smaller areas ease parallel processing that in turn reduces the amount of RAM and storage required. The disadvantage to this processing methodology is that the merging together of all the resulting partial products can be complex with suboptimal results unless a GNSS reference network is used, as is the case for EGMS. When adjacent image frames are processed independently, variations in local spatial reference points and localized atmospheric filtering can introduce artificial offsets and spatial inconsistencies across boundaries.
+
+Usually, for wide area processing based on Sentinel-1 data, the ‘quantum of computation’ is the burst, but some processing chains try to limit the complexity of the mosaicking phase by adopting a multi-burst approach, sometimes working even on a full Sentinel-1 image (27 bursts).
+
+![Single vs multi-burst analysis. By processing a single satellite burst (for instance, 'Burst A' in the picture), memory requirements and computational times will be reduced compared to a multi-burst approach, jointly processing Burst A and B. However, the phase unwrapping of pixels in valleys v1, v2, and v3 with respect to the reference point P0 (the white triangle in the picture) would be extremely challenging as the density of coherent points would be quite low over the mountains.](Algorithm_Theoretical_Basis_Document_v5-media/img-5d05ec6ec2958c5dd11897e774f2e82f.jpeg){#fig-37 width=432pt}
+
+Mosaicking separately generated InSAR products presents certain challenges in terms of making the data precisely continuous from the edge of one frame to the next (edge-matching). More precisely:
+
+- There is normally some overlap between contiguous satellite bursts. Intuitively, this should be useful for ‘self-validation’ of the separate sets of InSAR measurement points, but due to the differing look-angles over the overlapping portion inherent from two contiguous bursts, two non-identical arrays of InSAR measurement points may result.
+- Each InSAR analysis is based on a certain local spatial reference. Mosaicking is never trivial when the number of tiles (blocks) to be merged is considerable. The objective of the mosaicking phase is to identify anomalies and align adjacent blocks, thereby overcoming the limitations of independent local spatial references.
+- In fact, small image blocks, although easier to manage, are not always easier to process. For instance, working on a small portion of the area of interest can make phase unwrapping more challenging, since the number of paths that can be used to unwrap the phase values of a certain pixel $P$ are limited. This can imply the introduction of multiple local spatial references within a processing block, which would further complicate the mosaicking phase.
+
+In general, the optimisation of the size of the ‘basic block’ for processing is not easy, as it is not only dependent on the hardware and software associated with the processing chain used for WAP but is also a problem strongly dependent on data. In EGMS, both single burst and multi-burst WAP strategies are adopted, also because all points raised above can be properly addressed by using prior information about low-frequency components of the displacement field obtained by GNSS data, as it is the case for EGMS.
+
+### Processing of complex areas
+
+The European Ground Motion Service (EGMS) acknowledges that a uniform, wide-area processing approach, while a necessity for its vast spatial coverage, may not optimally address the specific geophysical characteristics and resulting ground motion complexities present in certain, specific regions. Consequently, EGMS allows for tailored, ad hoc processing in specific complex regions to account for non-standard deformation regimes. This signifies a departure from standardized parameters, enabling the application of tailored processing designed to capture and analyze ground deformation patterns unique to these 'complex areas'.
+
+To ensure that users can interpret the data with the appropriate context, information regarding these 'complex areas' will be clearly communicated in the form of accompanying documentation detailing the rationale behind the specialized processing and its potential implications for data interpretation. By providing this crucial information, the EGMS empowers users – including scientists, engineers, and policymakers – to understand the inherent complexities of ground motion in these regions and to utilize the data more effectively in their analyses, risk assessments, and decision-making processes.
+
+## Output products
+
+### Basic Products
+
+The generation of the Basic products requires applying the processing steps described in @sec-methodology-and-workflow and in the workflows presented in @sec-processing.
+
+#### Trade-offs for Wide Area Processing
+
+Different IPEs use different strategies to select the maximum coverage/data-volume for each of their individual InSAR processes that are then mosaicked. Each approach needs to respect the algorithmic and architectural characteristics at the core of each different processing chain. The results, however, are homogeneous, and the different strategies do not affect the spectral or spatial resolution of the data (e.g., the maximum spatial scale at which deformation phenomena are identified).
+
+As explained in @sec-data-mosaicking, EGMS maps are made from individual, smaller InSAR maps mosaicked together to form the Basic (L2a) product and further enhanced by anchoring to a GNSS model at a continental scale for the Calibrated (L2b) product. In the uncalibrated state, InSAR observations resolve deformation phenomena only at spatial scales shorter than the GNSS network grid spacing. Broader regional trends (e.g., tectonic tilting) are explicitly restored using the GNSS velocity model.
+
+#### Internal cross-checks at borders
+
+Data redundancy, originating from the spatial overlap of satellite swaths, is key to increasing data reliability. It is possible to compare two independent results obtained over the same area using slightly different incidence angles (with $<10^\circ$ variance). Although the acquisition dates differ, the temporal window covered by the two datasets is similar, thus allowing InSAR specialists at the four IPEs to run internal crosscheck procedures.
+
+Since the measurement points identified in different data-stacks are, in general, different, the comparison is carried out on a set of “Pseudo-PS” (see @fig-38).
+
+![Example of grid of Pseudo-PS and two sets of measurement points coming from two InSAR data-stacks.](Algorithm_Theoretical_Basis_Document_v5-media/img-44f53e534fe3edfc0ed00514f631b369.jpeg){#fig-38 width=285pt}
+
+The area of interest is divided into small patches of terrain (100 m x 100 m wide), all measurement points belonging to the same patch (usually referred to as Pseudo-PS) and to the same acquisition geometry are averaged and, for each pseudo-PS, results from overlapping tracks are compared.
+
+To make a Europe-wide, homogenous InSAR map requires rigorous quality control at the borders of processing to ensure accurate edge-matching. For more information on quality controls of this aspect, please see the document Quality assurance and control report.
+
+### Calibrated Products
+
+The EGMS Calibrated product comprises satellite line-of-sight measurements in two discrete geometries (ascending and descending) as does the Basic product but is anchored to a European GNSS-derived reference frame to make InSAR measurements ‘absolute’ with overall reference to the Earth’s centre of mass. InSAR measurements are relatively dense and precise on a local scale (up to tens of km), where GNSS measurements are relatively sparse but accurate on a large scale (measurement stations typically 50-50 km apart).
+
+EGMS Basic InSAR product contains relative motion measurements between pairs of points occurring between two acquisition dates. Measurements, therefore, cannot be easily compared with other geodetic measurements. By anchoring the InSAR measurements to a GNSS-derived framework, they can be more easily incorporated into other systems. Also, in InSAR processing, low frequency displacements, such as those caused by tectonic deformation, can be misinterpreted as phase-trend artefacts. Incorporation of a GNSS framework, where such displacements can be validated, means that all low-frequency trends observed in the InSAR results can be safely removed, while the real displacements are reintroduced from the GNSS data.
+
+The GNSS reference frame used for generation of Calibrated products are based on the European Terrestrial Reference System 89 (ETRS89), and its most current widely used version is the European Terrestrial Reference Frame 2000 (ETRF2000). The ETRS89 product is made and maintained by the EUREF Permanent Network, a voluntary federation of more than 100 publicly funded organisations in more than 30 countries, and is the standardised, Europe-wide, coordinate system adopted by the European Commission. Newer versions of the current ETRF2000 will be used as released and in common use.
+
+The EUREF Permanent Network Densification program augments the ~300 EPN stations with thousands of others operated by a variety of different organisations. Currently the number of EPND stations usable for EGMS calibration is around 2,600. EPND data are available from the EUREF Permanent Network[^epnd].
+
+The calibration is based on the EGMS Augmented EPND (A-EPND) gridded model. The model is distributed as a separate EGMS product. A-EPND is a low-resolution (50 km) 3D velocity field in the ETRF2000 realization of the ETRS89 reference frame.
+
+For more details on the GNSS calibration of EGMS products and the generation of the A-EPND model, see EGMS document GNSS Calibration Report.
+
+#### Inputs
+
+The main input for the Calibrated product is the EGMS Basic products (both ascending and descending datasets). For the calibration work, two main GNSS products are used, as well as one alternative, as follows:
+
+- **Primary source:** EPND: Output from the ~2,600 EPND GNSS stations.
+- **Secondary source:** NGL: Output from the Nevada Geodetic Laboratory (NGL) who currently process GNSS data from a global network of about 17,000 stations. These data lack a robust quality control, plus the time series for a significant number of measurements are quite short.
+- **Alternative source:** EUDV: Based on EUREF’s Working Group on European Dense Velocities. These data are used as a supplement to EPND and NGL in areas with sparse coverage. However, homogenisation is not performed, and time series data are not provided. Although not a complete solution, EUDV data are useful as auxiliary information for generation of the A-EPND grid in areas where no reliable GNSS information from other sources are available, e.g., Switzerland.
+
+#### Calibration process
+
+GNSS and SAR systems show great complementarity, as they perform best at different but contiguous spatial scales. SAR easily retrieves deformation patterns at a few tens of kilometres scale, while GNSS is capable of capturing very slow and regional-scale displacements. The characteristics of the two systems explain why the calibration of SAR results using GNSS modelling is quite a common task, which allows to “hook” SAR local deformation phenomena to an absolute reference system.
+
+The Calibrated product is obtained referencing the Basic product to the ETRF2000 frame, by calibration of its lower-frequency phase trends using the EPND model.
+
+![(a) A part of the EPND model on a regular grid used for data calibration. (b) Interpolation of all the deformation components (N, E, Up) of the regular grid GNSS model at the location of each MP. (c) The GNSS retrieved deformation signal is projected on to the InSAR line-of-sight, for both ascending and descending geometries. The image is a qualitative graphic representation for demonstration purposes only.](Algorithm_Theoretical_Basis_Document_v5-media/img-c48bd1b0d074312a8d4ac30754f8b5c1.jpeg){#fig-39}
+
+The calibration process is described in @fig-40.
+
+![Calibrated products calibration process.](Algorithm_Theoretical_Basis_Document_v5-media/img-24c60790b530f10f0e38f70edc14a34f.png){#fig-40 width=274pt}
+
+##### GNSS Model interpolation
+
+The first step to be performed is the interpolation of all the deformation components (N, E, Up) of the regular grid GNSS model at the location of each MP, both for ascending and descending geometries, as in @fig-39, part (b). Since the EPND model show evident low-pass characteristics, simple linear interpolation operators can be safely applied, without introducing artifacts and maintaining consistency.
+
+##### Interpolated Model Projection
+
+To achieve consistency, the GNSS model interpolated components have to be projected onto the SAR line of sight at the specific location of each MP, both for ascending and descending geometries, as in @fig-39, part (c). The projection cosines must be estimated at each MP position, since even small changes in the viewing angle can negatively impact on the result.
+
+##### SAR/GNSS Referencing
+
+The interpolated and projected GNSS displacement field is subtracted from the SAR displacement field at each measurement point location. The resulting difference, containing the low frequency tectonic components, is modelled with a low-pass (i.e. slowly varying) surface.
+
+##### Compensation
+
+The estimated low-pass surface is subtracted from all MP time series. The motion of the local InSAR reference point is subsequently re-estimated and anchored to the ETRF2000 reference frame, yielding the Calibrated (L2b) product.
+
+### Ortho Products {#sec-ortho-products}
+
+The EGMS Ortho (L3) product differs from the Calibrated (L2b) product in that it provides estimates of the Vertical and East-West displacement components rather than displacement along the satellite LOS. An InSAR observation represents the displacement of the radar targets contributing to that observation projected along a specific LOS. Observations from different acquisition geometries (that is, different acquisition directions and/or relative orbits or tracks) therefore generally have different LOS sensitivities and may also represent different target populations, spatial supports or local displacement regimes (@fig-41). They cannot be interpreted directly as observations of the same displacement component.
+
+The Ortho decomposition assumes that the geometry-specific observations aggregated within a grid cell can be represented by a common cell-scale displacement field; where this approximation is valid, combining multiple acquisition geometries allows the Vertical and East-West components to be estimated. A Vertical displacement estimate can be inferred from a single LOS observation by accounting for its Vertical sensitivity, provided that the horizontal LOS contribution is negligible or otherwise known.
+
+![. (a) Idealised LOS projections in the East-Up plane for one ascending (A) and one descending (D) geometry. (b) Different geometries may provide information on different radar targets; a common cell-scale displacement field is a modelling approximation. Schematic; not to scale.](Algorithm_Theoretical_Basis_Document_v5-media/img-781af5ea0853e65b9c88ec22db0c1b95.png){#fig-41 width=432pt}
+
+Sentinel-1 follows a near-polar orbit, and its right-looking SAR geometry provides limited sensitivity to North-South displacement. In the absence of independent information on this component, a conventional ascending/descending decomposition therefore estimates only the East-West and Vertical components while assuming that the unresolved North-South contribution is negligible.
+
+In EGMS, the EPND GNSS model does provide a priori information on North-South motion. The modelled North-South component is projected along the LOS of each eligible acquisition geometry and removed from the corresponding Calibrated observations used as input to Ortho (@fig-42). The corrected observations are then combined to estimate the Vertical and East-West components using the adopted estimation approach. The number of contributing acquisition geometries may exceed six at high latitudes because of the increasing overlap between adjacent Sentinel-1 swaths.
+
+![EPND-derived North-South correction for each contributing acquisition geometry. The LOS-projected correction is subtracted from the Calibrated observation supplied to Ortho; North is not an additional unknown in the subsequent two-component inversion. See Section “System inversion and quality control” for parameters explanation.](Algorithm_Theoretical_Basis_Document_v5-media/img-dbdbf6923ab6b25b6a093ff7a3be3889.png){#fig-42 width=432pt}
+
+#### Geometric basis
+
+Let $X$, $Y$ and $Z$ denote the local East, North and Up axes, with unit vectors $\mathbf{u}_x$, $\mathbf{u}_y$ and $\mathbf{u}_z$. For a radar target, the displacement vector over the considered temporal interval is expressed as:
+
+$$\mathbf{d} = d_x \mathbf{u}_x + d_y \mathbf{u}_y + d_z \mathbf{u}_z$$
+
+For acquisition geometry $i$, let $\boldsymbol{\ell}_i$ denote the LOS unit vector. The LOS displacement is the scalar projection of the displacement vector along this direction (@fig-42):
+
+$$d_{\text{LOS}, i} = \boldsymbol{\ell}_i^\mathsf{T} \mathbf{d}$$
+
+In principle, a 3D ground displacement vector can be estimated for any radar target that remains coherent across at least three distinct acquisition geometries. However, for Sentinel-1, the limited North–South sensitivity inherent to sun-synchronous orbits leads to a poorly conditioned three-component inversion—even when more than three geometries are available. To overcome this, EGMS incorporates the GNSS-derived EPND Velocity Model to constrain North–South motion, allowing direct estimation of the East–West and vertical components from the LOS observations.
+
+#### Inputs
+
+- Eligible Calibrated (L2b) displacement time series from ascending and descending acquisition geometries, including the associated LOS geometry information.
+- EPND North-South model. See “GNSS Calibration Report” for model description and the applicable EGMS quality-control documentation for quality requirements.
+
+#### Decomposition rationale
+
+The EGMS Ortho product decomposes Calibrated (L2b) Line-of-Sight (LOS) observations into two geospatial layers, representing estimated vertical and East–West displacement components on a unified 100 m grid. The grid layout and resolution are specifically aligned with other Copernicus datasets (Peifer, 2011).
+
+As already mentioned, due to Sentinel-1's orbital inclination and viewing geometry, its sensitivity to North–South motion is severely limited. To account for this, the North–South velocity component from the EPND model is projected into the Line-of-Sight (LOS) of each contributing acquisition geometry and subtracted from the Calibrated observations prior to the two-component (L3) decomposition.
+
+The resulting displacement-component estimates are expressed in the common EGMS reference frame.
+
+#### Decomposition process
+
+Before decomposition, the North-South component derived from the EPND model is projected into the LOS of each contributing acquisition geometry and subtracted from the corresponding Calibrated (L2b) observations used as input to Ortho.
+
+Eligible Calibrated (L2b) measurement points are then assigned to the common 100 x 100 m grid. Within each grid cell, eligible measurement-point time series are aggregated separately for each acquisition geometry (@fig-43). Each contributing acquisition geometry therefore provides one cell-averaged LOS time series, assigned to the centre of the grid cell, to the subsequent decomposition.
+
+![. Separate aggregation of North-South-corrected inputs for each eligible geometry in the same 100 x 100 m cell. In the example above, the same area is illuminated by four different acquisition geometries: two ascending (A1, A2) and two descending (D1, D2) with four different sets of radar targets.](Algorithm_Theoretical_Basis_Document_v5-media/img-5fdd3e8b03304973f324c1240bbea7cb.png){#fig-43 width=432pt}
+
+Only grid cells satisfying the applicable Ortho input-availability and quality-control criteria are retained for decomposition. These criteria include the availability of eligible observations from at least one ascending and one descending acquisition geometry and a minimum number of measurement points in each measurement cell.
+
+For each retained grid cell, the geometry-specific averaged time series are interpolated onto the common six-day temporal grid (@fig-44). The common temporal support is restricted to the period covered by the contributing observations, and no extrapolation beyond the available input coverage is performed.
+
+![Common six-day temporal grid within the overlapping coverage of the four geometries illustrated in Figure 43. Circles denote native acquisition times; squares denote common Ortho epochs. Displacement amplitudes are omitted.](Algorithm_Theoretical_Basis_Document_v5-media/img-85e912ee44dd6aa3863600784de940c6.png){#fig-44 width=432pt}
+
+Following removal of the EPND-derived North-South LOS contribution, the East-West and Vertical displacement components are estimated at each common temporal sample. Any residual North-South contribution is not resolved by the two-component Ortho inversion.
+
+#### System inversion and quality control
+
+The mathematical formulation below applies following the spatial aggregation and temporal harmonization of the Calibrated (L2b) data. Here, an acquisition geometry refers to an independently processed Calibrated dataset tied to a specific track and viewing direction. For each valid $100 \times 100\text{ m}$ grid cell and six-day epoch, the inversion input comprises a single cell-averaged Line-of-Sight (LOS) displacement value for every eligible acquisition geometry.
+
+##### Observation model
+
+Let $d_{i,t}$ denote the cell-averaged LOS displacement for acquisition geometry $i$ at epoch $t$ prior to North-South correction. The corresponding LOS unit vector in the local East–North–Up (ENU) coordinate frame is:
+
+$$\boldsymbol{\ell}_i = \begin{bmatrix} \ell_{i,E} & \ell_{i,N} & \ell_{i,U} \end{bmatrix}^\mathsf{T}$$
+
+All LOS observations and North–South corrections adhere to the standard EGMS LOS sign convention and share a common temporal reference frame.
+
+Letting $c_{i,t}^{\text{NS}}$ represent the LOS-projected North–South correction derived from the EPND model in the preceding step, the corrected LOS observation used in the inversion is:
+
+$$d_{i,t}^c = d_{i,t} - c_{i,t}^{\text{NS}}$$
+
+(Note: This explicitly references the correction step described above rather than an additional subtraction.)
+
+The two-component observation equation for geometry $i$ is
+
+$$d_{i,t}^c = \ell_{i,E} e_t + \ell_{i,U} u_t + \varepsilon_{i,t}$$
+
+where $e_t$ and $u_t$ are the East-West and Vertical displacement components, respectively, and $\varepsilon_{i,t}$ accounts for measurement noise and residual model error.
+
+For $m_t$ available acquisition geometries available at epoch $t$, the equations are assembled as
+
+$$\mathbf{d}_t^c = \mathbf{G}_t \mathbf{x}_t + \boldsymbol{\varepsilon}_t, \qquad \mathbf{x}_t = \begin{bmatrix} e_t \\ u_t \end{bmatrix}$$
+
+where row $i$ of the design matrix $\mathbf{G}_t$ is $[\ell_{i,E} \; \ell_{i,U}]$.
+
+The observation vector contains all geometry-specific observations that meet the cell and epoch eligibility criteria. For EGMS Ortho processing, eligibility requires at least one ascending and one descending acquisition geometry, and the system must satisfy rank condition:
+
+$$\operatorname{rank}(\mathbf{G}_t) = 2$$
+
+Because the EPND model has significantly coarser spatial resolution than the Ortho grid, its uncertainty may be incorporated into the stochastic model or quality-control framework; however, in EGMS, no specific cell-scale covariance construction is prescribed for this correction.
+
+##### Solvability and redundancy
+
+When $m_t = 2$ and $\operatorname{rank}(\mathbf{G}_t) = 2$, the system is exactly determined. The model fits both observations with zero residual, leaving no redundancy to identify inconsistent inputs.
+
+When $m_t > 2$, the system becomes overdetermined (@fig-45) with $m_t - 2$ degrees of freedom for a full-rank design matrix. These additional observations provide the redundancy needed to assess the internal consistency of the LOS measurements against the two-component model. However, positive redundancy alone does not isolate which acquisition geometry, if any, contains an error. Additionally, the numerical conditioning of $\mathbf{G}_t$ must be evaluated, as a solvable yet poorly conditioned system can lead to unstable East–West and vertical displacement estimates.
+
+![, Two-component observation system and quality-control context.](Algorithm_Theoretical_Basis_Document_v5-media/img-3ed7a4e7e2e3b40a75cc7fd1d8526841.png){#fig-45 width=432pt}
+
+##### Estimation model
+
+Let
+
+$$\mathbf{r}_t(\mathbf{x}) = \mathbf{d}_t^c - \mathbf{G}_t \mathbf{x}$$
+
+be the residual vector. A weighted least-squares estimate is obtained via
+
+$$\hat{\mathbf{x}}_t = \arg\min_{\mathbf{x}} \, \mathbf{r}_t(\mathbf{x})^\mathsf{T} \mathbf{P}_t \mathbf{r}_t(\mathbf{x})$$
+
+where $\mathbf{P}_t$ is a symmetric positive-definite observation weight matrix. Setting $\mathbf{P}_t = \mathbf{I}$ yields the unweighted solution. When a priori weighting is applied, $\mathbf{P}_t$ encodes the expected relative precision, or inverse covariance, of the geometry-specific input observations, independently of the post-fit residuals. The detailed construction of an optional weight or covariance model is implementation-specific and is not prescribed in this section.
+
+For overdetermined cases, a robust residual loss may be applied to reduce sensitivity to isolated gross errors. One component-wise, scaled formulation is
+
+$$\hat{\mathbf{x}}_t = \arg\min_{\mathbf{x}} \sum_{i=1}^{m_t} \rho\left(\frac{r_{i,t}(\mathbf{x})}{s_{i,t}}\right)$$
+
+where $\rho(\cdot)$ denotes the selected loss function and $s_{i,t} > 0$ is the adopted scale or uncertainty normalisation, expressed in the same units as the LOS residuals. For a power-loss formulation with $p > 0$,
+
+$$\rho(z) = |z|^p$$
+
+The estimator class, its applicable parameters (including $p$ for an $L_p$ norm formulation) and the residual normalisation scheme may vary depending on data sources and available prior noise statistics.
+
+In EGMS, two possible strategies have been chosen for the component-wise formulation above:
+
+- **$p = 2$ - Diagonal Weighted Least Squares:** Weights are set inversely proportional to the estimated noise variance ($s_{i,t}^{-2} = \sigma_{i,t}^{-2}$);
+- **$p = 1$ - Least Absolute Deviations:** Employs a weighted mean absolute error formulation. This $L_1$ norm offers greater robustness than $L_2$, providing better resilience against potential gross errors such as phase unwrapping anomalies in input datasets.
+
+It should be noted that, although the solution is not implemented identically across all four EGMS processing chains, estimates derived from $L_1$-norm and $L_2$-norm formulations are virtually identical whenever measurement errors are nearly Gaussian.
+
+##### Quality control
+
+Quality control (QC) for the decomposition evaluates the availability of required ascending and descending observations, the rank and conditioning of the geometry matrix, and the consistency of contributing Line-of-Sight (LOS) observations in overdetermined systems.
+
+The post-fit residual vector is defined as
+
+$$\hat{\mathbf{r}}_t = \mathbf{d}_t^c - \mathbf{G}_t \hat{\mathbf{x}}_t$$
+
+Regardless of whether an $L_1$ or $L_2$ norm is used for estimation, residual magnitudes are evaluated against the adopted observation precision (or residual scale) and standard QC criteria. A large residual does not automatically imply an erroneous Calibrated measurement. However, such behaviour is flagged as a potential input, processing, or model inconsistency under the applicable EGMS QC procedure.
+
+Small, uncorrelated residuals generally indicate high internal consistency among the input geometries and successful decomposition. Conversely, persistent or spatially coherent clusters of large residuals typically point to physical or modelling limitations—such as unmodeled North–South deformation, localized phase unwrapping errors, or atmospheric phase screen (APS) residuals in one of the contributing tracks.
+
+Following data inversion, both the estimated components and—crucially—their post-fit residuals undergo standard QC evaluation. If a processing error is identified, the affected Calibrated input must be corrected at the source and re-propagated to the dependent Ortho product. Ultimately, all resulting Ortho deliverables must strictly conform to the EGMS product definition and satisfy all agreed quality requirements and acceptance thresholds.
+
+### Updates
+
+While multiple theoretically sound strategies exist for updating InSAR datasets, selecting the EGMS methodology was guided by user needs and practical utility rather than absolute theoretical superiority. Consequently, this section focuses specifically on the EGMS update workflow rather than general updating methodologies.
+
+Given the unprecedented scale of EGMS, periodic updates introduce unique technical challenges that require tailored solutions.
+
+#### Update of Basic products
+
+The update procedure for EGMS Basic data is driven by three primary operational requirements:
+
+- **Enabling Rapid Detection of Recent Motion:** Shorter time series provide higher sensitivity to recent, short-term ground deformation, whereas longer time series tend to smooth out localized temporal transients while providing higher long-term velocity precision.
+- **Maintaining High Measurement Point (MP) Density:** Few scattering points maintain temporal coherence over extended multi-year periods.
+- **Identifying Newly Coherent MPs:** Conversely, points that become coherent only recently may fail quality thresholds if their historical incoherent phase history is averaged into the dataset.
+
+To balance these requirements, a 5-year sliding temporal window is applied for all EGMS updates (@fig-46). For each annual update, images from the oldest year of the previous processing window are dropped, and images from the most recent year are added.
+
+MP are identified independently for each update. Consequently, new MPs can enter the database, while existing MPs from previous releases may be removed if their time series no longer meet quality criteria. Notably, MPs removed in a given release can be re-established in future updates while retaining their unique persistent identifiers.
+
+All time-series parameters, spatial reference frames, and virtual temporal reference points are re-evaluated for each new update window. The complete list of acquisition images used for displacement estimation is recorded in the XML metadata file associated with each deliverable.
+
+![Basic data. Updates policy. A 5-year sliding window is used to select the data.](Algorithm_Theoretical_Basis_Document_v5-media/img-d81369fe02186ab158f06293111d4ede.png){#fig-46 width=430pt}
+
+#### Update of Calibrated and Ortho products
+
+Calibrated (L2b) products are derived from Basic (L2a) datasets by applying a calibration model that affects neither the set of SAR images used for displacement estimation nor the length of the time series. As a result, the update schedule and 5-year sliding window for Calibrated products strictly track those of the underlying Basic data.
+
+Ortho (L3) products are subsequently generated from Calibrated observations using the two-component decomposition method described in @sec-ortho-products. Consequently, Ortho updates do not require independent temporal filtering; they cascade automatically from each new release of Basic and Calibrated data. This hierarchical dependency ensures complete temporal and spatial consistency across all EGMS product levels.
+
+# Quality control and production verification
+
+::: {.callout-note}
+Quality checks, product harmonisation, and quality management protocols are subjects belonging to other EGMS documents that are dedicated to the subject. For more information, the reader is referred to the Quality Assurance and Control report.
+:::
+
+# Recognized technical issues
+
+This section synthesizes the primary technical challenges encountered during EGMS data generation. Processing scientific data at this scale exposed key systemic vulnerabilities across four core domains: data management, algorithmic robustness, computational scalability, and quality assurance.
+
+Documenting these challenges provides valuable lessons for deploying and maintaining continental-scale scientific data pipelines:
+
+- **Continental-Scale InSAR Processing as a Systemic Stress Test:** Running Interferometric Synthetic Aperture Radar (InSAR) workflows across an entire continent subjects processing pipelines to extreme demands, requiring highly scalable compute infrastructure and robust data management to handle massive data volumes.
+- **The Inevitability of Low-Probability Defects in Large-Scale Processing:** In large-scale processing, even ultra-rare edge cases (e.g., a 0.1% defect rate) inevitably manifest across thousands of deliverables, impacting vast geographic areas. Thorough testing—including comprehensive backward-compatibility checks—is essential to mitigate these systemic risks.
+- **Maintaining Processing Chain Stability for Enhanced Reliability:** System stability is paramount to producing reliable results. Minimizing pipeline changes reduces unnecessary variability and ensures consistent long-term continental analysis.
+- **Prioritizing Operational Robustness Over Experimental Approaches:** Operational production pipelines must prioritize stability over experimental techniques. Decoupling R&D from live production prevents non-deterministic behaviour, reduces risk, and maintains delivery schedules.
+- **Emphasis on Comprehensive Quality Control Procedures:** Comprehensive and automated QC measures are indispensable for identifying and rectifying data anomalies before delivery, ensuring high accuracy and user trust.
+- **Facilitating Data Dissemination and User Education for Optimal Data Utilization:** Given the inherent complexity of InSAR products, delivering clear documentation, tutorials, and support resources is critical to prevent misinterpretation and help end-users avoid common pitfalls.
+
+# Terms of use and product technical support
+
+## Terms of use
+
+The Terms of Use for the product(s) described in this document, acknowledge that:
+
+“Free, full and open access to the products and services of the Copernicus Land Monitoring Service is made on the conditions that:
+
+1. When distributing or communicating Copernicus Land Monitoring Service products and services (data, software scripts, web services, user and methodological documentation and similar) to the public, users shall inform the public of the source of these products and services and shall acknowledge that the Copernicus Land Monitoring Service products and services were produced “with funding by the European Union”.
+2. Where the Copernicus Land Monitoring Service products and services have been adapted or modified by the user, the user shall clearly state this.
+3. Users shall make sure not to convey the impression to the public that the user's activities are officially endorsed by the European Union.
+
+The user has all intellectual property rights to the products he/she has created based on the Copernicus Land Monitoring Service products and services.” [^1]
+
+## Citation
+
+When planning to publish a publication (scientific, commercial, etc.), it shall explicitly mention:
+
+“This publication has been prepared using European Union's Copernicus Land Monitoring Service information; <insert all relevant DOI links here, if applicable>”[^1]
+
+When developing a product or service using the products or services of the Copernicus Land Monitoring Service, it shall explicitly mention:
+
+“Generated using European Union's Copernicus Land Monitoring Service information; <insert all relevant DOI links here, if applicable>”[^1]
+
+When redistributing a part of the Copernicus Land Monitoring Service (product, dataset, documentation, picture, web service, etc.), it shall explicitly mention:
+
+“European Union's Copernicus Land Monitoring Service information; <insert all relevant DOI links here, if applicable>”[^1]
+
+## Product technical support
+
+Product technical support is provided by the product custodian through [Copernicus Land Monitoring Service desk](https://land.copernicus.eu/en/contact-service-helpdesk). Product technical support does not include software specific user support or general GIS or remote sensing support.
+
+More information on the products can be found on the Copernicus Land Monitoring Service website[^clms].
+
+[^s1-iw]: Sentinel-1 Interferometric Wide Swath (IW) mode: <https://sentiwiki.copernicus.eu/web/s1-mission#S1-Mission-Interferometric-Wide-Swath>
+[^cop-dem]: Copernicus DEM (COP-DEM): <https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM>
+[^sce]: Copernicus Snow Cover Extent (SCE): <https://land.copernicus.eu/global/products/sce>
+[^clc2018]: CORINE Land Cover 2018 (CLC2018): <https://land.copernicus.eu/pan-european/corine-land-cover/clc2018>
+[^usgs-eq]: USGS Earthquake Catalog: <https://earthquake.usgs.gov/earthquakes/search/>
+[^epnd]: EUREF Permanent Network Densification (EPND): <https://epnd.sgo-penc.hu/>
+[^clms]: Copernicus Land Monitoring Service: <https://land.copernicus.eu/>
+[^1]: [Copernicus Land Monitoring Service - Data policy](https://land.copernicus.eu/en/data-policy)
+
+# List of abbreviations & acronyms
+
+::: {.tbl-caption}
+Table 7 List of acronyms
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width: 22%;">
+    <col style="width: 78%;">
+  </colgroup>
+  <thead>
+    <tr><th>Acronym</th><th>Definition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>AOI</td><td>Area Of Interest</td></tr>
+    <tr><td>APS</td><td>Atmospheric Phase Screen</td></tr>
+    <tr><td>CLC</td><td>CORINE Land Cover</td></tr>
+    <tr><td>CORINE</td><td>Coordination of Information on the Environment</td></tr>
+    <tr><td>CPU</td><td>Central Processing Unit</td></tr>
+    <tr><td>CRS</td><td>Coordinate Reference System</td></tr>
+    <tr><td>DEM</td><td>Digital Elevation Model</td></tr>
+    <tr><td>DInSAR</td><td>Differential Interferometric Synthetic Aperture Radar</td></tr>
+    <tr><td>DS</td><td>Distributed Scatterer</td></tr>
+    <tr><td>ECMWF</td><td>European Centre for Medium-Range Weather Forecasts</td></tr>
+    <tr><td>EEA</td><td>European Environment Agency</td></tr>
+    <tr><td>EGMS</td><td>European Ground Motion Service</td></tr>
+    <tr><td>EPN</td><td>EUREF Permanent Network</td></tr>
+    <tr><td>EPND</td><td>EUREF Permanent Network Densification</td></tr>
+    <tr><td>ERA5</td><td>Fifth Generation ECMWF Atmospheric Reanalysis</td></tr>
+    <tr><td>ESD</td><td>Enhanced Spectral Diversity</td></tr>
+    <tr><td>ETRF2000</td><td>European Terrestrial Reference Frame 2000</td></tr>
+    <tr><td>ETRS89</td><td>European Terrestrial Reference System 1989</td></tr>
+    <tr><td>EUDV</td><td>European Dense Velocities</td></tr>
+    <tr><td>EUREF</td><td>Reference Frame Sub-Commission for Europe</td></tr>
+    <tr><td>GNSS</td><td>Global Navigation Satellite System</td></tr>
+    <tr><td>GRD</td><td>Ground Range Detected</td></tr>
+    <tr><td>HH, VV, HV, VH</td><td>Horizontal-Horizontal, Vertical-Vertical, Horizontal-Vertical, Vertical-Horizontal</td></tr>
+    <tr><td>InSAR</td><td>Interferometric Synthetic Aperture Radar</td></tr>
+    <tr><td>IPE</td><td>InSAR Processing Entity</td></tr>
+    <tr><td>IRF</td><td>Impulse Response Function</td></tr>
+    <tr><td>IW</td><td>Interferometric Wide Swath</td></tr>
+    <tr><td>LAEA</td><td>Lambert Azimuthal Equal Area projection</td></tr>
+    <tr><td>LOS</td><td>Line Of Sight</td></tr>
+    <tr><td>MODIS</td><td>Moderate Resolution Imaging Spectrometer</td></tr>
+    <tr><td>MP</td><td>Measurement Point</td></tr>
+    <tr><td>NGL</td><td>Nevada Geodetic Laboratory</td></tr>
+    <tr><td>NWM</td><td>Numerical Weather Model</td></tr>
+    <tr><td>PDGS</td><td>Payload Data Ground Segment</td></tr>
+    <tr><td>POD</td><td>Precise Orbit Determination</td></tr>
+    <tr><td>PRF</td><td>Pulse Repetition Frequency</td></tr>
+    <tr><td>PS</td><td>Persistent Scatterer</td></tr>
+    <tr><td>PSC</td><td>Persistent Scatterer Candidate</td></tr>
+    <tr><td>PSI</td><td>Persistent Scatterer Interferometry</td></tr>
+    <tr><td>RADAR</td><td>Radio Detection And Ranging</td></tr>
+    <tr><td>RMSE</td><td>Root Mean Square Error</td></tr>
+    <tr><td>SAR</td><td>Synthetic Aperture Radar</td></tr>
+    <tr><td>SBAS</td><td>Small Baseline Subset</td></tr>
+    <tr><td>SCE</td><td>Snow Cover Extent</td></tr>
+    <tr><td>SCR</td><td>Signal to Clutter Ratio</td></tr>
+    <tr><td>SLC</td><td>Single Look Complex</td></tr>
+    <tr><td>SNR</td><td>Signal to Noise Ratio</td></tr>
+    <tr><td>TOPS</td><td>Terrain Observation with Progressive Scan</td></tr>
+    <tr><td>USGS</td><td>United States Geological Survey</td></tr>
+    <tr><td>WAP</td><td>Wide Area Processing</td></tr>
+    <tr><td>WGS84</td><td>World Geodetic System 1984</td></tr>
+  </tbody>
+</table>
+```
+
+# Glossary of terms
+
+::: {.tbl-caption}
+Table 8 Glossary of terms
+:::
+
+```{=html}
+<table style="display: table; width: 100%; border-collapse: collapse;">
+  <colgroup>
+    <col style="width: 25%;">
+    <col style="width: 75%;">
+  </colgroup>
+  <thead>
+    <tr><th>Term</th><th>Definition</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Orbit state vectors</td><td>Orbit state vectors are used to describe a satellite&#x27;s location in its orbit, in space. They are made up of Cartesian vectors of position and velocity which uniquely determine the position and the trajectory of the spacecraft at a specific moment.</td></tr>
+    <tr><td>Phase unwrapping</td><td>In SAR interferometry, it is the process of &#x27;unravelling&#x27; the correct number of 360-degree phase cycles to arrive at a precise estimation of the real displacement of the target (in the line of sight).</td></tr>
+    <tr><td>Point scatterer</td><td>Objects that behave as pointwise radar targets. Typically, point scatterers exhibit a strong phase stability, persisting throughout nearly all images in a multi-temporal dataset (e.g., urban areas, anthropic activities).</td></tr>
+    <tr><td>Pulse</td><td>A short burst of electromagnetic radiation transmitted by the radar. Also described as a group of waves with a distribution confined to a short interval of time. The resolution that may be achieved by a radar sensor in range direction is determined by the bandwidth of the original pulse, rather than its duration, thanks to compression techniques.</td></tr>
+    <tr><td>Pulse repetition frequency</td><td>Rate of recurrence of the pulses transmitted by a radar, directly affects the resolution in azimuth direction.</td></tr>
+    <tr><td>Range</td><td>Range is the line-of-sight distance between the radar and each illuminated scatterer (target). In SAR usage, the term is applied to the dimension of an image perpendicular to the line of flight of the radar (azimuth).</td></tr>
+    <tr><td>Range resolution</td><td>Resolution characteristic of the range dimension (orthogonal to azimuth), usually applied to the image domain, either in the slant range plane or in the ground range plane. Range resolution is fundamentally determined by the system bandwidth.</td></tr>
+    <tr><td>Reference frame</td><td>A coordinate-based system used to locate geographical entities and involving a specific Earth model. In EGMS, the coordinate reference system is ETRS89-LAEA Europe.</td></tr>
+    <tr><td>Revisiting time</td><td>The interval of time in which it is capable to acquire an image of the same area with the same geometric configuration (and hence the same electromagnetic properties). The revisiting time is dependent by the orbits followed by the SAR system, and it may vary from a few days to a few weeks.</td></tr>
+    <tr><td>Signal noise</td><td>Any unwanted or contaminating signal competing with the desired signal (e.g., thermal noise, quantization noise, etc.). The relative amount of additive noise is described by the signal-to-noise ratio (SNR), equal to the ratio of the power of signal and the power of the noise.</td></tr>
+    <tr><td>Single Look Complex</td><td>Single Look Complex (SLC) image data are low-level SAR data where both amplitude and phase are preserved. SLC format SAR data are the basic input for InSAR processing. Contrary to multi-look SAR images, no spatial or temporal averaging or smoothing is performed, and data are provided at the highest resolution compatible with the radar system at hand.</td></tr>
+    <tr><td>Spatial resolution</td><td>The minimum-size feature that can be discerned by the system. In practice, this is determined by the radar bandwidth in range and the antenna pattern in azimuth. For Sentinel-1 IW swath images, the resolution is ~20 m in azimuth by ~5 m in ground-range, while pixel spacing is ~14 m in azimuth by ~3.5 m in ground range.</td></tr>
+    <tr><td>Speckle</td><td>A granular interference that inherently exists in any coherent sensor, originating from the coherent sum of the radar returns associated with the elementary scattering centers within a resolution cell.</td></tr>
+    <tr><td>Swath</td><td>The width of an imaged scene in the range dimension, measured in either ground range or slant range.</td></tr>
+    <tr><td>Synthetic Aperture Radar (SAR)</td><td>A &#x27;Synthetic Aperture Radar&#x27; is a coherent system that uses the motion of the sensor, in our case an orbiting satellite, to synthesize a large antenna, and thus improve spatial resolution in the flight direction (azimuth) to a useful degree. A SAR system emits pulses of microwave energy and records both the amplitude and phase of the echoed signal, hence recovering information about the target reflectivity and changes in its distance from the sensor (to within integer multiples of the system wavelength).</td></tr>
+    <tr><td>Temporal baseline</td><td>The time in days separating the two SAR acquisitions used to make an interferogram.</td></tr>
+    <tr><td>Temporal distribution (of SAR data acquisitions)</td><td>The total number, and distribution over time, of the SAR acquisitions processed to produce the InSAR result under analysis. A regular and dense distribution of acquisitions is preferred for higher quality results. Note that Sentinel-1 data are nominally acquired every six days over Europe.</td></tr>
+    <tr><td>Temporal resolution / acquisition-rate / sampling</td><td>Temporal resolution relates to the rate at which the Sentinel-1 mission, with two satellites flying 180 degrees apart, re-acquires imagery over the same place. Each satellite acquires repeat data every 12 days, and so together, acquisitions over the same place are made every 6 days.</td></tr>
+    <tr><td>Time series data</td><td>A time series is a series of data points indexed in time order. An InSAR time series relates to a single measurement point and shows the displacement of that point over time according to each SAR image, and with respect to a spatio-temporal reference (InSAR data are relative). The reference in space can be represented by a selected measurement point in the dataset, or by a virtual reference point, whose time series is obtained performing specific statistical analysis on the data. The average velocity of each measurement point can be easily derived from the time series of measurements for each point. Time series data are useful in revealing deviations from the average velocity, e.g., accelerations, and assist in understanding motion trends and evolution.</td></tr>
+  </tbody>
+</table>
+```
+
+# References
+
+## Methodology
+- Ferretti, A., Monti-Guarnieri A., Prati, C., Rocca, F., Massonnet, D. (2007a). InSAR Principles: Guidelines for SAR Interferometry Processing and Interpretation. ESA Publications, TM-19. ISBN 92-9092-233-8. Available at: http://www.esa.int/About_Us/ESA_Publications
+- Ferretti, A. (2014), Satellite InSAR Data, EAGE Publications, ISBN 9073834716.
+- Cumming I.G. and Wong, F.H. (2005). Digital Processing of Synthetic Aperture Radar Data: Algorithms and Implementation. Artech House Remote Sensing Library. ISBN 1-58053-058-3
+- Curlander, J.C., and McDonough, R.N. (1991). Synthetic Aperture Radar: Systems and Signal Processing Wiley Series in Remote Sensing and Image Processing. ISBN 0-471-85770-X
+- NASA Earth Data tutorial
+- Alaska SAR Facility tutorial
+- SAR Journal tutorial
+
+## Methodology and Workflow
+- Ferretti, A., Prati, C. and Rocca, F., 2001. Permanent scatterers in SAR interferometry. IEEE Transactions on geoscience and remote sensing, 39(1), pp.8-20.
+- Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F. and Rucci, A., 2011. A new algorithm for processing interferometric data-stacks: SqueeSAR. IEEE transactions on geoscience and remote sensing, 49(9), pp.3460-3470.
+- Kampes, B.M. (2006). Radar Interferometry – Persistent Scatterer Technique. Springer. ISBN-10 1-4020-4576-X (HB).
+- Costantini, M., Falco, S., Malvarosa, F., Minati, F. and Trillo F. (2009). Method of persistent scatterer pairs (PSP). and high-resolution SAR interferometry. Proc. IEEE International Geoscience and Remote Sensing Symposium, Cape Town, South Africa, III, 904-907.
+- Adam, N., Kampes, B. and Eineder, M. (2004). Development of a scientific permanent scatterer system: modifications for mixed ERS/ENVISAT time series. Proceedings of the 2004 Envisat & ERS Symposium, Salzburg, Austria 6-10 September 2004 (ESA SP-572).
+- Raucoules D., Bourgine B., de Michele M., Le Cozanet G., Closset L., Bremmer C., Veldkamp, H., Tragheim D., Bateson L., Crosetto M., Agudo M., 2007, Persistent Scatterers Interferometry Independent Validation and Intercomparison of Results – Final Report, BRGM/RP-55649-FR.
+- Werner, C., Wegmuller, U., Strozzi, T. and Wiesmann, A. (2003). Interferometric point target analysis for deformation mapping. Proc. IEEE International Geoscience and Remote Sensing Symposium, Toulouse, FranceBerardino, G. Fornaro, R. Lanari, and E. Sansosti, “A new algorithm for surface deformation monitoring based on small baseline differential interferograms,” IEEE Transactions on Geoscience and Remote Sensing, Vol. 40, No. 11, pp. 2375–2383, 2002.
+- H. Ansari, F. De Zan and A. Parizzi, "Study of Systematic Bias in Measuring Surface Deformation with SAR Interferometry," in IEEE Transactions on Geoscience and Remote Sensing, vol. 59, no. 2, pp. 1285-1301, Feb. 2021, doi: 10.1109/TGRS.2020.3003421
+- Crosetto, M., Monserrat, O., Cuevas-González, M., Devanthéry, N. and Crippa, B., 2016. Persistent scatterer interferometry: A review. ISPRS Journal of Photogrammetry and Remote Sensing, 115, pp.78-89.
+
+## Interferometric phase components
+- Bamler, R. and Hartl P. (1998). Synthetic Aperture Radar Interferometry. Inverse Problems, 14, R1-R54.
+- Dzurisin, D. (2006). Volcano Deformation. Springer. ISBN 3-540-42642-6
+- Ferretti, A., Monti-Guarnieri A., Prati, C., Rocca, F., Massonnet, D. (2007a). InSAR Principles: Guidelines for SAR Interferometry Processing and Interpretation. ESA Publications, TM-19. ISBN 92-9092-233-8. Available at: http://www.esa.int/About_Us/ESA_Publications
+- Ferretti, A. (2014), Satellite InSAR Data, EAGE Publications, ISBN 9073834716.
+- Hanssen, R.F. (2001). Radar Interferometry: Data Interpretation and Error Analysis. Kluwer Academic Publishers. ISBN 0-7923-6945-9
+- Rosen, P., Hensley S., Joughin I., Li F., Madsen S.N., Rodriguez E., Goldstein R. (2000). Synthetic Aperture Radar Interferometry. Proceedings of the IEEE, 88(3), 333-382
+
+## Pointwise and Distributed Scatterers
+- Perissin D. and Ferretti A. (2007). Urban-Target Recognition by Means of Repeated Spaceborne SAR Images. IEEE Transactions on Geoscience and Remote Sensing, 45(12), pp. 4043-4058.
+- H. Ansari, F. De Zan and A. Parizzi (2021), "Study of Systematic Bias in Measuring Surface Deformation with SAR Interferometry," in IEEE Transactions on Geoscience and Remote Sensing, vol. 59, no. 2, pp. 1285-1301, Feb. 2021, doi: 10.1109/TGRS.2020.3003421.
+- Hooper, A. (2008). A multi-temporal InSAR method incorporating both persistent scatterer and small baseline approaches. Geophysical Research Letters, 35, p. L16 302. doi:10.1029/2008GL03465
+- Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F. and Rucci, A., 2011. A new algorithm for processing interferometric data-stacks: SqueeSAR. IEEE transactions on geoscience and remote sensing, 49(9), pp.3460-3470.
+
+## A Generic Multi-Interferogram InSAR Processor
+- Adam, N. (2019). Methodology of a Troposphere Effect Mitigation Processor for SAR Interferometry. IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, 12(12), 5334-5344.
+- Bamler, R., & Eineder, M. (2005). Accuracy of differential shift estimation by correlation and split-bandwidth interferometry for wideband and delta-k SAR systems. IEEE Geoscience and Remote Sensing Letters, 2(2), 151-155.
+- P. Prats-Iraola, R. Scheiber, L. Marotti et al., “TOPS Interferometry with TerraSAR-X,” IEEE Transactions on Geoscience and Remote Sensing, vol. 50, no. 8, pp. 3179–3188, Aug 2012.
+- R. Scheiber and A. Moreira, “Coregistration of interferometric SAR images using spectral diversity,” IEEE Transactions on Geoscience and Remote Sensing, , vol. 38, no. 5, pp. 2179–2191, Sep 2000.
+- F. De Zan, “Coherent Shift Estimation for Stacks of SAR Images,” IEEE Geoscience and Remote Sensing Letters, vol. 8, no. 6, pp. 1095–1099, Nov 2011.
+- H. Fattahi, P. Agram, and M. Simons, “A Network-Based Enhanced Spectral Diversity Approach for TOPS Time series Analysis,” IEEE Transactions on Geoscience and Remote Sensing, vol. 55, no. 2, pp.777–786, Feb 2017.
+
+## PS and DS
+- Ferretti, A. (2014), Satellite InSAR Data, EAGE Publications, ISBN 9073834716.
+- Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F. and Rucci, A., 2011. A new algorithm for processing interferometric data-stacks: SqueeSAR. IEEE transactions on geoscience and remote sensing, 49(9), pp.3460-3470.
+- Hooper, A., 2008. A multi‐temporal InSAR method incorporating both persistent scatterer and small baseline approaches. Geophysical Research Letters, 35(16).
+- Berardino, P., Fornaro, G., Lanari, R. and Sansosti, E., 2002. A new algorithm for surface deformation monitoring based on small baseline differential SAR interferograms. IEEE Transactions on geoscience and remote sensing, 40(11), pp.2375-2383.
+
+## Side Lobes Reduction Techniques
+- CEOS SAR Calibration Workshop, ESTEC, Noordwijk, Netherlands, September 1993.
+- Adam, N., Kampes, B. and Eineder, M., 2005, April. Development of a scientific permanent scatterer system: Modifications for mixed ERS/ENVISAT time series. In Envisat & ERS Symposium (Vol. 572).
+- Ferretti, A., Prati, C. and Rocca, F., 2001. Permanent scatterers in SAR interferometry. IEEE Transactions on geoscience and remote sensing, 39(1), pp.8-20.
+- Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F. and Rucci, A. (2011). A new algorithm for processing interferometric data-stacks: SqueeSAR. IEEE Transactions on Geoscience and Remote Sensing, 49(9), 3460-3470.
+- R. Iglesias and J. J. Mallorqui, (2013), “Side-lobe cancelation in DInSAR pixel selection with SVA,” IEEE Geoscience and Remote Sensing Letters, vol. 10, no. 4, pp. 667–671.
+- Perissin, D., & Rocca, F. (2006). High-accuracy urban DEM using permanent scatterers. IEEE Transactions on Geoscience and Remote Sensing, 44(11), 3338-3347.
+- Hooper, A., Zebker, H., Segall, P. and Kampes, B. (2004). A new method for measuring deformation on volcanoes and other natural terrains using InSAR persistent scatterers. Geophysical Research Letters, 31, L23611, doi:10.1029/2004GL021737
+
+## Generation of differential interferograms
+- ESA Manual, 2007 - https://earth.esa.int/eogateway/documents/20142/37627/InSAR-Principles-Guidelines-for-SAR-Interferometry-Processing-and-Interpretation.pdf
+- Ferretti, A. (2014), Satellite InSAR Data, EAGE Publications, ISBN 9073834716.
+- Hanssen, R.F. (2001). Radar Interferometry: Data Interpretation and Error Analysis. Kluwer Academic Publishers. ISBN 0-7923-6945-9
+- Kampes, B.M. (2006). Radar Interferometry – Persistent Scatterer Technique. Springer. ISBN-10 1-4020-4576-X (HB).
+
+## Phase Unwrapping
+- Monti Guarnieri, A. (2003). Using Topography Statistics to Help Phase Unwrapping. IEE Proceedings of Radar, Sonar and Navigation, 150(3), 144-151.
+- Chen, C.W. and Zebker, H.A., (2001). Two-dimensional phase unwrapping with use of statistical models for cost functions in nonlinear optimization. JOSA A, 18(2), pp.338-351.
+- Ferretti, A., Monti-Guarnieri A., Prati, C., Rocca, F., Massonnet, D. (2007). InSAR Principles: Guidelines for SAR Interferometry Processing and Interpretation. ESA Publications, TM-19. ISBN 92-9092-233-8. Available at: http://www.esa.int/About_Us/ESA_Publications
+- Ghiglia, D.C. and Pritt, M.D. (1998). Two-Dimensional Phase Unwrapping: Theory, Algorithms, and Software. John Wiley and Sons. ISBN 0-471-24935-1
+- Costantini, M. (1998). A novel phase unwrapping method based on network programming. Transactions on Geoscience and Remote Sensing, 36(3), 813-821.
+
+## Atmospheric Denoising
+- Zimmerman, D., Pavlik, C., Ruggles, A., & Armstrong, M. P. (1999). An experimental comparison of ordinary and universal kriging and inverse distance weighting. Mathematical Geology, 31(4), 375-390.
+
+## Generation of Displacement Time Series for Each MP
+- Colesanti, C., Ferretti, A., Novali, F., Prati, C. and Rocca, F. (2003a). SAR monitoring of progressive and seasonal ground deformation using the permanent scatterers technique. IEEE Transactions on Geoscience and Remote Sensing, 41(7), 1685-1701.
+- Crosetto, M., Monserrat, O., Iglesias, R., & Crippa, B. (2010). Persistent scatterer interferometry. Photogrammetric Engineering & Remote Sensing, 76(9), 1061-1069.
+- Ferretti, A., Prati, C. and Rocca, F. (2000). Nonlinear subsidence rate estimation using permanent scatterers in differential SAR interferometry. IEEE Transactions on Geoscience and Remote Sensing, 38(5), 2202-2212.
+- Ferretti, A., Prati, C. and Rocca, F. (2001). Permanent Scatterers in SAR Interferometry, IEEE Transactions on Geoscience and Remote Sensing, 39(1), 8 -20.
+
+## Geocoding
+- Small D. and Schubert A., (2019), Guide to Sentinel-1 Geocoding, University of Zurich.
+- Eineder, M., Minet, C., Steigenberger, P., Cong, X., & Fritz, T. (2010). Imaging geodesy— Toward centimetre-level ranging accuracy with TerraSAR-X. IEEE Transactions on Geoscience and Remote Sensing, 49(2), 661-671.
+- Ferretti, A., Monti-Guarnieri A., Prati, C., Rocca, F., Massonnet, D. (2007). InSAR Principles: Guidelines for SAR Interferometry Processing and Interpretation. ESA Publications, TM-19. ISBN 92-9092-233-8. Available at: http://www.esa.int/About_Us/ESA_Publications
+
+## Earthquake Catalogue
+- Dawson, J., Tregoning, P., (2007) “Uncertainty analysis of earthquake source parameters determined from InSAR: A simulation study”. Journal of Geophysical Research. Available at: https://doi.org/10.1029/2007JB005209
+
+## Processing e-GEOS
+- [1] Sansosti et al (2006). Geometrical SAR image registration, IEEE TGRS, vol. 44, no. 10, pp. 2861-2870, Oct. 2006, doi: 10.1109/TGRS.2006.875787.
+- [2] Prats-Iraola et al (2012). TOPS Interferometry with TerraSAR-X, IEEE TGRS, vol. 50, no. 8, pp. 3179-3188, Aug. 2012, doi: 10.1109/TGRS.2011.2178247.
+- [3] M. Costantini, S. Falco, F. Malvarosa, F. Minati, “A new method for identification and analysis of persistent scatterers in series of SAR images,” in Proceedings of the IEEE International Geoscience and Remote Sensing Symposium (IGARSS '08), Boston, Ma, USA, 6-11 July 2008.
+- [4] M. Costantini, F. Malvarosa, F, Minati, “A general formulation for robust and efficient integration of finite differences and phase unwrapping on sparse multidimensional domains,” in Proceedings of the ESA International Fringe 2009 Workshop, Frascati, Italy, Nov.-Dec. 2009.
+- [5] Costantini et al (2012). A General Formulation for Redundant Integration of Finite Differences and Phase Unwrapping on a Sparse Multidimensional Domain, IEEE TGRS, vol. 50, no. 3, pp. 758-768, March 2012, doi: 10.1109/TGRS.2011.2162630.
+- [6] Gisinger et al (2021). Evaluation of ESA’s Enhanced Timing Annotation Dataset (ETAD) for Sentinel-1 – First Results for Ice Velocity Monitoring and InSAR Applications in Greenland, Iceland and Norway, ESA FRINGE 2021, online event, May 31 - Jun 4, 2021.
+- [7] M. Costantini, F. Minati, F. Trillo, F. Vecchioli, “Enhanced PSP SAR interferometry for analysis of weak scatterers and high definition monitoring of deformations over structures and natural terrains,” Proc. Int. Geoscience Remote Sensing Symp. (IGARSS), Melbourne, Australia, pp. 876 - 879, July 2013.
+- [8] M. Costantini, S. Falco, F. Malvarosa, F. Minati, F. Trillo, F. Vecchioli, “Persistent scatterer pair interferometry: approach and application to COSMO-SkyMed SAR data,” IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing, vol. 7, no. 7, pp. 2869-2879, July 2014.
+
+## Processing TRE ALTAMIRA
+- Ferretti, A., Prati, C. and Rocca, F. (2001). Permanent Scatterers in SAR Interferometry, IEEE Transactions on Geoscience and Remote Sensing, 39(1), 8 -20.
+- Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F. and Rucci, A. (2011). A new algorithm for processing interferometric data-stacks: SqueeSAR. IEEE Transactions on Geoscience and Remote Sensing, 49(9), 3460-3470.
+- Ferretti, A., Prati, C. and Rocca, F. (2000). Nonlinear subsidence rate estimation using permanent scatterers in differential SAR interferometry. IEEE Transactions on Geoscience and Remote Sensing, 38(5), 2202-2212.
+- Ferretti, A., Monti-Guarnieri A., Prati, C., Rocca, F., Massonnet, D. (2007a). InSAR Principles: Guidelines for SAR Interferometry Processing and Interpretation. ESA Publications, TM-19. ISBN 92-9092-233-8. Available at: http://www.esa.int/About_Us/ESA_Publications
+
+## Processing NORCE
+- [1] Sansosti et al (2006). Geometrical SAR image registration, IEEE TGRS, vol. 44, no. 10, pp. 2861-2870, Oct. 2006, doi: 10.1109/TGRS.2006.875787.
+- [2] Prats-Iraola et al (2012). TOPS Interferometry With TerraSAR-X, IEEE TGRS, vol. 50, no. 8, pp. 3179-3188, Aug. 2012, doi: 10.1109/TGRS.2011.2178247.
+- [3] Marinkovic and Larsen (2017). Building Blocks for Large-Scale InSAR Deformation Monitoring, ESA FRINGE 10th International Workshop on Advances in the Science and Applications of SAR Interferometry and Sentinel-1 InSAR, Helsinki, Jun 5-9, 2017.
+- [4] Ferretti et al (2001). Permanent Scatterers in SAR Interferometry, IEEE TGRS, 39(1), 8 -20.
+- [5] Costantini et al (2012). A General Formulation for Redundant Integration of Finite Differences and Phase Unwrapping on a Sparse Multidimensional Domain, IEEE TGRS, vol. 50, no. 3, pp. 758-768, March 2012, doi: 10.1109/TGRS.2011.2162630.
+- [6] Gisinger et al (2021). Evaluation of ESA’s Enhanced Timing Annotation Dataset (ETAD) for Sentinel-1 – First Results for Ice Velocity Monitoring and InSAR Applications in Greenland, Iceland and Norway, ESA FRINGE 2021, online event, May 31 - Jun 4, 2021.
+
+## Processing GAF/DLR
+- [Eineder2003] M. Eineder, "Efficient simulation of SAR interferograms of large areas and of rugged terrain," in IEEE Transactions on Geoscience and Remote Sensing, vol. 41, no. 6, pp. 1415-1427, June 2003. doi:10.1109/TGRS.2003.811692.
+- [Yague2016] Yague-Martinez, Nestor and Prats-Iraola, Pau and Rodriguez Gonzalez, Fernando and Brcic, Ramon and Shau, Robert and Geudtner, Dirk and Eineder, Michael and Bamler, Richard. “Interferometric Processing of Sentinel-1 TOPS Data” IEEE Transactions on Geoscience and Remote Sensing, 54(04), pp. 2220-2234. IEEE - Institute of Electrical and Electronics Engineers. doi:10.1109/TGRS.2015.2497902 ISSN 0196-2892, 2016.
+- F. De Zan, P. Prats-Iraola and M. Rodriguez-Cassola, "On the Dependence of Delta-k Efficiency on Multilooking," in IEEE Geoscience and Remote Sensing Letters, vol. 12, no. 8, pp. 1745-1749, Aug. 2015, doi:10.1109/LGRS.2015.2424272.
+- Ferretti, A., Prati, C. and Rocca, F. (2001). Permanent Scatterers in SAR Interferometry, IEEE Transactions on Geoscience and Remote Sensing, 39(1), 8 -20.
+- [Kampes2005] B. Kampes, “Displacement Parameter Estimation using Permanent Scatterer Interferometry. Dissertation,” DLR Research Report, doctoral thesis, 2005.
+- [Cong2018] Cong, Xiaoying and Balss, Ulrich and Rodriguez Gonzalez, Fernando and Eineder, Michael (2018) Mitigation of tropospheric delay in SAR and InSAR using NWP data: its validation and application examples. Remote Sensing, 10(10), Pages 1515-1535. Multidisciplinary Digital Publishing Institute (MDPI). doi:10.3390/rs10101515 ISSN 2072-4292.
+- [Gisinger2020] C. Gisinger et al., "In-Depth Verification of Sentinel-1 and TerraSAR-X Geolocation Accuracy Using the Australian Corner Reflector Array," in IEEE Transactions on Geoscience and Remote Sensing, doi:10.1109/TGRS.2019.2961248.
+- ECMWF ERA5 Reanalysis dataset: https://www.ecmwf.int/en/forecasts/datasets/reanalysis-datasets/era5.
+- University of Bern CODE database: https://www.aiub.unibe.ch/research/code___analysis_center.
+
+## Peculiarities Associated with Wide Area Processing
+- De Zan, F., & Guarnieri, A. M. (2006). TOPSAR: Terrain Observation by Progressive Scans. Geoscience and Remote Sensing, IEEE Transactions on, 44(9), 2352-2360. doi:10.1109/TGRS.2006.873853
+- Adam, N., Gonzalez, F.R., Parizzi, A. and Liebhart, W., (2011). Wide Area Persistent Scatterer Interferometry. In 2011 IEEE International Geoscience and Remote Sensing Symposium (pp. 1481-1484).
+- Lanari et al. (2020) Automatic Generation of Sentinel-1 Continental Scale DInSAR Deformation Time Series through an Extended P-SBAS Processing Pipeline in a Cloud Computing Environment - Remote Sens. 2020, 12(18), 2961; https://doi.org/10.3390/rs12182961
+
+## Calibration Process
+- Farolfi, G., Bianchini, S., & Casagli, N. (2018). Integration of GNSS and satellite InSAR data: derivation of fine-scale vertical surface motion maps of Po Plain, Northern Apennines, and Southern Alps, Italy. IEEE Transactions on Geoscience and Remote Sensing, 57(1), 319-328.
+- Del Soldato, M., Confuorto, P., Bianchini, S., Sbarra, P., & Casagli, N. (2021). Review of Works Combining GNSS and InSAR in Europe. Remote Sensing, 13(9), 1684.
+- Parizzi, A., Rodriguez Gonzalez, F., & Brcic, R. (2020). A covariance-based approach to merging InSAR and GNSS displacement rate measurements. Remote Sensing, 12(2), 300.
+
+## Decomposition Rationale
+- Hermann Peifer (2011), About the EEA reference grid – available at [EEA Reference grid](https://www.eea.europa.eu/en/datahub/datahubitem-view/3c362237-daa4-45e2-8c16-aaadfb1a003b).
