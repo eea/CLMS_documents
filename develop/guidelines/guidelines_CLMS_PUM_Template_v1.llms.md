@@ -1,6 +1,6 @@
-# Template – Product User Manual
+# Template
 
-Copernicus Land Monitoring Service
+Product User Manual (PUM)
 
 This document outlines the official template for the Copernicus Land Monitoring Service (CLMS) Product User Manual (PUM). Its purpose is to guide authors in creating comprehensive and standardised PUMs by providing a structured framework, content instructions, and stylistic advice. The scope encompasses all essential components of a PUM, from non-technical and executive summaries to detailed product descriptions, user requirements, production methodology, and terms of use. It focuses on ensuring clarity, consistency, and completeness in technical documentation, thereby facilitating product understanding and effective data utilisation for scientists, regulators, and data engineers across various applications.
 
@@ -12,14 +12,8 @@ Keywords
 
 Product User Manual template, CLMS PUM, product specifications, vector data characteristics, raster data characteristics, thematic accuracy assessment, geometric accuracy, Minimum Mapping Unit, production methodology, data policy, product technical support, user requirements
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # IMPORTANT: Please read this section then delete before submitting your report
 

@@ -12,14 +12,8 @@ Keywords
 
 Functional Urban Area (FUA), Land Use / Land Cover (LU/LC), Street Tree Layer (STL), Digital Height Model (DHM), Imperviousness Degree (IMD), Minimum Mapping Unit (MMU), Change detection, ETRS89 Lambert Azimuthal Equal Area (LAEA), Geometric adaptation of navigation data, Overall classification accuracy
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

@@ -12,14 +12,8 @@ Keywords
 
 Tree Cover Density, Dominant Leaf Type, Forest Type, High Resolution Layer, Copernicus Land Monitoring Service, Sentinel-2 imagery, land cover classification, thematic accuracy assessment, cloud-optimized geotiff, spatial resolution
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

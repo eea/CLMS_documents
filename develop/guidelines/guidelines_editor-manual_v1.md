@@ -230,6 +230,14 @@ date: '2026-01-27'
   document; see [Using a BibTeX file
   (optional)](#using-a-bibtex-file-optional) under
   [References](#references) below.
+- `contact` - optional; selects the contact block rendered in the HTML
+  header and PDF front-page footer (`eea`, `jrc`, `eea,jrc` / `jrc,eea`,
+  or `false`). Defaults to `false` (no contact block).
+- `docx` - optional boolean (`true` or `false`); generates an extra Word
+  (`.docx`) output alongside HTML and PDF. On `develop`, `docx` defaults
+  to `true` for standard documents (set `docx: false` to opt out); on
+  `test` and `main`, set `docx: true` explicitly when a Word output is
+  needed.
 - `type` - how the document is built. Leave it out for ordinary
   documents. Set `type: dashboard` for an interactive page: it renders
   to HTML only - no PDF, no table of contents, no version or change log.

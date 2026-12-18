@@ -12,14 +12,8 @@ Keywords
 
 Medium-Resolution Vegetation Phenology and Productivity (MR-VPP), Plant Phenology Index (PPI) time series, Vegetation phenology parameters, Seasonal productivity metrics, Product user manual, Quality assurance layers, MODIS Nadir BRDF-Adjusted Reflectance, TIMESAT processing chain, Pan-European data products, Data interpretation guidance, Climate impact assessment, Short-window phenology processing
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 Reference Document for **Version 5.0 Issue 2.0**
 

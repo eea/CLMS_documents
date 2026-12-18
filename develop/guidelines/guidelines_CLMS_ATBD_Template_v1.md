@@ -1,4 +1,4 @@
-# Template – Algorithm Theoretical Basis Document
+# Template
 
 2026-11-05
 

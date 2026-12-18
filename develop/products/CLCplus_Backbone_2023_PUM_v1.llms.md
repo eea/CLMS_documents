@@ -12,14 +12,8 @@ Keywords
 
 CLCplus Backbone 2023, Land cover classification, Remote sensing, Sentinel-2 data, EAGLE Land Cover Components, Raster data, Data quality, Accuracy assessment, LULUCF, auxiliary layers
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

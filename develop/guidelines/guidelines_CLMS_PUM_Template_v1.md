@@ -1,4 +1,4 @@
-# Template – Product User Manual
+# Template
 
 2026-11-05
 

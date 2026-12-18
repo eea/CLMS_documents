@@ -10,7 +10,7 @@
 | [IT Architecture Principles and Implementation Guidelines](../guidelines/it-principles_IT_Architecture_Principles_and_Implementation_Guidelines_v1.llms.md) | 1.4.3 | Jun 19, 2025 |
 | [Technical Library - Editor Guideline](../guidelines/guidelines_editor-manual_v1.llms.md) | 1.2.0 | May 26, 2026 |
 | [Technical Library - Repository Setup Guideline](../guidelines/guidelines_setup-guide_v1.llms.md) | 1.1.0 | May 26, 2026 |
-| [Template – Algorithm Theoretical Basis Document](../guidelines/guidelines_CLMS_ATBD_Template_v1.llms.md) | 1.0.0 | Nov 5, 2026 |
-| [Template – Product User Manual](../guidelines/guidelines_CLMS_PUM_Template_v1.llms.md) | 1.0.0 | Nov 5, 2026 |
+| [Template](../guidelines/guidelines_CLMS_ATBD_Template_v1.llms.md) | 1.0.0 | Nov 5, 2026 |
+| [Template](../guidelines/guidelines_CLMS_PUM_Template_v1.llms.md) | 1.0.0 | Nov 5, 2026 |
 
 Back to top

@@ -12,14 +12,8 @@ Keywords
 
 product legend naming, Copernicus Land Monitoring Service, OData dataset alias, Styled Layer Descriptor, QGIS layer style, ArcGIS layer file, GIS symbology guidelines, metadata standards, repository structure, raster colour table
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 ## 1 Introduction
 

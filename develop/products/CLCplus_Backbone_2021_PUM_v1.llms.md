@@ -12,14 +12,8 @@ Keywords
 
 CLC+ Backbone, Land cover classification, Sentinel-2 time series, Raster data, 10m spatial resolution, EEA-38 coverage, Temporal Convolutional Neural Network, Product accuracy assessment, Coastal seawater buffer, EAGLE Land Cover Components
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive Summary
 

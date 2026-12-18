@@ -12,14 +12,8 @@ Keywords
 
 High Resolution Layer Croplands, Copernicus Land Monitoring Service, Crop Types layer, Cropping Patterns layers, Sentinel-2 imagery, agricultural practices mapping, Base Vegetation Layer, fAPAR timeseries, Accuracy assessment, Cloud-Optimized GeoTIFF
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

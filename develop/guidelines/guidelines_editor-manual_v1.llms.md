@@ -12,14 +12,8 @@ Keywords
 
 CLMS Technical Library, technical document authoring, Git subtree, publishing workflow, document lifecycle management, Quarto Markdown features, YAML header configuration, file naming conventions, document versioning policy, QMD document migration, Quarto reference management, BibTeX citation system
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 This guide is for editors writing and publishing documents in the CLMS Technical Library. It covers the day-to-day workflow: starting a document from a template, previewing it locally, publishing it to the library, and keeping it in step with the central repository.
 
@@ -122,6 +116,8 @@ date: '2026-01-27'
 ## 3.2 Other fields
 
 - `bibliography: bibliography.bib` - points to the BibTeX file holding the document’s references. With it declared, you cite an entry in the body as `@key` and the reference list is generated automatically at render time. The file sits in the product folder, next to the document; see [Using a BibTeX file (optional)](#using-a-bibtex-file-optional) under [References](#references) below.
+- `contact` - optional; selects the contact block rendered in the HTML header and PDF front-page footer (`eea`, `jrc`, `eea,jrc` / `jrc,eea`, or `false`). Defaults to `false` (no contact block).
+- `docx` - optional boolean (`true` or `false`); generates an extra Word (`.docx`) output alongside HTML and PDF. On `develop`, `docx` defaults to `true` for standard documents (set `docx: false` to opt out); on `test` and `main`, set `docx: true` explicitly when a Word output is needed.
 - `type` - how the document is built. Leave it out for ordinary documents. Set `type: dashboard` for an interactive page: it renders to HTML only - no PDF, no table of contents, no version or change log. New types are added by a Technical Library owner.
 
 ## 3.3 System-managed fields

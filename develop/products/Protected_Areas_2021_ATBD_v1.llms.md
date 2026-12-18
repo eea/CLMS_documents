@@ -12,14 +12,8 @@ Keywords
 
 Protected Areas monitoring, Natura 2000 sites, Land Cover/Land Use mapping, Super-resolved Sentinel-2 imagery, Deep Learning classification, Bioregional modelling approach, Training data refinement, Minimum Mapping Unit, Thematic accuracy assessment, Algorithm Theoretical Basis Document, Very High Resolution satellite imagery, Copernicus Land Monitoring Service
 
-  
-**Contact:**
-
-European Environment Agency (EEA)  
-Kongens Nytorv 6  
-1050 Copenhagen K  
-Denmark  
-[**https://land.copernicus.eu/**](https://land.copernicus.eu/)
+**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
+**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 
