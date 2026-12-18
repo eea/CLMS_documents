@@ -12,8 +12,8 @@ Keywords
 
 SAR interferometry, Persistent Scatterer Interferometry (PSI), Small Baseline Subset (SBAS), Atmospheric Phase Screen (APS), GNSS calibration, Multi-interferogram techniques, Distributed scatterers (DS), Enhanced Spectral Diversity (ESD), European Terrestrial Reference System 1989 (ETRS89), Terrain Observation with Progressive Scan (TOPS)
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Introduction
 

@@ -12,8 +12,8 @@ Keywords
 
 High Resolution Layer, Imperviousness Density, Impervious Built-Up, soil sealing, land cover classification, Copernicus Land Monitoring Service, urban expansion, change detection, spatial resolution, cloud-optimized geotiff, European Environment Agency
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive Summary
 

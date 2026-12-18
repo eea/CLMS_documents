@@ -12,8 +12,8 @@ Keywords
 
 Land Cover/Land Use nomenclature, Protected Areas monitoring, Minimum Mapping Unit, Minimum Mapping Width, Object delineation rules, Thematic classification hierarchy, Very High Resolution Earth Observation data, Urban land cover classes, Cropland categories, Woodland and forest classification, Wetland mapping, Water body delineation
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Introduction
 

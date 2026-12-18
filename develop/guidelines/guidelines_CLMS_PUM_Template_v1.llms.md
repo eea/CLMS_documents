@@ -12,8 +12,8 @@ Keywords
 
 Product User Manual template, CLMS PUM, product specifications, vector data characteristics, raster data characteristics, thematic accuracy assessment, geometric accuracy, Minimum Mapping Unit, production methodology, data policy, product technical support, user requirements
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # IMPORTANT: Please read this section then delete before submitting your report
 

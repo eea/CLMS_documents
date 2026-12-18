@@ -12,8 +12,8 @@ Keywords
 
 CLMS Protected Areas, Natura 2000 sites, land cover and land use classification, Very High Resolution satellite imagery, Super-resolved Sentinel-2 time series, thematic accuracy assessment, hierarchical classification nomenclature, Minimum Mapping Unit, Deep Learning models, biodiversity monitoring
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Non-technical summary
 

@@ -12,8 +12,8 @@ Keywords
 
 CLC+ Core system, EAGLE concept, land cover/land use data, data ingestion, rule-based extraction, 10m resolution processing, 100m spatial resolution, Input Classes, Output Classes, EIONET authentication, Copernicus Land Monitoring Service products
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Introduction
 

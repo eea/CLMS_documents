@@ -12,8 +12,8 @@ Keywords
 
 Cloud migration barriers, Geospatial data accessibility, Cloud processing environment familiarity, Data storage solutions, Scalable processing resources, Copernicus data heterogeneity, Data product understanding, Cloud-based storage services, User onboarding mechanisms, FAIR data principles
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Introduction
 

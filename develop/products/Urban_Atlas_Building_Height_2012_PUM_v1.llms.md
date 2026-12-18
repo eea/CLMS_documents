@@ -12,8 +12,8 @@ Keywords
 
 Building Block Height Model, Digital Surface Model (DSM), Digital Terrain Model (DTM), Functional Urban Area (FUA), False stereo pair images, Urban heat island effect, Land Surface Temperature (LST), Population density modelling, Semi-Global Matching (SGM), Building footprint extraction
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

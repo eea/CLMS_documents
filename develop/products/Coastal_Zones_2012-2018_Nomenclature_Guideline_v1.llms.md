@@ -12,8 +12,8 @@ Keywords
 
 Coastal Zones, Land Cover nomenclature, Land Use nomenclature, Multi-level land cover classification, MAES ecosystem types, Satellite image interpretation, Change detection mapping, Visual interpretation, Minimum mapping unit, Classification hierarchy
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Introduction
 

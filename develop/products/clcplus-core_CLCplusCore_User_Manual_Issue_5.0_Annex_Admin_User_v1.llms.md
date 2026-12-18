@@ -12,8 +12,8 @@ Keywords
 
 CLC+ Core system administration, user and organisation management, EAGLE ontology updates, EAGLE compliance approval, 10m resolution processing control, data standardisation, EIONET Data Dictionary, Minimum Mapping Unit, Natura 2000 data, Urban Atlas data, WEkEO data access
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Admin User only
 

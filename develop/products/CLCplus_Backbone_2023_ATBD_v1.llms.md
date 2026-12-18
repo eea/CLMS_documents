@@ -12,8 +12,8 @@ Keywords
 
 Algorithm Theoretical Basis, Land cover classification, Sentinel-2 data, Time series analysis, Temporal Convolutional Neural Network, Deep learning, Bilateral filtering, Interannual calibration, Remote sensing, Geospatial analysis
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

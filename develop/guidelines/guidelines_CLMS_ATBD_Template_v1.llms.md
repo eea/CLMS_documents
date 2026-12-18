@@ -12,8 +12,8 @@ Keywords
 
 Algorithm Theoretical Basis Document template, CLMS ATBD, production methodology, processing workflow, algorithm descriptions, input data stack, data pre-processing, data post-processing, quality control, production verification, accuracy assessment, recognised technical issues
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # IMPORTANT: Please read this section then delete before submitting your report
 

@@ -12,8 +12,8 @@ Keywords
 
 Riparian Zones, Land Cover, Land Use, Copernicus, Priority Area Monitoring, Very High-Resolution imagery, accuracy assessment, change mapping, data sources, geometric resolution
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

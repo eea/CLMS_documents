@@ -12,8 +12,8 @@ Keywords
 
 Small Landscape Features, Woody Vegetation Layer, Change detection, Copernicus Land Monitoring Service, High Resolution Layer, Remote sensing, Environmental monitoring, Landscape management, Sentinel-2 data, Urban Atlas
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Non-technical summary
 

@@ -12,8 +12,8 @@ Keywords
 
 Medium-Resolution Vegetation Phenology and Productivity (MR-VPP), Plant Phenology Index (PPI), MODIS Nadir BRDF-Adjusted Reflectance, TIMESAT algorithm, Vegetation phenology parameters, Seasonal productivity metrics, Cubic spline fitting, Quality assurance flags, Pan-European land monitoring, Short time-series processing, Phenology artifact correction, Long-term time series analysis
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Reference Document for **Version 5.0 Issue 2.0**
 

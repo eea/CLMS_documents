@@ -12,8 +12,8 @@ Keywords
 
 Algorithm Theoretical Basis, Land cover classification, Land use classification, Change detection algorithms, Very High Resolution data, Sentinel-2 data, Principal Component Analysis, Root Mean Square Deviation, Data preprocessing, Thematic accuracy
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Executive summary
 

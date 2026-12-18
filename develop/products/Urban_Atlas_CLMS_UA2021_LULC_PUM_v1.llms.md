@@ -12,8 +12,8 @@ Keywords
 
 Copernicus Urban Atlas, Land Use Land Cover, Functional Urban Areas, Very High Resolution imagery, Sentinel-2 time series, Change detection methodology, Minimum Mapping Unit, Green Urban Areas, ETRS89 LAEA projection, Local Climate Zones
 
-**Website:** [**https://land.copernicus.eu/**](https://land.copernicus.eu/)  
-**License:** [**CC BY 4.0creative-commonshttps://creativecommons.org/licenses/by/4.0/**](https://creativecommons.org/licenses/by/4.0/)
+Website: <https://land.copernicus.eu/>  
+License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 # 1 Non-technical summary
 
