@@ -70,7 +70,14 @@ function resolve_website_url(meta)
 end
 
 function resolve_license(meta)
-  local text = meta.license and pandoc.utils.stringify(meta.license):match("^%s*(.-)%s*$") or ""
+  local text = ""
+  if meta.license then
+    if type(meta.license) == "table" and meta.license.text then
+      text = pandoc.utils.stringify(meta.license.text):match("^%s*(.-)%s*$")
+    else
+      text = pandoc.utils.stringify(meta.license):match("^%s*(.-)%s*$")
+    end
+  end
   local url = meta["license-url"] and pandoc.utils.stringify(meta["license-url"]):match("^%s*(.-)%s*$") or ""
   if text == "" then text = DEFAULT_LICENSE_TEXT end
   if url == "" then url = DEFAULT_LICENSE_URL end
@@ -84,7 +91,7 @@ function Pandoc(doc)
   local website_url = resolve_website_url(doc.meta)
   local lic_text, lic_url = resolve_license(doc.meta)
   local header_md = string.format(
-    "**Website:** [**%s**](%s)\\\n**License:** [**%s**](%s)\n",
+    "Website: [%s](%s)\\\nLicense: [%s](%s)\n",
     website_url, website_url, lic_text, lic_url
   )
   local header_doc = pandoc.read(header_md, "markdown")
