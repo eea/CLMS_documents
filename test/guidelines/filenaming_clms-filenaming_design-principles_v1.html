@@ -45,7 +45,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-fe6e7194a871e42d4b9aa87001bfd5ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-a1c57bb1b603e1e45978575b0f3aab5a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -709,12 +709,9 @@ CLMS_VPP2-ST-PPI-QFLAG_20240101P10D_R10m_T33UVS_V01-R00.tif ← quality</code></
 </thead>
 <tbody>
 <tr class="odd">
-<td>2026-12-08</td>
+<td>2026-12-18</td>
 <td>1.2.0</td>
-<td>• Updated Principle 8 to replace status prefix 'S{YYYY}' with ISO period format '{YYYY}0101P1Y'
-• Revised compliant examples across multiple product categories
-• Updated publication date in YAML frontmatter
-• Refined documentation definitions for temporal situation categories</td>
+<td>Updated filenaming design principles to standardize temporal coverage formats, removing legacy prefix letters and aligning examples with current product specifications.</td>
 </tr>
 <tr class="even">
 <td>2026-10-29</td>
@@ -837,6 +834,11 @@ CLMS_VPP2-ST-PPI-QFLAG_20240101P10D_R10m_T33UVS_V01-R00.tif ← quality</code></
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

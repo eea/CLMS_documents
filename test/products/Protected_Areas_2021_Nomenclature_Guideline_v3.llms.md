@@ -4087,7 +4087,7 @@ Schematic representation of classes 8.4.2 Coastal waters (red dot line).
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 3.1.0 | Added a new Protected Areas nomenclature guideline detailing land cover and land use classes, mapping rules, minimum mapping units, and appearance criteria across four hierarchical levels. |
+| 2026-12-18 | 3.1.0 | Added the complete Protected Areas 2021 nomenclature guideline covering four mapping levels, detailed class definitions, geographic characteristics, and object delineation rules for Copernicus local land monitoring products. |
 
 Back to top
 

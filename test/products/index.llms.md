@@ -13,6 +13,7 @@
 | [European Ground Motion Service (EGMS) - Algorithm Theoretical Basis Document](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v4.llms.md) | 4.0.2 | Aug 7, 2025 |
 | [European Ground Motion Service (EGMS) - GNSS calibration data](../products/European_Ground_Motion_Service_GNSS_Calibration_Data_v1.llms.md) | 1.0.2 | Apr 15, 2023 |
 | [European Ground Motion Service (EGMS) - Product Description and Format Specification](../products/European_Ground_Motion_Service_Product_Description_v3.llms.md) | 3.0.2 | Aug 7, 2025 |
+| [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v5.llms.md) | 5.1.0 | Oct 8, 2026 |
 | [High Resolution Layer Croplands 2017-present - Product User Manual](../products/High_Resolution_Layer_Croplands_2017-present_PUM_v2.llms.md) | 2.3.3 | Nov 3, 2025 |
 | [High Resolution Layer Small Landscape Features 2021 – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_CLMS_ATBD_HRLSLF_v1.llms.md) | 1.1.1 | Nov 20, 2025 |
 | [High Resolution Layer Small Landscape Features 2021 – Product User Manual](../products/High_Resolution_Layer_Small_Landscape_Features_2021_PUM_v1.llms.md) | 1.0.1 | Sep 16, 2025 |

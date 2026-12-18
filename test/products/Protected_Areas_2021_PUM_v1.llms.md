@@ -688,7 +688,7 @@ Hugé, J., & Pennec, A. (2026). Protected Areas LC/LU 2021 status product – Fi
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.1.0 | Added the initial Product User Manual for the Protected Areas 2021 dataset, detailing product specifications, lineage, methodology, user requirements, and quality assessment results. |
+| 2026-12-18 | 1.1.0 | Added the Product User Manual for the 2021 Protected Areas dataset, detailing product specifications, nomenclature structure, coverage across Natura 2000 sites, and validation results. |
 
 Back to top
 

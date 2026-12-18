@@ -316,7 +316,7 @@ Limit the number of annexes to what is most relevant for the PUM, ensuring they 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.1.0 | Added a standardized PUM template establishing required document structure, formatting instructions, and content guidelines for future Copernicus Land Monitoring Service products. |
+| 2026-12-18 | 1.1.0 | Added the official CLMS Product User Manual template featuring mandatory and optional section structures, instructional boxes, and standard product sheet formatting. |
 
 Back to top
 

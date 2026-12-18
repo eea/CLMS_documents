@@ -402,7 +402,7 @@ At each release, the system assigns version numbers automatically based on what 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.4.0 | • Added document migration instructions for existing .qmd files • Added guidance on using BibTeX files for automated reference management • Added instructions for manual heading numbering and Quarto shortcodes • Clarified automated changelog generation and versioning rules • Updated YAML header specifications and licence details |
+| 2026-12-18 | 1.4.0 | • Added detailed guidance on YAML header configuration and metadata fields • Added instructions for manual heading numbering using unnumbered classes • Added reference management options including BibTeX integration • Updated licence and changelog generation documentation |
 | 2026-10-29 | 1.3.0 | Updated YAML frontmatter guidelines to include a new 'category' field as required and a new 'type' field as optional, detailing their usage. Removed the \`description\` field from the document's own metadata. |
 | 2026-06-03 | 1.2.0 | • Major restructuring and rewrite of the manual to focus on practical editing aspects for the CLMS Technical Library. • Updated document title to 'Editor Guide' and revised its description. • Removed extensive sections on Quarto and Markdown basics, software installation, detailed rendering, and troubleshooting. • Added new simplified sections on document lifecycle, publishing flow, folder and file structure, naming conventions, versioning, and restoring previous versions. • Updated the document date. |
 | 2026-02-10 | 1.1.0 | • Extended explanation for \`git docs-restore\` functionality. • Added major version upgrade process explanation. • Added more precise instructions. • Minor edits to wording in various sections. |

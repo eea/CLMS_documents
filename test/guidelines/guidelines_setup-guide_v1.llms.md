@@ -120,7 +120,7 @@ The editors’ starting point is the Editor Guideline. They don’t need to touc
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.1.2 | Updated RStudio download URLs and standardized terminology references from 'Editor Guide' to 'Editor Guideline' for consistency. |
+| 2026-12-18 | 1.1.2 | Updated links and terminology in the repository setup guide to ensure consistency with the updated editor guidelines. |
 | 2026-10-29 | 1.1.1 | Removed obsolete \`description\` metadata from YAML frontmatter. |
 | 2026-06-03 | 1.1.0 | Added a new 'Setup Guide' document detailing the integration process for existing project repositories with the CLMS Technical Library. This includes instructions for adding the documentation repository as a Git subtree and configuring essential Git aliases for the documentation workflow. |
 
