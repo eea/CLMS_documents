@@ -169,20 +169,17 @@ weekOpenEO = {
 }
 
 // ── OData file count change over the same window (daily history totals) ──
-weekFiles = {
-  if (data._loadError || !snapBase) return 0
+// The window is however many days the history actually spans, which is not
+// always 7: a day with no measurement leaves a gap the average has to absorb.
+weekFileStats = {
+  if (data._loadError || !snapBase) return { from: null, to: null, days: 0, files: 0, perDay: 0 }
   const hist = ((data.odata_tracking || {}).history || []).filter(h => h && h.date && Number.isFinite(h.total))
-  if (hist.length < 2) return 0
+  if (hist.length < 2) return { from: null, to: null, days: 0, files: 0, perDay: 0 }
   const base = [...hist].reverse().find(h => h.date <= snapBase.date) || hist[0]
-  return Math.round(hist[hist.length - 1].total - base.total)
-}
-weekFilesPerDay = {
-  if (data._loadError || !snapBase) return 0
-  const hist = ((data.odata_tracking || {}).history || []).filter(h => h && h.date && Number.isFinite(h.total))
-  if (hist.length < 2) return 0
-  const base = [...hist].reverse().find(h => h.date <= snapBase.date) || hist[0]
-  const days = Math.round((new Date(hist[hist.length - 1].date) - new Date(base.date)) / 86400000)
-  return days >= 1 ? Math.round(weekFiles / days) : 0
+  const last = hist[hist.length - 1]
+  const days = Math.round((new Date(last.date) - new Date(base.date)) / 86400000)
+  const files = Math.round(last.total - base.total)
+  return { from: base.total, to: last.total, days: days, files: files, perDay: days >= 1 ? Math.round(files / days) : 0 }
 }
 // ── Expand/collapse state, kept outside the DOM so it survives the full
 // table rebuild that happens on every filter or search change ──
@@ -427,15 +424,18 @@ onboardingPlot = {
 {
   if (data._loadError) return errorSection();
   // Explicit sign, ASCII minus; thousands separators from toLocaleString.
-  const signed = n => (n < 0 ? "-" : "+") + Math.abs(n).toLocaleString()
+  const signed = n => (n < 0 ? "-" : "+") + Math.abs(n).toLocaleString("en-GB")
   const signedFiles = n => n === 0 ? "0" : signed(n)
   const added = weekAdded.length > 0
   const boxStyle = added
     ? "background:#e8f5e9;border:1px solid #a5d6a7;border-radius:6px;padding:12px;margin:12px 0 6px 0"
     : "background:#f5f5f5;border:1px solid #ddd;border-radius:6px;padding:12px;margin:12px 0 6px 0;color:#888"
   const header = weekBaseDate ? "Week " + weekBaseDate + " to " + weekLatestDate : "Week to " + weekLatestDate
+  const od = weekFileStats
   const numbers = "Datasets: S3 " + signed(weekS3) + " - STAC " + signed(weekStac) + " - OpenEO " + signed(weekOpenEO)
-    + "  |  Files in OData: " + signedFiles(weekFiles) + " (" + signedFiles(weekFilesPerDay) + " per day)"
+    + "  |  Files in OData: " + signedFiles(od.files)
+    + (od.from === null ? "" : " (" + od.from.toLocaleString("en-GB") + " to " + od.to.toLocaleString("en-GB")
+        + " over " + od.days + (od.days === 1 ? " day, " : " days, ") + signedFiles(od.perDay) + " per day)")
   return htl.html`<div>
 <div style=${boxStyle}>
   <div><strong>${header}</strong></div>

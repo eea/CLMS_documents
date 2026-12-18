@@ -3,36 +3,47 @@
 -- _meta/theme/typst/typst-template.typ).
 --
 -- The block is selected by the `contact` frontmatter value:
---   eea (default) -> templates/contact_template.md
---   jrc           -> templates/contact_jrc.md
---   shared        -> templates/contact_shared.md  (EEA + JRC)
---   false         -> no contact block injected
+--   false (default) -> no contact block injected
+--   eea             -> templates/contact_eea.md
+--   jrc             -> templates/contact_jrc.md
+--   eea,jrc         -> both in order (or jrc,eea), with a single Contact: heading
 
 local filter_dir = debug.getinfo(1, "S").source:match("@?(.*/)") or ""
 local templates_dir = filter_dir .. "../../templates/"
 
 local CONTACT_TEMPLATES = {
-  eea = "contact_template.md",
+  eea = "contact_eea.md",
   jrc = "contact_jrc.md",
-  shared = "contact_shared.md",
 }
 
--- Normalise the `contact` metadata value: nil -> "eea", false -> "false".
-function contact_key(meta)
+-- Return an ordered list of org keys (e.g. {"eea", "jrc"}), or nil for false.
+function parse_contact_keys(meta)
   local c = meta.contact
-  if c == nil then
-    return "eea"
-  elseif c == false then
-    return "false"
+  if c == nil or c == false then
+    return nil
   end
-  return pandoc.utils.stringify(c):lower()
+  local raw = pandoc.utils.stringify(c):lower()
+  if raw == "false" or raw == "none" then
+    return nil
+  end
+  local keys = {}
+  for part in raw:gmatch("[^,]+") do
+    local k = part:match("^%s*(.-)%s*$")
+    if CONTACT_TEMPLATES[k] then
+      table.insert(keys, k)
+    end
+  end
+  if #keys == 0 then
+    return nil
+  end
+  return keys
 end
 
 function read_contact_template(key)
-  if key == "false" then
+  local name = CONTACT_TEMPLATES[key]
+  if not name then
     return nil
   end
-  local name = CONTACT_TEMPLATES[key] or CONTACT_TEMPLATES.eea
   local file = io.open(templates_dir .. name, "r")
   if not file then
     return nil
@@ -42,25 +53,66 @@ function read_contact_template(key)
   return content
 end
 
+local DEFAULT_WEBSITE_URL = "https://land.copernicus.eu/"
+local DEFAULT_LICENSE_TEXT = "CC BY 4.0"
+local DEFAULT_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
+
+function resolve_website_url(meta)
+  local w = meta["website-url"]
+  if w == nil then
+    return DEFAULT_WEBSITE_URL
+  end
+  local s = pandoc.utils.stringify(w):match("^%s*(.-)%s*$")
+  if s == "" then
+    return DEFAULT_WEBSITE_URL
+  end
+  return s
+end
+
+function resolve_license(meta)
+  local text = meta.license and pandoc.utils.stringify(meta.license):match("^%s*(.-)%s*$") or ""
+  local url = meta["license-url"] and pandoc.utils.stringify(meta["license-url"]):match("^%s*(.-)%s*$") or ""
+  if text == "" then text = DEFAULT_LICENSE_TEXT end
+  if url == "" then url = DEFAULT_LICENSE_URL end
+  return text, url
+end
+
 function Pandoc(doc)
-  local key = contact_key(doc.meta)
-  if key == "false" then
+  local keys = parse_contact_keys(doc.meta)
+  local new_blocks = {}
+
+  local website_url = resolve_website_url(doc.meta)
+  local lic_text, lic_url = resolve_license(doc.meta)
+  local header_md = string.format(
+    "**Website:** [**%s**](%s)\\\n**License:** [**%s**](%s)\n",
+    website_url, website_url, lic_text, lic_url
+  )
+  local header_doc = pandoc.read(header_md, "markdown")
+  for _, block in pairs(header_doc.blocks) do
+    table.insert(new_blocks, block)
+  end
+
+  if keys then
+    for idx, key in ipairs(keys) do
+      local content = read_contact_template(key)
+      if content then
+        -- Only keep the leading `**Contact:**` heading on the first block.
+        if idx > 1 then
+          content = content:gsub("^%s*\\%s*\n%*%*Contact:%*%*%s*\n", "\n")
+        end
+        local contact_doc = pandoc.read(content, "markdown")
+        for _, block in pairs(contact_doc.blocks) do
+          table.insert(new_blocks, block)
+        end
+      end
+    end
+  end
+
+  if #new_blocks == 0 then
     return doc
   end
 
-  local contact_content = read_contact_template(key)
-  if not contact_content then
-    return doc  -- no template on disk → leave the document untouched
-  end
-
-  local contact_doc = pandoc.read(contact_content, "markdown")
-
-  -- Prepend the contact blocks, then the document's own blocks.
-  local new_blocks = {}
-  for i, block in pairs(contact_doc.blocks) do
-    table.insert(new_blocks, block)
-  end
-  for i, block in pairs(doc.blocks) do
+  for _, block in pairs(doc.blocks) do
     table.insert(new_blocks, block)
   end
 

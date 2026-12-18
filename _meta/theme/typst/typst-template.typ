@@ -28,7 +28,10 @@
   authors: none,
   date: none,
   version: none,
-  contact: "eea",
+  contact: "false",
+  website_url: "https://land.copernicus.eu/",
+  license_text: "CC BY 4.0",
+  license_url: "https://creativecommons.org/licenses/by/4.0/",
   abstract: none,
   abstract-title: none,
   toc: false,
@@ -69,32 +72,65 @@
   set par(justify: true, leading: 0.65em)
 
   // ---- contact block (rendered in the front-page footer) --------------------
-  // `contact` selects the block: "eea" (default), "jrc", "shared" (EEA + JRC),
-  // or "false"/"none" to omit it. Keep the addresses in sync with
-  // .github/templates/contact_*.md (the HTML output reads those files).
-  let contact-key = if contact == none or contact == "" { "eea" } else { contact }
-  let contact-content(key) = {
-    let eea = [
+  // `contact` selects one or more comma-separated blocks in order:
+  // "false" (default) or "none" to omit, "eea", "jrc", "eea,jrc", "jrc,eea".
+  // Keep the addresses in sync with .github/templates/contact_*.md (HTML).
+  let contact-raw = if contact == none or contact == "" { "false" } else { lower(str(contact)).trim() }
+  let contact-keys = if contact-raw == "false" or contact-raw == "none" {
+    ()
+  } else {
+    contact-raw.split(",").map(s => s.trim()).filter(s => s == "eea" or s == "jrc")
+  }
+  let site-url = if website_url == none or website_url.trim() == "" {
+    "https://land.copernicus.eu/"
+  } else {
+    website_url.trim()
+  }
+  let lic-text = if license_text == none or license_text == "" {
+    [CC BY 4.0]
+  } else {
+    license_text
+  }
+  let lic-url = if license_url == none or content-to-str(license_url).trim() == "" {
+    "https://creativecommons.org/licenses/by/4.0/"
+  } else {
+    content-to-str(license_url).trim()
+  }
+  let contact-body(key) = {
+    if key == "eea" {
+      [
+        *European Environment Agency (EEA)* \
+        Kongens Nytorv 6 \
+        1050 Copenhagen K \
+        Denmark \
+        #link("https://www.eea.europa.eu/")[*#"https://www.eea.europa.eu/"*]
+      ]
+    } else if key == "jrc" {
+      [
+        *European Commission – Joint Research Centre (JRC)* \
+        Via Enrico Fermi 2749 \
+        21027 Ispra (VA) \
+        Italy \
+        #link("https://joint-research-centre.ec.europa.eu/")[*#"https://joint-research-centre.ec.europa.eu/"*]
+      ]
+    }
+  }
+  let contact-content(keys) = {
+    let blocks = keys.map(contact-body)
+    [
       *Contact:*
-
-      European Environment Agency (EEA) \
-      Kongens Nytorv 6 \
-      1050 Copenhagen K \
-      Denmark \
-      #link("https://land.copernicus.eu/")[*#"https://land.copernicus.eu/"*]
+      #v(0.4em)
+      #if blocks.len() == 1 {
+        blocks.first()
+      } else {
+        grid(
+          columns: (1fr, 1fr),
+          column-gutter: 2em,
+          align: (left + top, right + top),
+          ..blocks,
+        )
+      }
     ]
-    let jrc = [
-      *Contact:*
-
-      European Commission – Joint Research Centre (JRC) \
-      Via Enrico Fermi 2749 \
-      21027 Ispra (VA) \
-      Italy \
-      #link("https://joint-research-centre.ec.europa.eu/")[*#"https://joint-research-centre.ec.europa.eu/"*]
-    ]
-    if key == "jrc" { jrc }
-    else if key == "shared" { [#eea #v(0.8em) #jrc] }
-    else { eea }
   }
 
   // ---- headings -------------------------------------------------------------
@@ -202,26 +238,26 @@
     numbering: none, // we draw the footer manually
     header-ascent: 1.0cm,
     footer-descent: 18pt,
-    header: context {
-      // No header on front matter (title page, TOC, abstract); shown only
-      // once `body-started` flips, which happens just before the document body.
-      if not state("body-started", false).get() { return none }
-      // Three logos left, EEA right, all on one row vertically centered.
-      // Negative horizontal pad pushes the strip to full page width.
+    header: {
+      // Three logos left, EEA right, all on one row vertically centered, shown
+      // on all pages. Negative horizontal pad pushes the strip to full width.
       pad(x: -2.54cm, y: 0pt)[
         #block(
           width: 100%,
           inset: (left: 1.0cm, right: 1.0cm),
           spacing: 0pt,
           grid(
-            columns: (auto, auto, auto, 1fr, auto),
-            column-gutter: 14pt,
+            columns: (auto, 1fr, auto, 1fr, auto, 1fr, auto, 1fr, auto),
             align: horizon,
             image("/_meta/theme/typst/logos/eu.png",         height: 0.75cm),
+            [],
             image("/_meta/theme/typst/logos/copernicus.png", height: 0.75cm),
+            [],
             image("/_meta/theme/typst/logos/clms.png",       height: 0.75cm),
             [],
             image("/_meta/theme/typst/logos/eea.png",        height: 0.75cm),
+            [],
+            image("/_meta/theme/typst/logos/ec.png",         height: 0.75cm),
           ),
         )
       ]
@@ -238,14 +274,23 @@
             inset: (left: 2.54cm, right: 2.54cm),
             {
               set text(font: body-family, size: 7pt, fill: footer-grey)
-              align(right)[
-                #if title != none [#title \ ]
-                Page #n
-              ]
+              grid(
+                columns: (1fr, auto),
+                align: (left + bottom, right + bottom),
+                [
+                  #link(site-url)[#text(fill: footer-grey, weight: "regular", site-url)]
+                  #text(fill: footer-grey)[ · Licensed under ]
+                  #link(lic-url)[#text(fill: footer-grey, weight: "regular", lic-text)]
+                ],
+                align(right)[
+                  #if title != none [#title \ ]
+                  Page #n
+                ],
+              )
             },
           )
         ]
-      } else if counter(page).at(here()).first() == 1 and contact-key != "false" and contact-key != "none" {
+      } else if counter(page).at(here()).first() == 1 and contact-keys.len() > 0 {
         // Front page only: contact block at the bottom right. The counter is
         // reset to 1 at the body start, so the `body-started` branch above
         // keeps this off the body pages.
@@ -255,7 +300,11 @@
             inset: (left: 2.54cm, right: 2.54cm),
             {
               set text(font: body-family, size: 7pt, fill: footer-grey)
-              align(right)[#contact-content(contact-key)]
+              if contact-keys.len() == 1 {
+                align(right)[#contact-content(contact-keys)]
+              } else {
+                align(left)[#contact-content(contact-keys)]
+              }
             },
           )
         ]
@@ -271,7 +320,7 @@
   // logo in the middle, Author/Date/Version row at the bottom with gray labels.
   // No top header (handled by the page header rule which skips page 1).
   if title != none {
-    v(1cm)
+    v(3.5cm)
     // Title + subtitle: no hyphenation, breaks only at whole-word boundaries.
     set par(justify: false)
     align(center)[
@@ -290,24 +339,27 @@
       }
     ]
 
-    v(1fr)
+    v(0.5fr)
     align(center, image("/_meta/theme/typst/logos/clms.png", width: 10cm))
-    v(1fr)
+    v(1.5fr)
 
-    // Author / Date / Version block — labels light gray, values bold/regular.
-    // Sits at the very bottom of the content area with generous row spacing.
+    // Author / Date / Version / Website block — labels light gray, values bold/regular.
+    // Sits above the footer with generous row spacing.
     let label = txt => text(fill: rgb("#7F7F7F"), txt)
     set text(size: 11pt)
     pad(left: 0.5cm)[
       #grid(
         columns: (auto, 1fr),
         column-gutter: 1.5em,
-        row-gutter: 1.1em,
-        label[Author:],   text(weight: "bold")[European Environment Agency (EEA)],
+        row-gutter: 1.0em,
+        label[Author:],   text(weight: "bold")[Copernicus Land Monitoring Service],
         label[Date:],     if date != none { text(weight: "bold", date) } else { "" },
         label[Version:],  if version != none { text(weight: "bold", version) } else { "" },
+        label[Website:],  link(site-url)[#text(weight: "bold", site-url)],
+        label[License:],  link(lic-url)[#text(weight: "bold", lic-text)],
       )
     ]
+    v(0.8cm)
 
     pagebreak()
   }
