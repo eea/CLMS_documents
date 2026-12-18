@@ -21,9 +21,9 @@ In this section information is given which is relevant for **Admin Users only**.
 
 ## 1.1 Organisations
 
-This navigation menu tab provides an overview of the registered **Organisations** of the CLC+ Core system.
+This navigation menu tab provides an overview of the registered **Organisations** of the CLCplus Core system.
 
-Organisations are taken over by default from EIONET on your first login to CLC+ Core. Organisations play an important role when you define the visibility of your Ingestion or Extraction for publishing it. The visibility can be limited to users from your organisations only or for the country of the selected Organisation. Further, the Admin User has rights to add or remove Organisations (see [Figure 6‑1](#_Ref153959302)).
+Organisations are taken over by default from EIONET on your first login to CLCplus Core. Organisations play an important role when you define the visibility of your Ingestion or Extraction for publishing it. The visibility can be limited to users from your organisations only or for the country of the selected Organisation. Further, the Admin User has rights to add or remove Organisations (see [Figure 6‑1](#_Ref153959302)).
 
 As an **Admin User** your account has certain authorizations, i.e. you are able to add new Organisations.
 
@@ -35,9 +35,9 @@ Search function, to **search for an organisation** within the system.
 
 ## 1.2 Users
 
-This navigation menu tab provides an overview of the registered User of the CLC+ Core system.
+This navigation menu tab provides an overview of the registered User of the CLCplus Core system.
 
-Users are taken over by default from EIONET on your first login to CLC+ Core. Depending on your role assigned, you have more or less rights. The Admin User has rights to add or remove Users from the system or change their status. To open your Profile, click on your name (see [Figure 6‑2](#_Ref153959323)). Now you will be forwarded to the Profile view (section 1.5.1 in User Manual).
+Users are taken over by default from EIONET on your first login to CLCplus Core. Depending on your role assigned, you have more or less rights. The Admin User has rights to add or remove Users from the system or change their status. To open your Profile, click on your name (see [Figure 6‑2](#_Ref153959323)). Now you will be forwarded to the Profile view (section 1.5.1 in User Manual).
 
 As an Admin User your account has certain authorizations, i.e. you are able to add new Users.
 
@@ -61,7 +61,7 @@ When you click on the context menu action ‘My Profile’ of the User Profile I
 
 **General Information:** In this area the most important information from your user profile is shown which is username, first and last name, which organisation you are part of and your current status. The EIONET button guides you to the [Eionet Portal](https://www.eionet.europa.eu/login?came_from=/directory/user%3Fuid%3Dclccore).
 
-**Roles:** In this area it is displayed what roles are assigned to you. Roles define what you as a user are allowed to do within the CLC+ Core system from a functional point of view. Typically, roles are for only Users which administer the application.
+**Roles:** In this area it is displayed what roles are assigned to you. Roles define what you as a user are allowed to do within the CLCplus Core system from a functional point of view. Typically, roles are for only Users which administer the application.
 
 As an Admin User can deactivated by a person with the role ‘User Administration / support’. “Inactive” Users do not have access to the application.
 
@@ -71,7 +71,7 @@ As an Admin User can deactivated by a person with the role ‘User Administratio
 
 ### 1.2.3 Edit User Profile
 
-Editing your profile will only affect / edit the user profile in the CLC+ Core system and not the EIONET account. **General:** Changing your first- and last name and the organisation can only be done by a person with the role ‘User Administration / support’.
+Editing your profile will only affect / edit the user profile in the CLCplus Core system and not the EIONET account. **General:** Changing your first- and last name and the organisation can only be done by a person with the role ‘User Administration / support’.
 
 **Roles** can only be changed by a person with the role ‘User Administration / support’.
 
@@ -183,7 +183,7 @@ In the wizard for adding Ingestions or Extractions, the resolution option will n
 | AI | Action Item |  |
 | API | Application Programming Interface |  |
 | CLC | CORINE Land Cover | https://land.copernicus.eu/en/products/corine-land-cover |
-| CLC+ | CORINE Land Cover + | https://land.copernicus.eu/en/products/clc-a-new-generation-land-information-system-for-europe |
+| CLCplus | CORINE Land Cover Plus | https://land.copernicus.eu/en/products/clc-a-new-generation-land-information-system-for-europe |
 | CLMS | Copernicus Land Monitoring Service | https://land.copernicus.eu/en |
 | COG | Cloud-optimized GIF |  |
 | CORINE | Coordination of information on the environment |  |
@@ -259,7 +259,21 @@ In the wizard for adding Ingestions or Extractions, the resolution option will n
 
 **Applicable Documents (AD)**
 
-[TABLE]
+| ID | Document Name / Content |
+|----|----|
+| AD01 | Tender Specifications -- EEA/DIS/R0/20/019 -- Copernicus Land Monitoring Service -- Production of the CLCplus Core and Provision of Complementary Consultancy Services |
+| AD02 | Consortium's Technical Proposal -- in response to Call for tenders EEA/DIS/R0/20/019 -- CLCplusCORE Technical Proposal - v2.0 |
+| AD03 | Specific Contract No 3436/R0-COPERNICUS/EEA.58286 |
+| AD04 | Minutes of the KOM (CLCplusCore_KOM_Minutes.docx) |
+| AD05 | PM1 - Project Management and Governance Plan (CLCplusCore_Deliverable_PM1_Project_Management_Plan_V1.0.pdf) |
+| AD06 | Implementation of CLCplus based on the EAGLE concept --Additional support for further development of CLCplus databases (CLCplus and CLCplus instances, namely CLCplus LULUCF instance and CLCplus Legacy instance) - Task 4: From CLCplus Core to CLCplus Legacy - 3436/R0-Copernicus/EEA.57755 |
+| AD07 | PM2 - 1st Project Management and Status Report (CLCplusCore_Deliverable_PM2_1st-Project-Management-Status-Report_V1.0.pdf) |
+| AD08 | CLCplus Core Decision Log_V1.4 (CLCplusCore_Decision_log_V1.4.pdf) |
+| AD09 | D1 - Software Design (CLCplusCore_D1_Software_Design_V1.0.pdf) |
+| AD10 | D3.2.1 - Demonstration and documentation of ingested CLMS datasets, under this Service Contract (CLCplusCore_Deliverable_D3.2.1_Demonstration-and-documentation-of-ingested-CLMS-datasets_V01.pdf) |
+| AD11 | D3.1 - Documentation of deployment of CLCplus Core products to DIAS -- cloud service (CLCplusCore_Deliverable_D3.1_Documentation of deployment of CLCplus Core products to DIAS_V1.0.pdf) |
+| AD12 | LULUCF_classes_simplified_EAGLE_query_rules_20210325.xlsx (Provided by EAGLE Group) |
+| AD13 | Specific contract no 3506_R0-COPERNCA_EEA.59433 |
 
 Back to top
 
