@@ -718,13 +718,12 @@ Tip
 </thead>
 <tbody>
 <tr class="odd">
-<td>2026-12-08</td>
+<td>2026-12-18</td>
 <td>1.4.0</td>
-<td>• Added document migration instructions for existing .qmd files
-• Added guidance on using BibTeX files for automated reference management
-• Added instructions for manual heading numbering and Quarto shortcodes
-• Clarified automated changelog generation and versioning rules
-• Updated YAML header specifications and licence details</td>
+<td>• Added detailed guidance on YAML header configuration and metadata fields
+• Added instructions for manual heading numbering using unnumbered classes
+• Added reference management options including BibTeX integration
+• Updated licence and changelog generation documentation</td>
 </tr>
 <tr class="even">
 <td>2026-10-29</td>
@@ -869,6 +868,11 @@ Tip
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

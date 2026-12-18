@@ -880,9 +880,9 @@ Denmark<br>
 </thead>
 <tbody>
 <tr class="odd">
-<td>2026-12-08</td>
+<td>2026-12-18</td>
 <td>1.1.0</td>
-<td>Added the initial Algorithm Theoretical Basis Document for Protected Areas 2021, detailing the semi-automatic production workflow, super-resolved Sentinel-2 time series integration, and bioregional modeling.</td>
+<td>Added the Algorithm Theoretical Basis Document for Protected Areas 2021, detailing input datasets, super-resolved Sentinel-2 time series processing, bioregional model training, and quality assessment protocols.</td>
 </tr>
 </tbody>
 </table>
@@ -1000,6 +1000,11 @@ Denmark<br>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

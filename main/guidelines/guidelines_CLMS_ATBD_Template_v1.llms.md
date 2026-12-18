@@ -281,7 +281,7 @@ Annexes should be kept to a minimum but can be placed as needed to present techn
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.1.0 | Added a standardized ATBD template establishing required document structure, methodology sections, and styling guidelines for future Copernicus Land Monitoring Service theoretical basis reports. |
+| 2026-12-18 | 1.1.0 | Added the official CLMS Algorithm Theoretical Basis Document template providing structured chapters, author instructions, and standard methodology table layouts. |
 
 Back to top
 

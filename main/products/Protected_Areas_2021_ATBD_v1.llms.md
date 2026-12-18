@@ -417,7 +417,7 @@ European Space Agency (ESA). (2022–2025). OpenSR — Robust, accountable super
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.1.0 | Added the initial Algorithm Theoretical Basis Document for Protected Areas 2021, detailing the semi-automatic production workflow, super-resolved Sentinel-2 time series integration, and bioregional modeling. |
+| 2026-12-18 | 1.1.0 | Added the Algorithm Theoretical Basis Document for Protected Areas 2021, detailing input datasets, super-resolved Sentinel-2 time series processing, bioregional model training, and quality assessment protocols. |
 
 Back to top
 

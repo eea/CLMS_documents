@@ -2671,12 +2671,9 @@ cov("LCH-evergreen", 5)&gt;=30<br>
 </thead>
 <tbody>
 <tr class="odd">
-<td>2026-12-08</td>
+<td>2026-12-18</td>
 <td>1.3.0</td>
-<td>• Updated user manual to Issue 5.0 with support for 10m resolution features
-• Streamlined document control metadata and YAML frontmatter
-• Refreshed abbreviations table and applicable documents list
-• Corrected minor typographical errors throughout ingestion and extraction sections</td>
+<td>Updated user manual to Issue 5.0, introducing support for new 10m resolution features, updating document control metadata, and streamlining document formatting.</td>
 </tr>
 <tr class="even">
 <td>2026-10-29</td>
@@ -2815,6 +2812,11 @@ cov("LCH-evergreen", 5)&gt;=30<br>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
         }
       }
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {

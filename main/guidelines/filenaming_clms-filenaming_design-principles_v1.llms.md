@@ -351,7 +351,7 @@ Some aspects genuinely differ between product families and should not be forced 
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.2.0 | • Updated Principle 8 to replace status prefix 'S{YYYY}' with ISO period format '{YYYY}0101P1Y' • Revised compliant examples across multiple product categories • Updated publication date in YAML frontmatter • Refined documentation definitions for temporal situation categories |
+| 2026-12-18 | 1.2.0 | Updated filenaming design principles to standardize temporal coverage formats, removing legacy prefix letters and aligning examples with current product specifications. |
 | 2026-10-29 | 1.1.0 | Initial publication of the 'CLMS Product Filenaming - Design Principles' document, detailing rules for filename structure, allowed characters, delimiters, field order, and product-specific tokens. |
 
 Back to top

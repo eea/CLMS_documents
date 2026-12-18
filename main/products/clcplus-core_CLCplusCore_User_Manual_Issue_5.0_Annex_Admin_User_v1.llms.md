@@ -271,7 +271,7 @@ In the wizard for adding Ingestions or Extractions, the resolution option will n
 
 | Date | Version | Summary |
 |----|----|----|
-| 2026-12-08 | 1.3.0 | • Updated administrative annex document to Issue 5.0 • Refreshed document metadata and YAML frontmatter • Standardised abbreviations list and applicable documents appendix • Updated interface descriptions for 10m resolution processing controls |
+| 2026-12-18 | 1.3.0 | Updated user manual annex to Issue 5.0, refining administrative user workflows, list of abbreviations, and document formatting. |
 | 2026-10-29 | 1.2.0 | Initial publication of the CLC+ Core User Manual Annex for Admin Users, covering organisation and user management, EAGLE Ontology uploads, approval processes, and 10m processing toggle functionality. |
 
 Back to top
