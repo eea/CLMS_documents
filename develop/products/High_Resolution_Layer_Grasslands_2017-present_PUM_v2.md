@@ -1,4 +1,4 @@
-# High Resolution Layer Grasslands – Product User Manual (PUM)
+# High Resolution Layer Grasslands 2017-present – Product User Manual (PUM)
 
 2026-10-08
 
@@ -200,7 +200,7 @@ secondary crops (10-metre spatial resolution, Minimum Mapping Unit of
 0.25 ha).
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-4aeaa54ffdc482ead8ba01c2c0ebe4ad.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-4aeaa54ffdc482ead8ba01c2c0ebe4ad.jpeg"
 data-fig-alt="This architectural and historical evolution diagram outlines the production periods, status layers, aggregated layers, change layers, reference years, target accuracies, and product transitions for Copernicus Land Monitoring Service (CLMS) High-Resolution Layer (HRL) Forest, Grassland, and Cropland themes across production years 2012, 2015, and 2018. The diagram is divided into three main thematic sections: 1. HRL Forest: - Production 2012: Status layers include Tree Cover Density (TCD) 20m, Dominant Leaf Type (DLT) 20m, and Forest Type (FTY) 20m. Aggregated layers include TCD 100m and FTY 100m. Reference year is 2012 +/- 1 year with a target accuracy of 90% overall accuracy for status layers. - Production 2015: Status layers include TCD 20m, DLT 20m, FTY 20m, and TCD Raw Data Base (RDB). Aggregated layers include TCD 100m and FTY 100m. Change layers include Tree Cover Density Change (TCDC) 20m (marked as * discontinued) and Dominant Leaf Type Change (DLTC) 20m. Reference year is 2015 +/- 1 year with a target accuracy of minimum 90% user&#39;s/producer&#39;s accuracy for status layers. - Production 2018: Status layers include TCD 10m, DLT 10m, FTY 10m, and TCD RDB. Aggregated layers include TCD 100m, FTY 100m, Broadleaved Cover Density (BCD) 100m, and Coniferous Cover Density (CCD) 100m. Change layers include Tree Cover Change Mask (TCCM) 20m** (noted as ** continued as Tree Cover Presence Change), DLTC 20m, and TCCM RDB. Reference year is 2018 +/- 1 year with a target accuracy of minimum 90% user&#39;s/producer&#39;s accuracy for status and change layers. - Transition note: From 2018 onward, replaced by yearly updates of HRL Tree Cover &amp; Forests. - Legend mapping: TCD = Tree Cover Density; FTY = Forest Type; DLT = Dominant Leaf Type; TCDC = Tree Cover Density Change; DLTC = Dominant Leaf Type Change; TCCM = Tree Cover Change Mask; BCD = Broadleaved Cover Density; CCD = Coniferous Cover Density. 2. HRL Grassland: - Production 2015: Status layer is Grassland (GRA) 20m. Aggregated layer is GRA 100m. Reference year is 2015 +/- 1 year with a target accuracy of minimum 85% overall accuracy (OA) of status layer per biogeographical regions. - Production 2018: Status layer is GRA 10m. Aggregated layer is GRA 100m. Change layer is Grassland Change (GRAC) 20m. Reference year is 2018 +/- 1 year with a target accuracy of minimum 85% OA for status layer and minimum 80% OA for change layer per biogeographical regions. - Transition note: From 2017 onward replaced by yearly updates of HRL Grasslands. - Legend mapping: GRA = Grassland; GRAC = Grassland Change. 3. HRL Croplands: - Transition note: From 2017 onward yearly updates of HRL Croplands."
 alt="Figure 3-1: Evolution of HRL Forest and Grassland towards the three product groups HRL Tree Cover &amp; Forests, HRL Grasslands, HRL Croplands." />
 
@@ -341,7 +341,7 @@ natural shrubs (i.e. shrubs that are not under agricultural use) and
 associations of lichens and mosses.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-c975f781e216ad396a6c4d4d4d3d2da9.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-c975f781e216ad396a6c4d4d4d3d2da9.jpeg"
 style="width:417pt"
 data-fig-alt="System architecture and product hierarchy diagram showing the categorization of Copernicus Land Monitoring Service (CLMS) High Resolution Layers (HRL) for vegetated land cover characteristics. The top-level root node is &#39;High Resoluton Layers [sic] vegetated land cover characteristics&#39;. This root node branches downward into three specific product categories: 1. &#39;Tree Cover &amp; Forest Products&#39;, with a temporal coverage specification of &#39;yearly since 2018&#39;. 2. &#39;Grasslands Products&#39;, with a temporal coverage specification of &#39;yearly since 2017&#39;. 3. &#39;Cropland Products&#39;, with a temporal coverage specification of &#39;yearly since 2017&#39;."
 alt="Figure 5-1: Products within the HRL vegetated land cover characteristics." />
@@ -407,7 +407,7 @@ which are transferred to the **HER** layer if occurring in the
 designated overlap class.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-f58e34a180f0cb412870cf71e82c7435.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-f58e34a180f0cb412870cf71e82c7435.jpeg"
 data-fig-alt="System architecture diagram showing the data processing flow and product generation for the Copernicus Land Monitoring Service High Resolution Layers Vegetated Land Cover Characteristics portfolio. The diagram comprises three main components: a Base Vegetation Layer Service, three intermediate Product Services, and stacks of output raster and vector products. 1. Base Vegetation Layer Service (left box): Integrates four primary classes with defined thematic overlaps: - Herbaceous cover (light green, top) - Tree Cover (dark green, bottom) - Cropland (orange, right) - Overlap Herbaceous - Tree Cover (TCD 1-10%) (olive green block on the left) - Overlap Herbaceous - Cropland (e.g., Fodder crops) (yellow-green block in the centre) - Overlap Tree Cover - Cropland (Tree crops) (brown-green block on the right) 2. Intermediate Product Services (middle boxes): - IF processing data from the Herbaceous component, THEN maximum extent and probabilities are fed into Grassland Product Services. - IF processing data from the Cropland component, THEN maximum extent feeds into Cropland Product Services, AND fodder crops feed upwards into Grassland Product Services. - IF processing data from the Tree Cover component, THEN maximum extent and probabilities feed into Forest Product Services. 3. Final Product Stacks (right boxes): - Grassland Product Services generates: Herbaceous Cover (10 m), Grassland (10 m, 100 m), Grassland Change (20 m, Minimum Mapping Unit 1 ha), Grassland Mowing Events (10 m, Minimum Mapping Unit 0.25 ha), and additional subordinate products. - Cropland Product Services generates: Crop Types (10 m, Minimum Mapping Unit 0.25 ha), Cropping patterns (10 m, Minimum Mapping Unit 0.25 ha) including Main Crops, Bare Soil, Secondary Crops, Fallow Land, Annual Crop Characteristics, and additional subordinate products. - Forest Product Services generates: Dominant Leaf Type (10 m), Tree Cover Density (10 m, 100 m), Forest Type (10 m, 100 m), Forest Change (20 m, Minimum Mapping Unit 1 ha), and additional subordinate products."
 alt="Figure 5-2: High-level overview of the relationship between the Base Vegetation Layer and the subsequent production of Grasslands, Croplands and Tree Cover &amp; Forests products" />
 
@@ -494,7 +494,7 @@ interventions where mowing timing, mowing frequency, or the preservation
 of habitat structure are relevant.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-e54512521af2d53bc48ec4405392c9a7.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-e54512521af2d53bc48ec4405392c9a7.jpeg"
 style="width:419pt"
 data-fig-alt="Two-panel spatial comparison map over an urban and airport landscape, part of the Copernicus Land Monitoring Service (CLMS) High Resolution Layer (HRL) Grassland (GRA) product line (specifically product ID CLMS_HRLVLCC_GRAME_S2021_R10m_E44N26_03035_V01_R00). The geographic extent displays an airport runway, surrounding urban infrastructure, river, and vegetated patches overlaid on an aerial orthophoto. The left panel shows grassland phenology represented by Day of Year (DOY) colour coding ranging from DOY 1 (light cream) to DOY 366 (dark rust red) mapped via a vertical gradient legend labelled &#39;DOY&#39;. The right panel displays grassland management practices (mowing frequency) colour-coded across five distinct classes mapped via an explicit categorical legend: white indicates all non-mowing areas, light blue indicates all grassland areas that have been mowed once, medium cyan indicates all grassland areas that have been mowed twice, light green indicates all grassland areas that have been mowed three times, and dark green indicates all grassland areas that have been mowed four times. Both panels include a spatial scale bar at the bottom showing increments from 0 m to 600 m (0 m, 100 m, 200 m, 300 m, 400 m, 500 m, 600 m)."
 alt="Figure 6-1: Left side: First Grassland Mowing Dates (GRAMD_1) 2021 displaying the start date of a mowing event at Airport Innsbruck, Austria Right side: Grassland Mowing Events (GRAME) 2021 displaying up to 4 mowing events at Airport Innsbruck, Austria. Background: ESRI World Imagery." />
@@ -575,7 +575,7 @@ accompanied by a Persistent Auxiliary metadata (PAM) XML and an INSPIRE
 XML.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-71d020bb68a56a1815ff6c21be2ef2f3.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-71d020bb68a56a1815ff6c21be2ef2f3.jpeg"
 data-fig-alt="Geographic coverage map showing the spatial extent for EU-27 and EEA-38 (European Environment Agency 38 member countries) monitoring datasets, divided into standardized grid cells. The legend designates two categories: green grid outlines indicate areas included in EU-27 coverage, while blue grid outlines indicate areas included only in EEA-38 coverage (such as the United Kingdom, Norway, Iceland, Switzerland, Turkey, and Western Balkan countries). Outermost regions and overseas territories such as the Azores, Madeira, and Canary Islands are displayed in inset boxes along the left margin. A linear scale bar at the bottom right ranges from 0 km to 1600 km with 400 km increments. The map illustrates the complete spatial domain covered by Copernicus Land Monitoring Service High Resolution Layers."
 alt="Figure 7-1: LAEA tile layout incl. distinction between tiles to cover EU27 and EEA38 + UK." />
 
@@ -635,7 +635,7 @@ excluded, ensuring that only grasslands without recent ploughing events
 are classified as grassland according to the adopted definition.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-8d875d4ba0640b049c0d3b04ab6f8590.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-8d875d4ba0640b049c0d3b04ab6f8590.jpeg"
 data-fig-alt="Data processing flowchart for generating Copernicus Land Monitoring Service (CLMS) grassland products (yearly 2017–2024). The workflow consists of two parallel input branches feeding into intermediate and final product layers. Branch 1 (Top): Inputs from S-2 (Sentinel-2) archive 2017–2024, High Resolution (HR) Vegetation Phenology &amp; Productivity Start and End of Season, and VLCC (Vegetation Land Cover Characteristics) Herbaceous cover 2017–2024 undergo &#39;Data preparation and time series analysis&#39; (including an NDVI time-series graph tracking day of year against NDVI value with true mowing events and mowing events algorithm markers). This processing yields Grassland Mowing Dates (yearly 2017–2024), which then feed into Grassland Mowing Events (yearly 2017–2024), subsequently producing Grassland Mowing confidence (yearly 2017–2024). Branch 2 (Bottom): Inputs from Base Vegetation Layer probabilities 2017–2024, HR Vegetation Phenology &amp; Productivity (VPP) Plant Phenology Index timeseries, and Auxiliary Data (CORINE Land Cover, existing GRA2018, etc.) undergo &#39;HR VPP RMSD analysis and probability refinement&#39; to produce Herbaceous cover (yearly 2017–2024). The Herbaceous cover product combines with auxiliary data to generate the Ploughing Indicator (yearly 2017–2024). Additionally, Herbaceous cover combines with Grassland Mowing outputs to produce Grassland (yearly 2017–2024). Grassland products feed into Grassland confidence (yearly 2017–2024). Furthermore, multi-temporal Grassland layers (GRA 2018/21 and 2021/24) process into Grassland Change (2018/21 &amp; 2021/24), which finally produces Grassland Change confidence (yearly 2017–2024)."
 alt="Figure 7-2: Worflow dependencies of HRL Grasslands layers" />
 
@@ -729,7 +729,7 @@ respectively. This results in four **GRAMD** layer per reference
 year/per **GRAME** layer (Figure 7-3).
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-bb84d7f1e8bb08fb91dd65f7dd5dbbcf.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-bb84d7f1e8bb08fb91dd65f7dd5dbbcf.jpeg"
 style="width:369pt"
 data-fig-alt="Classification event hierarchy and branching logic diagram for GRAME. Key actors, entities, or components involved: GRAME, Event 1, Event 2, Event 3, Event 4, GRAMD_1, GRAMD_2, GRAMD_3, and GRAMD_4. Logic encoded in the diagram: 1. If Event 1 occurs, the process transitions from GRAME to GRAMD_1. 2. If Event 2 occurs, the process transitions from GRAME to GRAMD_2. 3. If Event 3 occurs, the process transitions from GRAME to GRAMD_3. 4. If Event 4 occurs, the process transitions from GRAME to GRAMD_4. The process ends with the respective outcome state: GRAMD_1, GRAMD_2, GRAMD_3, or GRAMD_4 depending on which event is triggered."
 alt="Figure 7-3: Grouping of GRAME and GRAMD for one reference year." />
@@ -772,7 +772,7 @@ value-added applications, where a-priori confidence of all input data is
 needed for overall error margin calculation.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-53aba53ed972d820ede00b6f48d8ee7c.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-53aba53ed972d820ede00b6f48d8ee7c.jpeg"
 style="width:440pt"
 data-fig-alt="Structural hierarchy diagram of the Copernicus Land Monitoring Service High Resolution Layer Grasslands product portfolio, produced yearly since 2017. The portfolio branches into four main categories: Status, Change, Ancillary, and Reference. Under the Status category, the layers are: Grassland (GRA) at 10 m and 100 m resolution, and Herbaceous Cover (HER) at 10 m resolution. Under the Change category, the layer is: Grassland Change (GRAC) at 20 m resolution. Under the Ancillary category, the layers are: Ploughing indicator (PLOUGH) at 10 m resolution, Grassland Confidence Layer (GRACL) at 10 m resolution, Grassland Change Confidence Layer (GRACCL) at 20 m resolution, and Grassland Mowing at 10 m resolution. The Grassland Mowing category further branches into Grassland Mowing Events (GRAME), Grassland Mowing Dates (GRAMD), and Confidence Layer (GRAMECL). Under the Reference category, the layer is: Samples for internal accuracy assessment (GRAREF)."
 alt="Figure 7-4: HRL Grasslands product portfolio" />
@@ -880,7 +880,7 @@ implementation of the sieving mechanism). The **GRAME** layer is
 providing the total count of mowing events recorded per year.
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-3433f6f05ad91460c83c2ada399c664a.png"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-3433f6f05ad91460c83c2ada399c664a.png"
 style="width:432pt"
 data-fig-alt="Line chart with a connected scatter series showing Normalised Difference Vegetation Index (NDVI) values across the Day of year. The Y-axis represents NDVI, scaled from 0.0 to 1.5 with major grid ticks at 0.0, 0.5, 1.0, and 1.5. The X-axis represents Day of year, ranging from approximately 50 to 275. Legend entries: - NDVI Sen2Cor + FMask (represented by blue circular markers connected by a solid orange line) - True mowing events (represented by solid green vertical lines) - Mowing events Sen2Cor + FMask (represented by dashed blue vertical lines) Key data points and series values: - The NDVI series starts around Day 65 with a value of approximately 0.53, rises steadily to a peak near 0.96 around Day 140–150, drops sharply to approximately 0.47 around Day 173, recovers to approximately 0.94 by Day 211, experiences a sharp drop around Day 223, and fluctuates between 0.77 and 0.91 through the remainder of the year up to Day 268. Vertical event markers: - Solid green vertical lines (True mowing events) are located near Day 168, Day 223, and Day 268. - Dashed blue vertical lines (Mowing events Sen2Cor + FMask) are located near Day 173 and Day 223 (coinciding with the second true mowing event). The chart compares detected mowing events derived from Sentinel-2 Sen2Cor and FMask processing against ground-truth mowing events over an annual vegetation cycle."
 alt="Figure 7-5: Exemplary NDVI time-series illustrating the typical drops after mowing events." />
@@ -923,51 +923,67 @@ for HRL Grasslands layers
 
 <table data-quarto-postprocess="true">
 <colgroup>
-<col style="width: 22%" />
-<col style="width: 10%" />
-<col style="width: 40%" />
-<col style="width: 28%" />
+<col style="width: 16%" />
+<col style="width: 11%" />
+<col style="width: 31%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
 </colgroup>
 <tbody>
 <tr>
 <td style="background-color: #D9D9D9; color: #000000">Name of layer</td>
 <td style="background-color: #D9D9D9; color: #000000">Acronym</td>
 <td style="background-color: #D9D9D9; color: #000000">Abbreviation</td>
-<td style="background-color: #D9D9D9; color: #000000">Data format<br />
-Metadata</td>
+<td style="background-color: #D9D9D9; color: #000000">Data format</td>
+<td style="background-color: #D9D9D9; color: #000000">Metadata</td>
 </tr>
 <tr>
 <td>Grassland</td>
 <td>GRA</td>
-<td>GRA_S2017_R10m GRA_S2018_R10m GRA_S2019_R10m GRA_S2020_R10m
-GRA_S2021_R10m GRA_S2022_R10m GRA_S2023_R10m GRA_S2024_R10m</td>
-<td rowspan="3">Tiles of Cloud-Optimized GeoTIFF aligned with the 100 km
+<td>GRA_S2017_R10m<br />
+GRA_S2018_R10m<br />
+GRA_S2019_R10m<br />
+GRA_S2020_R10m<br />
+GRA_S2021_R10m<br />
+GRA_S2022_R10m<br />
+GRA_S2023_R10m<br />
+GRA_S2024_R10m</td>
+<td rowspan="9">Tiles of Cloud-Optimized GeoTIFF aligned with the 100 km
 LAEA grid and with embedded colormaps, as well as separate colour
-legends in the formats \*.qml, \*.sld and \*.lyr<br />
-<br />
-XML metadata files according to INSPIRE metadata standards and
-GDAL-style Permanent Auxiliary Metadata (PAM)\*.aux.xml including
-statistics and Raster Attribute Table</td>
+legends in the formats \*.qml, \*.sld and \*.lyr</td>
+<td rowspan="9">XML metadata files according to INSPIRE metadata
+standards and GDAL-style Permanent Auxiliary Metadata (PAM)\*.aux.xml
+including statistics and Raster Attribute Table</td>
 </tr>
 <tr>
 <td>Ploughing Indicator</td>
 <td>PLOUGH</td>
-<td>PLOUGH_S2017_R10m PLOUGH_S2018_R10m PLOUGH_S2019_R10m
-PLOUGH_S2020_R10m PLOUGH_S2021_R10m PLOUGH_S2022_R10m PLOUGH_S2023_R10m
+<td>PLOUGH_S2017_R10m<br />
+PLOUGH_S2018_R10m<br />
+PLOUGH_S2019_R10m<br />
+PLOUGH_S2020_R10m<br />
+PLOUGH_S2021_R10m<br />
+PLOUGH_S2022_R10m<br />
+PLOUGH_S2023_R10m<br />
 PLOUGH_S2024_R10m</td>
 </tr>
 <tr>
 <td>Herbaceous Cover</td>
 <td>HER</td>
-<td>HER_S2017_R10m HER_S2018_R10m HER_S2019_R10m HER_S2020_R10m
-HER_S2021_R10m HER_S2022_R10m HER_S2023_R10m HER_S2024_R10m</td>
+<td>HER_S2017_R10m<br />
+HER_S2018_R10m<br />
+HER_S2019_R10m<br />
+HER_S2020_R10m<br />
+HER_S2021_R10m<br />
+HER_S2022_R10m<br />
+HER_S2023_R10m<br />
+HER_S2024_R10m</td>
 </tr>
 <tr>
 <td>Grassland Change</td>
 <td>GRAC</td>
 <td>GRAC_C2018-2021_R20m<br />
 GRAC_C2021-2024_R20m</td>
-<td></td>
 </tr>
 <tr>
 <td>Grassland Mowing Events</td>
@@ -980,7 +996,6 @@ GRAME_S2021_R10m<br />
 GRAME_S2022_R10m<br />
 GRAME_S2023_R10m<br />
 GRAME_S2024_R10m</td>
-<td></td>
 </tr>
 <tr>
 <td>Grassland Mowing Dates</td>
@@ -1025,7 +1040,6 @@ GRAMD_S2021_R10m<br />
 GRAMD_S2022_R10m<br />
 GRAMD_S2023_R10m<br />
 GRAMD_S2024_R10m</td>
-<td></td>
 </tr>
 <tr>
 <td>Grassland Confidence Layer</td>
@@ -1038,14 +1052,12 @@ GRACL_S2021_R10m<br />
 GRACL_S2022_R10m<br />
 GRACL_S2023_R10m<br />
 GRACL_S2024_R10m</td>
-<td></td>
 </tr>
 <tr>
 <td>Grassland Change Confidence Layer</td>
 <td>GRACCL</td>
 <td>GRACCL_C2018-2021_R20m<br />
 GRACCL_C2021-2024_R20m</td>
-<td></td>
 </tr>
 <tr>
 <td>GRAME Confidence Layer</td>
@@ -1058,7 +1070,6 @@ GRAMECL_S2021_R10m<br />
 GRAMECL_S2022_R10m<br />
 GRAMECL_S2023_R10m<br />
 GRAMECL_S2024_R10m</td>
-<td></td>
 </tr>
 </tbody>
 </table>
@@ -1450,15 +1461,15 @@ Table 8-2: Overview of sample allocation per subsample
 | Subsample purpose | PSU count |
 |----|----|
 | Initial base sample, non-stratified, systematic and random sampling | ~10000 |
-| Change commission – stratified systematic random sampling on areas with Tree Cover Change | changes 2018-2021: ~2000; changes 2021-2024: ~2000 |
-| Change commission – stratified systematic random sampling on areas with Grassland Change | changes 2018-2021: ~2000; changes 2021-2024: ~2000 |
+| Change commission – stratified systematic random sampling on areas with Tree Cover Change | changes 2018-2021: ~2000; <br>changes 2021-2024: ~2000 |
+| Change commission – stratified systematic random sampling on areas with Grassland Change | changes 2018-2021: ~2000; <br>changes 2021-2024: ~2000 |
 | UK – non-stratified, systematic and random sampling | ~450 |
 | UK – stratified systematic random sampling on areas with Tree Cover Change | changes 2018-2021: ~150 |
 | Change commission – stratified systematic random sampling on areas with Grassland Change | changes 2018-2021: ~150 |
 | Total | 18 738 |
 
 <img
-src="High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA-media/img-3ed23a2ea70567750ae4848c22e3906d.jpeg"
+src="High_Resolution_Layer_Grasslands_2017-present_PUM_v2-media/img-3ed23a2ea70567750ae4848c22e3906d.jpeg"
 style="width:432pt"
 data-fig-alt="Geographic distribution map showing the pan-European sampling design for the Copernicus Land Monitoring Service High Resolution Layer Grasslands verification. The geographic area covers the European Union Member States, United Kingdom, and neighbouring regions, forming the shape of the European continent through a dense cluster of individual point markers. No legend, scale bar, or coordinate reference system grid lines are visible in the image. The spatial pattern displays a dense, near-continuous field of green and blue circular sample points distributed across continental Europe, the British Isles, Scandinavia, Iceland, and outlying European territories (such as the Canary Islands and Azores or similar archipelagos in the lower left), reflecting the stratified random or systematic sampling approach used for assessing the accuracy of Grassland (GRA) and Grassland Change (GRAC) layers."
 alt="Figure 8-1: Spatial distribution of 18 738 Primary Sampling Units." />
@@ -1641,7 +1652,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">39.049</td>
+<td>39.049</td>
 <td>1185.702</td>
 <td>1224.751</td>
 <td>96.8%</td>
@@ -1715,14 +1726,14 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">34.036</td>
+<td>34.036</td>
 <td>1157.488</td>
 <td>1191.525</td>
 <td>97.1%</td>
 <td>0.33%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>5491.690</td>
 <td>1218.528</td>
@@ -1730,8 +1741,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.4%</td>
+<td>99.4%</td>
 <td>95.0%</td>
 <td rowspan="2"></td>
 <td colspan="2" rowspan="2"
@@ -1740,8 +1752,9 @@ Accuracy</strong><br />
 98.58%</td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
-<td style="background-color: #f2f2f2">0.16%</td>
+<td>0.16%</td>
 <td>0.36%</td>
 </tr>
 </tbody>
@@ -1778,43 +1791,44 @@ style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 <tr>
 <td rowspan="2"
 style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</strong></td>
-<td colspan="2" style="background-color: #f2f2f2">0</td>
+<td style="background-color: #f2f2f2">0</td>
 <td>5494.417</td>
 <td>63.200</td>
 <td>5557.617</td>
 <td>98.9%</td>
+<td>0.21%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">27.058</td>
+<td style="background-color: #f2f2f2">1</td>
+<td>27.058</td>
 <td>1094.528</td>
 <td>1121.587</td>
 <td>97.6%</td>
+<td>0.31%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>5521.476</td>
 <td>1157.728</td>
 <td>6679.204</td>
-<td></td>
+<td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.5%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>99.5%</td>
 <td>94.5%</td>
 <td rowspan="2"></td>
-<td rowspan="2"
+<td colspan="2" rowspan="2"
 style="text-align: center; background-color: #d9ead3; vertical-align: middle;"><strong>Overall
 Accuracy</strong><br />
 98.65%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.14%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.14%</td>
 <td>0.38%</td>
 </tr>
 </tbody>
@@ -1842,7 +1856,7 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td rowspan="2" style="background-color: #f2f2f2"><strong>User
 Acc.</strong></td>
 <td rowspan="2"
-style="background-color: #f2f2f2"><strong>Cl95%</strong></td>
+style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">0</td>
@@ -1860,7 +1874,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">106.928</td>
+<td>106.928</td>
 <td>1029.739</td>
 <td>1136.667</td>
 <td>90.6%</td>
@@ -1887,7 +1901,7 @@ Accuracy</strong><br />
 </tr>
 <tr>
 <td style="background-color: #f2f2f2"></td>
-<td style="background-color: #f2f2f2"><strong>Cl95 %</strong></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
 <td>0.22%</td>
 <td>0.42%</td>
 </tr>
@@ -1940,24 +1954,24 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">170.154</td>
+<td>170.154</td>
 <td>1654.325</td>
 <td>1824.479</td>
 <td>90.7%</td>
 <td>0.49%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">8010.254</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>8010.254</td>
 <td>1759.616</td>
 <td>9769.870</td>
 <td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">97.9%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>97.9%</td>
 <td>94.0%</td>
 <td rowspan="2"></td>
 <td colspan="2" rowspan="2"
@@ -1966,9 +1980,9 @@ Accuracy</strong><br />
 97.18%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.24%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.24%</td>
 <td>0.40%</td>
 </tr>
 </tbody>
@@ -2014,7 +2028,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">165.138</td>
+<td>165.138</td>
 <td>1623.801</td>
 <td>1788.938</td>
 <td>90.8%</td>
@@ -2077,44 +2091,46 @@ style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 <td style="background-color: #f2f2f2">1</td>
 </tr>
 <tr>
-<td rowspan="5"
+<td rowspan="2"
 style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</strong></td>
-<td colspan="2" style="background-color: #f2f2f2">0</td>
+<td style="background-color: #f2f2f2">0</td>
 <td>7127.731</td>
 <td>103.318</td>
 <td>7231.048</td>
 <td>98.6%</td>
+<td>0.24%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">126.110</td>
+<td style="background-color: #f2f2f2">1</td>
+<td>126.110</td>
 <td>1573.713</td>
 <td>1699.822</td>
 <td>92.6%</td>
+<td>0.52%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">7253.840</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>7253.840</td>
 <td>1677.030</td>
 <td>8930.870</td>
-<td></td>
+<td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">98.3%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>98.3%</td>
 <td>93.8%</td>
 <td rowspan="2"></td>
-<td rowspan="2"
+<td colspan="2" rowspan="2"
 style="text-align: center; background-color: #d9ead3; vertical-align: middle;"><strong>Overall
 Accuracy</strong><br />
 97.43%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.26%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.26%</td>
 <td>0.40%</td>
 </tr>
 </tbody>
@@ -2151,43 +2167,44 @@ style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 <tr>
 <td rowspan="2"
 style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</strong></td>
-<td colspan="2" style="background-color: #f2f2f2">0</td>
+<td style="background-color: #f2f2f2">0</td>
 <td>8609.873</td>
 <td>140.148</td>
 <td>8750.020</td>
 <td>98.4%</td>
+<td>0.21%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">138.756</td>
+<td style="background-color: #f2f2f2">1</td>
+<td>138.756</td>
 <td>1755.988</td>
 <td>1894.744</td>
 <td>92.7%</td>
+<td>0.44%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>8748.629</td>
 <td>1896.136</td>
 <td>10644.765</td>
-<td></td>
+<td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">98.4%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>98.4%</td>
 <td>92.6%</td>
 <td rowspan="2"></td>
-<td rowspan="2"
+<td colspan="2" rowspan="2"
 style="text-align: center; background-color: #d9ead3; vertical-align: middle;"><strong>Overall
 Accuracy</strong><br />
 97.38%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.21%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.21%</td>
 <td>0.44%</td>
 </tr>
 </tbody>
@@ -2216,7 +2233,12 @@ style="background-color: #f2f2f2"><strong>GRA18 - UK
 Weighted</strong></td>
 <td colspan="2"
 style="background-color: #d9d9d9"><strong>Reference</strong></td>
-<td colspan="3" rowspan="2"></td>
+<td rowspan="2"
+style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td rowspan="2" style="background-color: #f2f2f2"><strong>User
+Acc.</strong></td>
+<td rowspan="2"
+style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">0</td>
@@ -2234,14 +2256,14 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">35.690</td>
+<td>35.690</td>
 <td>177.390</td>
 <td>213.080</td>
 <td>83.3%</td>
 <td>0.62%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>288.799</td>
 <td>189.470</td>
@@ -2249,8 +2271,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">87.6%</td>
+<td>87.6%</td>
 <td>93.6%</td>
 <td rowspan="2"></td>
 <td colspan="2" rowspan="2"
@@ -2259,8 +2282,9 @@ Accuracy</strong><br />
 90.01%</td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
-<td style="background-color: #f2f2f2">0.55%</td>
+<td>0.55%</td>
 <td>0.41%</td>
 </tr>
 </tbody>
@@ -2306,24 +2330,24 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">33.271</td>
+<td>33.271</td>
 <td>154.507</td>
 <td>187.778</td>
 <td>82.3%</td>
 <td>0.64%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">305.624</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>305.624</td>
 <td>172.644</td>
 <td>478.268</td>
 <td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">89.1%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>89.1%</td>
 <td>89.5%</td>
 <td></td>
 <td colspan="2" rowspan="2"
@@ -2332,9 +2356,9 @@ Accuracy</strong><br />
 89.25%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.52%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.52%</td>
 <td>0.51%</td>
 <td></td>
 </tr>
@@ -2381,14 +2405,14 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">1</td>
-<td style="background-color: #f2f2f2">33.186</td>
+<td>33.186</td>
 <td>149.180</td>
 <td>182.367</td>
 <td>81.8%</td>
 <td>0.65%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>308.928</td>
 <td>169.340</td>
@@ -2396,8 +2420,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">89.3%</td>
+<td>89.3%</td>
 <td>88.1%</td>
 <td rowspan="2"></td>
 <td colspan="2" rowspan="2"
@@ -2406,8 +2431,9 @@ Accuracy</strong><br />
 88.85%</td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
-<td style="background-color: #f2f2f2">0.52%</td>
+<td>0.52%</td>
 <td>0.54%</td>
 </tr>
 </tbody>
@@ -2482,7 +2508,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">0.03</td>
+<td>0.03</td>
 <td>0.42</td>
 <td></td>
 <td>0.45</td>
@@ -2491,7 +2517,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">8.39</td>
+<td>8.39</td>
 <td></td>
 <td>10.47</td>
 <td>18.87</td>
@@ -2499,9 +2525,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>3.08%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">6656.12</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>6656.12</td>
 <td>13.45</td>
 <td>40.65</td>
 <td>6710.22</td>
@@ -2509,9 +2535,9 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.9%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>99.9%</td>
 <td style="background-color: #fdf5d4">3.1%</td>
 <td style="background-color: #fdf5d4">25.8%</td>
 <td colspan="3" rowspan="2"
@@ -2520,9 +2546,9 @@ Accuracy</strong><br />
 99.23%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.07%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.07%</td>
 <td>1.08%</td>
 <td>2.71%</td>
 </tr>
@@ -2572,7 +2598,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">15</td>
+<td>15</td>
 <td>192</td>
 <td></td>
 <td>207</td>
@@ -2581,7 +2607,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">186</td>
+<td>186</td>
 <td></td>
 <td>1126</td>
 <td>1312</td>
@@ -2589,7 +2615,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2.16%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>8312</td>
 <td>209</td>
@@ -2598,8 +2624,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">97.6%</td>
+<td>97.6%</td>
 <td>91.9%</td>
 <td>95.2%</td>
 <td rowspan="2"></td>
@@ -2609,8 +2636,9 @@ Accuracy</strong><br />
 97.17%</td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
-<td style="background-color: #f2f2f2">0.32%</td>
+<td>0.32%</td>
 <td>1.69%</td>
 <td>1.33%</td>
 </tr>
@@ -2660,7 +2688,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">5,67</td>
+<td>5,67</td>
 <td>52,57</td>
 <td></td>
 <td>58,24</td>
@@ -2669,7 +2697,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">42,06</td>
+<td>42,06</td>
 <td>0,00</td>
 <td>40,44</td>
 <td>82,50</td>
@@ -2677,9 +2705,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2,19%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">6577,29</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>6577,29</td>
 <td>55,60</td>
 <td>40,44</td>
 <td>6673,32</td>
@@ -2687,9 +2715,9 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">99,3%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>99,3%</td>
 <td>94,6%</td>
 <td>100,0%</td>
 <td colspan="3" rowspan="2"
@@ -2698,9 +2726,9 @@ Accuracy</strong><br />
 99,24%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0,15%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0,15%</td>
 <td>0,99%</td>
 <td>0,00%</td>
 </tr>
@@ -2750,7 +2778,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">76</td>
+<td>76</td>
 <td>566</td>
 <td></td>
 <td>642</td>
@@ -2759,7 +2787,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">336</td>
+<td>336</td>
 <td>1</td>
 <td>656</td>
 <td>993</td>
@@ -2767,35 +2795,32 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2.08%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">11410</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>11410</td>
 <td>577</td>
 <td>656</td>
 <td>12643</td>
-<td colspan="2" rowspan="3"
-style="text-align: center; background-color: #d9ead3; vertical-align: middle;"><strong>Overall</strong><br />
-Accuracy</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">96.4%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>96.4%</td>
 <td>98.1%</td>
 <td>100.0%</td>
-<td></td>
+<td colspan="3" rowspan="2"
+style="text-align: center; background-color: #d9ead3; vertical-align: middle;"><strong>Overall
+Accuracy</strong><br />
+96.65%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.34%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.34%</td>
 <td>0.60%</td>
 <td>0.00%</td>
-<td></td>
-</tr>
-<tr>
-<td colspan="6" style="background-color: #f2f2f2"></td>
-<td colspan="2" style="background-color: #f2f2f2">96.65%</td>
 </tr>
 </tbody>
 </table>
@@ -2850,7 +2875,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">2.36</td>
+<td>2.36</td>
 <td>0.50</td>
 <td>0.00</td>
 <td>2.86</td>
@@ -2859,7 +2884,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">9.57</td>
+<td>9.57</td>
 <td></td>
 <td>12.12</td>
 <td>21.69</td>
@@ -2867,9 +2892,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2.18%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">9708.04</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>9708.04</td>
 <td>16.53</td>
 <td>45.30</td>
 <td>9769.87</td>
@@ -2877,9 +2902,9 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.9%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>99.9%</td>
 <td style="background-color: #fdf5d4">3.0%</td>
 <td style="background-color: #fdf5d4">26.8%</td>
 <td colspan="3" rowspan="2"
@@ -2888,9 +2913,9 @@ Accuracy</strong><br />
 99.37%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.06%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.06%</td>
 <td>0.75%</td>
 <td>1.94%</td>
 </tr>
@@ -2940,7 +2965,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">148</td>
+<td>148</td>
 <td>225</td>
 <td>1</td>
 <td>374</td>
@@ -2949,7 +2974,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">256</td>
+<td>256</td>
 <td></td>
 <td>1389</td>
 <td>1645</td>
@@ -2957,18 +2982,18 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>1.59%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">12046</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>12046</td>
 <td>246</td>
 <td>1450</td>
 <td>13742</td>
 <td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">96.6%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>96.6%</td>
 <td>91.5%</td>
 <td>95.8%</td>
 <td rowspan="2"></td>
@@ -2978,9 +3003,9 @@ Accuracy</strong><br />
 96.46%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.33%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.33%</td>
 <td>1.22%</td>
 <td>0.88%</td>
 </tr>
@@ -3030,7 +3055,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">7.17</td>
+<td>7.17</td>
 <td>62.55</td>
 <td></td>
 <td>69.71</td>
@@ -3039,7 +3064,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">65.52</td>
+<td>65.52</td>
 <td>1.00</td>
 <td>63.23</td>
 <td>129.75</td>
@@ -3047,7 +3072,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2.19%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>9488.23</td>
 <td>71.66</td>
@@ -3056,15 +3081,17 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2" rowspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.2%</td>
+<td>99.2%</td>
 <td>87.3%</td>
 <td>100.0%</td>
 <td rowspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
-<td style="background-color: #f2f2f2">0.16%</td>
+<td>0.16%</td>
 <td>1.46%</td>
 <td>0.00%</td>
 <td colspan="2"
@@ -3098,7 +3125,7 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td rowspan="2" style="background-color: #f2f2f2"><strong>User
 Acc.</strong></td>
 <td rowspan="2"
-style="background-color: #f2f2f2"><strong>Cl95%</strong></td>
+style="background-color: #f2f2f2"><strong>CI95%</strong></td>
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Stable</td>
@@ -3118,7 +3145,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2">101</td>
+<td>101</td>
 <td>697</td>
 <td></td>
 <td>798</td>
@@ -3127,7 +3154,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">502</td>
+<td>502</td>
 <td>2</td>
 <td>992</td>
 <td>1496</td>
@@ -3135,7 +3162,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>2,07%</td>
 </tr>
 <tr>
-<td rowspan="3" style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td>15983</td>
 <td>724</td>
@@ -3144,8 +3171,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td colspan="2"></td>
 </tr>
 <tr>
+<td style="background-color: #f2f2f2"></td>
 <td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
-<td style="background-color: #f2f2f2">96,2%</td>
+<td>96,2%</td>
 <td>96,3%</td>
 <td>100,0%</td>
 <td rowspan="2"></td>
@@ -3155,8 +3183,9 @@ Accuracy</strong><br />
 96,44%</td>
 </tr>
 <tr>
-<td style="background-color: #f2f2f2"><strong>Cl95 %</strong></td>
-<td style="background-color: #f2f2f2">0,34%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0,34%</td>
 <td>0,83%</td>
 <td>0,00%</td>
 </tr>
@@ -3212,7 +3241,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2"></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3221,7 +3250,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">0.26</td>
+<td>0.26</td>
 <td></td>
 <td>23.69</td>
 <td>23.94</td>
@@ -3229,9 +3258,9 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>0.45%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">454.52</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>454.52</td>
 <td></td>
 <td>23.75</td>
 <td>478.27</td>
@@ -3239,9 +3268,9 @@ style="background-color: #f2f2f2"><strong>Total</strong></td>
 <td></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">99.9%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>99.9%</td>
 <td>N/A</td>
 <td>99.7%</td>
 <td colspan="3" rowspan="2"
@@ -3250,9 +3279,9 @@ Accuracy</strong><br />
 99.93%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.04%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.04%</td>
 <td>N/A</td>
 <td>0.22%</td>
 </tr>
@@ -3302,7 +3331,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">New GRA</td>
-<td style="background-color: #f2f2f2"></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3311,7 +3340,7 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 </tr>
 <tr>
 <td style="background-color: #f2f2f2">Loss of GRA</td>
-<td style="background-color: #f2f2f2">13.00</td>
+<td>13.00</td>
 <td></td>
 <td>183.00</td>
 <td>196.00</td>
@@ -3319,18 +3348,18 @@ style="background-color: #f2f2f2; vertical-align: middle"><strong>Product</stron
 <td>1.09%</td>
 </tr>
 <tr>
-<td colspan="2"
-style="background-color: #f2f2f2"><strong>Total</strong></td>
-<td style="background-color: #f2f2f2">868.00</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Total</strong></td>
+<td>868.00</td>
 <td></td>
 <td>184.00</td>
 <td>1052.00</td>
 <td colspan="2"></td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>Prod.
-Acc.</strong></td>
-<td style="background-color: #f2f2f2">98.5%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>Prod. Acc.</strong></td>
+<td>98.5%</td>
 <td>N/A</td>
 <td>17.4%</td>
 <td rowspan="2"></td>
@@ -3340,14 +3369,16 @@ Accuracy</strong><br />
 98.67%</td>
 </tr>
 <tr>
-<td colspan="2" style="background-color: #f2f2f2"><strong>CI95
-%</strong></td>
-<td style="background-color: #f2f2f2">0.22%</td>
+<td style="background-color: #f2f2f2"></td>
+<td style="background-color: #f2f2f2"><strong>CI95 %</strong></td>
+<td>0.22%</td>
 <td>N/A</td>
 <td>1.66%</td>
 </tr>
 </tbody>
 </table>
+
+:::
 
 # Terms of use and product technical support
 

@@ -15,13 +15,14 @@
 | [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v5.llms.md) | 5.0.0 | Oct 8, 2026 |
 | [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v4.llms.md) | 4.0.1 | Aug 7, 2025 |
 | [High Resolution Layer Croplands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Croplands_2017-present_PUM_v2.llms.md) | 2.3.2 | Nov 3, 2025 |
-| [High Resolution Layer Grasslands – Product User Manual (PUM)](../products/High_Resolution_Layer_HRL_VLCC_D1.12_ProductUserManual_v2.6_GRA.llms.md) | 1.0.0 | Oct 8, 2026 |
+| [High Resolution Layer Grasslands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Grasslands_2017-present_PUM_v2.llms.md) | 2.0.0 | Oct 8, 2026 |
 | [High Resolution Layer Imperviousness 2021 – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_2021_ATBD_v1.llms.md) | 1.0.0 | Jul 30, 2025 |
 | [High Resolution Layer Imperviousness 2021 – Product User Manual (PUM)](../products/High_Resolution_Layer_2021_PUM_v1.llms.md) | 1.0.0 | Mar 16, 2026 |
 | [High Resolution Layer Imperviousness 2024 – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_2024_ATBD_v1.llms.md) | 1.0.0 | May 8, 2026 |
 | [High Resolution Layer Imperviousness 2024 – Product User Manual (PUM)](../products/High_Resolution_Layer_2024_PUM_v1.llms.md) | 1.0.0 | May 8, 2026 |
 | [High Resolution Layer Small Landscape Features 2021 – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_CLMS_ATBD_HRLSLF_v1.llms.md) | 1.1.0 | Nov 20, 2025 |
 | [High Resolution Layer Small Landscape Features 2021 – Product User Manual (PUM)](../products/High_Resolution_Layer_Small_Landscape_Features_2021_PUM_v1.llms.md) | 1.0.0 | Sep 16, 2025 |
+| [High Resolution Layer Tree Cover & Forests 2018-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Tree_Cover_and_Forests_2018-present_PUM_v2.llms.md) | 2.0.0 | Oct 8, 2026 |
 | [High Resolution Layer Vegetated Land Cover Characteristics – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_Vegetated_Land_Cover_Characteristics_ATBD_v2.llms.md) | 2.2.1 | Jun 27, 2025 |
 | [Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Algorithm Theoretical Basis Document (ATBD)](../products/MRVPP_MRVPP_ATBD_v2.llms.md) | 2.2.0 | Jun 9, 2026 |
 | [Medium Resolution Vegetation Phenology and Productivity (MR-VPP) – Product User Manual (PUM)](../products/MRVPP_MRVPP_PUM_v1.llms.md) | 1.2.0 | Jun 18, 2026 |
