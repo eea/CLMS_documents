@@ -3378,8 +3378,6 @@ Accuracy</strong><br />
 </tbody>
 </table>
 
-:::
-
 # Terms of use and product technical support
 
 ## Terms of use

@@ -15,7 +15,7 @@
 | [European Ground Motion Service (EGMS) - Product Description and Format Specification](../products/European_Ground_Motion_Service_Product_Description_v3.llms.md) | 3.0.1 | Aug 7, 2025 |
 | [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v4.llms.md) | 4.0.1 | Aug 7, 2025 |
 | [European Ground Motion Service (EGMS) – Algorithm Theoretical Basis Document (ATBD)](../products/European_Ground_Motion_Service_Algorithm_Theoretical_Basis_Document_v5.llms.md) | 5.0.0 | Oct 8, 2026 |
-| [High Resolution Layer Croplands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Croplands_2017-present_PUM_v2.llms.md) | 2.3.2 | Nov 3, 2025 |
+| [High Resolution Layer Croplands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Croplands_2017-present_PUM_v2.llms.md) | 2.3.2 | Oct 8, 2026 |
 | [High Resolution Layer Grasslands 2017-present – Product User Manual (PUM)](../products/High_Resolution_Layer_Grasslands_2017-present_PUM_v2.llms.md) | 2.0.0 | Oct 8, 2026 |
 | [High Resolution Layer Imperviousness 2021 – Algorithm Theoretical Basis Document (ATBD)](../products/High_Resolution_Layer_2021_ATBD_v1.llms.md) | 1.0.0 | Jul 30, 2025 |
 | [High Resolution Layer Imperviousness 2021 – Product User Manual (PUM)](../products/High_Resolution_Layer_2021_PUM_v1.llms.md) | 1.0.0 | Mar 16, 2026 |

@@ -412,8 +412,6 @@ Table 8-8: GRAC validation results for UK - GRAC1821 – UK Weighted
 
 [TABLE]
 
-:::
-
 # 9 Terms of use and product technical support
 
 ## 9.1 Terms of use
