@@ -160,7 +160,7 @@ When migrating an existing Word-exported PDF into `.qmd`:
      (legacy `Contact:`, `Document version / date`, and `Disclaimer:` / "All
      Rights Reserved" blocks that conflict with `CC BY 4.0`). Fold any
      attribution/service-provider note into `# Executive summary` if relevant.
-   - **Headings & spine**: strip Roman numerals (`I.`, `II.`, …) and baked-in
+   - **Headings & spine**: Propose to strip Roman numerals (`I.`, `II.`, …) and baked-in
      section numbers from `#` headings; move `ABBREVIATIONS` to
      `# List of abbreviations & acronyms` right before `# References`.
    - **Cross-references**: add `{#sec-...}` anchors on chapters and replace
@@ -169,7 +169,7 @@ When migrating an existing Word-exported PDF into `.qmd`:
      `#text(...)[Table N: ...]` captions inside `::: {.tbl-caption}` into plain
      `::: {.tbl-caption #tab-N}` Markdown and link `[Table N](#tab-N)` in
      prose.
-   - **Tables & URLs**: strip empty spacer columns (`<col style="width: 4.6%">`
+   - **Tables & URLs**: strip empty spacer columns ( e.g. `<col style="width: 4.6%">`
      / all-empty `<td>` columns) from HTML tables and rescale remaining `<col>`
      widths; remove PDF line-wrap spaces inside URLs, verify them, and wrap
      bare URLs in `<https://...>`.
