@@ -50,6 +50,8 @@ author: European Environment Agency (EEA)
 | `category` | yes | one of the values in `.github/scripts/categories.yml` (the single source) |
 | `date` | yes | ISO date, `YYYY-MM-DD` |
 | `author` | no | string, or a list of strings |
+| `contact` | no | `false` (default), `eea`, `jrc`, `eea,jrc`, or `jrc,eea` |
+| `docx` | no | boolean (`true` / `false`); defaults to `true` on `develop` builds, `false` on `test` / `main` |
 
 A document **missing `category` fails the PR gate** (`validate_qmd_files.py`).
 This is the single most common mistake — always include it.
