@@ -38,7 +38,7 @@ _EMPTY_IMG_RE = re.compile(r"^\s*!\[\s*\]\(")
 _ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
 _HTML_OPEN_RE = re.compile(r"^\s*```\{=html\}\s*$")
 _FENCE_RE = re.compile(r"^\s*```\s*$")
-_CAPDIV_RE = re.compile(r"^\s*:::\s*\{\.tbl-caption\}")
+_CAPDIV_RE = re.compile(r"^\s*:::\s*\{[^}]*\.tbl-caption\b[^}]*\}")
 _DIVCLOSE_RE = re.compile(r"^\s*:::\s*$")
 _STAR_WRAP_RE = re.compile(r"^(\*{1,2})(.*?)(\*{1,2})$")
 
