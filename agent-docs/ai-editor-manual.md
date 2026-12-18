@@ -165,17 +165,20 @@ When migrating an existing Word-exported PDF into `.qmd`:
    - **Headings & spine**: Propose to strip Roman numerals (`I.`, `II.`, …) and baked-in
      section numbers from `#` headings; move `ABBREVIATIONS` to
      `# List of abbreviations & acronyms` right before `# References`.
-   - **Cross-references**: add `{#sec-...}` anchors on chapters and replace
+   - **Cross-references & Casing**: add `{#sec-...}` anchors on chapters and replace
      `Chapter III` / `Ch. N` mentions with `@sec-...`; add `{#ad01}`… anchors
      in *Applicable documents* and link `[AD0x](#ad0x)`; unwrap any raw Typst
      `#text(...)[Table N: ...]` captions inside `::: {.tbl-caption}` into plain
      `::: {.tbl-caption #tab-N}` Markdown and link `[Table N](#tab-N)` in
-     prose.
+     prose. Avoid hardcoded section numbers in link text (e.g. `section [1.6](#data-catalogue)`).
+     Instead, remove the raw numbers and use clean, self-describing links matching the heading.
+     Document main titles (YAML `title`) and primary top-level chapters (`# Introduction`, `# Glossary`, `# Annex`) use **Title Case**.
+     Standard sub-headings (`##` / `###`) and their corresponding self-describing links use **Sentence Case** (e.g. `## Webpage elements`, `## CLCplus Core in a nutshell`, and links like `[Data catalogue](#data-catalogue)`).
    - **Tables & URLs**: strip empty spacer columns ( e.g. `<col style="width: 4.6%">`
      / all-empty `<td>` columns) from HTML tables and rescale remaining `<col>`
      widths; remove PDF line-wrap spaces inside URLs, verify them, and wrap
      bare URLs in `<https://...>`.
-   - **Terminology**: normalize `CLC+` to `CLCplus`.
+   - **Terminology**: normalize `CLC+` to `CLCplus`. Capitalize "User Guideline", "Product User Manual (PUM)", and "Algorithm Theoretical Basis Document (ATBD)" when referring to these documents.
 
 ## Editing an existing document
 
