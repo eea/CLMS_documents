@@ -6,7 +6,8 @@ Source files under origin_DOCS/ are not touched — we clean only the build copy
 so Quarto sees a tidy frontmatter no matter what authors leave in source.
 
 Allowlist (matches the PR-time validator in validate_qmd_files.py):
-  - author-controlled: title, subtitle, category, date, description, author
+  - author-controlled: title, subtitle, category, date, description, author,
+    contact (eea, jrc, eea,jrc, jrc,eea, or false — which contact block to render)
   - tool-managed: version (set by ai/update_versions_and_changelogs.py),
     keywords (set by ai/tasks/generate_intros.py), original-filename (set by
     the technical-library scripts)
@@ -17,6 +18,7 @@ project metadata) gets dropped silently.
 """
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -39,6 +41,14 @@ ALLOWLIST = {
     "version",
     "keywords",
     "original-filename",
+    # Per-document contact selection (eea, jrc, eea,jrc, jrc,eea, or false):
+    # honoured by filters/inject_contact_info.lua (html) and passed to the
+    # Typst template via _meta/theme/typst/typst-show.typ (pdf).
+    "contact",
+    # Per-document portal URL (defaults to https://land.copernicus.eu/ when
+    # omitted or empty). Rendered in the front-page metadata block (PDF) and
+    # alongside the contact block (HTML).
+    "website-url",
     # Kept (not stripped) so fill_version / inject_changelog / strip_llms can
     # read it downstream.
     "type",
@@ -99,7 +109,7 @@ def apply_doc_type(fm: dict, name: str = "") -> None:
         fm["number-sections"] = False
     if els["code"] is False:
         fm["echo"] = False  # hides code source; Quarto tags the cell .hidden
-    if els["contact"] is False:
+    if els["contact"] is False and "contact" not in fm:
         fm["contact"] = False  # honoured by filters/inject_contact_info.lua
     if els["keywords"] is False:
         fm.pop("keywords", None)  # no project-level keywords default to leak now
@@ -116,7 +126,14 @@ def apply_doc_type(fm: dict, name: str = "") -> None:
     # one non-merging key), so only write it when we're restricting formats or
     # setting html options — never for the default.
     formats = cfg["formats"]
-    if fm.pop("docx", False) is True and "docx" not in formats:
+    default_docx = os.environ.get("DEFAULT_DOCX", "").strip().lower() in (
+        "1", "true", "yes"
+    )
+    docx_val = fm.pop("docx", None)
+    want_docx = docx_val is True or (
+        docx_val is None and default_docx and formats == DEFAULT_FORMATS
+    )
+    if want_docx and "docx" not in formats:
         formats = [*formats, "docx"]
     if formats != DEFAULT_FORMATS or html_opts:
         fm["format"] = {

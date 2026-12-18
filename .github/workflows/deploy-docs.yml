@@ -118,6 +118,8 @@ jobs:
           fi
 
       - name: Build Docs
+        env:
+          DEFAULT_DOCX: ${{ github.ref_name == 'develop' }}
         run: .github/scripts/build/build-docs.sh
 
       - name: Commit updated non-browsable doc map

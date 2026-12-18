@@ -20,6 +20,19 @@ $endif$
 $if(version)$
   version: [$version$],
 $endif$
+  // Per-document contact selection: false (default), eea, jrc, eea,jrc / jrc,eea.
+  // Always passed as a string so a boolean `contact: false` reaches the
+  // template as "false"; empty string means the default ("false").
+  contact: "$contact$",
+  // Portal URL rendered in the front-page metadata block; empty string defaults
+  // to https://land.copernicus.eu/ inside the template.
+  website_url: "$website-url$",
+$if(license)$
+  license_text: [$license$],
+$endif$
+$if(license-url)$
+  license_url: [$license-url$],
+$endif$
 $if(abstract)$
   abstract: [$abstract$],
 $endif$

@@ -112,6 +112,33 @@ def validate_qmd(file_path: Path) -> List[str]:
     if docx is not None and not isinstance(docx, bool):
         issues.append(f"docx, if present, must be true or false, got {docx!r}")
 
+    contact_v = metadata.get("contact")
+    if contact_v is not None and contact_v is not False:
+        if not isinstance(contact_v, str):
+            issues.append(
+                f"invalid contact {contact_v!r}; allowed: comma-separated eea/jrc, or false"
+            )
+        else:
+            raw = contact_v.strip().lower()
+            if raw != "false":
+                parts = [p.strip() for p in raw.split(",")]
+                allowed_orgs = {"eea", "jrc"}
+                if (
+                    not parts
+                    or any(p not in allowed_orgs for p in parts)
+                    or len(set(parts)) != len(parts)
+                ):
+                    issues.append(
+                        f"invalid contact {contact_v!r}; allowed: eea, jrc, eea,jrc, jrc,eea, or false"
+                    )
+
+    website_url = metadata.get("website-url")
+    if website_url is not None and website_url != "":
+        if not isinstance(website_url, str) or not website_url.strip().startswith(("http://", "https://")):
+            issues.append(
+                f"website-url, if present, must be an http(s) URL string, got {website_url!r}"
+            )
+
     date_v = metadata.get("date")
     if date_v is not None:
         if isinstance(date_v, _dt.date):

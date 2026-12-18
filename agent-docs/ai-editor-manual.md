@@ -144,6 +144,37 @@ If neither template fits, create a `.qmd` directly in the product folder with th
 same naming pattern (`<Name>_v1.qmd`), a matching `<Name>_v1-media/` folder, and
 the five-field frontmatter above. Structure the body with `#`/`##` headings.
 
+### Converting from an existing PDF
+
+When migrating an existing Word-exported PDF into `.qmd`:
+
+1. **Back up the source PDF first** (e.g. to a scratch directory) before
+   running `quarto render` — Quarto writes `<Name>.pdf` next to `<Name>.qmd` and
+   will overwrite the original PDF.
+2. **Use `pdf2md`** (`pdf2md <pdf> --format qmd --out <scratch_out>`) if
+   available rather than ad-hoc text extraction, then move the `.qmd` and
+   `<Name>-media/` folder into `DOCS/<product>/`.
+3. **Post-conversion cleanup checklist**:
+   - **Frontmatter**: set the right `category:` (`products` / `guidelines`, not
+     `uncategorized`) and strip any cover-page boilerplate from the body
+     (legacy `Contact:`, `Document version / date`, and `Disclaimer:` / "All
+     Rights Reserved" blocks that conflict with `CC BY 4.0`). Fold any
+     attribution/service-provider note into `# Executive summary` if relevant.
+   - **Headings & spine**: strip Roman numerals (`I.`, `II.`, …) and baked-in
+     section numbers from `#` headings; move `ABBREVIATIONS` to
+     `# List of abbreviations & acronyms` right before `# References`.
+   - **Cross-references**: add `{#sec-...}` anchors on chapters and replace
+     `Chapter III` / `Ch. N` mentions with `@sec-...`; add `{#ad01}`… anchors
+     in *Applicable documents* and link `[AD0x](#ad0x)`; unwrap any raw Typst
+     `#text(...)[Table N: ...]` captions inside `::: {.tbl-caption}` into plain
+     `::: {.tbl-caption #tab-N}` Markdown and link `[Table N](#tab-N)` in
+     prose.
+   - **Tables & URLs**: strip empty spacer columns (`<col style="width: 4.6%">`
+     / all-empty `<td>` columns) from HTML tables and rescale remaining `<col>`
+     widths; remove PDF line-wrap spaces inside URLs, verify them, and wrap
+     bare URLs in `<https://...>`.
+   - **Terminology**: normalize `CLC+` to `CLCplus`.
+
 ## Editing an existing document
 
 Edit the existing file in place for the vast majority of changes — corrections,
